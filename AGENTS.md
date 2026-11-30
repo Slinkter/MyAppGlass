@@ -163,7 +163,7 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
 - **Cotizador, en tres capas:** motor y precios en `entities/quote` (`lib/windowRules.ts`,
   `lib/quoteCalculator.ts`, `config/pricing.ts`, `ui/QuoteSheet.tsx`); formulario y carrito en
   `features/presupuesto`; flujo en `screens/Presupuesto/PresupuestoWizardScreen.tsx`. El PDF sale de
-  `window.print()`, no de una librería. El número se reserva en `contadores/{año}` y se guarda en
+  `window.print()`, no de una librería. El número se reserva en `contadores/presupuesto-{año}` y se guarda en
   `presupuestos_solicitados/{número}` dentro de una transacción.
 - **Next.js 16:** no asumas APIs de tu entrenamiento. Antes de escribir código de framework, lee
   `apps/web/node_modules/next/dist/docs/`. `apps/web/AGENTS.md` lo escribe y reescribe `next dev`; no lo
@@ -192,7 +192,7 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
 
 ## 6. Organización del repo
 
-- **No saturar la raíz.** En la raíz solo `AGENTS.md`, `README.md`, `CHANGELOG.md` y `claude.md`.
+- **No saturar la raíz.** En la raíz solo `AGENTS.md`, `README.md`, `CHANGELOG.md` y `CLAUDE.md`.
   Planes y notas van en `docs/` (`docs/claude/` para specs y planes; el historial real está en
   `docs/05_CHANGELOG.md`, lo abierto en `docs/PENDIENTES.md`).
 - No muevas sin confirmar: `firebase.json`, `firestore.rules`, `storage.rules`, `.firebaserc`,
