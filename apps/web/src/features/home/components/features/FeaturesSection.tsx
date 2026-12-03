@@ -8,6 +8,7 @@
 
 import { SITE_URL } from "@/shared/config/company-data";
 import React from "react";
+import { useBreakpointValue } from "@chakra-ui/react";
 import ItemGridLayout from "@/shared/components/Layout/ItemGridLayout";
 import { getFeatures } from "@features/home/services/featureService";
 import FeatureCard from "./FeatureCard";
@@ -22,6 +23,8 @@ import FeatureCard from "./FeatureCard";
 
 const FeaturesSection: React.FC = React.memo(() => {
   const { features, iconMap } = getFeatures();
+  // Columnas reales de la cuadrícula: el retraso se cuenta dentro de la fila, no sobre las 8 tarjetas.
+  const cols = useBreakpointValue({ base: 1, sm: 2, lg: 4 }) ?? 1;
 
   return (
     <ItemGridLayout
@@ -36,7 +39,7 @@ const FeaturesSection: React.FC = React.memo(() => {
       {features.map((feature, index) => {
         const FeatureIcon = iconMap[feature.iconName];
         return (
-          <ItemGridLayout.Item key={feature.id} delay={index * 0.1}>
+          <ItemGridLayout.Item key={feature.id} delay={cols > 1 ? Math.min(index % cols, 3) * 0.06 : 0}>
             <FeatureCard
               heading={feature.heading}
               icon={

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-11-20] - Revisión de pendientes
+
+### Changed
+- `docs/PENDIENTES.md` actualizado contra el código: CRM ya en `main`, `theme/index.ts` partido (66 líneas), modales del admin unificados, navbar de escritorio a 48 px.
+- `entities/supplier/lib/groupBySupplier.ts` reutiliza `round2` de `entities/quote` (se elimina la copia).
+
+### Added
+- `docs/claude/PREGUNTAS-PENDIENTES.md`: preguntas al dueño que desbloquean lo que queda.
+
 ## [2026-11-16] - CRM y presupuestos formales (PRES-0001)
 
 Rama `feat/crm-presupuestos`. Plan en `docs/plan-crm-presupuestos.md`. Sin commit ni deploy. Sin probar en el emulador (ver `docs/PENDIENTES.md`).

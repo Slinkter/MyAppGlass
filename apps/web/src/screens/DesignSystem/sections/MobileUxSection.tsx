@@ -23,8 +23,8 @@ import { ShowcaseCard, SubsectionLabel } from "../components";
 import { BrandMark } from "../components/BrandMark";
 
 /** Variante propia del tema que el tipado de Chakra todavía no conoce. */
-const FIELD = "field" as never;
-const CHIP = "chip" as never;
+const FIELD = "field";
+const CHIP = "chip";
 
 /** Zona de atención decidida por el dueño (AGENTS.md §3). */
 const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;

@@ -11,27 +11,33 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-11-16, rama `feat/crm-presupuestos`.
+Última revisión: 2026-11-20, rama `main`. Preguntas abiertas para el dueño: `docs/claude/PREGUNTAS-PENDIENTES.md`.
 
-### Bloque en curso: CRM y presupuestos formales (2026-11-16)
+### Bloque en curso: CRM y presupuestos formales (ya en `main`, commit `16762a9a`)
 
-Rama `feat/crm-presupuestos`, código de las Fases 0 a 7 de `docs/plan-crm-presupuestos.md` escrito. Pasan typecheck, lint y build. Falta:
+Código de las Fases 0 a 7 de `docs/plan-crm-presupuestos.md` escrito; la tarjeta "Cotizador de Presupuestos" ya está en `AdminHubScreen`. Falta:
 
-- **Probar en el emulador** (no se hizo: el equipo de trabajo no tenía `firebase-tools` ni Java). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
-- **Comprobar la descarga del PDF** contra Storage real: el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos.
+- **Probar en el emulador** (falta `firebase-tools` y Java). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
+- **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos).
+- **Condiciones del PDF** (forma de pago, cuentas, plazo, garantía): `presupuestoPdf.js` no las incluye. Bloqueado por el dueño (A4).
+- **`costPrice` en `productos`** (lectura pública): mover a colección solo admin. Bloqueado por el dueño (A5).
+- **Decisiones D1 a D7 del plan:** IGV en precios de `productos`, recargo 5 % por tarjeta, anular o vencer presupuestos (A1 a A3).
 - **Desplegar, solo con autorización, en este orden:** functions → claims en producción (`--apply --prod`) → hosting → `firestore.rules` y `storage.rules`.
-- **Decisiones del dueño (D1 a D7 del plan):** si los precios de `productos` están sin IGV (el presupuesto asume que sí), recargo del 5 % por tarjeta, anular o vencer presupuestos, y el texto de condiciones del PDF (forma de pago, cuentas, plazo y garantía: hoy el PDF no las incluye).
-- `productos` es de lectura pública e incluye `costPrice`: mover el costo a una colección solo admin.
-- Tarjeta de "Presupuestos" en `AdminHubScreen` (hoy se llega por la barra del panel).
+- **"Mis presupuestos" en `/mi-cuenta`:** hoy esa ruta solo muestra el login. Exige reglas nuevas y guardar el `uid` en cada cotización (B6).
 
-### Bloque en curso: catálogo de 13 servicios y blog en Firestore (2026-11-13)
+### Bloque en curso: catálogo de 13 servicios y blog en Firestore
 
-- Rama `feat/catalogo-13-servicios` (Fases 0–4 completadas). Pendiente antes de publicar:
-  - Responder los `[POR CONFIRMAR]` consolidados en `docs/contenido/servicios/REVISION.md` (precios de espejos, frenos hidráulicos y mantenimiento, plazos de entrega, garantías escritas, etc.).
-  - Agregar la colección `blogPosts` en `firestore.rules` (lectura pública si `published == true`, escritura `isAdmin()`) antes de desplegar.
-  - Ejecutar `node scripts/apply-service-catalog.mjs --apply --prod` y `node scripts/migrate-blog-to-firestore.mjs --apply --prod` cuando el dueño autorice escribir en producción (y luego hacer rebuild para que los 13 servicios y 16 posts entren al `sitemap.xml`).
-  - Subir fotos reales para `espejos`, `frenos-hidraulicos` y `mantenimiento` (actualmente placeholders) desde `/admin/servicios`.
-  - Ejecutar la verificación visual en navegador / 360 px de la Tarea 5.2 de `docs/claude/specs/catalogo-13-servicios/06-FASE-5-qa-publicacion.md`.
+Fases 0 a 4 completadas. La regla de `blogPosts` ya está en `firestore.rules` y los scripts `apply-service-catalog.mjs` y `migrate-blog-to-firestore.mjs` están escritos. Pendiente antes de publicar:
+
+- Responder los `[POR CONFIRMAR]` que quedan en `docs/contenido/servicios/REVISION.md` (2) y los costos y el flete de espejos (B1, B2).
+- Ejecutar ambos scripts con `--apply --prod` cuando el dueño autorice (B4) y hacer rebuild para que entren al `sitemap.xml`.
+- Subir fotos reales de `espejos`, `frenos-hidraulicos` y `mantenimiento` (hoy placeholders) desde `/admin/servicios` (B3).
+- Revisión visual a 360 px (Tarea 5.2 de `docs/claude/specs/catalogo-13-servicios/06-FASE-5-qa-publicacion.md`).
+- Textos de `approvedNewServices.ts`: ya sin "fabricación" ni garantías; queda aclarar los espesores de espejo y si se ofrece "Retroiluminado LED" (B5).
+
+### Bloque en curso: catálogo de proveedores y pedido de compra
+
+Rama `feat/dashboard-proveedores`; existen `entities/supplier` y `entities/system`. Documentos en `docs/claude/specs/dashboard-proveedores/`. Falta que el dueño responda `entrevista.md` (C1). Hallazgos: 435 registros sin precio; Favitem sin productos en la API (C2). Nada se despliega ni se sube a la base real sin autorización.
 
 ### Bloque culminado: cotizador de presupuesto (Ventana · Nova) ✅ (2026-11-12)
 
@@ -54,24 +60,9 @@ Rama `feat/crm-presupuestos`, código de las Fases 0 a 7 de `docs/plan-crm-presu
 | En pausa (respuesta "no") | Sentry, cambios en `apps/functions`, `opencode.json`, GitHub Actions, deploys y checklist de Google Maps (P27 a P33)                                                                                                                                                                                                        | Siguen bloqueados                                                           |
 | Más adelante              | Bug "vuelvo a Home y veo el footer" (P34): el dueño lo revisa al final                                                                                                                                                                                                                                                      | Sin acción ahora                                                            |
 
-### Bloque nuevo: CRM de servicios y proyectos (prioridad actual)
+### CRM de servicios y proyectos
 
-Pedido del dueño (P7 y P10): editar servicios y proyectos en línea, como un WordPress.
-
-- Entran con permisos completos los 3 correos admin: el del dueño, el de la empresa y el de pruebas (`admin@gyacompany.com`, usado para pruebas de UX y UI).
-- Pueden crear, editar y quitar servicios y proyectos, corregir nombres e imágenes y subir, editar o quitar fotos del álbum.
-- Los clientes **no** ven el dashboard: solo crean una cotización desde el celular o la web.
-- Servicios nuevos (espejos, frenos hidráulicos y mantenimiento): hecho en `1d0687a8`. Están definidos en `entities/service/api/approvedNewServices.ts` y se cargan desde `/admin/servicios`. Falta: validar con el dueño los costos y el flete por m² de espejos (nota técnica en su texto) y revisar que se hayan cargado en Firestore.
-- Orden propuesto: (1) revisar el panel actual en `/admin` y qué falta de CRUD, (2) confirmar el control de acceso por rol en reglas y en el frontend, (3) completar el CRUD de servicios y proyectos con subida de imágenes, (4) probar todo en el emulador antes de cualquier deploy.
-- Dudas D1 a D4 resueltas y cerradas por el dueño: solo los 3 correos con `role = 'admin'` en Firestore son admin; AR en pausa; blog auditado sin publicar artículos nuevos.
-
-### Bloque en curso: catálogo de proveedores y pedido de compra (2026-11-13)
-
-- Rama `feat/dashboard-proveedores`. Objetivo: pedido de compra para los 4 proveedores (Corrales, Eduhg, HPD Glass y Favitem) y sistemas por servicio en borrador.
-- Documentos en `docs/claude/specs/dashboard-proveedores/`: spec, plan, tasks, entrevista, flujos y pantallas.
-- El dueño debe responder `docs/claude/specs/dashboard-proveedores/entrevista.md` (líneas **Respuesta:**).
-- Hallazgos: 435 registros sin precio; Favitem sin productos en la API.
-- Nada se despliega ni se sube a la base real hasta que el dueño lo autorice.
+Pedido del dueño (P7 y P10): editar servicios y proyectos en línea. Solo los 3 correos admin tienen permisos completos; los clientes no ven el dashboard. Los 3 servicios nuevos (espejos, frenos hidráulicos y mantenimiento) ya están en `entities/service/api/approvedNewServices.ts`. Falta confirmar con el dueño los costos y el flete de espejos y revisar que estén cargados en Firestore.
 
 ### Nivel 1. Verificar (sin riesgo)
 
@@ -80,7 +71,7 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea, como un Wo
 | Galerías `Gallery.tsx` y `GalleryViewer.tsx` | **No se retiran.** Están en uso por `GalleryWithThumbnails` (en `ServicePageLayout`, `VisualViewer` y `/design-system`).                                                             |
 | `robots.ts`                                  | **Revisado, sin cambios.** Excluye `/admin`, `/auth`, `/mi-cuenta`, `/tienda` y `/design-system`. Hay reglas para bots de IA.                                                        |
 | Redirect del slug "antiruido"                | **No existe** en `firebase.json`. Falta saber si la URL vieja fue pública (ver Parte 2, P8).                                                                                         |
-| Modales del admin repetidos                  | **Parcial.** Hay 7 modales en `features/admin/components`; 3 usan `FormModalShell` y 5 usan `AdminDialog`. Pendiente unificar (nivel 4).                                             |
+| Modales del admin repetidos | **Resuelto.** Los modales usan `FormModalShell` o `AdminDialog`. |
 | `generateStaticParams`                       | **Presente** en `blog/[slug]`, `proyectos/[projectId]` y `servicios/[serviceSlug]`. Falta comprobarlo con un `pnpm build` completo.                                                  |
 | 404 de precarga                              | Pendiente: comparar con `main` para saber si ya existían.                                                                                                                            |
 | Historial del menú móvil (Lote 1)            | **Verificado en un flujo:** abrir menú → enlace `/#proyectos` → atrás vuelve a `/contacto` en un solo paso. Falta probarlo en teléfono real.                                         |
@@ -89,7 +80,6 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea, como un Wo
 
 | Ítem                                               | Estado                                                                                                                                                                                                                           |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Navbar de escritorio: enlaces de 43 a 44 px        | **Pendiente de medir.** En código, `AuraDesktopNav.tsx:89` tiene `h="11"` (2.75 rem = 44 px). Hay que medir el enlace en el navegador.                                                                                           |
 | Auditorías de diseño                               | **Ejecutadas** con Playwright. Landing: 0 desbordes y 0 errores JS en 360, 768 y 1280 px. Design system: 1 fallo de contraste por contexto, 6 áreas táctiles pequeñas, 0 desbordes. El baseline se restauró tras sobrescribirse. |
 | Lote 6: escala de h1 y texto mínimo 14 px          | **Bloqueado por Parte 2 (P16).**                                                                                                                                                                                                 |
 | IGV en `pricing.ts`                                | P9 respondida: mostrar subtotal, IGV y total. El motor nuevo (`quoteTotals`) ya lo calcula; falta mostrarlo en la pantalla (cotizador, Fase 3). |
@@ -105,8 +95,7 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea, como un Wo
 
 | Ítem                                                                                                                              | Estado                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Lote 4: partir `theme/index.ts` (730 líneas); fusionar `field*`/`badge*`                                                          | Pendiente. Ya hecho en `78e1ed87`: `ClientCard` duplicado, `FloatingPanel` y `MenuOverlay`. |
-| Unificar modales del admin (ver nivel 1)                                                                                          | Pendiente.                                                 |
+| Lote 4: fusionar `field*`/`badge*` del tema | Pendiente. `theme/index.ts` ya quedó en 66 líneas. |
 | Optimización de 5 componentes: `FloatingPanel`, `ProjectCarousel`, `OrderDraftContext`, `PrototypeTimeline`, `ProjectDetail`      | Pendiente.                                                 |
 | Deriva de diseño en `apps/web/DESIGN.md` ("Deriva conocida")                                                                      | Pendiente, antes de los lotes de páginas.                  |
 | Movimiento cinematográfico en otras páginas                                                                                       | Aplicado en `78e1ed87` (P17). Pendiente: medir LCP y TBT.  |
@@ -115,11 +104,9 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea, como un Wo
 | Validar curvas con el MCP `motion` y `nav-back` (Lote 2)                                                                          | Pendiente.                                                 |
 | Pedido de compra desde el dashboard                                                                                               | Fase posterior. Documento con proveedor, producto, medidas, cantidad y fecha de pedido. Sin precio de compra (decisión del dueño, spec del cotizador §11 pregunta 9). |
 | Otros sistemas de ventana y categorías en el cotizador                                                                            | Fase posterior, después del cotizador de ventana Nova.     |
-| Un solo formateador de moneda y un solo `round2` | Pendiente. Hallazgo de la auditoría del cotizador: hay `money()` locales en `QuoteSheet`, `QuoteSummaryCard`, `CartDrawer` y `CheckoutScreen`, y tres `round2` distintos (`windowRules`, `quoteSummary`, `cart-engine`). El cotizador nuevo ya usa `formatSoles`. |
 | `entities/quote` depende de `entities/window` (`SystemType`) y ciclo de tipos `lib` ↔ `model` | Pendiente. Mover los tipos a `entities/quote/model` o a `shared/types`. ESLint no lo detecta. |
-| Tipos del tema de Chakra (`chakra typegen`) | Pendiente. Sin ellos, `variant="field"` exige el cast `as never` (3 archivos del catálogo y `WindowForm`). |
+| Tipos del tema de Chakra (`chakra typegen`) | Pendiente. Sin ellos, `variant="field"` exige el cast `as never` en `WindowForm` y 9 archivos de `screens/DesignSystem`. |
 | Tokens de ancho de borde en el tema y `surface.card` translúcido en modo oscuro | Pendiente, requiere aprobación: toca el tema de todo el sitio. Hallazgo de la auditoría MD3 del cotizador. |
-| Textos de los 3 servicios nuevos (`entities/service/api/approvedNewServices.ts`) | Pendiente de revisión del dueño y de `copy-vidrieria`: dicen "Fabricación", "retroiluminados", "marcas importadas certificadas" y "Garantía técnica", que chocan con las reglas del negocio. |
 
 ### Nivel 5. Complejo (requiere aprobación explícita)
 

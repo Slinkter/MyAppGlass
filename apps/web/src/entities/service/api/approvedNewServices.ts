@@ -14,12 +14,12 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
     title: "Espejo",
     category: "Vidrio procesado",
     shortDescription:
-      "Espejo de vidrio flotado con recubrimiento de plata a medida en 3, 4 y 6 mm en montaje flotante o con marco de aluminio.",
+      "Espejo de vidrio flotado con recubrimiento de plata a medida en espesores [POR CONFIRMAR] en montaje flotante o con marco de aluminio.",
     fullDescription:
-      "Espejo a medida de vidrio flotado con recubrimiento de plata en espesores de 2, 3 y 4 mm (6 mm recomendado en paños mayores a 2.00 m), en montaje flotante directo o con marco de aluminio.\n\nIncluye corte exacto, cinta doble contacto de espuma acrílica de celda cerrada, silicona neutra antimancha, perfiles de marco opcionales e instalación en La Molina, Surco, San Borja, San Isidro y Miraflores. No incluye obra eléctrica ni nivelación de muro húmedo.",
+      "Espejo a medida de vidrio flotado con recubrimiento de plata en espesores [POR CONFIRMAR], en montaje flotante directo o con marco de aluminio.\n\nIncluye corte exacto, cinta doble contacto de espuma acrílica de celda cerrada, silicona neutra antimancha, perfiles de marco opcionales e instalación en La Molina, Surco, San Borja, San Isidro y Miraflores. No incluye obra eléctrica ni nivelación de muro húmedo.",
     specs: [
       { grupo: "Material", label: "Sustrato", value: "Vidrio flotado con recubrimiento reflectante de plata" },
-      { grupo: "Dimensiones", label: "Espesores", value: "2, 3 y 4 mm estándar; 6 mm comercial para paños > 2.00 m" },
+      { grupo: "Dimensiones", label: "Espesores", value: "Espesores [POR CONFIRMAR]" },
       {
         grupo: "Accesorios",
         label: "Fijación incluida",
@@ -49,7 +49,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
         nombre: "Espejo Flotante a Medida",
         resumen: "Espejo adherido directamente al muro o bastidor nivelado sin marco visible.",
         specs: [
-          { label: "Espesores de trabajo", value: "3 mm, 4 mm y 6 mm según formato" },
+          { label: "Espesores de trabajo", value: "Espesores [POR CONFIRMAR]" },
           { label: "Superficies aptas", value: "Porcelanato, mayólica, drywall o muro plano firme" },
           {
             label: "Accesorios incluidos",
@@ -69,7 +69,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
       {
         question: "¿Qué espesor de espejo conviene según el tamaño?",
         answer:
-          "En formatos pequeños o medianos funcionan bien 3 mm y 4 mm. Sobre los 2.00 m de largo conviene 6 mm para mantener la planitud sin deformar el reflejo.",
+          "El espesor se define según el tamaño del paño para mantener la planitud sin deformar el reflejo. Espesores disponibles [POR CONFIRMAR].",
       },
       {
         question: "¿Cómo se evitan manchas en los bordes en baños?",

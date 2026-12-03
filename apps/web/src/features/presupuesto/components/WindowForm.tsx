@@ -29,7 +29,7 @@ import { WindowResult } from "./WindowResult";
 const formText = QUOTE_TEXTS.form;
 const limits = WINDOW_PRICING.limits;
 // "field" es una variante del tema (Input); sin `chakra typegen` los tipos solo conocen las de Chakra.
-const FIELD_VARIANT = "field" as never;
+const FIELD_VARIANT = "field";
 
 /** Medidas de ejemplo y de apoyo, derivadas de los límites del motor. */
 const midWidth = (limits.widthMinM + limits.widthMaxM) / 2;

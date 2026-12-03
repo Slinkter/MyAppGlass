@@ -27,11 +27,11 @@ interface ItemGridItemProps {
 }
 
 const ItemGridItem: React.FC<ItemGridItemProps> = ({ children, index, delay }) => {
-    const { ref, hidden } = useRevealState<HTMLDivElement>();
+    const { ref, hidden, instant } = useRevealState<HTMLDivElement>();
     const cine = useContext(CineContext);
     const rawStagger = delay !== undefined ? Math.round(delay * 1000) : ((index ?? 0) % 3) * 70;
-    // Cine: cascada más amplia pero acotada (máximo 5 pasos de 90 ms) para no alargar la espera.
-    const staggerMs = cine ? Math.min(rawStagger, 450) : rawStagger;
+    // Cine: cascada corta (tope 150 ms) para que ninguna tarjeta espere de más tras entrar en pantalla.
+    const staggerMs = cine ? Math.min(rawStagger, 150) : rawStagger;
 
     return (
         <Box
@@ -41,9 +41,14 @@ const ItemGridItem: React.FC<ItemGridItemProps> = ({ children, index, delay }) =
             opacity={hidden ? 0 : 1}
             transform={hidden ? (cine ? "translateY(36px) scale(0.97)" : "translateY(20px)") : "translateY(0) scale(1)"}
             transition={
-                cine
-                    ? `opacity 1s ${EASE_CINE} ${staggerMs}ms, transform 1s ${EASE_CINE} ${staggerMs}ms`
-                    : `opacity 0.55s ${EASE_REVEAL} ${staggerMs}ms, transform 0.55s ${EASE_REVEAL} ${staggerMs}ms`
+                instant
+                    ? "none"
+                    : cine
+                      ? {
+                            base: `opacity 450ms ${EASE_CINE} ${staggerMs}ms, transform 450ms ${EASE_CINE} ${staggerMs}ms`,
+                            md: `opacity 600ms ${EASE_CINE} ${staggerMs}ms, transform 600ms ${EASE_CINE} ${staggerMs}ms`,
+                        }
+                      : `opacity 0.55s ${EASE_REVEAL} ${staggerMs}ms, transform 0.55s ${EASE_REVEAL} ${staggerMs}ms`
             }
             _motionReduce={{ transition: "none", transform: "none", opacity: 1 }}
         >

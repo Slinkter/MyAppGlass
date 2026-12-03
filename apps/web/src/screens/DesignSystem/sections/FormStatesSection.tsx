@@ -24,7 +24,7 @@ import { DockPill } from "../components/PatternB";
 const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;
 
 /** Variantes propias del tema que el tipado de Chakra todavía no conoce. */
-const FIELD = "field" as never;
+const FIELD = "field";
 
 const ButtonsBlock: React.FC = () => {
   const [active, setActive] = useState(0);
@@ -56,12 +56,12 @@ const ButtonsBlock: React.FC = () => {
       <VStack align="stretch" gap="3">
         <SubsectionLabel>Chips · píldora de 28 px, solo informativos</SubsectionLabel>
         <HStack gap="2" wrap="wrap">
-          <Badge variant={"chip" as never}>La Molina</Badge>
-          <Badge variant={"chipInk" as never}>Activo</Badge>
-          <Badge variant={"chipSuccess" as never}>Entregada</Badge>
-          <Badge variant={"chipWarning" as never}>Por confirmar</Badge>
-          <Badge variant={"chipDanger" as never}>Sin respuesta</Badge>
-          <Badge variant={"chipInfo" as never}>Referencial</Badge>
+          <Badge variant="chip">La Molina</Badge>
+          <Badge variant="chipInk">Activo</Badge>
+          <Badge variant="chipSuccess">Entregada</Badge>
+          <Badge variant="chipWarning">Por confirmar</Badge>
+          <Badge variant="chipDanger">Sin respuesta</Badge>
+          <Badge variant="chipInfo">Referencial</Badge>
         </HStack>
       </VStack>
       <VStack align="stretch" gap="3">
