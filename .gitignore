@@ -106,6 +106,7 @@ otros/
 *.tmp
 *.temp
 *.bak
+tmp/corpus/
 
 # Auditorías: se versionan los .md, se ignoran los binarios
 .audits/**
