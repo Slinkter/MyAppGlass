@@ -4,16 +4,12 @@
  * @module entities/supplier/lib
  */
 
+import { round2 } from "@/entities/quote/lib/windowRules";
 import type { SupplierId } from "../model";
 import type { PurchaseGroup, PurchaseLine } from "../model/purchaseOrder";
 
 /** Orden fijo en que aparecen los proveedores dentro del pedido. */
 const SUPPLIER_ORDER: readonly SupplierId[] = ["corporacion_corrales", "eduhg", "hpd_glass", "favitem"];
-
-/** Redondea a 2 decimales para evitar errores de coma flotante. */
-function round2(value: number): number {
-  return Math.round(value * 100) / 100;
-}
 
 /**
  * Agrupa las líneas por proveedor, en el orden fijo de `SUPPLIER_ORDER`.

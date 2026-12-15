@@ -18,6 +18,8 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   // Start as true on SSR so content is 100% visible if JS doesn't run
   const [isVisible, setIsVisible] = useState(true);
   const [isArmed, setIsArmed] = useState(false);
+  // Se revela sin transición cuando un salto de scroll lo dejó por encima de la pantalla (nadie lo ve animarse).
+  const [instant, setInstant] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -43,6 +45,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
         const e = entries[0];
         // También se revela si el salto de scroll lo dejó por encima de la pantalla (si no, quedaba oculto).
         if (e && (e.isIntersecting || e.boundingClientRect.bottom < 0)) {
+          if (!e.isIntersecting) setInstant(true);
           setIsVisible(true);
           observer.disconnect();
         }
@@ -54,5 +57,5 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
     return () => observer.disconnect();
   }, [threshold, rootMargin]);
 
-  return { ref, isVisible, isArmed };
+  return { ref, isVisible, isArmed, instant };
 }

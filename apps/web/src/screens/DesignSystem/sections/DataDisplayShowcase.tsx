@@ -84,7 +84,7 @@ export const DataDisplayShowcase: React.FC = () => {
                     {row.name}
                   </Table.Cell>
                   <Table.Cell whiteSpace="nowrap">
-                    <Badge variant={"neutral" as never} size="sm">
+                    <Badge variant="neutral" size="sm">
                       {row.system}
                     </Badge>
                   </Table.Cell>
@@ -93,11 +93,11 @@ export const DataDisplayShowcase: React.FC = () => {
                   </Table.Cell>
                   <Table.Cell whiteSpace="nowrap">
                     {row.published ? (
-                      <Badge variant={"success" as never} size="sm">
+                      <Badge variant="success" size="sm">
                         Publicado
                       </Badge>
                     ) : (
-                      <Badge variant={"warning" as never} size="sm">
+                      <Badge variant="warning" size="sm">
                         Borrador
                       </Badge>
                     )}
@@ -120,8 +120,8 @@ export const DataDisplayShowcase: React.FC = () => {
               Neutras y de marca
             </Heading>
             <HStack gap="2" wrap="wrap">
-              <Badge variant={"neutral" as never}>Neutra</Badge>
-              <Badge variant={"inkSolid" as never}>Tinta</Badge>
+              <Badge variant="neutral">Neutra</Badge>
+              <Badge variant="inkSolid">Tinta</Badge>
             </HStack>
           </ShowcasePanel>
           <ShowcasePanel>
@@ -129,10 +129,10 @@ export const DataDisplayShowcase: React.FC = () => {
               Estados
             </Heading>
             <HStack gap="2" wrap="wrap">
-              <Badge variant={"success" as never}>Publicado</Badge>
-              <Badge variant={"warning" as never}>Borrador</Badge>
-              <Badge variant={"danger" as never}>Error</Badge>
-              <Badge variant={"info" as never}>Información</Badge>
+              <Badge variant="success">Publicado</Badge>
+              <Badge variant="warning">Borrador</Badge>
+              <Badge variant="danger">Error</Badge>
+              <Badge variant="info">Información</Badge>
             </HStack>
           </ShowcasePanel>
         </ShowcaseStack>

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { quoteCalculator } from "@/features/presupuesto/utils/quoteCalculator";
-import { QUOTE_PRICING } from "@/features/presupuesto/config/pricing";
+import { quoteCalculator } from "@/entities/quote/lib/quoteCalculator";
+import { QUOTE_PRICING } from "@/entities/quote/config/pricing";
 
 describe("Quote Calculator Parametric Engine", () => {
   it("calcula correctamente el presupuesto de una mampara Serie 25 con instalación", () => {

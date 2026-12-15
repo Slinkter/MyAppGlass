@@ -1,6 +1,7 @@
 "use client";
 import React, { useLayoutEffect } from "react";
-import { Flex, Image, chakra } from "@chakra-ui/react";
+import { Flex, chakra } from "@chakra-ui/react";
+import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
 import { ScrollAreaRoot, ScrollAreaViewport, ScrollAreaScrollbar } from "@/shared/ui/scroll-area";
 import { GalleryItem } from "@/shared/types/gallery";
 import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
@@ -44,7 +45,8 @@ const GalleryThumbnailItem = React.memo(
         }}
       >
         <ImageRevealSkeleton loaded={loaded} borderRadius="xl" />
-        <Image
+        <ResponsiveImage
+          sizes="96px"
           w="100%"
           h="100%"
           src={img.src}

@@ -119,7 +119,7 @@ const CompositeGallery: React.FC = () => {
       <Flex justify="space-between" align="center" gap="3" mb={{ base: "3", md: "4" }}>
         <HStack gap="2">
           <SubsectionLabel>Galería compuesta</SubsectionLabel>
-          <Badge variant={"neutral" as never} size="sm">
+          <Badge variant="neutral" size="sm">
             Referencia
           </Badge>
         </HStack>

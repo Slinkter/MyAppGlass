@@ -61,7 +61,13 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
         transform="translateZ(0)"
         boxShadow="none"
         bg="brand.ink"
-        css={{ contentVisibility: "auto", containIntrinsicSize: "auto 310px" }}
+        css={{
+          contentVisibility: "auto",
+          // Misma altura que `h` y que los skeletons: evita el salto al recorrer la lista.
+          containIntrinsicSize: "auto 260px",
+          "@media (min-width: 30em)": { containIntrinsicSize: "auto 280px" },
+          "@media (min-width: 48em)": { containIntrinsicSize: "auto 310px" },
+        }}
         {...cardMotion}
         {...rootProps}
       >
@@ -76,6 +82,8 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
             objectFit="cover"
             loading={loading}
             isLCP={isLCP}
+            // Grilla: 1 columna en móvil (ancho menos paddings), 2 desde md, 3 desde lg.
+            sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
             onLoad={handleLoad}
             transition={`transform 0.55s ${EASE}`}
             _groupHover={{ transform: "scale(1.04)" }}

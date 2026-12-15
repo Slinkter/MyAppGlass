@@ -172,7 +172,7 @@ const SwatchGrid: React.FC<SwatchGridProps> = ({ items, copiedToken, onCopy }) =
               {item.label}
             </Text>
             {copiedToken === item.token ? (
-              <Badge variant={"chipSuccess" as never}>Copiado</Badge>
+              <Badge variant="chipSuccess">Copiado</Badge>
             ) : (
               <Box color="text.muted">
                 <Copy size={12} style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -408,7 +408,7 @@ export const TokensSection: React.FC = () => {
             <SubsectionLabel mb="3">Los 6 sistemas oficiales de ventanas</SubsectionLabel>
             <HStack gap="3" wrap="wrap">
               {["Sistema Nova", "Serie 25", "Serie 35", "Serie 62", "Acústica", "PVC abatible"].map((sys) => (
-                <Badge key={sys} variant={"neutral" as never}>
+                <Badge key={sys} variant="neutral">
                   {sys}
                 </Badge>
               ))}
@@ -421,7 +421,7 @@ export const TokensSection: React.FC = () => {
             <SubsectionLabel mb="3">Los 3 tipos de vidrio (sin sufijo de grosor)</SubsectionLabel>
             <HStack gap="3" wrap="wrap">
               {["Crudo", "Laminado", "Templado"].map((glass) => (
-                <Badge key={glass} variant={"inkSolid" as never}>
+                <Badge key={glass} variant="inkSolid">
                   {glass}
                 </Badge>
               ))}
@@ -434,7 +434,7 @@ export const TokensSection: React.FC = () => {
             <SubsectionLabel mb="3">Acabados de aluminio reglamentarios</SubsectionLabel>
             <HStack gap="2" wrap="wrap">
               {["Negro", "Mate", "Blanco", "Madera", "Champagne"].map((color) => (
-                <Badge key={color} variant={"chip" as never}>
+                <Badge key={color} variant="chip">
                   {color}
                 </Badge>
               ))}

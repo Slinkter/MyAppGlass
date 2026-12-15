@@ -16,12 +16,14 @@ export interface RevealState<T extends HTMLElement> {
   /** `true` mientras el elemento debe estar oculto, esperando entrar en pantalla. */
   hidden: boolean;
   level: MotionLevel;
+  /** `true` si se reveló fuera de pantalla (salto de scroll): debe aparecer sin transición. */
+  instant: boolean;
 }
 
 export function useRevealState<T extends HTMLElement = HTMLDivElement>(
   options: UseScrollRevealOptions = {}
 ): RevealState<T> {
   const level = useMotionBudget();
-  const { ref, isVisible, isArmed } = useScrollReveal<T>(options);
-  return { ref, hidden: level === "full" && isArmed && !isVisible, level };
+  const { ref, isVisible, isArmed, instant } = useScrollReveal<T>(options);
+  return { ref, hidden: level === "full" && isArmed && !isVisible, level, instant };
 }

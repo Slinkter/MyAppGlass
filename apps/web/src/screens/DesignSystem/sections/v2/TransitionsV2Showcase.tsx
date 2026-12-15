@@ -216,7 +216,7 @@ const Md3MicroInteractionsDemo: React.FC = () => {
               }}
             >
               {copied && (
-                <Badge variant={"chipSuccess" as never}>
+                <Badge variant="chipSuccess">
                   <Check size={12} aria-hidden="true" />
                   Copiado
                 </Badge>

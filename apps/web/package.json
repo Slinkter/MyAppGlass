@@ -9,6 +9,7 @@
         "start": "pnpm dlx serve out",
         "lint": "eslint src/",
         "typecheck": "tsc --noEmit -p tsconfig.build.json",
+        "typegen": "pnpm dlx @chakra-ui/cli typegen src/shared/providers/theme/index.ts",
         "test": "vitest",
         "test:run": "vitest run",
         "clean": "pnpm dlx rimraf node_modules .next out tsconfig.build.tsbuildinfo",
