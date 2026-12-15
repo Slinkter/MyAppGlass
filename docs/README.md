@@ -1,66 +1,33 @@
 # Documentación — MyAppGlass
 
-**Glass & Aluminum Company S.A.C.** · Next.js 16 (export estático, FSD) + Firebase Functions v2 + Firestore. Las reglas para agentes de IA están en `AGENTS.md` (raíz).
+Estado: vigente · Fecha: 2026-12-15 · Fuentes: reforma AI-First (rama `refactor/ai-first-docs-design-system`).
 
-**Regla de esta carpeta:** no se crean planes de trabajo nuevos como archivos. El trabajo abierto va en `PENDIENTES.md` y lo terminado en `05_CHANGELOG.md`. La propuesta de mejoras es un entregable de consultoría; su seguimiento también vive en `PENDIENTES.md`.
+**Glass & Aluminum Company S.A.C.** · Next.js 16 (export estático, FSD) + Firebase Functions v2 + Firestore. Las reglas para agentes están en [`AGENTS.md`](../AGENTS.md) y [`CLAUDE.md`](../CLAUDE.md); las skills, subagentes y hooks de Claude Code, en [`.claude/`](../.claude/).
 
-## Empieza aquí
+**Reglas de esta carpeta**
+- Una sola fuente de verdad por tema. Los documentos nuevos van aquí, dentro de la carpeta numerada que les toca.
+- Lo abierto va en [`10-planes/PENDIENTES.md`](./10-planes/PENDIENTES.md); lo terminado, en [`11-changelog/CHANGELOG.md`](./11-changelog/CHANGELOG.md).
+- Cada documento nuevo abre con título, estado (vigente, borrador, obsoleto), fecha y fuentes.
+- Fuera de `docs/` solo viven `README.md`, `AGENTS.md`, `CLAUDE.md` y los README de cada app o paquete.
 
-| Documento | Para qué sirve |
-|---|---|
-| [`PENDIENTES.md`](./PENDIENTES.md) | **Única lista** de trabajo abierto |
-| [`marca/MANUAL-DE-MARCA.md`](./marca/MANUAL-DE-MARCA.md) | **Manual de marca v1.0**: empresa, público, posicionamiento, voz e identidad. Versión legible: [`MANUAL-DE-MARCA.html`](./marca/MANUAL-DE-MARCA.html) |
-| [`marca/BRAND-KIT.html`](./marca/BRAND-KIT.html) | **Brand kit revisable**: logo, isotipo, variaciones, paleta, tipografía, estilos, plantilla de presupuesto, aplicaciones y lista de archivos |
-| [`marca/UI-KIT.html`](./marca/UI-KIT.html) | **UI kit web revisable**: navegación, inicio, landings de servicio, proyecto y distrito, tarjetas, formularios, estados, responsive e inventario de componentes |
-| [`marca/ENTREGABLES-MARCA.md`](./marca/ENTREGABLES-MARCA.md) | **Mapa completo de entregables**: 8 fases, estado real, qué falta y cómo se unifican docs y design system |
-| [`marca/PROPUESTA-MEJORAS.md`](./marca/PROPUESTA-MEJORAS.md) | Propuesta de mejoras priorizada (diagnóstico, plan 180 días, SEO, entregables y KPI) |
-| [`marca/PROMPT-CONSULTOR-MARCA.md`](./marca/PROMPT-CONSULTOR-MARCA.md) | Prompt maestro de consultor de marca y marketing para el sector construcción |
-| [`marca/PROMPT-BRANDING.md`](./marca/PROMPT-BRANDING.md) | Prompt de branding con criterio de estudio de diseño para producir un brand kit completo |
-| [`../apps/web/PRODUCT.md`](../apps/web/PRODUCT.md) | Producto: usuarios, restricciones y decisiones del dueño |
-| [`../apps/web/DESIGN.md`](../apps/web/DESIGN.md) | Sistema de diseño (tokens y componentes), alineado con el manual de marca v1.0 |
+## Índice
 
-## Negocio y catálogo
-
-| Ruta | Contenido |
-|---|---|
-| [`gya/catalogo/`](./gya/catalogo/CATALOGO.md) | Catálogo propuesto, proveedores y fichas de servicio |
-| [`gya/`](./gya/README.md) | Conceptos de hoja de presupuesto, 4 casos reales y datos de referencia |
-
-## Técnica
-
-| Documento | Contenido |
-|---|---|
-| [`01_ARCHITECTURE.md`](./01_ARCHITECTURE.md) | Capas FSD, rutas y flujo de datos |
-| [`03_ENTITIES.md`](./03_ENTITIES.md) | Mapa propuesto de la capa `entities/` y orden de migración |
-| [`opencode/PLAN-FSD-Y-AGENTES.md`](./opencode/PLAN-FSD-Y-AGENTES.md) | Plan vivo: agentes de OpenCode, permisos, lotes de `entities/` y lo que falta |
-| [`06_DOCS_DEVELOPMENT.md`](./06_DOCS_DEVELOPMENT.md) | Comandos, validación, commit y despliegue manual |
-| [`02_AI_HANDOFF.md`](./02_AI_HANDOFF.md) | Estado del backend y avisos para el siguiente agente |
-| [`05_CHANGELOG.md`](./05_CHANGELOG.md) | Historial de cambios |
-| [`07_BACKEND_IMPLEMENTATION.md`](./07_BACKEND_IMPLEMENTATION.md) | Libro de reclamaciones y contacto (Cloud Functions) |
-| [`08_DOCS_SECURITY_BACKEND.md`](./08_DOCS_SECURITY_BACKEND.md) | Seguridad e infraestructura |
-| [`api/`](./api/README.md) | Contrato OpenAPI (se genera con `pnpm run contract:generate`) |
-| [`SKILLS.md`](./SKILLS.md) | Skills instaladas y cómo restaurarlas |
-| [`auditorias/`](./auditorias/) | Salidas de los scripts de auditoría (generadas, no se editan) |
-
-## SEO
-
-| Documento | Contenido |
-|---|---|
-| [`14_PLAN_ESTRATEGICO_SEO_Y_METRICAS.md`](./14_PLAN_ESTRATEGICO_SEO_Y_METRICAS.md) | SEO técnico, sitelinks y métricas (implementado) |
-| [`10_SEO_JERARQUIA.md`](./10_SEO_JERARQUIA.md) | Títulos y prioridades por ruta |
-| [`11_MANUAL_SEO_LOCAL.md`](./11_MANUAL_SEO_LOCAL.md) | Checklist externo: Search Console, Google Business Profile y GA4 |
-
-## Otros
-
-[`_material/diplomado/`](./_material/diplomado/README.md): material del diplomado (aprendizaje; no es del producto).
+| Carpeta | Contenido | Documentos clave |
+|---|---|---|
+| `01-producto-y-negocio/` | Reglas de contenido y alcance | [reglas-de-contenido](./01-producto-y-negocio/reglas-de-contenido.md) · [PRODUCT.md](../apps/web/PRODUCT.md) |
+| `02-marca/` | Manual de marca | [MANUAL-DE-MARCA](./02-marca/MANUAL-DE-MARCA.md) (v2, borrador: ver conflictos en `10-planes/PENDIENTES.md`) |
+| `03-arquitectura/` | Capas FSD, entidades, guía de desarrollo | [ARQUITECTURA](./03-arquitectura/ARQUITECTURA.md) · [ENTIDADES](./03-arquitectura/ENTIDADES.md) · [GUIA-DESARROLLO](./03-arquitectura/GUIA-DESARROLLO.md) · [HANDOFF-IA](./03-arquitectura/HANDOFF-IA.md) |
+| `04-adr/` | Decisiones de arquitectura y diseño | [índice](./04-adr/README.md) |
+| `05-design-system/` | Tokens, recetas y guía de uso | [DESIGN.md](../apps/web/DESIGN.md) · [guía](./05-design-system/GUIA-DE-USO.md) · [auditoría inicial](./05-design-system/auditoria-inicial.md) |
+| `06-presupuestos/` | Cotizador público, presupuesto formal, corpus | [spec](./06-presupuestos/cotizador-presupuesto/spec.md) · [plan CRM](./06-presupuestos/plan-crm-presupuestos.md) · [demo](./06-presupuestos/demo.md) |
+| `07-datos/` | Catálogo, proveedores, datos de referencia | [CATALOGO](./07-datos/catalogo/CATALOGO.md) · [README-gya](./07-datos/README-gya.md) |
+| `08-seguridad-y-backend/` | Functions, seguridad, contrato OpenAPI | [BACKEND](./08-seguridad-y-backend/BACKEND-IMPLEMENTACION.md) · [SEGURIDAD](./08-seguridad-y-backend/SEGURIDAD-BACKEND.md) · [api](./08-seguridad-y-backend/api/README.md) |
+| `09-seo-y-contenido/` | SEO local, jerarquía, servicios, blog | [SEO-JERARQUIA](./09-seo-y-contenido/SEO-JERARQUIA.md) · [SEO-TECNICO](./09-seo-y-contenido/SEO-TECNICO-Y-METRICAS.md) · [MANUAL-SEO-LOCAL](./09-seo-y-contenido/MANUAL-SEO-LOCAL.md) |
+| `10-planes/` | Pendientes, preguntas al dueño | [PENDIENTES](./10-planes/PENDIENTES.md) · [PREGUNTAS](./10-planes/PREGUNTAS-PENDIENTES.md) |
+| `11-changelog/` | Historial | [CHANGELOG](./11-changelog/CHANGELOG.md) |
+| `12-auditorias/` | Informes que se conservan | [carpeta](./12-auditorias/) |
+| `99-archivo/` | Sin uso activo (marca v1, material del diplomado, prompts, JSON crudos, trabajo de Gemini) | Ver `inventario-inicial.md` |
 
 ## Recuperar un documento borrado
 
-Nada se pierde: todo sigue en git.
-
-| Borrado el | Qué | Comando |
-|---|---|---|
-| 2026-11-08 | Planes 15 a 19 y `PLAN-DISENO` | `git show 1537ee1:docs/<archivo>.md` |
-| 2026-11-09 | `DESIGN-SYSTEM.md`, `BRAND-KIT.md`, `PROMPT-REDISENO-DS.md`, plan 23 | `git show 22a4159^:docs/<archivo>.md` |
-| 2026-11-09 | `PREGUNTAS-MARCA.md` (respuestas ya integradas en el manual v1.0) | `git show d00687c:docs/marca/PREGUNTAS-MARCA.md` |
-| 2026-11-09 | Planes 20, 21, 22, 24 y 25, `CUESTIONARIO-DISENO.md`, `09_PLAN_SEO_CONTENIDOS.md`, `03_AGENTS.md`, `archivo/` y `gya/prompts/` | `git show 3106d43:docs/<ruta>` |
+Nada se pierde: todo sigue en git (`git log --diff-filter=D -- docs/<ruta>`). Las rutas de antes de la reforma (`docs/marca/`, `docs/gya/`, `docs/claude/`, `docs/api/`, `docs/auditorias/`, `docs/proveedores/`, `docs/contenido/`, `docs/gemini/`) se movieron con `git mv`; `git log --follow` conserva su historial.

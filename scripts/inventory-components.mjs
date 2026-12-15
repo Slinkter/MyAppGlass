@@ -2,13 +2,13 @@
 /**
  * Inventario de componentes: lista cada componente de la web, si `/design-system` lo muestra y cuánto
  * estilo suelto tiene (hex, rgba, colorPalette, _hover a mano, px literales). Solo lectura.
- * Uso: `node scripts/inventory-components.mjs` → docs/auditorias/INVENTARIO-COMPONENTES.md
+ * Uso: `node scripts/inventory-components.mjs` → docs/12-auditorias/INVENTARIO-COMPONENTES.md
  */
 import fs from "node:fs";
 import path from "node:path";
 
 const SRC = path.join(process.cwd(), "apps/web/src");
-const OUT = path.join(process.cwd(), "docs/auditorias/INVENTARIO-COMPONENTES.md");
+const OUT = path.join(process.cwd(), "docs/12-auditorias/INVENTARIO-COMPONENTES.md");
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

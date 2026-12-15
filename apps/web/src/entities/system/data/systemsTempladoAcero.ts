@@ -1,7 +1,7 @@
 /**
  * @file systemsTempladoAcero.ts
  * @description Sistemas de duchas, baranda de acero, balcones, puertas de vidrio templado y
- * frenos hidráulicos. Datos derivados de `docs/claude/specs/dashboard-proveedores/sistemas-templado-acero.md`
+ * frenos hidráulicos. Datos derivados de `docs/07-datos/dashboard-proveedores/sistemas-templado-acero.md`
  * (estudio de catálogos de 2026-11-13, sin precios ni garantías). Todos en borrador:
  * el dueño decide cuáles se quedan y cuáles se publican.
  * @module entities/system/data
@@ -11,7 +11,7 @@ import type { CatalogSystem } from "../model";
 
 const PENDIENTE = "Dato pendiente: los catálogos de los proveedores no describen este sistema.";
 
-const COR_BOX = "docs/proveedores/corporacion_corrales_base_conocimiento.md";
+const COR_BOX = "docs/07-datos/proveedores/corporacion_corrales_base_conocimiento.md";
 
 export const SYSTEMS_TEMPLADO_ACERO: CatalogSystem[] = [
   {

@@ -1,6 +1,6 @@
 "use strict";
 
-// Detecta que docs/api/openapi.json quedó desactualizado respecto de los schemas Zod del backend.
+// Detecta que docs/08-seguridad-y-backend/api/openapi.json quedó desactualizado respecto de los schemas Zod del backend.
 // Si falla: ejecutar `pnpm run contract:generate` desde la raíz y revisar el cambio del contrato.
 
 const { describe, test } = require("node:test");
@@ -14,7 +14,7 @@ describe("openapi.json", () => {
   test("coincide con lo que generan los schemas Zod del backend", () => {
     const esperado = generador.serialize(generador.buildOpenApi());
     const actual = fs.readFileSync(generador.OUTPUT, "utf8");
-    assert.equal(actual, esperado, "docs/api/openapi.json está desactualizado: ejecuta `pnpm run contract:generate`.");
+    assert.equal(actual, esperado, "docs/08-seguridad-y-backend/api/openapi.json está desactualizado: ejecuta `pnpm run contract:generate`.");
   });
 
   test("documenta los tres endpoints y los campos que el backend persiste", () => {

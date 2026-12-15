@@ -1,5 +1,5 @@
 /**
- * Aplica el catálogo oficial de 13 servicios desde `docs/contenido/servicios/*.json`
+ * Aplica el catálogo oficial de 13 servicios desde `docs/09-seo-y-contenido/contenido/servicios/*.json`
  * hacia Firestore (colección `services`).
  *
  * Uso:
@@ -9,7 +9,7 @@
  *                        Si no hay emulador activo (o si se pasa --prod), lee vía REST público
  *                        de Firestore (solo lectura) para calcular el diff.
  *   --apply              Escribe los cambios en Firestore y genera un backup previo en
- *                        `docs/proveedores/backup-services-YYYYMMDD-HHmm.json`.
+ *                        `docs/07-datos/proveedores/backup-services-YYYYMMDD-HHmm.json`.
  *   --only=slug1,slug2   Limita el alcance a los slugs indicados (separados por coma).
  *   --prod               Apunta a Firestore de producción (`gya-app-4c8a9`).
  *                        Sin --prod, apunta al emulador (`FIRESTORE_EMULATOR_HOST` o `127.0.0.1:8081`).
@@ -30,8 +30,8 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SERVICES_DIR = path.join(ROOT_DIR, "docs", "contenido", "servicios");
-const BACKUP_DIR = path.join(ROOT_DIR, "docs", "proveedores");
+const SERVICES_DIR = path.join(ROOT_DIR, "docs", "09-seo-y-contenido", "contenido", "servicios");
+const BACKUP_DIR = path.join(ROOT_DIR, "docs", "07-datos", "proveedores");
 
 const PROJECT_ID = "gya-app-4c8a9";
 const COLLECTION = "services";

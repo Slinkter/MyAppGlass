@@ -6,7 +6,7 @@ import { reclamationFormSchema } from '@/shared/schemas/reclamation-schema';
 
 /**
  * Contrato frontend <-> backend del Libro de Reclamaciones.
- * La fuente es `docs/api/openapi.json` (generado desde los schemas Zod del backend con
+ * La fuente es `docs/08-seguridad-y-backend/api/openapi.json` (generado desde los schemas Zod del backend con
  * `pnpm run contract:generate`). Si este test falla, el frontend se desalineó del backend:
  * ajusta `packages/shared/src/schemas/reclamation-schema.ts` al contrato.
  */
@@ -22,7 +22,7 @@ type JsonSchema = {
   required?: string[];
 };
 
-const openApiPath = path.resolve(import.meta.dirname, '../../../../docs/api/openapi.json');
+const openApiPath = path.resolve(import.meta.dirname, '../../../../docs/08-seguridad-y-backend/api/openapi.json');
 const openApi = JSON.parse(readFileSync(openApiPath, 'utf8')) as {
   components: { schemas: Record<string, JsonSchema> };
 };

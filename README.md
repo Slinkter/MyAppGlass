@@ -34,7 +34,7 @@ Monorepo pnpm con Feature-Sliced Design:
 - `apps/functions/` (`@gya/functions`): Firebase Functions v2 (Node.js 22).
 - `packages/shared/` (`@gya/shared`): `companyData`, `SITE_URL`, `CompanyInfo`.
 
-Detalle de capas y módulos en [docs/01_ARCHITECTURE.md](docs/01_ARCHITECTURE.md).
+Detalle de capas y módulos en [docs/03-arquitectura/ARQUITECTURA.md](docs/03-arquitectura/ARQUITECTURA.md).
 
 ---
 
@@ -84,5 +84,5 @@ Para consultar los manuales técnicos, guías de desarrollo y auditorías:
 - 📚 **[Centro de Documentación (docs/README.md)](docs/README.md)**
 - 🎨 **[Design System (apps/web/DESIGN.md)](apps/web/DESIGN.md)**
 - 🤖 **[Guía para Agentes LLM (AGENTS.md)](AGENTS.md)**
-- 🏛️ **[Manual de Arquitectura (docs/01_ARCHITECTURE.md)](docs/01_ARCHITECTURE.md)**
-- 📋 **[Historial de Versiones (docs/05_CHANGELOG.md)](docs/05_CHANGELOG.md)**
+- 🏛️ **[Manual de Arquitectura (docs/03-arquitectura/ARQUITECTURA.md)](docs/03-arquitectura/ARQUITECTURA.md)**
+- 📋 **[Historial de Versiones (docs/11-changelog/CHANGELOG.md)](docs/11-changelog/CHANGELOG.md)**

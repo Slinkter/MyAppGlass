@@ -17,7 +17,7 @@ import { BrandLockup, BrandMark } from "../components/BrandMark";
 
 const NAV_ITEMS = ["Inicio", "Servicios", "Proyectos", "Ubicación"] as const;
 
-/** Sitelinks del footer: rutas reales del sitio (docs/10_SEO_JERARQUIA.md). */
+/** Sitelinks del footer: rutas reales del sitio (docs/09-seo-y-contenido/SEO-JERARQUIA.md). */
 const SITELINKS = [
   { title: "Explorar", links: ["Inicio", "Servicios", "Proyectos", "Ubicación", "Contacto", "Mi cuenta"] },
   { title: "Servicios", links: ["Ventanas antirruido", "Mamparas de vidrio templado", "Barandas de vidrio y acero", "Techos de policarbonato", "Boxes y puertas de ducha"] },

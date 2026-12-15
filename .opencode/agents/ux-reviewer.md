@@ -42,7 +42,7 @@ hace `frontend-fsd`.
 
 ## Fuentes de verdad (leelas antes de opinar)
 
-- `docs/marca/MANUAL-DE-MARCA.md` v1.0 — identidad, tono, publico, zona.
+- `docs/02-marca/MANUAL-DE-MARCA.md` v1.0 — identidad, tono, publico, zona.
 - `apps/web/DESIGN.md` — tokens, componentes, reglas de UI.
 - `apps/web/src/shared/providers/theme/index.ts` — tokens reales.
 - `screens/DesignSystem` y la ruta `/design-system` — catalogo vivo.

@@ -99,7 +99,7 @@ export const QUOTE_PRICING = {
 
 /**
  * Precios y reglas de la ventana corrediza Nova (flujo "por m²"), todo en S/ sin IGV.
- * Fuente: dueño, 2026-11-11 (spec `docs/claude/specs/cotizador-presupuesto/spec.md`).
+ * Fuente: dueño, 2026-11-11 (spec `docs/06-presupuestos/cotizador-presupuesto/spec.md`).
  * El precio por m² es costo total: vidrio + perfiles + accesorios + instalación en La Molina.
  * Editar aquí, no en los componentes. El único valor por confirmar es el ancho mínimo.
  */

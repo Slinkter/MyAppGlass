@@ -36,7 +36,7 @@ Esta habilidad documenta la arquitectura real y vigente de gestión de contenido
   - Tipos de vidrio (3): `Crudo`, `Laminado`, `Templado`.
   - Ortografía obligatoria: `"antirruido"` (doble `r`) y `"vidrio y aluminio"` (en singular).
 - **Scripts de Repositorio:**
-  - La carpeta `scripts/` contiene `scripts/generate-openapi.cjs` (requerido por `pnpm run contract:generate` para sincronizar `docs/api/openapi.json`) y **no debe eliminarse**.
+  - La carpeta `scripts/` contiene `scripts/generate-openapi.cjs` (requerido por `pnpm run contract:generate` para sincronizar `docs/08-seguridad-y-backend/api/openapi.json`) y **no debe eliminarse**.
 
 ---
 

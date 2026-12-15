@@ -8,7 +8,7 @@ import {
   validateWindow,
 } from "@/entities/quote/lib/windowRules";
 
-// Valores del dueño (2026-11-11), spec `docs/claude/specs/cotizador-presupuesto/spec.md` §8.
+// Valores del dueño (2026-11-11), spec `docs/06-presupuestos/cotizador-presupuesto/spec.md` §8.
 describe("windowRules · precio", () => {
   it("vidrio crudo: área × 240", () => {
     expect(priceWindow({ widthM: 1.2, heightM: 1.6, glass: "crudo", finish: "ninguno" }).subtotal).toBe(460.8);

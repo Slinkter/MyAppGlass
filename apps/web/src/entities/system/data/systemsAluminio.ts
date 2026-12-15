@@ -4,7 +4,7 @@
  * catálogos de proveedores. Todos entran como borrador y con precio pendiente: el dueño decide
  * cuáles se publican. Los SKU que los proveedores contradicen entre sí no se incluyen y se
  * señalan en `fuente` como "por confirmar". La Serie 45 (muro cortina) queda fuera de alcance.
- * Estudio de origen: docs/claude/specs/dashboard-proveedores/sistemas-aluminio.md
+ * Estudio de origen: docs/07-datos/dashboard-proveedores/sistemas-aluminio.md
  * @module entities/system/data
  */
 

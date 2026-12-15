@@ -2,7 +2,7 @@
 
 /**
  * @file QuoteSheet.tsx
- * @description Hoja de presupuesto (concepto C1 renovado, docs/gya/conceptos-presupuesto.md).
+ * @description Hoja de presupuesto (concepto C1 renovado, docs/06-presupuestos/conceptos-presupuesto.md).
  * Es un documento: siempre papel claro (también en modo oscuro) y legible en blanco y negro.
  * Membrete: VIDRIERÍA & ALUMINIO · nombre en negro serif · «PRESUPUESTO» en rojo serif.
  * Montos con cifras tabulares; en celular el bloque de totales se apila y la tabla se desplaza

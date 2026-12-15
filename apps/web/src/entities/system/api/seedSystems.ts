@@ -1,7 +1,7 @@
 /**
  * @file seedSystems.ts
  * @description Carga inicial de sistemas a partir de los estudios de catálogos de
- * proveedores (`docs/claude/specs/dashboard-proveedores/sistemas-*.md`). Crea solo
+ * proveedores (`docs/07-datos/dashboard-proveedores/sistemas-*.md`). Crea solo
  * los que todavía no existen y todos entran como borrador: el dueño publica o elimina.
  * @module entities/system/api
  */

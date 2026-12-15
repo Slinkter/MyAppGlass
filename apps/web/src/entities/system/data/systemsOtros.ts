@@ -4,7 +4,7 @@
  * tomados del estudio de catálogos de proveedores. Todos entran como borrador y con precio
  * pendiente: el dueño decide cuáles se publican. Los campos sin dato en los catálogos quedan
  * marcados como "Dato pendiente" en la descripción.
- * Estudio de origen: docs/claude/specs/dashboard-proveedores/sistemas-otros.md
+ * Estudio de origen: docs/07-datos/dashboard-proveedores/sistemas-otros.md
  * @module entities/system/data
  */
 

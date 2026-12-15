@@ -52,7 +52,8 @@ credentials*.json
 # ==============================================================================
 # 5. Herramientas de IA, MCP e IDEs (Artefactos Locales)
 # ==============================================================================
-.claude/
+.claude/settings.local.json
+.claude/*.local.*
 .cursor/
 .windsurf/
 .idea/
@@ -119,3 +120,8 @@ tmp/corpus/
 docs/photos/
 docs/photos-optimized/
 backups/
+
+# Artefactos sueltos y salidas de E2E
+*.whl
+*.tar.gz
+docs/presupuestos_generados/

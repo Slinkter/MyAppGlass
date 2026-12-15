@@ -17,14 +17,15 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 | `pnpm run lint`             | ESLint **solo de `apps/web/src/`**                                            |
 | `pnpm run test` / `test:run`| Vitest watch / una pasada (jsdom, specs en `apps/web/tests`)                   |
 | `pnpm run test:functions`   | `node --test` de `apps/functions/test`                                         |
-| `pnpm run contract:generate`| Regenera `docs/api/openapi.json` desde los schemas Zod de functions            |
+| `pnpm run contract:generate`| Regenera `docs/08-seguridad-y-backend/api/openapi.json` desde los schemas Zod de functions            |
 | `pnpm run shared:sync`      | Copia a `apps/functions/src/shared/` los módulos de `@gya/shared` que usan las functions |
 | `pnpm run deploy:hosting`   | `build` + `firebase deploy --only hosting`                                     |
 | `pnpm run deploy:functions` | `firebase deploy --only functions`                                             |
 
 **Gotchas que cuestan tiempo:**
 
-- **En un clon limpio, `build` va antes de `typecheck`.** `next-env.d.ts` está en `.gitignore` pero
+- **En un clon limpio corre `pnpm --filter @gya/web run typegen` antes de `typecheck`:** sin los tipos del tema, `field` no figura entre las variantes de Chakra y `tsc` falla.
+- **También en un clon limpio, `build` va antes de `typecheck`.** `next-env.d.ts` está en `.gitignore` pero
   figura en el `include` de `tsconfig.json`; sin él `tsc` falla con los tipos de `*.svg`. CI hace
   exactamente `build` → `typecheck` por esto.
 - **`pnpm run lint` no cubre `apps/functions`.** Ahí el lint es ESLint 8 con `eslint-config-google`
@@ -34,7 +35,7 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 - **E2E:** requiere `pnpm run build` previo; Playwright sirve `apps/web/out` en el puerto **3100**.
   Tres specs (`cotizador-simulacion`, `generate-4sashes-pdf`, `generate-carolina-pdf`) escriben PDFs
   y capturas en `docs/presupuestos_generados/`.
-- **Contrato:** `apps/functions/test/openapi.test.js` falla si `docs/api/openapi.json` no coincide con
+- **Contrato:** `apps/functions/test/openapi.test.js` falla si `docs/08-seguridad-y-backend/api/openapi.json` no coincide con
   los schemas. Si tocas un schema, corre `pnpm run contract:generate` y actualiza
   `packages/shared/src/schemas/`.
 - **Copia de `@gya/shared` en functions:** `apps/functions/src/shared/*.js` se genera con
@@ -109,10 +110,12 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
 - La empresa **no fabrica** perfiles ni vidrio: compra a proveedores y ensambla/instala. El cliente no
   ve proveedores, sus fotos ni sus planos.
 
-**Marca (v1.0 cerrada)** — `docs/marca/MANUAL-DE-MARCA.md`, `apps/web/DESIGN.md`:
+**Marca (v2, decidida por el dueño el 2026-12-14)** — `docs/02-marca/MANUAL-DE-MARCA.md`, `apps/web/DESIGN.md`:
 
-- Un solo acento: coral `#FF5A5F` (`brand.coral`), solo en texto grande por contraste.
-- Retirados: `#D62828`, `#FF5A5A`, `brand.quoteRed`, `brand.logoCoral`, `brand.red`.
+- Paleta: marino `#0B1F4B`, coral `#FF5A5F` (único acento, una vez por bloque), azul hielo `#DCEBF5`. Verde solo para WhatsApp. Tipografía: Lora (títulos) e Inter (texto).
+- Retirados: el negro `#111111` como color de marca, `#D62828`, `#FF5A5A`, `brand.quoteRed`, `brand.logoCoral`, `brand.red`.
+- Los hex viven solo en `apps/web/src/shared/providers/theme/tokens/`; el resto usa tokens y recetas.
+- El manual v2 trae datos que contradicen estas reglas ("fabrica", "solo La Molina", fecha de constitución, RUC). Mientras el dueño no lo resuelva, mandan las reglas de esta sección y de "Identidad y contacto"; ver `docs/10-planes/PENDIENTES.md`.
 - Manual → componentes de `/design-system` → páginas. Antes de cambiar el diseño de páginas públicas,
   confirma con el dueño.
 
@@ -129,7 +132,7 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
   (`entities/quote/config/pricing.ts`); el `satisfies Record<SystemType, …>` rompe el typecheck si falta uno.
 - Solo se agrega un sistema si aparece en un catálogo de proveedor y queda **borrador** hasta que el
   dueño lo publique en `/admin/sistemas` (`estado = 'publicado'`). Fuente:
-  `docs/claude/specs/dashboard-proveedores/sistemas-*.md`.
+  `docs/07-datos/dashboard-proveedores/sistemas-*.md`.
 - Tipos de ventana: `Corrediza`, `Proyectante`, `Batiente`, `Luz Fija`.
 - Vidrio: `Crudo`, `Laminado`, `Templado` (sin grosor en el nombre). Colores de vidrio: `Incoloro`,
   `Bronce`, `Gris`. Aluminio: `Negro`, `Mate`, `Blanco`, `Madera`, `Champagne`. Adicionales: `Arenado`,
@@ -181,7 +184,7 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
   Los totales y el correlativo `PRES-0001` se calculan ahí, nunca en el cliente.
 - **Admin = solo custom claim `role: 'admin'`** (reglas, functions y `AuthContext`).
   `users/{uid}.role` es informativo. El primer admin se asigna con `scripts/set-admin-claim.mjs`.
-- Las functions **mandan** en el contrato; la web se adapta. Detalle en `docs/api/README.md`.
+- Las functions **mandan** en el contrato; la web se adapta. Detalle en `docs/08-seguridad-y-backend/api/README.md`.
 - **Despliegue:** un archivo `apps/functions/.env` con `RESEND_API_KEY`, `ADMIN_EMAIL` o
   `RECAPTCHA_SECRET_KEY` choca con los secretos de Secret Manager y rompe `firebase deploy`
   ("Secret environment variable overlaps non secret environment variable"). El repo ya usa
@@ -192,9 +195,9 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
 
 ## 6. Organización del repo
 
-- **No saturar la raíz.** En la raíz solo `AGENTS.md`, `README.md`, `CHANGELOG.md` y `CLAUDE.md`.
-  Planes y notas van en `docs/` (`docs/claude/` para specs y planes; el historial real está en
-  `docs/05_CHANGELOG.md`, lo abierto en `docs/PENDIENTES.md`).
+- **No saturar la raíz.** En la raíz solo `AGENTS.md`, `README.md` y `CLAUDE.md`.
+  Planes y notas van en `docs/` (estructura numerada 01-12 y 99; ver `docs/README.md`; el historial real está en
+  `docs/11-changelog/CHANGELOG.md`, lo abierto en `docs/10-planes/PENDIENTES.md`).
 - No muevas sin confirmar: `firebase.json`, `firestore.rules`, `storage.rules`, `.firebaserc`,
   `.mcp.json`, `package.json`, `pnpm-workspace.yaml` y configs de Next/TS (las herramientas los leen
   desde la raíz).
@@ -203,6 +206,6 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
 
 ## 7. Dónde mirar
 
-`docs/01_ARCHITECTURE.md` (capas y módulos) · `apps/web/PRODUCT.md` y `apps/web/DESIGN.md` ·
-`docs/marca/MANUAL-DE-MARCA.md` · `docs/PENDIENTES.md` y `docs/05_CHANGELOG.md` ·
-`docs/claude/` (specs/planes) · `docs/api/` (contrato) · `apps/functions/README.md` (operación).
+`docs/03-arquitectura/ARQUITECTURA.md` (capas y módulos) · `apps/web/PRODUCT.md` y `apps/web/DESIGN.md` ·
+`docs/02-marca/MANUAL-DE-MARCA.md` · `docs/10-planes/PENDIENTES.md` y `docs/11-changelog/CHANGELOG.md` ·
+`.claude/` (skills, subagentes y hooks) · `docs/README.md` (índice) · `docs/08-seguridad-y-backend/api/` (contrato) · `apps/functions/README.md` (operación).

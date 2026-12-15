@@ -150,7 +150,7 @@ Mismos campos de control (`id`, `status`, `createdAt`, `createdAtIso`, `source`,
 | `contact_submissions` | Backend (Admin SDK) | `read, write: if false` |
 | `rate_limits` | Backend (Admin SDK) | `read, write: if false`; campo `expireAt` para TTL (activación pendiente) |
 
-Las reglas incluyen un cierre por defecto que deniega todo lo no listado. Las reglas de Firestore y Storage están en [`firestore.rules`](../firestore.rules) y [`storage.rules`](../storage.rules). **Son código congelado**: solo se modifican si se pide explícitamente.
+Las reglas incluyen un cierre por defecto que deniega todo lo no listado. Las reglas de Firestore y Storage están en [`firestore.rules`](../../firestore.rules) y [`storage.rules`](../../storage.rules). **Son código congelado**: solo se modifican si se pide explícitamente.
 
 ## 8. Calidad: pruebas, lint y auditoría
 
@@ -163,19 +163,19 @@ npm run lint      # ESLint 8 con .eslintrc.js
 npm audit --omit=dev
 ```
 
-- **Pruebas**: 147 pruebas, todas en verde el 2026-11-02. Usan `node:test` con dobles de Resend, Firestore y reCAPTCHA (`fetch`); no necesitan emulador. `test/openapi.test.js` falla si `docs/api/openapi.json` está desactualizado respecto de los schemas de `src/schemas/` (regenerar con `pnpm run contract:generate` desde la raíz).
-- **Contrato de la API**: el schema Zod de `src/schemas/` es la fuente de `docs/api/openapi.json`. Si cambias un campo, sigue `docs/api/README.md` (también hay que agregarlo a la lista blanca `buildSafeReclamoPayload` si se persiste).
+- **Pruebas**: 147 pruebas, todas en verde el 2026-11-02. Usan `node:test` con dobles de Resend, Firestore y reCAPTCHA (`fetch`); no necesitan emulador. `test/openapi.test.js` falla si `docs/08-seguridad-y-backend/api/openapi.json` está desactualizado respecto de los schemas de `src/schemas/` (regenerar con `pnpm run contract:generate` desde la raíz).
+- **Contrato de la API**: el schema Zod de `src/schemas/` es la fuente de `docs/08-seguridad-y-backend/api/openapi.json`. Si cambias un campo, sigue `docs/08-seguridad-y-backend/api/README.md` (también hay que agregarlo a la lista blanca `buildSafeReclamoPayload` si se persiste).
 - **Prueba de punta a punta sin producción**: con `firebase emulators:start --only firestore` se puede ejecutar `sendEmailLogic` real contra el Firestore del emulador, con Resend y reCAPTCHA simulados. Un envío real por Resend manda correos de verdad.
 - **Lint**: 0 errores y 1 advertencia de `max-len` en `src/services/reclamoService.js` (línea 70).
 - **Auditoría de producción**: 11 vulnerabilidades (1 alta, 10 moderadas). La alta es `body-parser`, transitiva vía `@google-cloud/functions-framework`, que es dependencia directa. Según el análisis previo del equipo, corregirlas exige subir `@google-cloud/functions-framework` a 4.0.1 (Express 5) o `firebase-admin` a 14, cambios que rompen compatibilidad y no se han aplicado.
-- **Emulador local**: `npm run serve` (requiere Java JDK). Las URL del frontend se apuntan al emulador según [06_DOCS_DEVELOPMENT.md](../docs/06_DOCS_DEVELOPMENT.md).
-- **Postman**: las colecciones de `tests/postman/` están alineadas con el contrato actual (commit `61af7db`). Ver [tests/postman/README.md](../tests/postman/README.md).
+- **Emulador local**: `npm run serve` (requiere Java JDK). Las URL del frontend se apuntan al emulador según [GUIA-DESARROLLO.md](../../docs/03-arquitectura/GUIA-DESARROLLO.md).
+- **Postman**: las colecciones de `tests/postman/` están alineadas con el contrato actual (commit `61af7db`). Ver tests/postman/README.md.
 
 ## 9. Despliegue
 
 ### Estado actual
 
-- Producción corre `nodejs22` con el código actual de la rama: capas, persistir primero con código propio y rate limit endurecido (desplegado el 2026-10-29). **Redespliegue del 2026-11-02:** correos rediseñados, `nombrePadreMadre`, `aceptaTerminos` y `autorizaEmail` (obligatorios) y contrato `docs/api/openapi.json`. Verificado en producción: un payload sin consentimientos responde 400 con los mensajes nuevos.
+- Producción corre `nodejs22` con el código actual de la rama: capas, persistir primero con código propio y rate limit endurecido (desplegado el 2026-10-29). **Redespliegue del 2026-11-02:** correos rediseñados, `nombrePadreMadre`, `aceptaTerminos` y `autorizaEmail` (obligatorios) y contrato `docs/08-seguridad-y-backend/api/openapi.json`. Verificado en producción: un payload sin consentimientos responde 400 con los mensajes nuevos.
 - Verificado en producción tras el despliegue: las tres funciones listan `nodejs22`; `GET` a `submitReclamo` responde 405; con 9 peticiones seguidas y un `X-Forwarded-For` distinto y forjado en cada una, la 9.ª recibe 429 (el límite no usa el valor forjado); un honeypot responde 200 con `GHOST_BLOCKED` sin enviar ni guardar nada; CORS rechaza `http://localhost:3000` y acepta `https://www.gyacompany.com`.
 - Sin confirmar todavía: que la IP resuelta sea la IP pública real del cliente y no una IP compartida de Google (no se pudo leer el log desde esta máquina). Ver la sección 11, punto 3.
 
@@ -193,12 +193,12 @@ Tras el despliegue:
 
 1. Confirmar que `TRUSTED_PROXY_HOPS = 1` toma la IP real: enviar una petición con un `X-Forwarded-For` forjado y revisar en los logs qué entrada coincide con la IP real.
 2. Activar la política TTL de `rate_limits` sobre el campo `expireAt` (consola de Firebase / Firestore).
-3. Actualizar el estado de despliegue de este README, de [07_BACKEND_IMPLEMENTATION.md](../docs/07_BACKEND_IMPLEMENTATION.md) y de [08_DOCS_SECURITY_BACKEND.md](../docs/08_DOCS_SECURITY_BACKEND.md).
+3. Actualizar el estado de despliegue de este README, de [BACKEND-IMPLEMENTACION.md](../../docs/08-seguridad-y-backend/BACKEND-IMPLEMENTACION.md) y de [SEGURIDAD-BACKEND.md](../../docs/08-seguridad-y-backend/SEGURIDAD-BACKEND.md).
 
 ### Advertencias
 
 - **Nunca usar `--force`**: `firebase deploy --only functions --force` borra las funciones desplegadas que no estén en el código. `testFunction` existe en producción y no está en el repositorio.
-- **Conflicto del `.env` con los secretos** (ocurrió el 2026-11-02): el `.env` local de `apps/functions/` (ignorado por git) define `RESEND_API_KEY`, `ADMIN_EMAIL` y `RECAPTCHA_SECRET_KEY`, y el código las declara también como secretos de Secret Manager (`secrets: [...]`). El despliegue falla con `Secret environment variable overlaps non secret environment variable: RESEND_API_KEY`. Mientras exista ese `.env`, apartarlo durante el `firebase deploy` y restaurarlo después (un `trap` en un script garantiza la restauración), o renombrarlo a `.env.local`, que solo cargan los emuladores. Un despliegue fallido deja las versiones anteriores sirviendo. Detalle en [08_DOCS_SECURITY_BACKEND.md](../docs/08_DOCS_SECURITY_BACKEND.md).
+- **Conflicto del `.env` con los secretos** (ocurrió el 2026-11-02): el `.env` local de `apps/functions/` (ignorado por git) define `RESEND_API_KEY`, `ADMIN_EMAIL` y `RECAPTCHA_SECRET_KEY`, y el código las declara también como secretos de Secret Manager (`secrets: [...]`). El despliegue falla con `Secret environment variable overlaps non secret environment variable: RESEND_API_KEY`. Mientras exista ese `.env`, apartarlo durante el `firebase deploy` y restaurarlo después (un `trap` en un script garantiza la restauración), o renombrarlo a `.env.local`, que solo cargan los emuladores. Un despliegue fallido deja las versiones anteriores sirviendo. Detalle en [SEGURIDAD-BACKEND.md](../../docs/08-seguridad-y-backend/SEGURIDAD-BACKEND.md).
 
 ## 10. Cómo agregar una función nueva (p. ej. `submitPresupuesto`)
 

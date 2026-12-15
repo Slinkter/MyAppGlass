@@ -1,6 +1,6 @@
 /**
  * Migra los posts semilla de `apps/web/src/features/blog/data/blog-posts.ts` y los
- * artículos nuevos de `docs/contenido/blog/articulos-nuevos.json` hacia Firestore
+ * artículos nuevos de `docs/09-seo-y-contenido/contenido/blog/articulos-nuevos.json` hacia Firestore
  * (colección `blogPosts`).
  *
  * Uso:
@@ -10,7 +10,7 @@
  *               Si no hay emulador activo (o si se pasa --prod), lee vía REST público
  *               de Firestore (solo lectura) para calcular el diff.
  *   --apply     Escribe los documentos nuevos en Firestore y genera backup previo en
- *               `docs/proveedores/backup-blog-YYYYMMDD.json`.
+ *               `docs/07-datos/proveedores/backup-blog-YYYYMMDD.json`.
  *   --prod      Apunta a Firestore de producción (`gya-app-4c8a9`).
  *               Sin --prod, apunta al emulador (`FIRESTORE_EMULATOR_HOST` o `127.0.0.1:8081`).
  *
@@ -28,8 +28,8 @@ const require = createRequire(import.meta.url);
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SEED_TS_PATH = path.join(ROOT_DIR, "apps", "web", "src", "features", "blog", "data", "blog-posts.ts");
-const NEW_POSTS_JSON_PATH = path.join(ROOT_DIR, "docs", "contenido", "blog", "articulos-nuevos.json");
-const BACKUP_DIR = path.join(ROOT_DIR, "docs", "proveedores");
+const NEW_POSTS_JSON_PATH = path.join(ROOT_DIR, "docs", "09-seo-y-contenido", "contenido", "blog", "articulos-nuevos.json");
+const BACKUP_DIR = path.join(ROOT_DIR, "docs", "07-datos", "proveedores");
 
 const PROJECT_ID = "gya-app-4c8a9";
 const COLLECTION = "blogPosts";

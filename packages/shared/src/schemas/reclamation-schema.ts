@@ -4,7 +4,7 @@ import { z } from "zod";
  * Contrato del Libro de Reclamaciones en el frontend.
  *
  * La fuente es el backend (`apps/functions/src/schemas/reclamo.js`), publicada en
- * `docs/api/openapi.json` (se regenera con `pnpm run contract:generate`).
+ * `docs/08-seguridad-y-backend/api/openapi.json` (se regenera con `pnpm run contract:generate`).
  * Estos límites deben coincidir con ese archivo: el test `api-contract.test.ts` falla si divergen.
  */
 

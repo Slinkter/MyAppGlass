@@ -48,15 +48,15 @@ Visita técnica sin costo y presupuesto rápido por WhatsApp, respaldados por un
 - Modo oscuro: se conserva.
 - Voz: técnica, cercana, profesional. Sin exclamaciones en cadena ni emojis.
 - Logo: `apps/web/src/assets/branding/logosvg.svg` (SVG) y `apps/web/public/brand/logo.png`.
-- Proveedores: nunca visibles al cliente. Sin fotos ni planos de proveedores (decisión del dueño, 2026-11-08; `docs/gya/catalogo/CATALOGO.md` §1.2).
+- Proveedores: nunca visibles al cliente. Sin fotos ni planos de proveedores (decisión del dueño, 2026-11-08; `docs/07-datos/catalogo/CATALOGO.md` §1.2).
 - Datos de empresa: solo desde `companyData`, nunca escritos a mano.
 
 ## Evidence on Hand
 
 - Obras terminadas: hoy solo 2 o 3 proyectos están completos con fotos y álbum. El resto tiene datos pero le faltan fotos. Las fotos se cargarán desde el panel de administración (Firebase Storage y Firestore) cuando esté listo.
 - Proyectos de referencia (solo nombres, sin autorización confirmada del cliente): Palmer, Vittorie, Elenor, Maddy, Vidamor y Ventura.
-- Fotos de referencia para presupuesto impreso en `docs/gya/fotos-referencia/`. No se usan en la web.
-- Casos de presupuesto reales anonimizados en `docs/gya/data/presupuestos-reales.json`.
+- Fotos de referencia para presupuesto impreso en `docs/07-datos/fotos-referencia/`. No se usan en la web.
+- Casos de presupuesto reales anonimizados en `docs/07-datos/data/presupuestos-reales.json`.
 - No hay testimonios, premios ni certificaciones confirmados. No inventar ninguno.
 
 ## Product Principles

@@ -92,7 +92,7 @@ components:
 
 # Design System: Glass & Aluminum Company S.A.C.
 
-> **Redefinido con el manual v1.0.** Este documento aplica el manual de marca (`docs/marca/MANUAL-DE-MARCA.md`) y se valida en `/design-system`: coral `#FF5A5F` como único acento, retiro de `#D62828` y `#FF5A5A`, y uso del coral limitado a texto grande. Las páginas públicas siguen congeladas hasta que el dueño apruebe el sistema y cada lote.
+> **Redefinido con el manual v1.0.** Este documento aplica el manual de marca (`docs/02-marca/MANUAL-DE-MARCA.md`) y se valida en `/design-system`: coral `#FF5A5F` como único acento, retiro de `#D62828` y `#FF5A5A`, y uso del coral limitado a texto grande. Las páginas públicas siguen congeladas hasta que el dueño apruebe el sistema y cada lote.
 
 ## Overview
 

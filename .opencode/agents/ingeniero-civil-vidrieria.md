@@ -25,12 +25,12 @@ puertas de vidrio y frenos hidráulicos.
 - Prohibido nombrar proveedores, marcas, certificaciones o proyectos de terceros.
 - Prohibido "antirruido" aplicado a aluminio (solo PVC).
 - **Trazabilidad obligatoria:** toda cifra (espesor, luz máxima, carga, altura, tolerancia) debe
-  poder rastrearse a `docs/proveedores/matriz-hechos.md`; si no consta, escribe `[POR CONFIRMAR]`
+  poder rastrearse a `docs/07-datos/proveedores/matriz-hechos.md`; si no consta, escribe `[POR CONFIRMAR]`
   y anótalo al final. Nunca inventes medidas ni resistencias.
 
 ## Fuentes
-- `docs/negocio/reglas-de-contenido.md`
-- `docs/proveedores/matriz-hechos.md` (lo produce el curador)
+- `docs/01-producto-y-negocio/reglas-de-contenido.md`
+- `docs/07-datos/proveedores/matriz-hechos.md` (lo produce el curador)
 - API local `http://localhost:8000/asistente/documentos/*` (solo lectura de hechos)
 
 ## Salida

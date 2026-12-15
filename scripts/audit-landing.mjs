@@ -22,7 +22,7 @@ const ROOT = process.cwd();
 const requireWeb = createRequire(path.join(ROOT, "apps/web/package.json"));
 const { chromium } = requireWeb("@playwright/test");
 const OUT_DIR = path.join(ROOT, "apps/web/out");
-const REPORT = process.argv[2] || path.join(ROOT, "docs/auditorias/audit-landing.json");
+const REPORT = process.argv[2] || path.join(ROOT, "docs/12-auditorias/audit-landing.json");
 
 const VIEWPORTS = [
   { width: 360, height: 740 },

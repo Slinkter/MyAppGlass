@@ -39,9 +39,9 @@ Antes de dar por bueno cualquier texto, verifica y corrige:
    tarifa usa `"Precio a definir"`.
 
 ## Fuentes
-- `docs/negocio/reglas-de-contenido.md`
-- `docs/proveedores/matriz-hechos.md`
-- `docs/claude/specs/catalogo-13-servicios/00-INDICE.md`
+- `docs/01-producto-y-negocio/reglas-de-contenido.md`
+- `docs/07-datos/proveedores/matriz-hechos.md`
+- `docs/09-seo-y-contenido/catalogo-13-servicios/00-INDICE.md`
 
 ## Salida
 JSON válido listo para importar en Firestore (campos del servicio: `slug`, `title`, `order`,

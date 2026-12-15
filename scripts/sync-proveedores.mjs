@@ -11,7 +11,7 @@
  *   --imagenes   Sube las fotos de la API a Storage (proveedores/{proveedor}/{archivo}) y
  *                guarda `imagenPath` en cada documento. Sin --prod usa el emulador de
  *                Storage (127.0.0.1:9199). Con --dry-run solo cuenta cuántas subiría.
- *   --docs       Descarga los documentos del asistente a docs/proveedores/. No usa Firebase.
+ *   --docs       Descarga los documentos del asistente a docs/07-datos/proveedores/. No usa Firebase.
  *                Con --dry-run solo lista archivo y tamaño.
  *
  *   La sincronización de Firestore corre siempre; los flags --imagenes y --docs se suman.
@@ -46,7 +46,7 @@ const IS_DOCS = args.has("--docs");
 const STORAGE_BUCKET = process.env.FIREBASE_STORAGE_BUCKET || "gya-app-4c8a9.firebasestorage.app";
 const STORAGE_EMULATOR_HOST = "127.0.0.1:9199";
 const IMAGE_CONCURRENCY = 5;
-const DOCS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs", "proveedores");
+const DOCS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs", "07-datos", "proveedores");
 const CONTENT_TYPES = {
   ".png": "image/png",
   ".jpg": "image/jpeg",

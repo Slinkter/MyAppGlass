@@ -360,7 +360,7 @@ async function main() {
   const outPath =
     outArgIdx !== -1 && process.argv[outArgIdx + 1]
       ? path.resolve(ROOT, process.argv[outArgIdx + 1])
-      : path.join(ROOT, "docs/auditorias/audit-design-system-baseline.json");
+      : path.join(ROOT, "docs/12-auditorias/audit-design-system-baseline.json");
 
   if (!fs.existsSync(path.join(OUT_DIR, "design-system.html"))) {
     console.error("ERROR: apps/web/out/design-system.html no existe. Ejecuta `pnpm run build` primero.");

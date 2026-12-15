@@ -13,7 +13,7 @@
  * o la variable GOOGLE_APPLICATION_CREDENTIALS apuntando a una cuenta de servicio.
  *
  * Después de asignar el claim, la persona debe cerrar sesión y volver a ingresar.
- * Orden de despliegue: claims → hosting → reglas (ver docs/plan-crm-presupuestos.md §7, Fase 1).
+ * Orden de despliegue: claims → hosting → reglas (ver docs/06-presupuestos/plan-crm-presupuestos.md §7, Fase 1).
  */
 import { createRequire } from "node:module";
 import path from "node:path";

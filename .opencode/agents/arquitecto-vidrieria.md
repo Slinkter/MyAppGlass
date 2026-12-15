@@ -26,8 +26,8 @@ e idoneidad según tipología residencial o comercial.
 - Si falta un dato técnico, escribe `[POR CONFIRMAR]` y anótalo al final.
 
 ## Fuentes
-- `docs/negocio/reglas-de-contenido.md`
-- `docs/proveedores/matriz-hechos.md` (lo produce el curador)
+- `docs/01-producto-y-negocio/reglas-de-contenido.md`
+- `docs/07-datos/proveedores/matriz-hechos.md` (lo produce el curador)
 - API local `http://localhost:8000/asistente/documentos/*` (solo lectura de hechos)
 
 ## Salida

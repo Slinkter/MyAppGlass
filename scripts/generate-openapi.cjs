@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * Genera `docs/api/openapi.json` (OpenAPI 3.1) a partir de los schemas Zod del backend.
+ * Genera `docs/08-seguridad-y-backend/api/openapi.json` (OpenAPI 3.1) a partir de los schemas Zod del backend.
  * El backend (`apps/functions/src/schemas`) es la fuente del contrato: este archivo no se edita a mano.
  *
  * Uso:  pnpm run contract:generate
@@ -13,7 +13,7 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const FUNCTIONS = path.join(ROOT, "apps", "functions");
-const OUTPUT = path.join(ROOT, "docs", "api", "openapi.json");
+const OUTPUT = path.join(ROOT, "docs", "08-seguridad-y-backend", "api", "openapi.json");
 
 const { z } = require(require.resolve("zod", { paths: [FUNCTIONS] }));
 const { reclamoSchema } = require(path.join(FUNCTIONS, "src", "schemas", "reclamo.js"));

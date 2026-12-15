@@ -20,7 +20,7 @@ const require = createRequire(import.meta.url);
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT_DIR, "apps", "web", "src", "entities", "system", "data");
-const BACKUP_DIR = path.join(ROOT_DIR, "docs", "proveedores");
+const BACKUP_DIR = path.join(ROOT_DIR, "docs", "07-datos", "proveedores");
 const PROJECT_ID = "gya-app-4c8a9";
 const COLLECTION = "sistemas";
 const PUBLIC_COLLECTION = "sistemas_publicos";

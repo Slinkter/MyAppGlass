@@ -12,13 +12,14 @@ Los comandos base, las reglas de negocio y las convenciones viven en `AGENTS.md`
 
 ## Dónde mirar
 
-- `docs/marca/MANUAL-DE-MARCA.md`: manual de marca, origen del diseño.
+- `docs/02-marca/MANUAL-DE-MARCA.md`: manual de marca, origen del diseño.
 - `apps/web/PRODUCT.md` y `apps/web/DESIGN.md`: usuarios, restricciones y sistema de diseño (se valida en `/design-system`).
-- `docs/01_ARCHITECTURE.md`: detalle de capas y módulos.
-- `docs/gya/catalogo/` y `docs/gya/data/`: catálogo, proveedores y presupuestos reales.
-- `docs/PENDIENTES.md` (trabajo abierto) y `docs/05_CHANGELOG.md` (lo terminado).
-- `docs/claude/`: especificaciones, planes y notas de trabajo con Claude. El cotizador tiene `spec.md`, `plan.md` y `tasks.md` en `docs/claude/specs/cotizador-presupuesto/`.
-- `docs/api/`: contrato OpenAPI entre la web y las functions.
+- `docs/03-arquitectura/ARQUITECTURA.md`: detalle de capas y módulos.
+- `docs/07-datos/catalogo/` y `docs/07-datos/data/`: catálogo, proveedores y presupuestos reales.
+- `docs/10-planes/PENDIENTES.md` (trabajo abierto) y `docs/11-changelog/CHANGELOG.md` (lo terminado).
+- `docs/README.md`: índice numerado de toda la documentación. El cotizador tiene `spec.md`, `plan.md` y `tasks.md` en `docs/06-presupuestos/cotizador-presupuesto/`.
+- `.claude/`: skills (`design-system-ga`, `presupuestos-ga`, `docs-keeper`, `copy-vidrieria`, `qa-gates`), subagentes y hooks del proyecto.
+- `docs/08-seguridad-y-backend/api/`: contrato OpenAPI entre la web y las functions.
 
 ## CI y deploy
 
@@ -47,7 +48,7 @@ Los comandos (pruebas sueltas, E2E, emuladores, contrato y reglas de Firestore) 
 
 ## Cómo trabajar
 
-- Para tareas grandes, propón un plan corto antes de tocar código. Specs, planes y tareas en `.md` están bien cuando el dueño los pide o ayudan; usa `docs/claude/`.
+- Para tareas grandes, propón un plan corto antes de tocar código. Specs, planes y tareas en `.md` están bien cuando el dueño los pide o ayudan; guárdalos dentro de `docs/` en la carpeta numerada que corresponda.
 - Diseño: manual de marca → componentes en `/design-system` → páginas. Antes de cambiar el diseño de páginas públicas, merge a `main` o deploy, confirma con el dueño.
 - Un componente nuevo debe respetar el design system y ser mobile-first.
 - Los textos deben sonar naturales y propios del rubro (vidrio y aluminio), no robóticos.
