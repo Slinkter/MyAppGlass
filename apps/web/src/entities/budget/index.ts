@@ -17,3 +17,7 @@ export {
 export { toDate, formatBudgetDate, isBudgetExpired } from "./lib/budgetDates";
 export { BudgetStatusBadge } from "./ui/BudgetStatusBadge";
 export { BudgetTotals } from "./ui/BudgetTotals";
+export { BudgetTimeline } from "./ui/BudgetTimeline";
+export { buildBudgetTimeline } from "./lib/budgetTimeline";
+export { statsByStatus, statsByMonth } from "./lib/budgetStats";
+export type { StatusStat, MonthStat } from "./lib/budgetStats";

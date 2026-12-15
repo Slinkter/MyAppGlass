@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-15] - Reforma AI-First (rama refactor/ai-first-docs-design-system)
+
+### Added
+- `.claude/`: permisos, 4 hooks (bloqueo de push/merge/deploy y de reglas de Firebase, aviso de hex, recordatorio de changelog), 5 skills y 6 subagentes.
+- Marca v2 en el tema: escalas `marino`, `hielo` y `coral`, tokens semánticos claro y oscuro, botón `coral`, insignias por grupo de estado, recetas `timeline` y `totals`.
+- Rutas `/marca` (manual leído de `shared/config/brandPalette.ts`) y pestañas "Marca v2", "Propuesta editorial" y "Prototipos de ubicación" en `/design-system`.
+- Modo demo (`NEXT_PUBLIC_DEMO=true`, solo desarrollo) con almacén en memoria para presupuestos formales; historial y cifras (cotizado por mes y por estado) en `/admin/presupuestos`.
+- ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
+
+### Changed
+- `docs/` reorganizado en carpetas numeradas 01-12 y 99 con `git mv`; rutas actualizadas en scripts, tests, AGENTS.md y CLAUDE.md.
+- `CHANGELOG.md` de la raíz pasa a `docs/11-changelog/CHANGELOG.md`; `.claude/` deja de ignorarse (solo `settings.local.json`).
+- `brand.ink` y compañía son alias de marino; `theme_color` del manifest es marino. Retirado el negro como color de marca.
+- `/design-system-2` y `/design-system-ubicacion` se integran como pestañas de `/design-system`.
+
+### Removed
+- `docs/presupuestos_generados/` deja de versionarse (lo genera el E2E).
+
+### Notes
+- Sin push, merge ni deploy. Vitest y Playwright no se corrieron.
+
 ## [2026-12-15] - Cierre de pendientes menores
 
 ### Added

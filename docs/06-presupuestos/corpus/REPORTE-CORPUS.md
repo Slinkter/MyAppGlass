@@ -2,7 +2,7 @@
 **Glass & Aluminum Company S.A.C.**
 
 > **Propósito:** Completar y verificar [GUIA-REDACCION.md](./GUIA-REDACCION.md) (basada inicialmente en 28 documentos) contra el corpus completo 2024–2026 en Google Drive (`01.Tienda/01.Presupuesto` y carpetas con `"presupuesto"` en `02.Proyectos`, en modo **solo lectura**).
-> **Salidas relacionadas:** [corpus.jsonl](./corpus.jsonl) (158 registros anonimizados — 144 presupuestos y 14 documentos no-presupuesto — listos como fixtures para `entities/budget` y `entities/quote`).
+> **Salidas relacionadas:** `corpus.jsonl` (no versionado) (158 registros anonimizados — 144 presupuestos y 14 documentos no-presupuesto — listos como fixtures para `entities/budget` y `entities/quote`).
 > **Reglas aplicadas:** Anonimización estricta (`[CLIENTE]`, `[EMPRESA]`, `[DOC]`, `[TEL]`, `[DIRECCIÓN]`; se conserva solo el distrito y los datos propios de GYA), citas literales entre comillas sin invención, y verificación matemática determinista en céntimos enteros (`Decimal`). Se enmascararon también los nombres de obras/proyectos (`[OBRA]`) y las cuentas bancarias personales del gerente (`[CUENTA PERSONAL]`, `[CCI PERSONAL]`); el texto fuente completo queda solo en `tmp/corpus/` (no versionado).
 
 ---

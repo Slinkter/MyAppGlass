@@ -13,6 +13,18 @@
 
 Última revisión: 2026-12-15, rama `main`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
+### Bloque en curso: reforma AI-First (rama `refactor/ai-first-docs-design-system`)
+
+Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Sin push ni merge. Abierto:
+
+- **Conciliar el manual de marca v2 con AGENTS.md** (decide el dueño): el manual dice que la empresa "fabrica", "atiende solo en La Molina", constitución 26-ago-2020, RUC 20606432870 y nombre comercial "G&A Company"; AGENTS.md dice que no fabrica, zona de 5 distritos, fundada 2021, razón social sin nombre corto y RUC de SUNAT desactualizado. También: el manual pide solo Inter; el dueño decidió Lora para títulos.
+- **Contratos de Gemini** (`tipos.ts`, `openapi.yaml`, SQLite): no están en este equipo. Con ellos se implementan los 17 estados (ADR 0007) y se escriben los ADR base. Hoy hay 4 estados.
+- **Motivo de cada cambio de estado:** requiere tocar las functions (`cambiarEstadoPresupuesto`); no se hizo sin pedido.
+- **Fase 5 por lotes:** migrar `TokensSection`/`BrandSection` de `/design-system` a la paleta v2; revisar páginas públicas con capturas a 360 y 1280 px antes de aprobarlas; fondo "blanco hielo" del manual (hoy blanco).
+- **Probar la demo en el navegador** (ver `docs/06-presupuestos/demo.md`): no se pudo abrir durante la reforma porque había un `next dev` ajeno en el puerto 3000.
+- **Carpetas de otras herramientas** (`.agents/`, `.gemini/`, `.opencode/`, `.impeccable/`): se dejaron donde están; no se migraron skills a `.claude/`. Decidir si se conservan.
+- **Términos y condiciones, garantías, políticas:** solo con datos confirmados por el dueño.
+
 ### Bloque en curso: CRM y presupuestos formales (ya en `main`, commit `16762a9a`)
 
 Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` escrito; las tarjetas "Cotizador de Presupuestos" y "Presupuestos formales" ya están en `AdminHubScreen`. Falta:

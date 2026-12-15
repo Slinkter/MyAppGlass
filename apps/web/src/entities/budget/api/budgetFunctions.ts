@@ -5,6 +5,8 @@
  * @module entities/budget/api
  */
 import { getFirebaseFunctions, storage } from "@/shared/lib/firebase";
+import { IS_DEMO } from "@/shared/config/demo";
+import { demoChangeBudgetStatus, demoSaveBudget } from "./demoStore";
 import type {
   CambiarEstadoInput,
   CambiarEstadoOutput,
@@ -21,15 +23,17 @@ async function call<TInput, TOutput>(name: string, input: TInput): Promise<TOutp
 
 /** Crea un borrador (sin `numero`) o guarda los cambios de uno existente. */
 export const saveBudget = (input: GuardarPresupuestoInput): Promise<GuardarPresupuestoOutput> =>
-  call("guardarPresupuesto", input);
+  IS_DEMO ? demoSaveBudget(input) : call("guardarPresupuesto", input);
 
 /** borrador → enviado → aprobado | rechazado. */
 export const changeBudgetStatus = (input: CambiarEstadoInput): Promise<CambiarEstadoOutput> =>
-  call("cambiarEstadoPresupuesto", input);
+  IS_DEMO ? demoChangeBudgetStatus(input) : call("cambiarEstadoPresupuesto", input);
 
 /** Genera el PDF en el servidor y lo archiva en Storage. */
 export const generateBudgetPdf = (numero: string): Promise<GenerarPdfOutput> =>
-  call("generarPresupuestoPdf", { numero });
+  IS_DEMO
+    ? Promise.reject(new Error("El PDF archivado no está disponible en la demo."))
+    : call("generarPresupuestoPdf", { numero });
 
 /** Enlace de descarga del PDF archivado (solo lo obtiene un admin). */
 export const getBudgetPdfUrl = async (path: string): Promise<string> => {

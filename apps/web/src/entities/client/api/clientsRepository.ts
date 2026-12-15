@@ -12,6 +12,14 @@ import {
 } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
 import type { ClientProfile } from "@/shared/schemas/ecommerce-schemas";
+import { IS_DEMO } from "@/shared/config/demo";
+import { DEMO_CLIENTS } from "@/shared/demo/demoClients";
+
+/** Modo demo: clientes ficticios, sin Firestore. */
+const subscribeToDemoClients = (onData: (clients: ClientProfile[]) => void): Unsubscribe => {
+  queueMicrotask(() => onData(DEMO_CLIENTS));
+  return () => undefined;
+};
 
 const CLIENTS_COLLECTION = "clientes";
 
@@ -30,7 +38,9 @@ export const subscribeToClients = (
   onData: (clients: ClientProfile[]) => void,
   onError: (error: unknown) => void
 ): Unsubscribe =>
-  onSnapshot(
+  IS_DEMO
+    ? subscribeToDemoClients(onData)
+    : onSnapshot(
     query(collection(db, CLIENTS_COLLECTION)),
     (snapshot) => {
       onData(

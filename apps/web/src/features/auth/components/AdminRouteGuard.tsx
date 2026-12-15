@@ -6,6 +6,7 @@ import { Box, VStack, Heading, Text, Spinner } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import Link from "next/link";
 import { ShieldAlert, LogIn, Home } from "lucide-react";
+import { IS_DEMO } from "@/shared/config/demo";
 
 interface AdminRouteGuardProps {
   children: React.ReactNode;
@@ -13,6 +14,9 @@ interface AdminRouteGuardProps {
 
 export const AdminRouteGuard: React.FC<AdminRouteGuardProps> = ({ children }) => {
   const { user, role, loading } = useAuth();
+
+  // Modo demo (solo desarrollo): el panel se abre sin sesión y trabaja con datos ficticios.
+  if (IS_DEMO) return <>{children}</>;
 
   if (loading) {
     return (

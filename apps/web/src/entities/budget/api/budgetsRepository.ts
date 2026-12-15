@@ -7,7 +7,9 @@
 import { collection, doc, getDoc, limit, onSnapshot, orderBy, query, type Unsubscribe } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
 import { logger } from "@/shared/utils/logger";
+import { IS_DEMO } from "@/shared/config/demo";
 import { presupuestoSchema, type Presupuesto } from "../model";
+import { demoGetBudget, demoSubscribeToBudget, demoSubscribeToBudgets } from "./demoStore";
 
 const BUDGETS_COLLECTION = "presupuestos";
 /** El panel filtra en memoria; con este tope no hace falta un índice compuesto. */
@@ -27,7 +29,9 @@ export const subscribeToBudgets = (
   onData: (budgets: Presupuesto[]) => void,
   onError: (error: unknown) => void
 ): Unsubscribe =>
-  onSnapshot(
+  IS_DEMO
+    ? demoSubscribeToBudgets(onData)
+    : onSnapshot(
     query(collection(db, BUDGETS_COLLECTION), orderBy("createdAt", "desc"), limit(LIST_LIMIT)),
     (snapshot) => {
       onData(
@@ -45,7 +49,9 @@ export const subscribeToBudget = (
   onData: (budget: Presupuesto | null) => void,
   onError: (error: unknown) => void
 ): Unsubscribe =>
-  onSnapshot(
+  IS_DEMO
+    ? demoSubscribeToBudget(numero, onData)
+    : onSnapshot(
     doc(db, BUDGETS_COLLECTION, numero),
     (snap) => onData(snap.exists() ? parseBudget(snap.id, snap.data()) : null),
     onError
@@ -53,6 +59,7 @@ export const subscribeToBudget = (
 
 /** Lee un presupuesto una sola vez. */
 export const getBudget = async (numero: string): Promise<Presupuesto | null> => {
+  if (IS_DEMO) return demoGetBudget(numero);
   const snap = await getDoc(doc(db, BUDGETS_COLLECTION, numero));
   return snap.exists() ? parseBudget(snap.id, snap.data()) : null;
 };

@@ -18,6 +18,7 @@ import { formatSoles } from "@/entities/quote";
 import {
   BudgetStatusBadge,
   BudgetTotals,
+  BudgetTimeline,
   UNIDAD_LABELS,
   budgetErrorMessage,
   changeBudgetStatus,
@@ -245,6 +246,13 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   </Text>
                 </Box>
               )}
+              {/* Historial */}
+              <Box {...cardProps}>
+                <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="3">
+                  Historial
+                </Text>
+                <BudgetTimeline budget={budget} />
+              </Box>
             </VStack>
 
             {/* Totales y acciones */}

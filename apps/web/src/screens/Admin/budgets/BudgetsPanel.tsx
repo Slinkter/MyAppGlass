@@ -10,6 +10,7 @@ import Link from "next/link";
 import { Box, HStack, Input, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
 import { FileText, Search } from "lucide-react";
 import { Button } from "@/shared/ui/button";
+import { BudgetStats } from "./BudgetStats";
 import { logger } from "@/shared/utils/logger";
 import { formatSoles } from "@/entities/quote";
 import {
@@ -65,6 +66,7 @@ export const BudgetsPanel: React.FC = () => {
 
   return (
     <VStack align="stretch" gap="5">
+      {!loading && !error && budgets.length > 0 && <BudgetStats budgets={budgets} />}
       <HStack gap="3" wrap="wrap" justify="space-between">
         <HStack flex="1" minW="64" maxW="450px" bg="bg.panel" px="3" py="2" borderRadius="xl" border="1px solid" borderColor="border.subtle">
           <Search size={18} color="var(--chakra-colors-text-muted)" style={{ flexShrink: 0 }} />
