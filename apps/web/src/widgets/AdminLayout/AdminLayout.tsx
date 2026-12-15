@@ -11,7 +11,6 @@ import {
   ShoppingCart,
   BarChart3,
   Users,
-  Calculator,
   Layers,
   Building2,
   Globe,
@@ -44,7 +43,6 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     { label: "Ventas", href: "/admin/ventas", icon: ShoppingCart },
     { label: "Reportes", href: "/admin/reportes", icon: BarChart3 },
     { label: "Clientes", href: "/admin/clientes", icon: Users },
-    { label: "Cotizador", href: "/presupuesto", icon: Calculator },
   ];
 
   return (

@@ -32,7 +32,8 @@ interface WindowResultProps {
   finish: WindowFinish;
   glassColor?: WindowGlassColor;
   profileColor?: WindowProfileColor;
-  onRequestVisit: () => void;
+  /** Sin él no se ofrece la visita técnica (uso interno del admin). */
+  onRequestVisit?: () => void;
 }
 
 export const WindowResult: React.FC<WindowResultProps> = ({
@@ -95,7 +96,7 @@ export const WindowResult: React.FC<WindowResultProps> = ({
           </VStack>
         </VStack>
 
-        {sashes.needsTechnician && (
+        {sashes.needsTechnician && onRequestVisit && (
           <Button variant="outline" w="full" minH="11" onClick={onRequestVisit}>
             {formText.visitButton}
           </Button>

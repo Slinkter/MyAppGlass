@@ -9,7 +9,6 @@ import {
   Package,
   ShoppingCart,
   BarChart3,
-  Calculator,
   Users,
   ShieldCheck,
   Globe,
@@ -38,7 +37,6 @@ export const AdminNav: React.FC = () => {
     { label: "Reportes", href: "/admin/reportes", icon: BarChart3 },
     { label: "Clientes", href: "/admin/clientes", icon: Users },
     { label: "Presupuestos", href: "/admin/presupuestos", icon: FileText },
-    { label: "Cotizador", href: "/presupuesto", icon: Calculator },
   ];
 
   return (

@@ -11,7 +11,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Box, HStack, Heading, Input, SimpleGrid, Spinner, Text, Textarea, VStack } from "@chakra-ui/react";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save, SquarePlus } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
 import { logger } from "@/shared/utils/logger";
@@ -20,6 +20,7 @@ import { subscribeToClients, type ClientProfile } from "@/entities/client";
 import { useRealtimeProducts } from "@/entities/product";
 import {
   BudgetTotals,
+  MAX_ITEMS_PRESUPUESTO,
   VALIDEZ_DIAS_DEFECTO,
   budgetErrorMessage,
   getBudget,
@@ -27,9 +28,12 @@ import {
   saveBudget,
 } from "@/entities/budget";
 import { BudgetClientPicker } from "@/features/admin/components/budgets/BudgetClientPicker";
+import { WindowConfiguratorDialog } from "@/features/presupuesto/components/WindowConfiguratorDialog";
+import type { WindowLineData } from "@/features/presupuesto/components/windowLine";
 import { BudgetItemsEditor } from "@/features/admin/components/budgets/BudgetItemsEditor";
 import {
   budgetToLines,
+  newEmptyLine,
   previewTotals,
   toSaveInput,
   type BudgetLineDraft,
@@ -55,6 +59,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
   const [lines, setLines] = useState<BudgetLineDraft[]>([]);
   const [validezDias, setValidezDias] = useState(String(VALIDEZ_DIAS_DEFECTO));
   const [notas, setNotas] = useState("");
+  const [windowOpen, setWindowOpen] = useState(false);
 
   const [loadingBudget, setLoadingBudget] = useState(Boolean(numero));
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -105,6 +110,13 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
       cancelled = true;
     };
   }, [numero, router]);
+
+  const addWindowLine = ({ descripcion, precioUnitario }: WindowLineData) => {
+    setLines((prev) => [
+      ...prev,
+      { ...newEmptyLine("producto"), descripcion, precioUnitario: String(precioUnitario) },
+    ]);
+  };
 
   const totals = useMemo(() => previewTotals(lines), [lines]);
 
@@ -176,7 +188,21 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
         <SimpleGrid columns={{ base: 1, lg: 3 }} gap={{ base: "4", md: "6" }} alignItems="start">
           <VStack align="stretch" gap={{ base: "4", md: "6" }} gridColumn={{ lg: "span 2" }}>
             <BudgetClientPicker clients={clients} loading={loadingClients} selectedId={clienteId} onSelect={setClienteId} />
-            <BudgetItemsEditor lines={lines} onChange={setLines} products={products} loadingProducts={loadingProducts} />
+            <Box>
+              <Button
+                variant="outline"
+                minH="11"
+                w={{ base: "full", sm: "auto" }}
+                mb="3"
+                disabled={lines.length >= MAX_ITEMS_PRESUPUESTO}
+                onClick={() => setWindowOpen(true)}
+              >
+                <SquarePlus size={18} style={{ flexShrink: 0, marginRight: 8 }} />
+                Agregar ventana Nova con medidas
+              </Button>
+              <BudgetItemsEditor lines={lines} onChange={setLines} products={products} loadingProducts={loadingProducts} />
+            </Box>
+            <WindowConfiguratorDialog open={windowOpen} onClose={() => setWindowOpen(false)} onAdd={addWindowLine} />
           </VStack>
 
           <Box

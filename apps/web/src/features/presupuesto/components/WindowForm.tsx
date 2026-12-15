@@ -43,7 +43,8 @@ interface WindowFormProps {
   initial?: WindowQuoteItem;
   onSubmit: (item: Omit<WindowQuoteItem, "id">) => void;
   onCancelEdit?: () => void;
-  onRequestVisit: () => void;
+  /** Sin él no se ofrece la visita técnica (uso interno del admin). */
+  onRequestVisit?: () => void;
 }
 
 export const WindowForm: React.FC<WindowFormProps> = ({ systemLabel, initial, onSubmit, onCancelEdit, onRequestVisit }) => {
@@ -130,7 +131,7 @@ export const WindowForm: React.FC<WindowFormProps> = ({ systemLabel, initial, on
           </Field>
         </SimpleGrid>
 
-        {needsVisit && (
+        {needsVisit && onRequestVisit && (
           <VStack align="stretch" gap="2">
             <Text fontSize="sm" color="text.muted">{formText.visitHelp}</Text>
             <Button variant="outline" w="full" minH="11" onClick={onRequestVisit}>{formText.visitButton}</Button>

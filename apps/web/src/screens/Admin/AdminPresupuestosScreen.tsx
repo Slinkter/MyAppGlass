@@ -2,9 +2,9 @@
 
 /**
  * @file AdminPresupuestosScreen.tsx
- * @description /admin/presupuestos con dos vistas:
- *  - Presupuestos: los formales que arma el admin (PRES-0001, colección `presupuestos`).
- *  - Solicitudes de la web: lo que llega del cotizador público (GYA-AAAA-XXXX).
+ * @description /admin/presupuestos: los presupuestos formales que arma el admin (PRES-0001, colección
+ * `presupuestos`). La vista "Solicitudes de la web" (cotizador público, GYA-AAAA-XXXX) está oculta
+ * mientras el cotizador no sea público; se reactiva poniendo `SHOW_WEB_REQUESTS` en true.
  */
 
 import React, { useState } from "react";
@@ -16,12 +16,15 @@ import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { BudgetsPanel } from "./budgets/BudgetsPanel";
 import { WebRequestsPanel } from "./budgets/WebRequestsPanel";
 
+const SHOW_WEB_REQUESTS = false;
+
 type View = "formales" | "solicitudes";
 
-const VIEWS: { id: View; label: string; hint: string }[] = [
+const ALL_VIEWS: { id: View; label: string; hint: string }[] = [
   { id: "formales", label: "Presupuestos", hint: "Presupuestos que usted arma para un cliente, con número PRES." },
   { id: "solicitudes", label: "Solicitudes de la web", hint: "Cotizaciones que los clientes generan en el cotizador de la web." },
 ];
+const VIEWS = SHOW_WEB_REQUESTS ? ALL_VIEWS : ALL_VIEWS.filter((v) => v.id === "formales");
 
 export const AdminPresupuestosScreen: React.FC = () => {
   const [view, setView] = useState<View>("formales");
@@ -49,6 +52,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
             </Button>
           </HStack>
 
+          {VIEWS.length > 1 && (
           <HStack gap="2" wrap="wrap" role="tablist" aria-label="Tipo de presupuesto">
             {VIEWS.map((v) => (
               <Button
@@ -65,6 +69,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
               </Button>
             ))}
           </HStack>
+          )}
 
           <Box role="tabpanel" aria-label={current.label}>
             {view === "formales" ? <BudgetsPanel /> : <WebRequestsPanel />}
