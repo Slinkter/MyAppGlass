@@ -10,6 +10,8 @@
  * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.vanoEsquema = vanoEsquema;
+exports.sinMedidas = sinMedidas;
 exports.vanoPrimitivas = vanoPrimitivas;
 const PERFILES = {
     negro: "#171717",
@@ -24,6 +26,30 @@ const VIDRIOS = {
     gris: { fill: "#E2E5E8", stroke: "#BAC1C7" },
 };
 const medida = (n) => n.toFixed(2).replace(".", ",");
+/** Proporción nominal por apertura: el esquema que ve el cliente no delata las medidas reales. */
+const NOMINAL = {
+    fija: [1.4, 1],
+    corrediza2: [1.6, 1],
+    corrediza3: [2.1, 1],
+    corrediza4: [2.6, 1],
+    fijo_corrediza: [1.5, 1],
+    proyectante: [1.2, 1],
+    batiente: [0.8, 1.9],
+    ducha: [1.6, 1.9],
+};
+/** Mismo vano con proporciones nominales de su apertura (para la hoja del cliente). */
+function vanoEsquema(vano) {
+    const [anchoM, altoM] = NOMINAL[vano.apertura] ?? [1.4, 1];
+    return { ...vano, anchoM, altoM };
+}
+/** Quita del texto las medidas tipo "1,20 × 2,10 m" (el cliente no debe verlas). */
+function sinMedidas(texto) {
+    return String(texto)
+        .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\s*[x×X]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)\b/g, "")
+        .replace(/\s{2,}/g, " ")
+        .replace(/\s+,/g, ",")
+        .trim();
+}
 /**
  * @param vano medidas, apertura y colores
  * @param x esquina superior izquierda de la caja disponible
@@ -32,9 +58,9 @@ const medida = (n) => n.toFixed(2).replace(".", ",");
  * @param h alto de la caja
  * @param pt unidades del llamador que mide un punto tipográfico (pdfkit: 1; SVG en mm: 0.3528)
  */
-function vanoPrimitivas(vano, x, y, w, h, pt) {
-    const reservaAlto = 11 * pt;
-    const reservaAncho = 16 * pt;
+function vanoPrimitivas(vano, x, y, w, h, pt, conMedidas = false) {
+    const reservaAlto = conMedidas ? 11 * pt : 0;
+    const reservaAncho = conMedidas ? 16 * pt : 0;
     const ancho0 = vano.anchoM > 0 ? vano.anchoM : 1;
     const alto0 = vano.altoM > 0 ? vano.altoM : 1;
     const escala = Math.min((w - reservaAncho) / ancho0, (h - reservaAlto) / alto0);
@@ -131,7 +157,9 @@ function vanoPrimitivas(vano, x, y, w, h, pt) {
         default:
             vidrioHoja(ix, iy, iw, ih); // fija
     }
-    out.push({ t: "text", x: x0 + aw / 2, y: y0 + ah + 8 * pt, s: `${medida(ancho0)} m`, size: 6.5, align: "center", muted: true });
-    out.push({ t: "text", x: x0 + aw + 3 * pt, y: y0 + ah / 2 + 2.3 * pt, s: medida(alto0), size: 6.5, align: "left", muted: true });
+    if (conMedidas) {
+        out.push({ t: "text", x: x0 + aw / 2, y: y0 + ah + 8 * pt, s: `${medida(ancho0)} m`, size: 6.5, align: "center", muted: true });
+        out.push({ t: "text", x: x0 + aw + 3 * pt, y: y0 + ah / 2 + 2.3 * pt, s: medida(alto0), size: 6.5, align: "left", muted: true });
+    }
     return out;
 }

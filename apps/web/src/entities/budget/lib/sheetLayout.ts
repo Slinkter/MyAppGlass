@@ -6,7 +6,7 @@
  * Plazo, garantía y forma de pago salen como líneas en blanco: el dueño aún no las define.
  * @module entities/budget/lib
  */
-import { vanoPrimitivas } from "@gya/shared/lib/vano-dibujo";
+import { sinMedidas, vanoEsquema, vanoPrimitivas } from "@gya/shared/lib/vano-dibujo";
 import { companyData } from "@/shared/config/company-data";
 import { APERTURA_LABELS, UNIDAD_LABELS } from "../model";
 import type { Unidad, Vano } from "../model";
@@ -102,25 +102,46 @@ interface Col {
 
 const colsBase = (): Col[] => [
   { label: "N.º", w: 10, align: "left" },
-  { label: "Producto y especificación", w: 102, align: "left" },
+  { label: "Descripción técnica", w: 102, align: "left" },
   { label: "Cant.", w: 18, align: "right" },
   { label: "P. unit.", w: 24, align: "right" },
   { label: "Importe", w: 28, align: "right" },
 ];
-const colsDibujo = (): Col[] => [
-  { label: "N.º", w: 9, align: "left" },
-  { label: "Esquema 2D", w: 46, align: "left" },
-  { label: "Descripción técnica", w: 57, align: "left" },
-  { label: "Cant.", w: 17, align: "right" },
-  { label: "P. unit.", w: 24, align: "right" },
-  { label: "Importe", w: 28, align: "right" },
-];
-
-const DIBUJO_ALTO = 33; // tarjeta del dibujo (28) + nombre de la apertura (5)
-const TARJETA_ALTO = 28;
 const LIMITE = 276; // por debajo va el pie de página
 
 const cantidadTexto = (it: BudgetSheetItem) => `${fmtCant.format(it.cantidad)} ${UNIDAD_LABELS[it.unidad] ?? it.unidad}`;
+
+/**
+ * Hoja(s) de dibujos: una tarjeta por vano, sin medidas ni cotas y con proporción nominal de la apertura,
+ * para que ni los números ni la forma permitan cotizar en otra empresa. Solo si hay algún vano.
+ */
+function drawingsPages(data: BudgetSheetData, pages: SheetPrim[][], setCurrent: (pg: SheetPrim[]) => void): void {
+  const conVano = data.items.map((it, i) => ({ it, n: i + 1 })).filter((x) => x.it.vano);
+  if (conVano.length === 0) return;
+  const COLS = 2;
+  const CW = (W - 8) / COLS;
+  const CH = 66;
+  const POR_PAGINA = 8;
+  for (let p = 0; p * POR_PAGINA < conVano.length; p++) {
+    const pg: SheetPrim[] = [];
+    pages.push(pg);
+    setCurrent(pg);
+    pg.push({ t: "text", x: M, y: 16, s: "Glass & Aluminum Company S.A.C.", size: 11, role: "navy", bold: true, serif: true });
+    pg.push({ t: "text", x: 210 - M, y: 16, s: `ESQUEMAS ${data.numero ?? ""}`.trim(), size: 8, role: "muted", bold: true, align: "right" });
+    pg.push({ t: "line", x1: M, y1: 19, x2: 210 - M, y2: 19, role: "navy", lw: 0.4 });
+    pg.push({ t: "text", x: M, y: 27, s: "Esquemas referenciales de lo cotizado. Las medidas se confirman en obra.", size: 8, role: "muted" });
+    conVano.slice(p * POR_PAGINA, (p + 1) * POR_PAGINA).forEach(({ it, n }, k) => {
+      const x = M + (k % COLS) * (CW + 8);
+      const y = 34 + Math.floor(k / COLS) * (CH + 4);
+      pg.push({ t: "rect", x, y, w: CW, h: CH - 10, fill: "#F4F6F8", stroke: "line", lw: 0.25, rx: 2.5 });
+      vanoPrimitivas(vanoEsquema(it.vano as Vano), x + 4, y + 4, CW - 8, CH - 18, PT).forEach((q) => {
+        if (q.t === "rect") pg.push({ t: "rect", x: q.x, y: q.y, w: q.w, h: q.h, fill: q.fill, stroke: q.stroke, lw: q.lw, rx: q.rx });
+        else if (q.t === "line") pg.push({ t: "line", x1: q.x1, y1: q.y1, x2: q.x2, y2: q.y2, role: q.stroke, lw: q.lw, dash: q.dash, round: q.round, opacity: q.opacity });
+      });
+      pg.push({ t: "text", x: x + CW / 2, y: y + CH - 5, s: `Ítem ${String(n).padStart(2, "0")} · ${APERTURA_LABELS[(it.vano as Vano).apertura] ?? ""}`, size: 8, role: "muted", align: "center" });
+    });
+  }
+}
 
 /** Devuelve las páginas de la hoja; cada una lista de primitivas en mm sobre un A4 de 210 × 297. */
 export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
@@ -133,9 +154,8 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
   const line = (x1: number, y1: number, x2: number, y2: number, role: string = "line", lw = 0.25) =>
     P.push({ t: "line", x1, y1, x2, y2, role, lw });
 
-  const conDibujo = data.items.some((i) => i.vano);
-  const cols = conDibujo ? colsDibujo() : colsBase();
-  const iDesc = conDibujo ? 2 : 1;
+  const cols = colsBase();
+  const iDesc = 1;
 
   const tableHeader = () => {
     P.push({ t: "rect", x: M, y, w: W, h: 7, fill: "hielo" });
@@ -195,8 +215,10 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
 
   /** Título (hasta la primera coma) y especificaciones, como en el esquema técnico anterior. */
   const splitDesc = (it: BudgetSheetItem) => {
-    const i = it.descripcion.indexOf(", ");
-    return i > 0 ? { title: it.descripcion.slice(0, i), spec: it.descripcion.slice(i + 2) } : { title: it.descripcion, spec: "" };
+    // La hoja del cliente nunca lleva medidas: salen del texto aunque alguien las haya escrito.
+    const texto = sinMedidas(it.descripcion);
+    const i = texto.indexOf(", ");
+    return i > 0 ? { title: texto.slice(0, i), spec: texto.slice(i + 2) } : { title: texto, spec: "" };
   };
   const descLines = (it: BudgetSheetItem) => {
     const { title, spec } = splitDesc(it);
@@ -205,7 +227,7 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
   };
   const rowHeight = (it: BudgetSheetItem) => {
     const d = descLines(it);
-    return Math.max(9, d.title.length * 3.9 + d.spec.length * 3.5 + 3, conDibujo && it.vano ? DIBUJO_ALTO + 2 : 0);
+    return Math.max(9, d.title.length * 3.9 + d.spec.length * 3.5 + 3);
   };
 
   data.items.forEach((it, i) => {
@@ -214,19 +236,6 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
     let x = M;
     text(x + 2, y + 4, String(i + 1).padStart(2, "0"), { size: 8.5, role: "muted" });
     x += cols[0].w;
-    if (conDibujo) {
-      if (it.vano) {
-        // Tarjeta redondeada de fondo suave, con el nombre de la apertura debajo
-        P.push({ t: "rect", x: x + 1, y, w: cols[1].w - 4, h: TARJETA_ALTO, fill: "#F4F6F8", stroke: "line", lw: 0.25, rx: 2.5 });
-        text(x + 1 + (cols[1].w - 4) / 2, y + TARJETA_ALTO + 3.6, APERTURA_LABELS[it.vano.apertura] ?? "", { size: 7, role: "muted", align: "center" });
-        vanoPrimitivas(it.vano, x + 3, y + 1.5, cols[1].w - 8, TARJETA_ALTO - 3, PT).forEach((p) => {
-          if (p.t === "rect") P.push({ t: "rect", x: p.x, y: p.y, w: p.w, h: p.h, fill: p.fill, stroke: p.stroke, lw: p.lw, rx: p.rx });
-          else if (p.t === "line") P.push({ t: "line", x1: p.x1, y1: p.y1, x2: p.x2, y2: p.y2, role: p.stroke, lw: p.lw, dash: p.dash, round: p.round, opacity: p.opacity });
-          else text(p.x, p.y, p.s, { size: p.size, bold: p.bold, role: p.muted ? "muted" : "navy", align: p.align });
-        });
-      }
-      x += cols[1].w;
-    }
     const d = descLines(it);
     d.title.forEach((l, k) => text(x + 2, y + 4 + k * 3.9, l, { size: 9, bold: true }));
     d.spec.forEach((l, k) => text(x + 2, y + 4 + d.title.length * 3.9 + 0.6 + k * 3.5, l, { size: 8, role: "muted" }));
@@ -292,6 +301,10 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
   text(M + 33, y + 4, "Cliente", { size: 7.5, role: "muted", align: "center" });
   text(210 - M - 33, y + 4, `${companyData.contactPerson} · ${companyData.contactTitle}`, { size: 7.5, role: "muted", align: "center" });
 
+  drawingsPages(data, pages, (pg) => {
+    P = pg;
+  });
+
   // Pie de cada página
   pages.forEach((pg, k) => {
     P = pg;
@@ -310,7 +323,7 @@ export function budgetWhatsappText(data: BudgetSheetData): string {
     `Cliente: ${data.cliente?.fullName ?? "—"}`,
     data.cliente?.address ? `Obra: ${[data.cliente.address, data.cliente.district].filter(Boolean).join(", ")}` : "",
     "",
-    ...data.items.map((it, i) => `• ${String(i + 1).padStart(2, "0")} ${it.descripcion} (${cantidadTexto(it)}) — ${sheetSoles(it.importe)}`),
+    ...data.items.map((it, i) => `• ${String(i + 1).padStart(2, "0")} ${sinMedidas(it.descripcion)} (${cantidadTexto(it)}) — ${sheetSoles(it.importe)}`),
     "",
     `*Total: ${sheetSoles(data.total)}* (IGV incluido)`,
     `Validez: ${data.validezDias} días`,

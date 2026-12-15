@@ -8,6 +8,7 @@ const PDFDocument = require("pdfkit");
 const { companyData } = require("../shared/company-data");
 const { UNIDAD_LABELS, APERTURA_LABELS } = require("../shared/presupuesto-schema");
 const { dibujarVano } = require("./vanoDibujo");
+const { sinMedidas, vanoEsquema } = require("../shared/vano-dibujo");
 
 const TINTA = "#111111";
 const GRIS = "#555555";
@@ -41,27 +42,17 @@ const fecha = (valor) => {
 // Columnas de la tabla: [título, ancho, alineación]. Suman 515 pt (ancho útil de A4 con margen 40).
 const COLUMNAS_BASE = [
   ["N.º", 30, "left"],
-  ["Producto y especificación", 269, "left"],
+  ["Descripción técnica", 269, "left"],
   ["Cant.", 56, "right"],
   ["P. unit.", 76, "right"],
   ["Importe", 84, "right"],
 ];
-// Con dibujos 2D se suma una columna entre el número y la descripción.
-const COLUMNAS_CON_DIBUJO = [
-  ["N.º", 28, "left"],
-  ["Esquema 2D", 110, "left"],
-  ["Descripción técnica", 165, "left"],
-  ["Cant.", 52, "right"],
-  ["P. unit.", 76, "right"],
-  ["Importe", 84, "right"],
-];
-const ALTO_TARJETA = 78;
-const ALTO_DIBUJO = 92; // tarjeta + nombre de la apertura
-
 /** Título (hasta la primera coma) y especificaciones. */
 function partirDescripcion(texto) {
-  const i = String(texto).indexOf(", ");
-  return i > 0 ? { titulo: texto.slice(0, i), spec: texto.slice(i + 2) } : { titulo: String(texto), spec: "" };
+  // La hoja del cliente nunca lleva medidas: salen del texto aunque alguien las haya escrito.
+  const t = sinMedidas(texto);
+  const i = t.indexOf(", ");
+  return i > 0 ? { titulo: t.slice(0, i), spec: t.slice(i + 2) } : { titulo: t, spec: "" };
 }
 
 const PAD = 6;
@@ -80,8 +71,8 @@ function encabezadoTabla(doc, y, ancho, COLUMNAS) {
   return y + 28;
 }
 
-function altoFila(doc, item, COLUMNAS, conDibujo) {
-  const iDesc = conDibujo ? 2 : 1;
+function altoFila(doc, item, COLUMNAS) {
+  const iDesc = 1;
   const { titulo, spec } = partirDescripcion(item.descripcion);
   const ancho = COLUMNAS[iDesc][1] - PAD * 2;
   doc.font("Helvetica-Bold").fontSize(9);
@@ -90,11 +81,11 @@ function altoFila(doc, item, COLUMNAS, conDibujo) {
     doc.font("Helvetica").fontSize(8);
     texto += doc.heightOfString(spec, { width: ancho }) + 2;
   }
-  return Math.max(22, texto, conDibujo && item.vano ? ALTO_DIBUJO : 0);
+  return Math.max(22, texto);
 }
 
-function filaItem(doc, y, item, i, COLUMNAS, conDibujo) {
-  const alto = altoFila(doc, item, COLUMNAS, conDibujo);
+function filaItem(doc, y, item, i, COLUMNAS) {
+  const alto = altoFila(doc, item, COLUMNAS);
   let x = MARGEN;
   const celda = (texto, col, opts = {}) => {
     const [, w, alinea] = COLUMNAS[col];
@@ -103,18 +94,7 @@ function filaItem(doc, y, item, i, COLUMNAS, conDibujo) {
     x += w;
   };
   celda(String(i + 1).padStart(2, "0"), 0, { color: GRIS });
-  let c = 1;
-  if (conDibujo) {
-    if (item.vano) {
-      const wTarjeta = COLUMNAS[1][1] - PAD * 2 - 4;
-      doc.roundedRect(x + PAD, y, wTarjeta, ALTO_TARJETA, 7).lineWidth(0.5).fillAndStroke("#F4F6F8", LINEA);
-      dibujarVano(doc, item.vano, x + PAD + 4, y + 4, wTarjeta - 8, ALTO_TARJETA - 8);
-      doc.font("Helvetica").fontSize(7.5).fillColor(GRIS);
-      doc.text(APERTURA_LABELS[item.vano.apertura] || "", x + PAD, y + ALTO_TARJETA + 4, { width: wTarjeta, align: "center", lineBreak: false });
-    }
-    x += COLUMNAS[1][1];
-    c = 2;
-  }
+  const c = 1;
   {
     const { titulo, spec } = partirDescripcion(item.descripcion);
     const [, wDesc] = COLUMNAS[c];
@@ -202,8 +182,7 @@ function renderPresupuestoPdf(p) {
     y = Math.max(yC, yO, yD) + 16;
 
     // --- Tabla de ítems ---
-    const conDibujo = (p.items || []).some((it) => it.vano);
-    const COLUMNAS = conDibujo ? COLUMNAS_CON_DIBUJO : COLUMNAS_BASE;
+    const COLUMNAS = COLUMNAS_BASE;
     const pagina = () => {
       doc.addPage();
       doc.font("Times-Bold").fontSize(11).fillColor(MARINO).text("Glass & Aluminum Company S.A.C.", MARGEN, MARGEN, { lineBreak: false });
@@ -214,9 +193,9 @@ function renderPresupuestoPdf(p) {
 
     y = encabezadoTabla(doc, y, ancho, COLUMNAS);
     (p.items || []).forEach((item, i) => {
-      const alto = altoFila(doc, item, COLUMNAS, conDibujo) + 10;
+      const alto = altoFila(doc, item, COLUMNAS) + 10;
       if (y + alto > limite) y = pagina();
-      y = filaItem(doc, y, item, i, COLUMNAS, conDibujo);
+      y = filaItem(doc, y, item, i, COLUMNAS);
       doc.moveTo(MARGEN, y - 5).lineTo(derecha, y - 5).lineWidth(0.5).strokeColor(LINEA).stroke();
     });
 
@@ -269,6 +248,28 @@ function renderPresupuestoPdf(p) {
     doc.font("Helvetica").fontSize(8).fillColor(GRIS);
     doc.text("Cliente", MARGEN, y + 4, { width: 190, align: "center", lineBreak: false });
     doc.text(`${companyData.contactPerson} · ${companyData.contactTitle}`, derecha - 190, y + 4, { width: 190, align: "center", lineBreak: false });
+
+    // --- Hoja(s) de esquemas: sin medidas ni cotas, proporción nominal de la apertura ---
+    const conVano = (p.items || []).map((it, i) => ({ it, n: i + 1 })).filter((x) => x.it.vano);
+    const COLS = 2;
+    const CW = (ancho - 16) / COLS;
+    const CH = 190;
+    for (let k = 0; k < conVano.length; k++) {
+      if (k % 6 === 0) {
+        doc.addPage();
+        doc.font("Times-Bold").fontSize(11).fillColor(MARINO).text("Glass & Aluminum Company S.A.C.", MARGEN, MARGEN, { lineBreak: false });
+        doc.font("Helvetica-Bold").fontSize(8.5).fillColor(GRIS).text(`ESQUEMAS ${p.numero}`, MARGEN, MARGEN + 2, { width: ancho, align: "right", lineBreak: false });
+        doc.moveTo(MARGEN, MARGEN + 18).lineTo(derecha, MARGEN + 18).lineWidth(0.8).strokeColor(TINTA).stroke();
+        doc.font("Helvetica").fontSize(8.5).fillColor(GRIS).text("Esquemas referenciales de lo cotizado. Las medidas se confirman en obra.", MARGEN, MARGEN + 28, { lineBreak: false });
+      }
+      const pos = k % 6;
+      const x = MARGEN + (pos % COLS) * (CW + 16);
+      const yTarjeta = MARGEN + 52 + Math.floor(pos / COLS) * (CH + 12);
+      doc.roundedRect(x, yTarjeta, CW, CH - 26, 8).lineWidth(0.5).fillAndStroke("#F4F6F8", LINEA);
+      dibujarVano(doc, vanoEsquema(conVano[k].it.vano), x + 10, yTarjeta + 10, CW - 20, CH - 46);
+      doc.font("Helvetica").fontSize(8.5).fillColor(GRIS);
+      doc.text(`Ítem ${String(conVano[k].n).padStart(2, "0")} · ${APERTURA_LABELS[conVano[k].it.vano.apertura] || ""}`, x, yTarjeta + CH - 18, { width: CW, align: "center", lineBreak: false });
+    }
 
     // --- Pie de cada página ---
     const { start, count } = doc.bufferedPageRange();
