@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
 
 ### Changed
+- Hoja A4 del presupuesto formal rediseñada (membrete con logo, banda hielo, total en caja hielo, condiciones y firmas) según el diseño del 2026-12-15. Plazo, garantía y forma de pago salen como líneas en blanco; no se imprimen cuentas bancarias hasta confirmar cuáles.
+- El configurador de ventana Nova pasó al editor de `/admin/presupuestos` ("Agregar ventana Nova con medidas"); `/presupuesto` redirige al editor y la pestaña "Solicitudes de la web" queda oculta.
 - `/presupuesto` queda solo para admin con sesión (`AdminRouteGuard`), con `noindex`, `Disallow` en robots y fuera del sitemap, del footer, del simulador, de las páginas de servicio y del login de clientes. El enlace del panel admin se mantiene.
 - `docs/` reorganizado en carpetas numeradas 01-12 y 99 con `git mv`; rutas actualizadas en scripts, tests, AGENTS.md y CLAUDE.md.
 - `CHANGELOG.md` de la raíz pasa a `docs/11-changelog/CHANGELOG.md`; `.claude/` deja de ignorarse (solo `settings.local.json`).
