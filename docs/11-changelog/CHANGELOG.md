@@ -12,7 +12,11 @@ All notable changes to this project will be documented in this file.
 ### Removed
 - Modal «Agregar ventana Nova con medidas», selector de catálogo, cuadro «Escriba el pedido» con su parser, selector de cliente registrado y `BudgetItemsEditor` (y su test).
 
+### Fixed
+- El detalle del presupuesto ya no muestra la marca `[CONDICIONES]` dentro de «Notas para el cliente».
+
 ### Notes
+- Verificado en el navegador con la demo: 3 líneas (una con medidas), guardado como PRES-0007, hoja del cliente sin medidas ni «P. unit.» y hoja de esquemas sin cotas.
 - Sin autocompletado ni precio del motor en este prototipo. No se tocaron functions, reglas ni `presupuestoPdf.js`: el PDF archivado del servidor aún imprime «P. unit.».
 
 ## [2026-12-15] - DESIGN.md alineado con la marca v2

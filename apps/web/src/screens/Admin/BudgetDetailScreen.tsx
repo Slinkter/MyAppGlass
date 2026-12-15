@@ -30,6 +30,7 @@ import {
   generateBudgetPdf,
   getBudgetPdfUrl,
   isBudgetExpired,
+  splitNotas,
   subscribeToBudget,
   toDate,
   type Presupuesto,
@@ -250,13 +251,13 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                 </VStack>
               </Box>
 
-              {budget.notas && (
+              {splitNotas(budget.notas).notas && (
                 <Box {...cardProps}>
                   <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="2">
                     Notas para el cliente
                   </Text>
                   <Text fontSize="sm" color="text.heading" whiteSpace="pre-wrap">
-                    {budget.notas}
+                    {splitNotas(budget.notas).notas}
                   </Text>
                 </Box>
               )}
