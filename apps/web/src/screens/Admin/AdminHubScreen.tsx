@@ -27,6 +27,7 @@ import {
   Truck,
   Boxes,
   BookOpen,
+  FileText,
 } from "lucide-react";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { useRealtimeProducts } from "@/entities/product/api/useRealtimeProducts";
@@ -98,6 +99,17 @@ export const AdminHubScreen: React.FC = () => {
       href: "/presupuesto",
       stat: "Motor de Obra",
       statDetail: "Presupuestos formales con QR",
+      accentColor: "var(--chakra-colors-status-info)",
+      accentBg: "var(--chakra-colors-status-info-soft)",
+    },
+    {
+      title: "Presupuestos formales",
+      subtitle: "PRES-0001",
+      desc: "Arme, envíe y apruebe presupuestos con subtotal, IGV y total, y genere el PDF membretado para el cliente.",
+      icon: FileText,
+      href: "/admin/presupuestos",
+      stat: "Presupuestos",
+      statDetail: "Borrador, enviado y aprobado",
       accentColor: "var(--chakra-colors-status-info)",
       accentBg: "var(--chakra-colors-status-info-soft)",
     },

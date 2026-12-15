@@ -1,0 +1,2011 @@
+{
+  "generatedAt": "2026-11-30T22:11:26.570Z",
+  "totalCombinations": 42,
+  "consoleErrorsCount": 0,
+  "consoleErrors": [],
+  "summaryByTab": {
+    "v2": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "cards": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "nav": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "forms": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "overlays": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "data": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    },
+    "tokens": {
+      "contrastFailuresMax": 1,
+      "contrastFailuresLight390": 1,
+      "contrastFailuresDark390": 1,
+      "smallTargetsMax": 4,
+      "overflow390Px": 0,
+      "headingJumpsMax": 0
+    }
+  },
+  "staticInventory": {
+    "fileInventory": {
+      "apps/web/src/screens/DesignSystem/DesignSystemScreen.tsx": {
+        "hex": 1,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/components/ShowcaseCard.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/TokensSection.tsx": {
+        "hex": 39,
+        "rgba": 0,
+        "pxNon1": 14,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 1,
+        "nonStandardIconSizes": [
+          12
+        ]
+      },
+      "apps/web/src/screens/DesignSystem/sections/NavigationShowcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/EditorialCardsShowcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/OverlaysShowcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/GalleryShowcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/ImageRevealShowcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/DataDisplayShowcase.tsx": {
+        "hex": 1,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/screens/DesignSystem/sections/v2/BrandModulesV2Showcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 1,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": [
+          14,
+          12,
+          14
+        ]
+      },
+      "apps/web/src/screens/DesignSystem/sections/v2/MobileNavV2Showcase.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 1,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/widgets/Navbar/mobile/MobileNavbarV2.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/widgets/Navbar/mobile/MenuOverlay.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/widgets/Navbar/mobile/MenuToggle.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 1,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/widgets/Navbar/mobile/MenuLink.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 1,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/widgets/Navbar/mobile/ServicesAccordion.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 0,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 2,
+        "nonStandardIconSizes": []
+      },
+      "apps/web/src/shared/components/common/Gallery.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 12,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 1,
+        "nonStandardIconSizes": [
+          22
+        ]
+      },
+      "apps/web/src/shared/components/navigation/SkipLink.tsx": {
+        "hex": 0,
+        "rgba": 0,
+        "pxNon1": 1,
+        "colorPalette": 0,
+        "vh": 0,
+        "manualHover": 0,
+        "nonStandardIconSizes": []
+      }
+    },
+    "invalidCssVars": [
+      {
+        "location": "apps/web/src/features/presupuesto/components/QuickCustomerForm.tsx:121",
+        "invalidVars": [
+          "--chakra-colors-brand-primary"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/location/LocationMap.tsx:188",
+        "invalidVars": [
+          "--chakra-colors-bg\\.surface"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/location/ImmersiveLocationMap.tsx:129",
+        "invalidVars": [
+          "--chakra-colors-bg\\.surface"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/location/immersive/ProjectCarousel.tsx:185",
+        "invalidVars": [
+          "--chakra-colors-bg\\.surface"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/form/ProjectServiceSelect.tsx:22",
+        "invalidVars": [
+          "--chakra-colors-border\\.default",
+          "--chakra-colors-border\\.slate"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/form/ProjectServiceSelect.tsx:23",
+        "invalidVars": [
+          "--chakra-colors-surface\\.card"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/BlogPostFormModal.tsx:432",
+        "invalidVars": [
+          "--chakra-colors-text-heading"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/BlogPostFormModal.tsx:440",
+        "invalidVars": [
+          "--chakra-colors-text-heading"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/BlogPostFormModal.tsx:457",
+        "invalidVars": [
+          "--chakra-colors-border-strong"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/BlogPostFormModal.tsx:460",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/features/admin/components/BlogPostFormModal.tsx:465",
+        "invalidVars": [
+          "--chakra-colors-text-heading"
+        ]
+      },
+      {
+        "location": "apps/web/src/shared/constants/layout.ts:24",
+        "invalidVars": [
+          "--chakra-colors-bg\\.surface"
+        ]
+      },
+      {
+        "location": "apps/web/src/shared/providers/theme/recipes/field.recipe.ts:6",
+        "invalidVars": [
+          "--chakra-colors-ring-primary"
+        ]
+      },
+      {
+        "location": "apps/web/src/shared/providers/theme/index.ts:21",
+        "invalidVars": [
+          "--chakra-colors-surface\\.card"
+        ]
+      },
+      {
+        "location": "apps/web/src/shared/providers/theme/index.ts:22",
+        "invalidVars": [
+          "--chakra-colors-border\\.default"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Presupuesto/PresupuestoWizardScreen.tsx:253",
+        "invalidVars": [
+          "--chakra-colors-brand-primary"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/SimuladorAI/simulador/ChatAssistant.tsx:90",
+        "invalidVars": [
+          "--chakra-colors-border-strong"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/SimuladorAI/simulador/PhotoSimulationCard.tsx:127",
+        "invalidVars": [
+          "--chakra-colors-border-strong"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/WebRequestsPanel.tsx:73",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/WebRequestsPanel.tsx:91",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/WebRequestsPanel.tsx:123",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/WebRequestsPanel.tsx:129",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/BudgetsPanel.tsx:70",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      },
+      {
+        "location": "apps/web/src/screens/Admin/budgets/BudgetsPanel.tsx:108",
+        "invalidVars": [
+          "--chakra-colors-text-muted"
+        ]
+      }
+    ]
+  },
+  "details": [
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "v2",
+      "tabLabel": "Nuevos modelos v2",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "cards",
+      "tabLabel": "Cards Editoriales Reales",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "nav",
+      "tabLabel": "Navegación & Barras",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "forms",
+      "tabLabel": "Formularios & Botones",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "overlays",
+      "tabLabel": "Galería & Modales",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "data",
+      "tabLabel": "Tablas & Fichas Técnicas",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "390px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "390px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 0,
+      "smallTargetsSample": [],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "768px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "768px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "1440px",
+      "theme": "light",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    },
+    {
+      "tab": "tokens",
+      "tabLabel": "Tokens & Reglas Oficiales",
+      "viewport": "1440px",
+      "theme": "dark",
+      "horizontalOverflowPx": 0,
+      "smallTargetsCount": 4,
+      "smallTargetsSample": [
+        {
+          "tag": "a",
+          "text": "Inicio",
+          "w": 76,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Servicios",
+          "w": 102,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Proyectos",
+          "w": 107,
+          "h": 43
+        },
+        {
+          "tag": "a",
+          "text": "Ubicación",
+          "w": 107,
+          "h": 43
+        }
+      ],
+      "headingJumpsCount": 0,
+      "headingJumps": [],
+      "contrastFailuresCount": 1,
+      "contrastFailuresSample": [
+        {
+          "tag": "p",
+          "text": "#FF5A5F",
+          "ratio": 3.05,
+          "minRatio": 4.5,
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(255, 90, 95)"
+        }
+      ]
+    }
+  ]
+}

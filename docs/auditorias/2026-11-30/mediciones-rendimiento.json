@@ -1,0 +1,575 @@
+{
+ "/": {
+  "lcp": 3868,
+  "fcp": 904,
+  "cls": 0,
+  "tbt": 1323,
+  "long": 6,
+  "nodes": 1190,
+  "jsKB": 340,
+  "imgKB": 180,
+  "totalKB": 692,
+  "reqs": 43,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   3688,
+   3868,
+   4064
+  ],
+  "lcpEl": "P Suministro, ensamblaje en taller e instalación de ventanas de aluminio, mamparas",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    ".css-1sxl8po{overflow:hidden;padding-block:var(--chakra-spacing-0\\.5);}.css-o8d4za{-webkit-animation:heroMask 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;animation:heroMask 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;}GLASS & ALUMINUM.css-6eiuyt{-webkit-animation:heroMask 1100ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both;animation:heroMask 1100ms cubic-bezier(0.16, 1, 0.3, 1) 450ms both;}COMPANY S.A.C.",
+    "Presupuesto Online",
+    "Visita Técnica",
+    "Materiales",
+    "Técnicos Capacitados",
+    "Garantías",
+    "Método de pago",
+    "Recibos",
+    "Promociones",
+    "SERVICIOS",
+    "Ventana",
+    "Mampara",
+    "Box de Ducha",
+    "Puerta de Vidrio",
+    "Puerta en Serie",
+    "Parapeto",
+    "Baranda",
+    "Balcón",
+    "Techo",
+    "Celosía",
+    "Espejo",
+    "Freno Hidráulico",
+    "Mantenimiento",
+    "PROYECTOS",
+    "Palmer",
+    "Vittorie",
+    "Elenor",
+    "Vidamor",
+    "Maddy",
+    "Ventura",
+    "NUESTROS CLIENTES",
+    "Constructoras",
+    "Comercios",
+    "Hogar",
+    "UBICACIÓN",
+    "GLASS & ALUMINUM COMPANY S.A.C."
+   ],
+   "imgs": 36,
+   "height": 11632,
+   "sk": 37,
+   "text": 1798
+  },
+  "late": {
+   "h": [
+    "GLASS & ALUMINUMCOMPANY S.A.C.",
+    "Presupuesto Online",
+    "Visita Técnica",
+    "Materiales",
+    "Técnicos Capacitados",
+    "Garantías",
+    "Método de pago",
+    "Recibos",
+    "Promociones",
+    "SERVICIOS",
+    "Ventana",
+    "Mampara",
+    "Box de Ducha",
+    "Puerta de Vidrio",
+    "Puerta en Serie",
+    "Parapeto",
+    "Baranda",
+    "Balcón",
+    "Techo",
+    "Celosía",
+    "Espejo",
+    "Freno Hidráulico",
+    "Mantenimiento",
+    "PROYECTOS",
+    "Palmer",
+    "Vittorie",
+    "Elenor",
+    "Vidamor",
+    "Maddy",
+    "Ventura",
+    "NUESTROS CLIENTES",
+    "Constructoras",
+    "Comercios",
+    "Hogar",
+    "UBICACIÓN",
+    "GLASS & ALUMINUM COMPANY S.A.C."
+   ],
+   "imgs": 36,
+   "height": 11581,
+   "sk": 35,
+   "text": 1798
+  },
+  "cons": []
+ },
+ "/servicios/ventana": {
+  "lcp": 4984,
+  "fcp": 920,
+  "cls": 0.003,
+  "tbt": 1308,
+  "long": 8,
+  "nodes": 956,
+  "jsKB": 575,
+  "imgKB": 204,
+  "totalKB": 936,
+  "reqs": 52,
+  "firestore": 3,
+  "maps": 0,
+  "lcpAll": [
+   4984,
+   4972,
+   4992
+  ],
+  "lcpEl": "IMG https://firebasestorage.googleapis.com/v0/b/gya-app-4c8a9.firebasestorage.app/o/",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Ventana",
+    "Ventana .css-vm40ju{color:var(--chakra-colors-brand-coral);white-space:nowrap;}Nova",
+    "Usos recomendados de Nova",
+    "Especificaciones de Nova",
+    "Detalles constructivos de Ventana",
+    "Estructura",
+    "Acabado",
+    "Vidrio",
+    "Accesorios",
+    "Sellado",
+    "Desempeño",
+    "Comercial",
+    "Dudas comunes sobre Ventana",
+    "¿Cuál es la diferencia entre una ventana corrediza, una proyectante y una batiente?",
+    "¿Las ventanas de aluminio son antirruido?",
+    "¿Qué serie se recomienda según el tamaño del vano y el piso?",
+    "¿Qué incluye el servicio y qué datos necesitan para cotizar?",
+    "¿Necesita asesoría técnica para su proyecto?"
+   ],
+   "imgs": 14,
+   "height": 6003,
+   "sk": 2,
+   "text": 2350
+  },
+  "late": {
+   "h": [
+    "Ventana",
+    "Ventana Nova",
+    "Usos recomendados de Nova",
+    "Especificaciones de Nova",
+    "Detalles constructivos de Ventana",
+    "Estructura",
+    "Acabado",
+    "Vidrio",
+    "Accesorios",
+    "Sellado",
+    "Desempeño",
+    "Comercial",
+    "Dudas comunes sobre Ventana",
+    "¿Cuál es la diferencia entre una ventana corrediza, una proyectante y una batiente?",
+    "¿Las ventanas de aluminio son antirruido?",
+    "¿Qué serie se recomienda según el tamaño del vano y el piso?",
+    "¿Qué incluye el servicio y qué datos necesitan para cotizar?",
+    "¿Necesita asesoría técnica para su proyecto?"
+   ],
+   "imgs": 14,
+   "height": 6033,
+   "sk": 0,
+   "text": 2370
+  },
+  "cons": []
+ },
+ "/proyectos/14": {
+  "lcp": 18332,
+  "fcp": 768,
+  "cls": 0,
+  "tbt": 945,
+  "long": 8,
+  "nodes": 587,
+  "jsKB": 405,
+  "imgKB": 3231,
+  "totalKB": 3781,
+  "reqs": 54,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   18332,
+   18624,
+   18240
+  ],
+  "lcpEl": "IMG https://firebasestorage.googleapis.com/v0/b/gya-app-4c8a9.firebasestorage.app/o/",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Palmer",
+    ".css-dvmkm{width:16px;height:2px;background:var(--chakra-colors-brand-coral);--bg-currentcolor:var(--chakra-colors-brand-coral);}Álbum de Obra (12)",
+    "Ficha Técnica de la Obra"
+   ],
+   "imgs": 12,
+   "height": 3670,
+   "sk": 3,
+   "text": 191
+  },
+  "late": {
+   "h": [
+    "Palmer",
+    "Álbum de Obra (12)",
+    "Ficha Técnica de la Obra"
+   ],
+   "imgs": 12,
+   "height": 3654,
+   "sk": 1,
+   "text": 191
+  },
+  "cons": []
+ },
+ "/blog": {
+  "lcp": 6488,
+  "fcp": 800,
+  "cls": 0.037,
+  "tbt": 1300,
+  "long": 7,
+  "nodes": 799,
+  "jsKB": 513,
+  "imgKB": 614,
+  "totalKB": 1264,
+  "reqs": 52,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   6520,
+   6432,
+   6488
+  ],
+  "lcpEl": "IMG http://localhost:3100/images/home-img_t01.webp",
+  "shifts": [
+   [
+    1303,
+    0.025,
+    [
+     "DIV:.css-i0nyfy{width:var(--chakra-sizes-ful",
+     "P:Explora las últimas noticias, tendencias"
+    ]
+   ]
+  ],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Blog de Expertos en Vidriería y Aluminio",
+    "Tendencias en Vidrio Templado para el 2026",
+    "Ventajas del Aluminio en el Diseño Minimalista",
+    "Vidriería en La Molina: Soluciones Modernas para tu Hogar",
+    "Mamparas de Vidrio Templado en Lima: Espacios Amplios y Seguros",
+    "Barandas de Acero y Vidrio: Seguridad con Estilo Moderno",
+    "Techos de Policarbonato y Vidrio para Terrazas en Lima",
+    "Guía Completa de Ventanas de Aluminio y Sistemas Herméticos",
+    "Vidrio Templado para Duchas: Transforma tu Baño en un Spa",
+    "Guía sobre Ventanas de Aluminio y Atenuación Acústica en Lima",
+    "Vidrio Templado vs. Laminado: ¿Cuál Elegir para Mamparas de Terraza y Balcones?"
+   ],
+   "imgs": 10,
+   "height": 8048,
+   "sk": 12,
+   "text": 2792
+  },
+  "late": {
+   "h": [
+    "Blog de Expertos en Vidriería y Aluminio",
+    "Tendencias en Vidrio Templado para el 2026",
+    "Ventajas del Aluminio en el Diseño Minimalista",
+    "Vidriería en La Molina: Soluciones Modernas para tu Hogar",
+    "Mamparas de Vidrio Templado en Lima: Espacios Amplios y Seguros",
+    "Barandas de Acero y Vidrio: Seguridad con Estilo Moderno",
+    "Techos de Policarbonato y Vidrio para Terrazas en Lima",
+    "Guía Completa de Ventanas de Aluminio y Sistemas Herméticos",
+    "Vidrio Templado para Duchas: Transforma tu Baño en un Spa",
+    "Guía sobre Ventanas de Aluminio y Atenuación Acústica en Lima",
+    "Vidrio Templado vs. Laminado: ¿Cuál Elegir para Mamparas de Terraza y Balcones?"
+   ],
+   "imgs": 10,
+   "height": 8064,
+   "sk": 10,
+   "text": 2792
+  },
+  "cons": []
+ },
+ "/blog/vidrieria-en-la-molina-guia": {
+  "lcp": 5576,
+  "fcp": 772,
+  "cls": 0,
+  "tbt": 1000,
+  "long": 6,
+  "nodes": 511,
+  "jsKB": 541,
+  "imgKB": 90,
+  "totalKB": 786,
+  "reqs": 51,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   5576,
+   5520,
+   5576
+  ],
+  "lcpEl": "IMG http://localhost:3100/images/services-general-init01.webp",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Vidriería en La Molina: Soluciones Modernas para tu Hogar",
+    "Servicios de Vidriería Especializada en La Molina",
+    "Mamparas y Terrazas en Zonas Residenciales",
+    "Ventanas Antirruido y Herméticas"
+   ],
+   "imgs": 1,
+   "height": 4227,
+   "sk": 3,
+   "text": 1175
+  },
+  "late": {
+   "h": [
+    "Vidriería en La Molina: Soluciones Modernas para tu Hogar",
+    "Servicios de Vidriería Especializada en La Molina",
+    "Mamparas y Terrazas en Zonas Residenciales",
+    "Ventanas Antirruido y Herméticas"
+   ],
+   "imgs": 1,
+   "height": 4256,
+   "sk": 1,
+   "text": 1175
+  },
+  "cons": []
+ },
+ "/tienda": {
+  "lcp": 752,
+  "fcp": 752,
+  "cls": 0.006,
+  "tbt": 1071,
+  "long": 6,
+  "nodes": 529,
+  "jsKB": 539,
+  "imgKB": 1,
+  "totalKB": 656,
+  "reqs": 43,
+  "firestore": 3,
+  "maps": 0,
+  "lcpAll": [
+   752,
+   784,
+   740
+  ],
+  "lcpEl": "P Cristal templado de seguridad de 8mm de espesor para mamparas de baño y division",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Tienda de vidrio y aluminio"
+   ],
+   "imgs": 0,
+   "height": 3892,
+   "sk": 2,
+   "text": 1219
+  },
+  "late": {
+   "h": [
+    "Tienda de vidrio y aluminio"
+   ],
+   "imgs": 0,
+   "height": 3916,
+   "sk": 0,
+   "text": 1219
+  },
+  "cons": []
+ },
+ "/contacto": {
+  "lcp": 800,
+  "fcp": 800,
+  "cls": 0.003,
+  "tbt": 1038,
+  "long": 6,
+  "nodes": 573,
+  "jsKB": 365,
+  "imgKB": 1,
+  "totalKB": 486,
+  "reqs": 37,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   796,
+   804,
+   800
+  ],
+  "lcpEl": "P Asesoría especializada en vidriería templada, mamparas, muros cortina y perfiles",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Cotiza tu Proyecto .css-3fvim6{color:var(--chakra-colors-text\\.accent);}con Glass & Aluminum Company S.A.C.",
+    "Formulario de Cotización",
+    "Consulta tu Cotización",
+    "Consultar Estado de Solicitud"
+   ],
+   "imgs": 0,
+   "height": 3821,
+   "sk": 2,
+   "text": 987
+  },
+  "late": {
+   "h": [
+    "Cotiza tu Proyecto con Glass & Aluminum Company S.A.C.",
+    "Formulario de Cotización",
+    "Consulta tu Cotización",
+    "Consultar Estado de Solicitud"
+   ],
+   "imgs": 0,
+   "height": 3803,
+   "sk": 0,
+   "text": 989
+  },
+  "cons": []
+ },
+ "/presupuesto": {
+  "lcp": 924,
+  "fcp": 924,
+  "cls": 0,
+  "tbt": 1533,
+  "long": 7,
+  "nodes": 658,
+  "jsKB": 592,
+  "imgKB": 1,
+  "totalKB": 720,
+  "reqs": 51,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   1196,
+   824,
+   924
+  ],
+  "lcpEl": "P Acepto la política de datos personales (Ley N° 29733). Solo nos comunicaremos pa",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Su presupuesto de ventanas",
+    "Datos de su ventana",
+    "Glass & Aluminum Company S.A.C."
+   ],
+   "imgs": 3,
+   "height": 3343,
+   "sk": 2,
+   "text": 933
+  },
+  "late": {
+   "h": [
+    "Su presupuesto de ventanas",
+    "Datos de su ventana",
+    "Glass & Aluminum Company S.A.C."
+   ],
+   "imgs": 3,
+   "height": 3343,
+   "sk": 0,
+   "text": 933
+  },
+  "cons": []
+ },
+ "/simulador-ai": {
+  "lcp": 800,
+  "fcp": 800,
+  "cls": 0,
+  "tbt": 950,
+  "long": 6,
+  "nodes": 533,
+  "jsKB": 353,
+  "imgKB": 1,
+  "totalKB": 470,
+  "reqs": 35,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   1444,
+   792,
+   800
+  ],
+  "lcpEl": "P Sube la foto de tu sala, balcón o pared, selecciona una mampara o ventana de nue",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Simulador Visual con Inteligencia Artificial",
+    "1. Selecciona el Producto a Proyectar",
+    "2. Sube la Foto de tu Espacio Real",
+    "Asistente de Diseño & Vidriería IA"
+   ],
+   "imgs": 0,
+   "height": 3725,
+   "sk": 2,
+   "text": 1066
+  },
+  "late": {
+   "h": [
+    "Simulador Visual con Inteligencia Artificial",
+    "1. Selecciona el Producto a Proyectar",
+    "2. Sube la Foto de tu Espacio Real",
+    "Asistente de Diseño & Vidriería IA"
+   ],
+   "imgs": 0,
+   "height": 3725,
+   "sk": 0,
+   "text": 1066
+  },
+  "cons": []
+ },
+ "/vidrieria/surco": {
+  "lcp": 1268,
+  "fcp": 760,
+  "cls": 0.003,
+  "tbt": 908,
+  "long": 5,
+  "nodes": 501,
+  "jsKB": 347,
+  "imgKB": 1,
+  "totalKB": 463,
+  "reqs": 35,
+  "firestore": 0,
+  "maps": 0,
+  "lcpAll": [
+   2024,
+   1268,
+   1256
+  ],
+  "lcpEl": "P Fabricamos e instalamos vidriería y carpintería de aluminio para viviendas y ofi",
+  "shifts": [],
+  "overflow": 0,
+  "early": {
+   "h": [
+    "Vidriería y aluminio en Surco",
+    "Servicios en Surco",
+    "Contacto"
+   ],
+   "imgs": 0,
+   "height": 2887,
+   "sk": 2,
+   "text": 466
+  },
+  "late": {
+   "h": [
+    "Vidriería y aluminio en Surco",
+    "Servicios en Surco",
+    "Contacto"
+   ],
+   "imgs": 0,
+   "height": 2887,
+   "sk": 0,
+   "text": 466
+  },
+  "cons": []
+ }
+}

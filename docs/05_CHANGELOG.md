@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-15] - Cierre de pendientes menores
+
+### Added
+- Tarjeta "Presupuestos formales" en `AdminHubScreen` que lleva a `/admin/presupuestos`.
+
+### Notes
+- La regla `blogPosts` ya existía en `firestore.rules`; se quita de pendientes.
+- Auditorías de 2026-11-30 en `docs/auditorias/2026-11-30/`.
+- Siguen abiertos, por decisión del dueño o por falta de autorización: prueba en emulador, deploys, precios del cotizador y lotes MD3.
+
 ## [2026-11-16] - CRM y presupuestos formales (PRES-0001)
 
 Rama `feat/crm-presupuestos`. Plan en `docs/plan-crm-presupuestos.md`. Sin commit ni deploy. Sin probar en el emulador (ver `docs/PENDIENTES.md`).

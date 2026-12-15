@@ -11,24 +11,22 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-11-16, rama `feat/crm-presupuestos`.
+Última revisión: 2026-12-15, rama `docs/auditoria-prompts`.
 
 ### Bloque en curso: CRM y presupuestos formales (2026-11-16)
 
-Rama `feat/crm-presupuestos`, código de las Fases 0 a 7 de `docs/plan-crm-presupuestos.md` escrito. Pasan typecheck, lint y build. Falta:
+Código (ya en `main`) de las Fases 0 a 7 de `docs/plan-crm-presupuestos.md` escrito. Pasan typecheck, lint y build. Falta:
 
 - **Probar en el emulador** (no se hizo: el equipo de trabajo no tenía `firebase-tools` ni Java). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
 - **Comprobar la descarga del PDF** contra Storage real: el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos.
 - **Desplegar, solo con autorización, en este orden:** functions → claims en producción (`--apply --prod`) → hosting → `firestore.rules` y `storage.rules`.
 - **Decisiones del dueño (D1 a D7 del plan):** si los precios de `productos` están sin IGV (el presupuesto asume que sí), recargo del 5 % por tarjeta, anular o vencer presupuestos, y el texto de condiciones del PDF (forma de pago, cuentas, plazo y garantía: hoy el PDF no las incluye).
 - `productos` es de lectura pública e incluye `costPrice`: mover el costo a una colección solo admin.
-- Tarjeta de "Presupuestos" en `AdminHubScreen` (hoy se llega por la barra del panel).
 
 ### Bloque en curso: catálogo de 13 servicios y blog en Firestore (2026-11-13)
 
 - Rama `feat/catalogo-13-servicios` (Fases 0–4 completadas). Pendiente antes de publicar:
   - Responder los `[POR CONFIRMAR]` consolidados en `docs/contenido/servicios/REVISION.md` (precios de espejos, frenos hidráulicos y mantenimiento, plazos de entrega, garantías escritas, etc.).
-  - Agregar la colección `blogPosts` en `firestore.rules` (lectura pública si `published == true`, escritura `isAdmin()`) antes de desplegar.
   - Ejecutar `node scripts/apply-service-catalog.mjs --apply --prod` y `node scripts/migrate-blog-to-firestore.mjs --apply --prod` cuando el dueño autorice escribir en producción (y luego hacer rebuild para que los 13 servicios y 16 posts entren al `sitemap.xml`).
   - Subir fotos reales para `espejos`, `frenos-hidraulicos` y `mantenimiento` (actualmente placeholders) desde `/admin/servicios`.
   - Ejecutar la verificación visual en navegador / 360 px de la Tarea 5.2 de `docs/claude/specs/catalogo-13-servicios/06-FASE-5-qa-publicacion.md`.

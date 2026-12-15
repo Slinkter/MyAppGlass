@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-11-30T22:11:11.080Z",
+  "results": {
+    "360px": {
+      "pageHeight": 13177,
+      "pageScreens": 17.81,
+      "sections": [
+        {
+          "id": "section",
+          "top": 0,
+          "height": 740,
+          "screens": 1
+        },
+        {
+          "id": "beneficios",
+          "top": 804,
+          "height": 1174,
+          "screens": 1.59
+        },
+        {
+          "id": "servicios",
+          "top": 2042,
+          "height": 3719,
+          "screens": 5.03
+        },
+        {
+          "id": "proyectos",
+          "top": 5825,
+          "height": 3502,
+          "screens": 4.73
+        },
+        {
+          "id": "clientes",
+          "top": 9391,
+          "height": 1007,
+          "screens": 1.36
+        },
+        {
+          "id": "ubicacion",
+          "top": 10462,
+          "height": 791,
+          "screens": 1.07
+        }
+      ],
+      "sectionGapsPx": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "distinctGaps": 1,
+      "gridOrphans": [],
+      "primaryCtaCount": 3,
+      "maxScreensWithoutCta": 12.46,
+      "distinctFontSizes": [
+        12,
+        14,
+        16,
+        20,
+        30,
+        36
+      ],
+      "headingJumps": 1,
+      "h1Count": 1,
+      "overflowX": 0,
+      "jsErrors": 0
+    },
+    "768px": {
+      "pageHeight": 10206,
+      "pageScreens": 9.97,
+      "sections": [
+        {
+          "id": "section",
+          "top": 58,
+          "height": 1024,
+          "screens": 1
+        },
+        {
+          "id": "beneficios",
+          "top": 1178,
+          "height": 663,
+          "screens": 0.65
+        },
+        {
+          "id": "servicios",
+          "top": 1937,
+          "height": 2474,
+          "screens": 2.42
+        },
+        {
+          "id": "proyectos",
+          "top": 4507,
+          "height": 2474,
+          "screens": 2.42
+        },
+        {
+          "id": "clientes",
+          "top": 7077,
+          "height": 864,
+          "screens": 0.84
+        },
+        {
+          "id": "ubicacion",
+          "top": 8037,
+          "height": 872,
+          "screens": 0.85
+        }
+      ],
+      "sectionGapsPx": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "distinctGaps": 1,
+      "gridOrphans": [],
+      "primaryCtaCount": 3,
+      "maxScreensWithoutCta": 5.15,
+      "distinctFontSizes": [
+        12,
+        14,
+        16,
+        18,
+        24,
+        48,
+        60
+      ],
+      "headingJumps": 1,
+      "h1Count": 1,
+      "overflowX": 0,
+      "jsErrors": 0
+    },
+    "1280px": {
+      "pageHeight": 7721,
+      "pageScreens": 9.65,
+      "sections": [
+        {
+          "id": "section",
+          "top": 58,
+          "height": 800,
+          "screens": 1
+        },
+        {
+          "id": "beneficios",
+          "top": 954,
+          "height": 354,
+          "screens": 0.44
+        },
+        {
+          "id": "servicios",
+          "top": 1404,
+          "height": 1814,
+          "screens": 2.27
+        },
+        {
+          "id": "proyectos",
+          "top": 3313,
+          "height": 1814,
+          "screens": 2.27
+        },
+        {
+          "id": "clientes",
+          "top": 5223,
+          "height": 522,
+          "screens": 0.65
+        },
+        {
+          "id": "ubicacion",
+          "top": 5841,
+          "height": 932,
+          "screens": 1.16
+        }
+      ],
+      "sectionGapsPx": [
+        96,
+        96,
+        95,
+        96,
+        96
+      ],
+      "distinctGaps": 1,
+      "gridOrphans": [],
+      "primaryCtaCount": 3,
+      "maxScreensWithoutCta": 6.09,
+      "distinctFontSizes": [
+        12,
+        14,
+        16,
+        18,
+        24,
+        48,
+        72
+      ],
+      "headingJumps": 1,
+      "h1Count": 1,
+      "overflowX": 0,
+      "jsErrors": 0
+    }
+  }
+}
