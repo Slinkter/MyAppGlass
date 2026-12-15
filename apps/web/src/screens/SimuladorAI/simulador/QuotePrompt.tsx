@@ -29,11 +29,11 @@ export const QuotePrompt: React.FC<QuotePromptProps> = ({ selectedProduct }) => 
             <Badge variant="success">Listo para Cotizar</Badge>
           </HStack>
           <Text fontSize="sm" color="text.muted" mb="4">
-            ¿Te gusta cómo encaja {selectedProduct.name} en tu habitación? Puedes generar la cotización oficial ahora mismo.
+            ¿Le gusta cómo encaja {selectedProduct.name} en tu habitación? Puede solicitar su cotización con nuestro equipo.
           </Text>
           <Button asChild variant="primary" w="full" size="lg">
-            <Link href={`/presupuesto?sistema=${selectedProduct.quoteSystemType}`}>
-              Cotizar este sistema <ArrowRight size={18} style={{ flexShrink: 0 }} />
+            <Link href={"/contacto"}>
+              Solicitar cotización <ArrowRight size={18} style={{ flexShrink: 0 }} />
             </Link>
           </Button>
         </Box>

@@ -9,6 +9,7 @@ const DISALLOW_PATHS = [
   "/auth",
   "/design-system",
   "/marca",
+  "/presupuesto",
   "/navbarmobil",
   "/tienda",
   "/tienda/",

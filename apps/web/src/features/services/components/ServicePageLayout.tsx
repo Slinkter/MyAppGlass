@@ -15,7 +15,6 @@ import {
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/company-data";
-import { quoteEntryHref } from "@/entities/quote";
 import type { ServicePageData } from "@/entities/service/model";
 import ServiceHeader, { SystemSelector } from "./ServiceHeader";
 import { ServiceHeroStage } from "./ServiceHeroStage";
@@ -101,7 +100,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             images={activeImageList}
             coverImage={coverImage}
             activeSystemSheet={activeSystemSheet}
-            quoteHref={quoteEntryHref(serviceSlug, activeSystem?.label)}
+            quoteHref={null}
             totalSystems={systems.length}
             onPrevSystem={() =>
               handleSelect((activeIndex - 1 + systems.length) % systems.length)

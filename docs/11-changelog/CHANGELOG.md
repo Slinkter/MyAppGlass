@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
 
 ### Changed
+- `/presupuesto` queda solo para admin con sesión (`AdminRouteGuard`), con `noindex`, `Disallow` en robots y fuera del sitemap, del footer, del simulador, de las páginas de servicio y del login de clientes. El enlace del panel admin se mantiene.
 - `docs/` reorganizado en carpetas numeradas 01-12 y 99 con `git mv`; rutas actualizadas en scripts, tests, AGENTS.md y CLAUDE.md.
 - `CHANGELOG.md` de la raíz pasa a `docs/11-changelog/CHANGELOG.md`; `.claude/` deja de ignorarse (solo `settings.local.json`).
 - `brand.ink` y compañía son alias de marino; `theme_color` del manifest es marino. Retirado el negro como color de marca.

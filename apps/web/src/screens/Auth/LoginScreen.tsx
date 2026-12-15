@@ -175,14 +175,7 @@ export const LoginScreen: React.FC = () => {
                     </Link>
                   </Button>
                 </>
-              ) : (
-                <Button asChild variant="primary" size="lg" w="full">
-                  <Link href="/presupuesto">
-                    <Calculator size={18} style={{ marginRight: 8 }} />
-                    Cotizar Presupuesto de Obra
-                  </Link>
-                </Button>
-              )}
+              ) : null}
 
               <Button color="status.danger" variant="ghost" w="full" size="sm" onClick={logout}>
                 Cerrar Sesión

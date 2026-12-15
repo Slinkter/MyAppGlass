@@ -31,6 +31,8 @@ export interface BuildPageMetadataOptions {
   tags?: string[];
   keywords?: string[];
   useAbsoluteTitle?: boolean;
+  /** Página fuera del buscador (prototipos y vistas internas). */
+  noIndex?: boolean;
 }
 
 /**
@@ -68,17 +70,19 @@ export const buildPageMetadata = (options: BuildPageMetadataOptions): Metadata =
     alternates: {
       canonical: canonicalUrl,
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: options.noIndex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
     openGraph: {
       title: fullTitle,
       description: options.description,

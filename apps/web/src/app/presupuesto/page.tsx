@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdminRouteGuard } from "@/features/auth/components/AdminRouteGuard";
 import { PresupuestoWizardScreen } from "@/screens/Presupuesto/PresupuestoWizardScreen";
 import { SITE_URL } from "@/shared/config/company-data";
 import {
@@ -18,6 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: PRESUPUESTO_TITLE,
   description: PRESUPUESTO_DESCRIPTION,
   path: "/presupuesto",
+  noIndex: true,
   keywords: [
     "cotizador de presupuestos vidrio y aluminio",
     "calcular presupuesto ventanas de aluminio",
@@ -45,7 +47,9 @@ export default function PresupuestoPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
         />
-        <PresupuestoWizardScreen />
+        <AdminRouteGuard>
+          <PresupuestoWizardScreen />
+        </AdminRouteGuard>
       </ComponentErrorBoundary>
     </PageTransition>
   );
