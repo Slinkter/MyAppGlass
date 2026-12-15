@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const PDFDocument = require("pdfkit");
 const { companyData } = require("../shared/company-data");
-const { UNIDAD_LABELS } = require("../shared/presupuesto-schema");
+const { UNIDAD_LABELS, APERTURA_LABELS } = require("../shared/presupuesto-schema");
 const { dibujarVano } = require("./vanoDibujo");
 
 const TINTA = "#111111";
@@ -49,13 +49,20 @@ const COLUMNAS_BASE = [
 // Con dibujos 2D se suma una columna entre el número y la descripción.
 const COLUMNAS_CON_DIBUJO = [
   ["N.º", 28, "left"],
-  ["Dibujo", 86, "left"],
-  ["Producto y especificación", 189, "left"],
+  ["Esquema 2D", 110, "left"],
+  ["Descripción técnica", 165, "left"],
   ["Cant.", 52, "right"],
   ["P. unit.", 76, "right"],
   ["Importe", 84, "right"],
 ];
-const ALTO_DIBUJO = 64;
+const ALTO_TARJETA = 78;
+const ALTO_DIBUJO = 92; // tarjeta + nombre de la apertura
+
+/** Título (hasta la primera coma) y especificaciones. */
+function partirDescripcion(texto) {
+  const i = String(texto).indexOf(", ");
+  return i > 0 ? { titulo: texto.slice(0, i), spec: texto.slice(i + 2) } : { titulo: String(texto), spec: "" };
+}
 
 const PAD = 6;
 
@@ -75,8 +82,14 @@ function encabezadoTabla(doc, y, ancho, COLUMNAS) {
 
 function altoFila(doc, item, COLUMNAS, conDibujo) {
   const iDesc = conDibujo ? 2 : 1;
-  doc.font("Helvetica").fontSize(9);
-  const texto = doc.heightOfString(String(item.descripcion), { width: COLUMNAS[iDesc][1] - PAD * 2 });
+  const { titulo, spec } = partirDescripcion(item.descripcion);
+  const ancho = COLUMNAS[iDesc][1] - PAD * 2;
+  doc.font("Helvetica-Bold").fontSize(9);
+  let texto = doc.heightOfString(titulo, { width: ancho });
+  if (spec) {
+    doc.font("Helvetica").fontSize(8);
+    texto += doc.heightOfString(spec, { width: ancho }) + 2;
+  }
   return Math.max(22, texto, conDibujo && item.vano ? ALTO_DIBUJO : 0);
 }
 
@@ -92,11 +105,23 @@ function filaItem(doc, y, item, i, COLUMNAS, conDibujo) {
   celda(String(i + 1).padStart(2, "0"), 0, { color: GRIS });
   let c = 1;
   if (conDibujo) {
-    if (item.vano) dibujarVano(doc, item.vano, x + PAD, y, COLUMNAS[1][1] - PAD * 2, ALTO_DIBUJO);
+    if (item.vano) {
+      const wTarjeta = COLUMNAS[1][1] - PAD * 2 - 4;
+      doc.roundedRect(x + PAD, y, wTarjeta, ALTO_TARJETA, 7).lineWidth(0.5).fillAndStroke("#F4F6F8", LINEA);
+      dibujarVano(doc, item.vano, x + PAD + 4, y + 4, wTarjeta - 8, ALTO_TARJETA - 8);
+      doc.font("Helvetica").fontSize(7.5).fillColor(GRIS);
+      doc.text(APERTURA_LABELS[item.vano.apertura] || "", x + PAD, y + ALTO_TARJETA + 4, { width: wTarjeta, align: "center", lineBreak: false });
+    }
     x += COLUMNAS[1][1];
     c = 2;
   }
-  celda(item.descripcion, c);
+  {
+    const { titulo, spec } = partirDescripcion(item.descripcion);
+    const [, wDesc] = COLUMNAS[c];
+    doc.font("Helvetica-Bold").fontSize(9).fillColor(TINTA).text(titulo, x + PAD, y, { width: wDesc - PAD * 2 });
+    if (spec) doc.font("Helvetica").fontSize(8).fillColor(GRIS).text(spec, x + PAD, doc.y + 2, { width: wDesc - PAD * 2 });
+    x += wDesc;
+  }
   celda(cantidadTexto(item), c + 1);
   celda(fmtSoles.format(item.precioUnitario), c + 2, { color: GRIS });
   celda(fmtSoles.format(item.importe), c + 3, { negrita: true });
