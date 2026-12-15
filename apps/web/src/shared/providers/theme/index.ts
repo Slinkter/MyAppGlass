@@ -2,7 +2,7 @@
  * @file index.ts
  * @description Aura Design System v2 - Chakra UI v3 Core Configuration.
  * Single source of truth for design tokens, component recipes, and semantic themes.
- * Marca v2: Lora + Inter, negro de marca (#111111), fondo blanco, línea cálida #E6E3DE.
+ * Marca v2: Lora + Inter, marino, coral y azul hielo (ADR 0005), fondo blanco.
  */
 
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";

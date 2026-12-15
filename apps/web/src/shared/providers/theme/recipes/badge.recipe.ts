@@ -77,6 +77,12 @@ export const badgeRecipe = defineRecipe({
         borderWidth: "1px",
         borderColor: "status.infoBorder",
       },
+      /* Grupos de estado de un presupuesto (el texto siempre acompaña al color). */
+      stateDraft: { ...chipBase, bg: "bg.subtle", color: "text.body" },
+      stateActive: { ...chipBase, bg: "status.infoSoft", color: "status.infoText", borderColor: "status.infoBorder" },
+      stateWon: { ...chipBase, bg: "status.successSoft", color: "status.successText", borderColor: "status.successBorder" },
+      stateAttention: { ...chipBase, bg: "status.warningSoft", color: "status.warningText", borderColor: "status.warningBorder" },
+      stateLost: { ...chipBase, bg: "status.dangerSoft", color: "status.dangerText", borderColor: "status.dangerBorder" },
       /* Aura Studio: pastilla de 28 px, texto 12/600, sin borde cuadrado. */
       studio: { ...studioBadgeBase, bg: "bg.subtle", color: "text.body" },
       studioInk: { ...studioBadgeBase, bg: "gray.900", color: "white", _dark: { bg: "white", color: "gray.900" } },

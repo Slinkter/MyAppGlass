@@ -20,6 +20,14 @@ const primaryButton = {
   },
 } as const;
 
+/* Coral: texto marino (5,2:1); el blanco sobre coral solo da 3,05:1. */
+const coralButton = {
+  bg: "accent.coral",
+  color: "accent.onCoral",
+  _hover: { bg: "coral.400" },
+  _active: { bg: "coral.300" },
+} as const;
+
 const outlineButton = {
   bg: "transparent",
   borderWidth: "1.5px",
@@ -63,6 +71,7 @@ export const buttonRecipe = defineRecipe({
   variants: {
     variant: {
       primary: primaryButton,
+      coral: coralButton,
       outline: outlineButton,
       ghost: ghostButton,
       whatsapp: {

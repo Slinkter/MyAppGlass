@@ -1,8 +1,17 @@
 "use client";
 
 import React from "react";
-import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import { formatSoles } from "@/entities/quote";
+import {
+  TotalsNote,
+  TotalsRoot,
+  TotalsRow,
+  TotalsLabel,
+  TotalsValue,
+  TotalsTotal,
+  TotalsTotalLabel,
+  TotalsTotalValue,
+} from "@/shared/ui/totals";
 import { IGV_RATE } from "../model";
 
 interface BudgetTotalsProps {
@@ -14,39 +23,21 @@ interface BudgetTotalsProps {
   preview?: boolean;
 }
 
-/** Subtotal, IGV y total del presupuesto formal, con cifras tabulares. */
+/** Subtotal, IGV y total del presupuesto formal, con cifras tabulares (receta `totals`). */
 export const BudgetTotals: React.FC<BudgetTotalsProps> = ({ subtotal, igv, total, igvRate = IGV_RATE, preview = false }) => (
-  <VStack align="stretch" gap="2" css={{ fontVariantNumeric: "tabular-nums" }}>
-    <HStack justify="space-between">
-      <Text fontSize="sm" color="text.muted">
-        Subtotal
-      </Text>
-      <Text fontSize="sm" color="text.heading">
-        {formatSoles(subtotal)}
-      </Text>
-    </HStack>
-    <HStack justify="space-between">
-      <Text fontSize="sm" color="text.muted">
-        IGV ({Math.round(igvRate * 100)} %)
-      </Text>
-      <Text fontSize="sm" color="text.heading">
-        {formatSoles(igv)}
-      </Text>
-    </HStack>
-    <Box borderTop="1px solid" borderColor="border.default" pt="2">
-      <HStack justify="space-between" align="baseline">
-        <Text fontWeight="bold" color="text.heading">
-          Total
-        </Text>
-        <Text fontSize="2xl" fontWeight="bold" color="text.heading">
-          {formatSoles(total)}
-        </Text>
-      </HStack>
-    </Box>
-    {preview && (
-      <Text fontSize="xs" color="text.muted">
-        Vista previa. El total definitivo se calcula al guardar.
-      </Text>
-    )}
-  </VStack>
+  <TotalsRoot>
+    <TotalsRow>
+      <TotalsLabel>Subtotal</TotalsLabel>
+      <TotalsValue>{formatSoles(subtotal)}</TotalsValue>
+    </TotalsRow>
+    <TotalsRow>
+      <TotalsLabel>IGV ({Math.round(igvRate * 100)} %)</TotalsLabel>
+      <TotalsValue>{formatSoles(igv)}</TotalsValue>
+    </TotalsRow>
+    <TotalsTotal>
+      <TotalsTotalLabel>Total</TotalsTotalLabel>
+      <TotalsTotalValue>{formatSoles(total)}</TotalsTotalValue>
+    </TotalsTotal>
+    {preview && <TotalsNote>Vista previa. El total definitivo se calcula al guardar.</TotalsNote>}
+  </TotalsRoot>
 );

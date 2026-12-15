@@ -1,9 +1,36 @@
 /**
  * @file colors.ts
- * @description Paletas y tokens de color crudos del sistema Aura v2.
+ * @description Paletas y tokens de color crudos. Marca v2: marino, coral y azul hielo (ADR 0005). Único lugar con hex.
  */
 
 export const colors = {
+  /* Escalas de marca v2. 800 = color oficial. */
+  marino: {
+    50: { value: "#EEF2F8" },
+    100: { value: "#D9E0EE" },
+    200: { value: "#B3C0DB" },
+    300: { value: "#8497BC" },
+    400: { value: "#576E9B" },
+    500: { value: "#334A73" },
+    600: { value: "#1A3068" },
+    700: { value: "#12285A" },
+    800: { value: "#0B1F4B" },
+    900: { value: "#07153A" },
+  },
+  hielo: {
+    50: { value: "#F7F9FB" },
+    100: { value: "#EDF4F9" },
+    200: { value: "#DCEBF5" },
+    300: { value: "#C3DAEA" },
+    400: { value: "#9FBFD8" },
+  },
+  coral: {
+    100: { value: "#FFE5E6" },
+    300: { value: "#FFB3B6" },
+    400: { value: "#FF8A8E" },
+    500: { value: "#FF5A5F" },
+    600: { value: "#BA2A31" },
+  },
   primary: {
     50: { value: "#fafafa" },
     100: { value: "#f4f4f5" },
@@ -24,16 +51,22 @@ export const colors = {
     whatsappAccessible: { value: "#15803d" },
     whatsappAccessibleHover: { value: "#166534" },
     whatsappAccessibleActive: { value: "#14532d" },
-    /* Único acento de marca (manual v1.0): coral del logo, solo en texto grande. */
+    /* Marca v2 (docs/02-marca, ADR 0005). Los nombres ink* son alias de marino hasta migrar. */
+    marino: { value: "#0B1F4B" },
     coral: { value: "#FF5A5F" },
-    /* Negro de marca (apps/web/DESIGN.md). */
-    ink: { value: "#111111" },
-    inkHover: { value: "#2A2A2A" },
-    inkActive: { value: "#000000" },
-    inkSoft: { value: "#4A4A4A" },
-    /* Escala cálida de líneas (apps/web/DESIGN.md: line / line-strong). */
-    line: { value: "#E6E3DE" },
-    lineStrong: { value: "#D9D6D0" },
+    hielo: { value: "#DCEBF5" },
+    /* Rojo para escribir sobre blanco (6,06:1). El coral puro solo va en texto grande. */
+    coralText: { value: "#BA2A31" },
+    /* Grises de la marca: texto secundario (5,9:1) y aluminio (bordes e íconos, no texto). */
+    grisTexto: { value: "#5B6573" },
+    aluminio: { value: "#8A94A0" },
+    ink: { value: "#0B1F4B" },
+    inkHover: { value: "#1A3068" },
+    inkActive: { value: "#07153A" },
+    inkSoft: { value: "#3B4A66" },
+    /* Líneas frías derivadas del azul hielo. */
+    line: { value: "#D5E0EA" },
+    lineStrong: { value: "#B6C6D6" },
   },
   status: {
     info: { value: "#38bdf8" },
@@ -46,6 +79,17 @@ export const colors = {
     successSoft: { value: "rgba(52, 211, 153, 0.1)" },
     warning: { value: "#fbbf24" },
     warningSoft: { value: "rgba(245, 158, 11, 0.1)" },
+  },
+  /* Texto de estado (>= 4,5:1 sobre blanco y sobre los fondos Soft). */
+  statusFg: {
+    dangerLight: { value: "#b91c1c" },
+    dangerDark: { value: "#f87171" },
+    successLight: { value: "#047857" },
+    successDark: { value: "#34d399" },
+    warningLight: { value: "#b45309" },
+    warningDark: { value: "#fbbf24" },
+    infoLight: { value: "#0369a1" },
+    infoDark: { value: "#38bdf8" },
   },
   accent: {
     violet: { value: "#a855f7" },

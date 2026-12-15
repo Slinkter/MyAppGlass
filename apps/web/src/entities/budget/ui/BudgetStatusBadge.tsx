@@ -6,10 +6,10 @@ import { Badge, type BadgeVariant } from "@/shared/ui/badge";
 import { ESTADO_PRESUPUESTO_LABELS, type EstadoPresupuesto } from "../model";
 
 const VARIANT_BY_STATUS: Record<EstadoPresupuesto, BadgeVariant> = {
-  borrador: "neutral",
-  enviado: "info",
-  aprobado: "success",
-  rechazado: "danger",
+  borrador: "stateDraft",
+  enviado: "stateActive",
+  aprobado: "stateWon",
+  rechazado: "stateLost",
 };
 
 interface BudgetStatusBadgeProps {
@@ -22,6 +22,6 @@ interface BudgetStatusBadgeProps {
 export const BudgetStatusBadge: React.FC<BudgetStatusBadgeProps> = ({ estado, expired = false }) => (
   <HStack gap="1.5" wrap="wrap">
     <Badge variant={VARIANT_BY_STATUS[estado]}>{ESTADO_PRESUPUESTO_LABELS[estado]}</Badge>
-    {expired && <Badge variant="warning">Vencido</Badge>}
+    {expired && <Badge variant="stateAttention">Vencido</Badge>}
   </HStack>
 );

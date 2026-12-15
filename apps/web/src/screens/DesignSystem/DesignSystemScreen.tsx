@@ -10,11 +10,8 @@ import {
   HStack,
   Tabs,
 } from "@chakra-ui/react";
-import { MapPin } from "lucide-react";
-import RouterLink from "next/link";
 import { Badge } from "@/shared/ui/badge";
 import { ColorModeButton } from "@/shared/ui/color-mode";
-import { Button } from "@/shared/ui/button";
 import { TabFade } from "./components";
 import { companyData } from "@/shared/config/company-data";
 
@@ -38,6 +35,9 @@ import { NavSection } from "./sections/NavSection";
 import { FormStatesSection } from "./sections/FormStatesSection";
 import { QuoteBuilderShowcase } from "./sections/QuoteBuilderShowcase";
 import { MobileUxSection } from "./sections/MobileUxSection";
+import { BrandV2Section } from "./sections/BrandV2Section";
+import DesignSystem2View from "./editorial/DesignSystem2View";
+import { DesignSystemUbicacionScreen } from "./ubicacion";
 
 export const DesignSystemScreen: React.FC = () => {
   return (
@@ -51,23 +51,17 @@ export const DesignSystemScreen: React.FC = () => {
               <Badge variant="chip">
                 Chakra UI v3 · 360 / 768 / 1280
               </Badge>
-              <Badge variant="chip">Manual de marca v1.0</Badge>
+              <Badge variant="chip">Manual de marca v2</Badge>
             </HStack>
             <Heading as="h1" fontFamily="heading" fontWeight="700" fontSize={{ base: "4xl", md: "6xl" }} lineHeight="display" letterSpacing="display" color="text.heading">
               Sistema de diseño: catálogo de componentes
             </Heading>
             <Text color="text.muted" fontSize={{ base: "sm", md: "lg" }}>
-              Componentes y tokens reales del sitio de <strong>{companyData.razonSocial}</strong>: fondo blanco, negro de marca, Lora 700 para títulos y coral #FF5A5F como único acento. Se revisa en 360, 768 y 1280 px, con áreas táctiles mínimas de 44 px.
+              Componentes y tokens reales del sitio de <strong>{companyData.razonSocial}</strong>: fondo blanco, marino para el texto, azul hielo en los bloques, Lora 700 para títulos y coral como único acento. Se revisa en 360, 768 y 1280 px, con áreas táctiles mínimas de 44 px.
             </Text>
           </VStack>
 
           <HStack gap="2" w={{ base: "full", md: "auto" }} justify={{ base: "space-between", sm: "flex-start", md: "flex-end" }}>
-            <Button asChild variant="outline" size="sm" minH="11" flex={{ base: "1", sm: "initial" }}>
-              <RouterLink href="/design-system-ubicacion">
-                <MapPin size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
-                Prototipos de ubicación
-              </RouterLink>
-            </Button>
             <HStack px="1.5" py="0.5" bg="surface.container" borderWidth="1px" borderColor="border.subtle" borderRadius="xl" minH="11" flexShrink={0}>
               <Text display={{ base: "none", sm: "block" }} fontSize="xs" fontWeight="medium" color="text.muted" pl="2" pr="1">Modo Claro / Oscuro:</Text>
               <ColorModeButton />
@@ -76,7 +70,7 @@ export const DesignSystemScreen: React.FC = () => {
         </HStack>
 
         {/* Pestañas del Sistema */}
-        <Tabs.Root defaultValue="tokens" variant="line" size={{ base: "sm", md: "lg" }} lazyMount unmountOnExit w="full" minW="0">
+        <Tabs.Root defaultValue="brand" variant="line" size={{ base: "sm", md: "lg" }} lazyMount unmountOnExit w="full" minW="0">
           <Tabs.List
             mb={{ base: "5", md: "8" }}
             w="full"
@@ -85,6 +79,7 @@ export const DesignSystemScreen: React.FC = () => {
             flexWrap="nowrap"
             css={{ "&::-webkit-scrollbar": { display: "none" }, scrollbarWidth: "none" }}
           >
+            <Tabs.Trigger value="brand" flexShrink={0} whiteSpace="nowrap" minH="11">Marca v2</Tabs.Trigger>
             <Tabs.Trigger value="tokens" flexShrink={0} whiteSpace="nowrap" minH="11">Tokens y reglas</Tabs.Trigger>
             <Tabs.Trigger value="cards" flexShrink={0} whiteSpace="nowrap" minH="11">Tarjetas editoriales</Tabs.Trigger>
             <Tabs.Trigger value="nav" flexShrink={0} whiteSpace="nowrap" minH="11">Navegación y barras</Tabs.Trigger>
@@ -95,8 +90,26 @@ export const DesignSystemScreen: React.FC = () => {
             <Tabs.Trigger value="media" flexShrink={0} whiteSpace="nowrap" minH="11">Galería e imágenes</Tabs.Trigger>
             <Tabs.Trigger value="mobile-ux" flexShrink={0} whiteSpace="nowrap" minH="11">UX móvil</Tabs.Trigger>
             <Tabs.Trigger value="v2" flexShrink={0} whiteSpace="nowrap" minH="11">Modelos v2</Tabs.Trigger>
+            <Tabs.Trigger value="editorial" flexShrink={0} whiteSpace="nowrap" minH="11">Propuesta editorial</Tabs.Trigger>
+            <Tabs.Trigger value="ubicacion" flexShrink={0} whiteSpace="nowrap" minH="11">Prototipos de ubicación</Tabs.Trigger>
             <Tabs.Indicator />
           </Tabs.List>
+
+          <Tabs.Content value="brand">
+            <TabFade>
+              <BrandV2Section />
+            </TabFade>
+          </Tabs.Content>
+          <Tabs.Content value="editorial">
+            <TabFade>
+              <DesignSystem2View />
+            </TabFade>
+          </Tabs.Content>
+          <Tabs.Content value="ubicacion">
+            <TabFade>
+              <DesignSystemUbicacionScreen />
+            </TabFade>
+          </Tabs.Content>
 
           {/* Tarjetas editoriales */}
           <Tabs.Content value="cards">

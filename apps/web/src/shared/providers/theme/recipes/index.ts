@@ -6,6 +6,8 @@ import { tabsRecipe } from "./tabs.recipe";
 import { tableRecipe } from "./table.recipe";
 import { alertRecipe } from "./alert.recipe";
 import { dialogRecipe } from "./dialog.recipe";
+import { timelineRecipe } from "./timeline.recipe";
+import { totalsRecipe } from "./totals.recipe";
 
 export {
   buttonRecipe,
@@ -18,6 +20,8 @@ export {
   tableRecipe,
   alertRecipe,
   dialogRecipe,
+  timelineRecipe,
+  totalsRecipe,
 };
 
 export const recipes = {
@@ -34,4 +38,6 @@ export const slotRecipes = {
   table: tableRecipe,
   alert: alertRecipe,
   dialog: dialogRecipe,
+  timeline: timelineRecipe,
+  totals: totalsRecipe,
 };
