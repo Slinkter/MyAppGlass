@@ -140,6 +140,8 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
 - **Si falta un dato (precio, plazo, garantía, medida, serie), deja un marcador visible y pregunta.**
   Prioridad de datos: proveedores > datos locales > suposiciones.
 
+**Acceso al cotizador `/presupuesto` (prototipo, decidido por el dueño el 2026-12-15):** lo usa **solo el vendedor con sesión iniciada o el administrador**. El cliente todavía **no** tiene acceso: estamos en prototipo, probando funciones. No lo promociones en la web pública (navegación, CTA, footer, sitemap, SEO) ni lo trates como flujo de captación hasta que el dueño lo abra. Hoy el rol `vendedor` no existe en el modelo (solo `admin` y `cliente`): ver `docs/10-planes/PENDIENTES.md`.
+
 **Simulador:** el vigente es `/simulador-ai` (100% local, sin IA ni APIs externas). El visor 3D anterior
 se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador individual de precios.
 
