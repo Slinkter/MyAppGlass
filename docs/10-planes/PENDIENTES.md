@@ -21,7 +21,7 @@ Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline`
 - **Contratos de Gemini** (`tipos.ts`, `openapi.yaml`, SQLite): no están en este equipo. Con ellos se implementan los 17 estados (ADR 0007) y se escriben los ADR base. Hoy hay 4 estados.
 - **Motivo de cada cambio de estado:** requiere tocar las functions (`cambiarEstadoPresupuesto`); no se hizo sin pedido.
 - **Fase 5 por lotes:** migrar `TokensSection`/`BrandSection` de `/design-system` a la paleta v2; revisar páginas públicas con capturas a 360 y 1280 px antes de aprobarlas; fondo "blanco hielo" del manual (hoy blanco).
-- **Probar la demo en el navegador** (ver `docs/06-presupuestos/demo.md`): no se pudo abrir durante la reforma porque había un `next dev` ajeno en el puerto 3000.
+
 - **Carpetas de otras herramientas** (`.agents/`, `.gemini/`, `.opencode/`, `.impeccable/`): se dejaron donde están; no se migraron skills a `.claude/`. Decidir si se conservan.
 - **Términos y condiciones, garantías, políticas:** solo con datos confirmados por el dueño.
 

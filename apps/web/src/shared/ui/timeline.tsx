@@ -23,13 +23,13 @@ export interface TimelineItemProps extends React.LiHTMLAttributes<HTMLLIElement>
 
 /** Un paso de la línea de tiempo: punto, conector y contenido. */
 export const TimelineItem = React.forwardRef<HTMLLIElement, TimelineItemProps>(function TimelineItem(
-  { children, ...rest },
+  { children, tone = "neutral", ...rest },
   ref,
 ) {
   return (
     <ItemBase ref={ref} {...rest}>
       <TimelineConnector aria-hidden />
-      <TimelineDot aria-hidden />
+      <TimelineDot aria-hidden data-tone={tone} />
       <TimelineContent>{children}</TimelineContent>
     </ItemBase>
   );

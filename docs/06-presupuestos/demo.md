@@ -33,6 +33,9 @@ Bash: `NEXT_PUBLIC_DEMO=true pnpm run dev`. Abra `http://localhost:3000/admin/pr
 9. Cree un presupuesto nuevo (`Nuevo presupuesto`): recibe el siguiente correlativo `PRES-0007`.
 10. Recargue la página: los cambios se conservan; en `/design-system` > «Marca v2» compare la insignia y la línea de tiempo.
 
+## Verificación
+Probada en el navegador el 2026-12-15 (desarrollo, demo activa): lista, filtro, detalle, enviar, aprobar, historial, borrador nuevo (PRES-0007) y persistencia tras recargar; sin errores de consola.
+
 ## Límites
 - Hay 4 estados (borrador, enviado, aprobado, rechazado), los que hoy implementan las functions. Los 17 estados del ADR 0007 esperan los contratos de Gemini; no se inventaron.
 - El motivo de cada cambio de estado no se guarda aún (el backend no lo registra): el historial se arma con las fechas existentes.

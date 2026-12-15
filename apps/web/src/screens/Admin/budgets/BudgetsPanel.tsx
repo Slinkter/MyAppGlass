@@ -87,7 +87,7 @@ export const BudgetsPanel: React.FC = () => {
               size="sm"
               minH="11"
               borderRadius="lg"
-              variant={status === f ? "solid" : "ghost"}
+              variant={status === f ? "primary" : "ghost"}
               aria-pressed={status === f}
               onClick={() => setStatus(f)}
             >
