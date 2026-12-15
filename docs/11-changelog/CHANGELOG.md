@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
 
 ### Changed
+- El editor de presupuestos es la propia hoja A4: se escribe directo sobre ella (cliente opcional, descripciones, cantidades, precios; fecha automática) y los formularios desaparecen. Las medidas y el dibujo de cada línea se editan en un panel bajo la línea, visible solo en el editor.
 - Regla de negocio: la hoja que ve el cliente (web, PDF y texto de WhatsApp) no lleva medidas. La hoja 1 es solo texto de lo que se vende o instala y los dibujos van en una hoja de esquemas aparte, sin cotas y con proporción nominal de la apertura. Las medidas se guardan y solo se ven al crear o reabrir el borrador.
 - Cliente del presupuesto opcional: `clienteId` ya no es obligatorio y los datos del cliente (todos opcionales) se pueden escribir en la hoja; los escritos pisan a los del directorio.
 - El dibujo 2D de cada línea va en una tarjeta redondeada gris con el nombre de la apertura debajo, y la descripción técnica en dos niveles (título en negrita y especificaciones en gris), tanto en la hoja web como en el PDF del servidor, según el generador anterior.

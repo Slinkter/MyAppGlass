@@ -117,9 +117,24 @@ function lineToInput(line: BudgetLineDraft): PresupuestoItemInput {
   return item;
 }
 
+/** Datos del cliente escritos en la hoja; todos pueden quedar vacíos. */
+export interface ClienteDraft {
+  fullName: string;
+  dniRuc: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  address: string;
+  district: string;
+}
+
+export const emptyCliente = (): ClienteDraft => ({ fullName: "", dniRuc: "", contactName: "", phone: "", email: "", address: "", district: "" });
+
 export interface BudgetFormValues {
   numero?: string;
-  clienteId: string;
+  /** Cliente del directorio, si se rellenó desde uno; opcional. */
+  clienteId?: string;
+  cliente: ClienteDraft;
   lines: BudgetLineDraft[];
   validezDias: string;
   notas: string;
@@ -128,7 +143,8 @@ export interface BudgetFormValues {
 /** Entrada para la function `guardarPresupuesto`. No incluye importes ni totales. */
 export function toSaveInput(values: BudgetFormValues): GuardarPresupuestoInput {
   const input: GuardarPresupuestoInput = {
-    clienteId: values.clienteId,
+    ...(values.clienteId ? { clienteId: values.clienteId } : {}),
+    cliente: values.cliente,
     items: values.lines.map(lineToInput),
     validezDias: Number(values.validezDias),
     notas: values.notas,

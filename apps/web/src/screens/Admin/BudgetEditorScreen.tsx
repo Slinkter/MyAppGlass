@@ -10,20 +10,17 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Box, HStack, Heading, Input, SimpleGrid, Spinner, Text, Textarea, VStack } from "@chakra-ui/react";
+import { Box, HStack, Heading, Spinner, Text, VStack } from "@chakra-ui/react";
 import { ArrowLeft, Save, SquarePlus } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { Field } from "@/shared/ui/field";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { subscribeToClients, type ClientProfile } from "@/entities/client";
 import { useRealtimeProducts } from "@/entities/product";
 import {
-  BudgetSheet,
-  BudgetTotals,
   MAX_ITEMS_PRESUPUESTO,
   VALIDEZ_DIAS_DEFECTO,
-  type BudgetSheetData,
   budgetErrorMessage,
   getBudget,
   guardarPresupuestoInputSchema,
@@ -34,14 +31,15 @@ import { WindowConfiguratorDialog } from "@/features/presupuesto/components/Wind
 import type { WindowLineData } from "@/features/presupuesto/components/windowLine";
 import { OrderTextCard } from "@/features/admin/components/budgets/OrderTextCard";
 import type { ParsedOrder } from "@/features/admin/components/budgets/parseOrder";
-import { BudgetItemsEditor } from "@/features/admin/components/budgets/BudgetItemsEditor";
+import { EditableBudgetSheet } from "@/features/admin/components/budgets/EditableBudgetSheet";
 import {
   budgetToLines,
+  emptyCliente,
   newEmptyLine,
-  parseDecimal,
+  newLineFromProduct,
+  type ClienteDraft,
   previewTotals,
   toSaveInput,
-  vanoFromDraft,
   type BudgetLineDraft,
 } from "@/features/admin/components/budgets/budgetForm";
 
@@ -62,6 +60,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
   const [loadingClients, setLoadingClients] = useState(true);
 
   const [clienteId, setClienteId] = useState(initialClienteId);
+  const [cliente, setCliente] = useState<ClienteDraft>(emptyCliente());
   const [lines, setLines] = useState<BudgetLineDraft[]>([]);
   const [validezDias, setValidezDias] = useState(String(VALIDEZ_DIAS_DEFECTO));
   const [notas, setNotas] = useState("");
@@ -86,6 +85,18 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
     return () => unsubscribe();
   }, []);
 
+  /** Rellena la hoja con los datos de un cliente registrado (se pueden seguir editando). */
+  const fillFromDirectory = (id: string) => {
+    setClienteId(id);
+    const c = clients.find((x) => x.userId === id);
+    if (c) setCliente({ fullName: c.fullName ?? "", dniRuc: c.dniRuc ?? "", contactName: c.contactName ?? "", phone: c.phone ?? "", email: c.email ?? "", address: c.address ?? "", district: c.district ?? "" });
+  };
+
+  useEffect(() => {
+    if (initialClienteId && !numero && clients.length) fillFromDirectory(initialClienteId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clients, initialClienteId, numero]);
+
   // Edición: carga el borrador una sola vez (no en tiempo real, para no pisar lo que se escribe).
   useEffect(() => {
     if (!numero) return;
@@ -99,7 +110,8 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           router.replace(detailHref(numero));
           return;
         } else {
-          setClienteId(budget.clienteId);
+          setClienteId(budget.clienteId ?? "");
+          setCliente({ ...emptyCliente(), ...budget.cliente });
           setLines(budgetToLines(budget));
           setValidezDias(String(budget.validezDias));
           setNotas(budget.notas ?? "");
@@ -139,10 +151,10 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
       const wanted = norm(order.cliente);
       const found = clients.filter((c) => norm(c.fullName).includes(wanted) || wanted.includes(norm(c.fullName)));
       if (found.length >= 1) {
-        setClienteId(found[0].userId);
+        fillFromDirectory(found[0].userId);
         if (found.length > 1) avisos.push(`Hay ${found.length} clientes parecidos a «${order.cliente}»; se eligió el primero. Revíselo.`);
       } else {
-        avisos.push(`El cliente «${order.cliente}» no está en el directorio. Regístrelo en Clientes y vuelva aquí.`);
+        setCliente((prev) => ({ ...prev, fullName: order.cliente ?? prev.fullName }));
       }
     }
     const nuevas: BudgetLineDraft[] = order.items.map((it) => ({
@@ -159,35 +171,9 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
     return avisos;
   };
 
-  const sheetData: BudgetSheetData = useMemo(() => {
-    const c = clients.find((x) => x.userId === clienteId);
-    return {
-      numero: numero ?? null,
-      estado: "borrador",
-      fecha: new Date(),
-      validezDias: Number(validezDias) || VALIDEZ_DIAS_DEFECTO,
-      cliente: c
-        ? { fullName: c.fullName, dniRuc: c.dniRuc, contactName: c.contactName, phone: c.phone, email: c.email, address: c.address, district: c.district }
-        : null,
-      items: lines.map((l, i) => ({
-        descripcion: l.descripcion.trim() || "(sin descripción)",
-        unidad: l.unidad,
-        cantidad: parseDecimal(l.cantidad) || 0,
-        precioUnitario: parseDecimal(l.precioUnitario) || 0,
-        importe: totals.importes[i] ?? 0,
-        vano: vanoFromDraft(l.vano),
-      })),
-      subtotal: totals.subtotal,
-      igv: totals.igv,
-      igvRate: 0.18,
-      total: totals.total,
-      notas,
-    };
-  }, [clients, clienteId, lines, totals, notas, validezDias, numero]);
-
   const handleSave = async () => {
     setFormError(null);
-    const input = toSaveInput({ numero, clienteId, lines, validezDias, notas });
+    const input = toSaveInput({ numero, clienteId, cliente, lines, validezDias, notas });
     const parsed = guardarPresupuestoInputSchema.safeParse(input);
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
@@ -250,89 +236,65 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           </Text>
         </Box>
       ) : (
-        <SimpleGrid columns={{ base: 1, xl: 2 }} gap={{ base: "4", md: "6" }} alignItems="start">
-          <VStack align="stretch" gap={{ base: "4", md: "6" }}>
-            <BudgetClientPicker clients={clients} loading={loadingClients} selectedId={clienteId} onSelect={setClienteId} />
-            <OrderTextCard onApply={applyOrder} />
-            <Box>
-              <Button
-                variant="outline"
-                minH="11"
-                w={{ base: "full", sm: "auto" }}
-                mb="3"
-                disabled={lines.length >= MAX_ITEMS_PRESUPUESTO}
-                onClick={() => setWindowOpen(true)}
+        <VStack align="stretch" gap={{ base: "4", md: "6" }}>
+          <HStack gap="3" wrap="wrap" data-noprint>
+            <Button variant="outline" minH="11" disabled={lines.length >= MAX_ITEMS_PRESUPUESTO} onClick={() => setWindowOpen(true)}>
+              <SquarePlus size={18} style={{ flexShrink: 0, marginRight: 8 }} />
+              Agregar ventana Nova con medidas
+            </Button>
+            <NativeSelectRoot maxW="22rem" size="md" disabled={loadingProducts}>
+              <NativeSelectField
+                aria-label="Agregar producto o servicio del catálogo"
+                value=""
+                onChange={(e) => {
+                  const p = products.find((x) => x.id === e.target.value);
+                  if (p) setLines((prev) => [...prev, newLineFromProduct(p)]);
+                }}
               >
-                <SquarePlus size={18} style={{ flexShrink: 0, marginRight: 8 }} />
-                Agregar ventana Nova con medidas
-              </Button>
-              <BudgetItemsEditor lines={lines} onChange={setLines} products={products} loadingProducts={loadingProducts} />
-            </Box>
-            <WindowConfiguratorDialog open={windowOpen} onClose={() => setWindowOpen(false)} onAdd={addWindowLine} />
-            <Box
-                        p={{ base: "4", md: "6" }}
-                        borderRadius="2xl"
-                        bg="surface.card"
-                        border="1px solid"
-                        borderColor="border.default"
-                      >
-                        <Heading as="h2" size="md" color="text.heading" mb="4">
-                          3. Condiciones y total
-                        </Heading>
-            
-                        <VStack align="stretch" gap="4">
-                          <Field label="Validez (días)" helperText="Cuenta desde el día en que marque el presupuesto como enviado.">
-                            <Input
-                              inputMode="numeric"
-                              value={validezDias}
-                              onChange={(e) => setValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                              borderRadius="xl"
-                            />
-                          </Field>
-            
-                          <Field label="Notas para el cliente" optionalText=" (opcional)">
-                            <Textarea
-                              value={notas}
-                              maxLength={1000}
-                              rows={4}
-                              placeholder="ej. Medidas por confirmar en obra."
-                              onChange={(e) => setNotas(e.target.value)}
-                              borderRadius="xl"
-                            />
-                          </Field>
-            
-                          <BudgetTotals subtotal={totals.subtotal} igv={totals.igv} total={totals.total} preview />
-            
-                          {formError && (
-                            <Box
-                              role="alert"
-                              p="3"
-                              borderRadius="xl"
-                              bg="status.dangerSoft"
-                              color="status.dangerText"
-                              border="1px solid"
-                              borderColor="status.dangerBorder"
-                              fontSize="sm"
-                            >
-                              {formError}
-                            </Box>
-                          )}
-            
-                          <Button variant="primary" size="lg" w="full" minH="12" loading={saving} onClick={handleSave}>
-                            <Save size={18} style={{ flexShrink: 0, marginRight: 8 }} />
-                            {numero ? "Guardar cambios" : "Guardar borrador"}
-                          </Button>
-                        </VStack>
-                      </Box>
-          </VStack>
+                <option value="">{loadingProducts ? "Cargando catálogo…" : "Agregar del catálogo…"}</option>
+                {products.filter((p) => p.isActive !== false && Boolean(p.id)).map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </NativeSelectField>
+            </NativeSelectRoot>
+          </HStack>
 
-          <Box position={{ xl: "sticky" }} top={{ xl: "4" }} maxH={{ xl: "calc(100dvh - 2rem)" }} overflowY={{ xl: "auto" }}>
-            <Heading as="h2" size="md" color="text.heading" mb="3">
-              Vista previa de la hoja A4
-            </Heading>
-            <BudgetSheet data={sheetData} />
+          <Box data-noprint>
+            <OrderTextCard onApply={applyOrder} />
           </Box>
-        </SimpleGrid>
+          <Box as="details" data-noprint>
+            <Box as="summary" cursor="pointer" minH="11" display="flex" alignItems="center" fontWeight="600" color="text.heading">
+              Rellenar el cliente desde uno registrado
+            </Box>
+            <BudgetClientPicker clients={clients} loading={loadingClients} selectedId={clienteId} onSelect={fillFromDirectory} />
+          </Box>
+          <WindowConfiguratorDialog open={windowOpen} onClose={() => setWindowOpen(false)} onAdd={addWindowLine} />
+
+          <EditableBudgetSheet
+            numero={numero}
+            cliente={cliente}
+            onCliente={setCliente}
+            lines={lines}
+            onLines={setLines}
+            notas={notas}
+            onNotas={setNotas}
+            validezDias={validezDias}
+            onValidezDias={setValidezDias}
+          />
+
+          {formError && (
+            <Box role="alert" p="3" borderRadius="xl" bg="status.dangerSoft" color="status.dangerText" border="1px solid" borderColor="status.dangerBorder" fontSize="sm">
+              {formError}
+            </Box>
+          )}
+          <Button variant="primary" size="lg" w={{ base: "full", md: "auto" }} alignSelf="flex-end" minH="12" loading={saving} onClick={handleSave} data-noprint>
+            <Save size={18} style={{ flexShrink: 0, marginRight: 8 }} />
+            {numero ? "Guardar cambios" : "Guardar borrador"}
+          </Button>
+          <Text fontSize="xs" color="text.muted" data-noprint>
+            Al guardar, la hoja del cliente sale sin medidas y los dibujos van en una hoja aparte. Las medidas solo se ven aquí.
+          </Text>
+        </VStack>
       )}
     </Box>
   );
