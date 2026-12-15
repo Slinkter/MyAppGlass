@@ -3,7 +3,7 @@
 import React from "react";
 import { HStack } from "@chakra-ui/react";
 import RouterLink from "next/link";
-import { Box } from "@chakra-ui/react";
+import { Box, StackSeparator } from "@chakra-ui/react";
 import NAV_ITEMS, { type NavItem } from "@/shared/config/nav-items";
 
 import { useNavbarActiveSection, type NavbarSection } from "./hooks/useNavbarActiveSection";
@@ -36,7 +36,13 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
   const activeSection = previewActive ?? liveSection;
 
   return (
-    <HStack as="nav" aria-label="Navegación principal" gap="8" justify="center">
+    <HStack
+      as="nav"
+      aria-label="Navegación principal"
+      gap="6"
+      justify="center"
+      separator={<StackSeparator borderColor="border.strong" h="4" alignSelf="center" />}
+    >
       {DESKTOP_ITEMS.map((item) => {
         const itemKey = getItemSectionKey(item);
         const isActive = itemKey !== "" && activeSection === itemKey;
@@ -61,6 +67,7 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
               fontFamily="body"
               fontWeight="500"
               fontSize="sm"
+              letterSpacing="nav"
               color={isActive ? "brand.marino" : "text.muted"}
               borderBottomWidth="2px"
               borderBottomColor={isActive ? "accent.coral" : "transparent"}

@@ -36,4 +36,6 @@ export const letterSpacings = {
   display: { value: "-0.025em" },
   headline: { value: "-0.02em" },
   label: { value: "0.14em" },
+  /* Enlaces de la navegación principal. */
+  nav: { value: "0.06em" },
 };
