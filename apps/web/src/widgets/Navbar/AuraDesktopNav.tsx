@@ -3,9 +3,8 @@
 import React from "react";
 import { HStack } from "@chakra-ui/react";
 import RouterLink from "next/link";
-import { Button } from "@/shared/ui/button";
+import { Box } from "@chakra-ui/react";
 import NAV_ITEMS, { type NavItem } from "@/shared/config/nav-items";
-import { glassSurface } from "@/shared/constants/glass";
 
 import { useNavbarActiveSection, type NavbarSection } from "./hooks/useNavbarActiveSection";
 
@@ -17,113 +16,62 @@ export interface AuraDesktopNavProps {
   previewActive?: NavbarSection;
 }
 
-const DESKTOP_ITEMS: NavItem[] = NAV_ITEMS;
+/** Escritorio: solo Inicio, Servicios y Proyectos. Ubicación se queda en el footer y en móvil. */
+const DESKTOP_ITEMS: NavItem[] = NAV_ITEMS.filter((item) => item.href !== "/#ubicacion");
 
 const getItemSectionKey = (item: NavItem): NavbarSection => {
   if (item.href === "/") return "inicio";
-  if (item.href.startsWith("/mi-cuenta") || item.href.startsWith("/auth")) return "auth";
-  if (item.href.startsWith("/contacto")) return "contacto";
   if (item.href.includes("#servicios")) return "servicios";
   if (item.href.includes("#proyectos")) return "proyectos";
-  if (item.href.includes("#ubicacion")) return "ubicacion";
   return "";
 };
 
 /**
  * @component AuraDesktopNav
- * @description Barra de navegación de escritorio en píldora de vidrio con scroll-spy.
- * Ítems de 44 px exactos, pastilla activa en tinta de marca y foco visible explícito.
+ * @description Navegación de escritorio minimalista: texto plano, todos los ítems con el mismo peso
+ * y subrayado marino en la sección activa (scroll-spy). Sin píldora ni fondo.
  */
 const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
-  const containerRef = React.useRef<HTMLDivElement>(null);
   const { activeSection: liveSection, selectSection } = useNavbarActiveSection();
   const activeSection = previewActive ?? liveSection;
 
-  // Centra el ítem activo dentro de la barra si la pantalla es angosta.
-  // Se desplaza solo el contenedor en horizontal: `scrollIntoView` movía también la página en vertical.
-  React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const activeBtn = container.querySelector<HTMLElement>('[data-active="true"]');
-    if (!activeBtn || container.scrollWidth <= container.clientWidth) return;
-    const containerRect = container.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    const left =
-      container.scrollLeft + (btnRect.left - containerRect.left) - (container.clientWidth - btnRect.width) / 2;
-    container.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [activeSection]);
-
   return (
-    <HStack
-      ref={containerRef}
-      as="nav"
-      aria-label="Navegación principal"
-      {...glassSurface}
-      borderColor="border.subtle"
-      boxShadow="navDesktop"
-      p="1.5"
-      borderRadius="full"
-      display="inline-flex"
-      maxW="full"
-      overflowX="auto"
-      gap="1"
-      css={{
-        "&::-webkit-scrollbar": { display: "none" },
-        scrollbarWidth: "none",
-        ...glassSurface.css,
-      }}
-    >
+    <HStack as="nav" aria-label="Navegación principal" gap="8" justify="center">
       {DESKTOP_ITEMS.map((item) => {
         const itemKey = getItemSectionKey(item);
-        const isActive = activeSection === itemKey;
+        const isActive = itemKey !== "" && activeSection === itemKey;
 
         return (
-          <Button
+          <RouterLink
             key={item.href}
-            asChild
-            data-active={isActive ? "true" : "false"}
-            variant={isActive ? "primary" : "ghost"}
-            borderRadius="full"
-            minW="11"
-            minH="12"
-            h="12"
-            display="inline-flex"
-            alignItems="center"
-            justifyContent="center"
-            px="5"
-            flexShrink={0}
-            fontFamily="body"
-            fontWeight={isActive ? "semibold" : "medium"}
-            fontSize="sm"
-            letterSpacing="normal"
-            textTransform="none"
-            whiteSpace="nowrap"
-            transition="background-color 0.2s ease, color 0.2s ease"
-            _focusVisible={{
-              outline: "2px solid",
-              outlineColor: "ring.primary",
-              outlineOffset: "2px",
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            transitionTypes={["nav-forward"]}
+            onClick={() => {
+              if (itemKey) selectSection(itemKey);
             }}
-            _motionReduce={{ transition: "none" }}
+            style={{ textDecoration: "none" }}
           >
-            <RouterLink
-              href={item.href}
-              aria-current={isActive ? "page" : undefined}
-              transitionTypes={["nav-forward"]}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "44px",
-                height: "44px",
-              }}
-              onClick={() => {
-                if (itemKey) selectSection(itemKey);
-              }}
+            <Box
+              as="span"
+              display="inline-flex"
+              alignItems="center"
+              minH="11"
+              px="1"
+              fontFamily="body"
+              fontWeight="500"
+              fontSize="sm"
+              color={isActive ? "brand.marino" : "text.muted"}
+              borderBottomWidth="2px"
+              borderBottomColor={isActive ? "accent.coral" : "transparent"}
+              transition="color 0.2s ease, border-color 0.2s ease"
+              _hover={{ color: "brand.marino" }}
+              _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "4px", borderRadius: "sm" }}
+              _motionReduce={{ transition: "none" }}
             >
               {item.label}
-            </RouterLink>
-          </Button>
+            </Box>
+          </RouterLink>
         );
       })}
     </HStack>
