@@ -19,5 +19,8 @@ export { BudgetStatusBadge } from "./ui/BudgetStatusBadge";
 export { BudgetTotals } from "./ui/BudgetTotals";
 export { BudgetTimeline } from "./ui/BudgetTimeline";
 export { buildBudgetTimeline } from "./lib/budgetTimeline";
+export { layoutBudgetSheet, budgetWhatsappText, sheetSoles, type BudgetSheetData, type BudgetSheetItem } from "./lib/sheetLayout";
+export { budgetToSheetData } from "./lib/sheetData";
+export { BudgetSheet } from "./ui/BudgetSheet";
 export { statsByStatus, statsByMonth } from "./lib/budgetStats";
 export type { StatusStat, MonthStat } from "./lib/budgetStats";

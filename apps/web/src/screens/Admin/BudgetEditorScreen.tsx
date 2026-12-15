@@ -19,9 +19,11 @@ import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { subscribeToClients, type ClientProfile } from "@/entities/client";
 import { useRealtimeProducts } from "@/entities/product";
 import {
+  BudgetSheet,
   BudgetTotals,
   MAX_ITEMS_PRESUPUESTO,
   VALIDEZ_DIAS_DEFECTO,
+  type BudgetSheetData,
   budgetErrorMessage,
   getBudget,
   guardarPresupuestoInputSchema,
@@ -30,12 +32,16 @@ import {
 import { BudgetClientPicker } from "@/features/admin/components/budgets/BudgetClientPicker";
 import { WindowConfiguratorDialog } from "@/features/presupuesto/components/WindowConfiguratorDialog";
 import type { WindowLineData } from "@/features/presupuesto/components/windowLine";
+import { OrderTextCard } from "@/features/admin/components/budgets/OrderTextCard";
+import type { ParsedOrder } from "@/features/admin/components/budgets/parseOrder";
 import { BudgetItemsEditor } from "@/features/admin/components/budgets/BudgetItemsEditor";
 import {
   budgetToLines,
   newEmptyLine,
+  parseDecimal,
   previewTotals,
   toSaveInput,
+  vanoFromDraft,
   type BudgetLineDraft,
 } from "@/features/admin/components/budgets/budgetForm";
 
@@ -114,11 +120,70 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
   const addWindowLine = ({ descripcion, precioUnitario, vano }: WindowLineData) => {
     setLines((prev) => [
       ...prev,
-      { ...newEmptyLine("producto"), descripcion, precioUnitario: String(precioUnitario), vano },
+      {
+        ...newEmptyLine("producto"),
+        descripcion,
+        precioUnitario: String(precioUnitario),
+        vano: { ...vano, anchoM: String(vano.anchoM), altoM: String(vano.altoM) },
+      },
     ]);
   };
 
   const totals = useMemo(() => previewTotals(lines), [lines]);
+
+  /** Aplica el pedido leído del texto libre: cliente, líneas con dibujo y plazo (en las notas). */
+  const applyOrder = (order: ParsedOrder): string[] => {
+    const avisos: string[] = [];
+    if (order.cliente) {
+      const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+      const wanted = norm(order.cliente);
+      const found = clients.filter((c) => norm(c.fullName).includes(wanted) || wanted.includes(norm(c.fullName)));
+      if (found.length >= 1) {
+        setClienteId(found[0].userId);
+        if (found.length > 1) avisos.push(`Hay ${found.length} clientes parecidos a «${order.cliente}»; se eligió el primero. Revíselo.`);
+      } else {
+        avisos.push(`El cliente «${order.cliente}» no está en el directorio. Regístrelo en Clientes y vuelva aquí.`);
+      }
+    }
+    const nuevas: BudgetLineDraft[] = order.items.map((it) => ({
+      ...newEmptyLine(it.tipo),
+      descripcion: it.descripcion,
+      cantidad: String(it.cantidad),
+      precioUnitario: it.precio === null ? "" : String(it.precio),
+      ...(it.vano ? { vano: { ...it.vano, anchoM: String(it.vano.anchoM), altoM: String(it.vano.altoM) } } : {}),
+    }));
+    setLines((prev) => [...prev, ...nuevas].slice(0, MAX_ITEMS_PRESUPUESTO));
+    if (order.plazo) {
+      setNotas((prev) => (prev.trim() ? `${prev.trim()}\nPlazo de instalación: ${order.plazo}.` : `Plazo de instalación: ${order.plazo}.`));
+    }
+    return avisos;
+  };
+
+  const sheetData: BudgetSheetData = useMemo(() => {
+    const c = clients.find((x) => x.userId === clienteId);
+    return {
+      numero: numero ?? null,
+      estado: "borrador",
+      fecha: new Date(),
+      validezDias: Number(validezDias) || VALIDEZ_DIAS_DEFECTO,
+      cliente: c
+        ? { fullName: c.fullName, dniRuc: c.dniRuc, contactName: c.contactName, phone: c.phone, email: c.email, address: c.address, district: c.district }
+        : null,
+      items: lines.map((l, i) => ({
+        descripcion: l.descripcion.trim() || "(sin descripción)",
+        unidad: l.unidad,
+        cantidad: parseDecimal(l.cantidad) || 0,
+        precioUnitario: parseDecimal(l.precioUnitario) || 0,
+        importe: totals.importes[i] ?? 0,
+        vano: vanoFromDraft(l.vano),
+      })),
+      subtotal: totals.subtotal,
+      igv: totals.igv,
+      igvRate: 0.18,
+      total: totals.total,
+      notas,
+    };
+  }, [clients, clienteId, lines, totals, notas, validezDias, numero]);
 
   const handleSave = async () => {
     setFormError(null);
@@ -185,9 +250,10 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           </Text>
         </Box>
       ) : (
-        <SimpleGrid columns={{ base: 1, lg: 3 }} gap={{ base: "4", md: "6" }} alignItems="start">
-          <VStack align="stretch" gap={{ base: "4", md: "6" }} gridColumn={{ lg: "span 2" }}>
+        <SimpleGrid columns={{ base: 1, xl: 2 }} gap={{ base: "4", md: "6" }} alignItems="start">
+          <VStack align="stretch" gap={{ base: "4", md: "6" }}>
             <BudgetClientPicker clients={clients} loading={loadingClients} selectedId={clienteId} onSelect={setClienteId} />
+            <OrderTextCard onApply={applyOrder} />
             <Box>
               <Button
                 variant="outline"
@@ -203,64 +269,68 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
               <BudgetItemsEditor lines={lines} onChange={setLines} products={products} loadingProducts={loadingProducts} />
             </Box>
             <WindowConfiguratorDialog open={windowOpen} onClose={() => setWindowOpen(false)} onAdd={addWindowLine} />
+            <Box
+                        p={{ base: "4", md: "6" }}
+                        borderRadius="2xl"
+                        bg="surface.card"
+                        border="1px solid"
+                        borderColor="border.default"
+                      >
+                        <Heading as="h2" size="md" color="text.heading" mb="4">
+                          3. Condiciones y total
+                        </Heading>
+            
+                        <VStack align="stretch" gap="4">
+                          <Field label="Validez (días)" helperText="Cuenta desde el día en que marque el presupuesto como enviado.">
+                            <Input
+                              inputMode="numeric"
+                              value={validezDias}
+                              onChange={(e) => setValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))}
+                              borderRadius="xl"
+                            />
+                          </Field>
+            
+                          <Field label="Notas para el cliente" optionalText=" (opcional)">
+                            <Textarea
+                              value={notas}
+                              maxLength={1000}
+                              rows={4}
+                              placeholder="ej. Medidas por confirmar en obra."
+                              onChange={(e) => setNotas(e.target.value)}
+                              borderRadius="xl"
+                            />
+                          </Field>
+            
+                          <BudgetTotals subtotal={totals.subtotal} igv={totals.igv} total={totals.total} preview />
+            
+                          {formError && (
+                            <Box
+                              role="alert"
+                              p="3"
+                              borderRadius="xl"
+                              bg="status.dangerSoft"
+                              color="status.dangerText"
+                              border="1px solid"
+                              borderColor="status.dangerBorder"
+                              fontSize="sm"
+                            >
+                              {formError}
+                            </Box>
+                          )}
+            
+                          <Button variant="primary" size="lg" w="full" minH="12" loading={saving} onClick={handleSave}>
+                            <Save size={18} style={{ flexShrink: 0, marginRight: 8 }} />
+                            {numero ? "Guardar cambios" : "Guardar borrador"}
+                          </Button>
+                        </VStack>
+                      </Box>
           </VStack>
 
-          <Box
-            p={{ base: "4", md: "6" }}
-            borderRadius="2xl"
-            bg="surface.card"
-            border="1px solid"
-            borderColor="border.default"
-            position={{ lg: "sticky" }}
-            top={{ lg: "6" }}
-          >
-            <Heading as="h2" size="md" color="text.heading" mb="4">
-              3. Condiciones y total
+          <Box position={{ xl: "sticky" }} top={{ xl: "4" }} maxH={{ xl: "calc(100dvh - 2rem)" }} overflowY={{ xl: "auto" }}>
+            <Heading as="h2" size="md" color="text.heading" mb="3">
+              Vista previa de la hoja A4
             </Heading>
-
-            <VStack align="stretch" gap="4">
-              <Field label="Validez (días)" helperText="Cuenta desde el día en que marque el presupuesto como enviado.">
-                <Input
-                  inputMode="numeric"
-                  value={validezDias}
-                  onChange={(e) => setValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                  borderRadius="xl"
-                />
-              </Field>
-
-              <Field label="Notas para el cliente" optionalText=" (opcional)">
-                <Textarea
-                  value={notas}
-                  maxLength={1000}
-                  rows={4}
-                  placeholder="ej. Medidas por confirmar en obra."
-                  onChange={(e) => setNotas(e.target.value)}
-                  borderRadius="xl"
-                />
-              </Field>
-
-              <BudgetTotals subtotal={totals.subtotal} igv={totals.igv} total={totals.total} preview />
-
-              {formError && (
-                <Box
-                  role="alert"
-                  p="3"
-                  borderRadius="xl"
-                  bg="status.dangerSoft"
-                  color="status.dangerText"
-                  border="1px solid"
-                  borderColor="status.dangerBorder"
-                  fontSize="sm"
-                >
-                  {formError}
-                </Box>
-              )}
-
-              <Button variant="primary" size="lg" w="full" minH="12" loading={saving} onClick={handleSave}>
-                <Save size={18} style={{ flexShrink: 0, marginRight: 8 }} />
-                {numero ? "Guardar cambios" : "Guardar borrador"}
-              </Button>
-            </VStack>
+            <BudgetSheet data={sheetData} />
           </Box>
         </SimpleGrid>
       )}

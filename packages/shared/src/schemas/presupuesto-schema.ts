@@ -48,14 +48,41 @@ const numeroSchema = z.string().regex(NUMERO_PRESUPUESTO_REGEX, "Número de pres
 export const VALIDEZ_DIAS_DEFECTO = 15;
 export const MAX_ITEMS_PRESUPUESTO = 100;
 
-/** Hojas de un vano, de izquierda a derecha. Sirve para dibujar la ventana en la hoja A4. */
-export const hojaVanoSchema = z.enum(["fija", "corrediza"]);
+/** Tipos de apertura de un vano. Definen el dibujo 2D de la hoja A4. */
+export const aperturaSchema = z.enum([
+  "fija",
+  "corrediza2",
+  "corrediza3",
+  "corrediza4",
+  "fijo_corrediza",
+  "proyectante",
+  "batiente",
+  "ducha",
+]);
+export type Apertura = z.infer<typeof aperturaSchema>;
 
-/** Medidas y distribución de una ventana; opcional, solo para dibujarla en la hoja. */
+export const APERTURA_LABELS: Record<Apertura, string> = {
+  fija: "Paño fijo",
+  corrediza2: "Corrediza 2 hojas",
+  corrediza3: "Corrediza 3 hojas",
+  corrediza4: "Corrediza 4 hojas",
+  fijo_corrediza: "Fijo superior + corrediza",
+  proyectante: "Proyectante",
+  batiente: "Puerta batiente",
+  ducha: "Ducha: fijo + puerta",
+};
+
+/** Colores del perfil de aluminio y del vidrio; solo cambian el dibujo, no el precio. */
+export const perfilColorSchema = z.enum(["negro", "mate", "blanco", "madera", "champagne"]);
+export const vidrioColorSchema = z.enum(["incoloro", "bronce", "gris"]);
+
+/** Medidas y apertura de una abertura; opcional, solo para dibujarla en la hoja. */
 export const vanoSchema = z.object({
   anchoM: z.number().positive().max(20),
   altoM: z.number().positive().max(20),
-  hojas: z.array(hojaVanoSchema).min(1).max(6),
+  apertura: aperturaSchema,
+  perfil: perfilColorSchema.optional(),
+  vidrio: vidrioColorSchema.optional(),
 });
 export type Vano = z.infer<typeof vanoSchema>;
 

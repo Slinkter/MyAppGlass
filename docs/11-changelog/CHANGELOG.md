@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
 
 ### Changed
+- Editor de presupuestos según el flujo del artefacto "Generador de presupuestos": pedido en texto libre leído en local (sin IA ni red), líneas con dibujo 2D (apertura, medidas, color de perfil y de vidrio), vista previa en vivo de la hoja A4 y, en el detalle, "Imprimir o guardar PDF" y "Copiar texto para WhatsApp". La hoja se maqueta en `entities/budget/lib/sheetLayout.ts` y se pinta en SVG; el dibujo del vano vive en `@gya/shared/lib/vano-dibujo` y lo comparten la web y el PDF del servidor. El `vano` del contrato pasó de `hojas` a `apertura` (+ `perfil` y `vidrio` opcionales).
 - La hoja A4 dibuja cada ventana configurada (medidas y hojas fijas/corredizas). El ítem del presupuesto admite un `vano` opcional (`anchoM`, `altoM`, `hojas`) en el contrato; se regeneraron `shared:sync` y `openapi.json`.
 - Hoja A4 del presupuesto formal rediseñada (membrete con logo, banda hielo, total en caja hielo, condiciones y firmas) según el diseño del 2026-12-15. Plazo, garantía y forma de pago salen como líneas en blanco; no se imprimen cuentas bancarias hasta confirmar cuáles.
 - El configurador de ventana Nova pasó al editor de `/admin/presupuestos` ("Agregar ventana Nova con medidas"); `/presupuesto` redirige al editor y la pestaña "Solicitudes de la web" queda oculta.

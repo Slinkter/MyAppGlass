@@ -11,6 +11,7 @@ import {
   type PresupuestoItemInput,
   type TotalesPresupuesto,
   type Unidad,
+  type Apertura,
   type Vano,
 } from "@/entities/budget";
 
@@ -23,8 +24,25 @@ export interface BudgetLineDraft {
   unidad: Unidad;
   cantidad: string;
   precioUnitario: string;
-  /** Medidas y hojas de una ventana configurada; se dibuja en la hoja A4. */
-  vano?: Vano;
+  /** Medidas (texto) y apertura del dibujo 2D de la hoja A4. */
+  vano?: VanoDraft;
+}
+
+export interface VanoDraft {
+  anchoM: string;
+  altoM: string;
+  apertura: Apertura;
+  perfil?: Vano["perfil"];
+  vidrio?: Vano["vidrio"];
+}
+
+/** Vano numérico válido a partir del borrador de texto; undefined si falta o es inválido. */
+export function vanoFromDraft(v: VanoDraft | undefined): Vano | undefined {
+  if (!v) return undefined;
+  const anchoM = parseDecimal(v.anchoM);
+  const altoM = parseDecimal(v.altoM);
+  if (!(anchoM > 0 && anchoM <= 20 && altoM > 0 && altoM <= 20)) return undefined;
+  return { anchoM, altoM, apertura: v.apertura, ...(v.perfil ? { perfil: v.perfil } : {}), ...(v.vidrio ? { vidrio: v.vidrio } : {}) };
 }
 
 let lineCounter = 0;
@@ -68,7 +86,7 @@ export function budgetToLines(budget: Presupuesto): BudgetLineDraft[] {
     unidad: item.unidad,
     cantidad: String(item.cantidad),
     precioUnitario: String(item.precioUnitario),
-    ...(item.vano ? { vano: item.vano } : {}),
+    ...(item.vano ? { vano: { anchoM: String(item.vano.anchoM), altoM: String(item.vano.altoM), apertura: item.vano.apertura, perfil: item.vano.perfil, vidrio: item.vano.vidrio } } : {}),
   }));
 }
 
@@ -92,7 +110,8 @@ function lineToInput(line: BudgetLineDraft): PresupuestoItemInput {
     cantidad: parseDecimal(line.cantidad),
     precioUnitario: parseDecimal(line.precioUnitario),
   };
-  if (line.vano) item.vano = line.vano;
+  const vano = vanoFromDraft(line.vano);
+  if (vano) item.vano = vano;
   if (line.productoId) item.productoId = line.productoId;
   else item.tipo = line.tipo;
   return item;

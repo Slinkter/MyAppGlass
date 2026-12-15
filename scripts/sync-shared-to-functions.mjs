@@ -25,6 +25,7 @@ const TARGET_DIR = join(ROOT, "apps", "functions", "src", "shared");
 const MODULES = [
   "company-data.ts",
   "lib/presupuesto-totales.ts",
+  "lib/vano-dibujo.ts",
   "schemas/presupuesto-schema.ts",
   "schemas/cliente-crm-schema.ts",
 ];

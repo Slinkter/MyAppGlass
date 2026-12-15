@@ -9,16 +9,20 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Box, HStack, Heading, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
-import { ArrowLeft, Check, Download, FileText, Pencil, Send, X } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Printer, Send, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { formatSoles } from "@/entities/quote";
+import { IS_DEMO } from "@/shared/config/demo";
 import {
   BudgetStatusBadge,
   BudgetTotals,
   BudgetTimeline,
+  BudgetSheet,
+  budgetToSheetData,
+  budgetWhatsappText,
   UNIDAD_LABELS,
   budgetErrorMessage,
   changeBudgetStatus,
@@ -137,6 +141,16 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
 
   const expired = budget ? isBudgetExpired(budget) : false;
   // El PDF quedó atrás si el presupuesto cambió después de generarlo (se editó o cambió de estado).
+  const handleCopyWhatsapp = async () => {
+    if (!budget) return;
+    try {
+      await navigator.clipboard.writeText(budgetWhatsappText(budgetToSheetData(budget)));
+      setMessage({ type: "success", text: "Texto copiado. Péguelo en WhatsApp junto al PDF." });
+    } catch {
+      setMessage({ type: "error", text: "No se pudo copiar el texto. Cópielo a mano desde la hoja." });
+    }
+  };
+
   const pdfDate = toDate(budget?.pdf?.generadoEl);
   const updatedDate = toDate(budget?.updatedAt);
   const pdfOutdated = Boolean(pdfDate && updatedDate && updatedDate.getTime() > pdfDate.getTime());
@@ -324,13 +338,23 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   </HStack>
                 )}
 
-                {/* PDF */}
+                {/* Hoja A4: se imprime desde el navegador (Guardar como PDF) */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
-                  <Button variant="outline" minH="12" loading={busy === "pdf"} disabled={busy !== null} onClick={handleGeneratePdf}>
-                    <FileText size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-                    {budget.pdf ? "Volver a generar el PDF" : "Generar PDF"}
+                  <Button variant="outline" minH="12" onClick={() => window.print()}>
+                    <Printer size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+                    Imprimir o guardar PDF
                   </Button>
-                  {budget.pdf && (
+                  <Button variant="outline" minH="12" onClick={handleCopyWhatsapp}>
+                    <Copy size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+                    Copiar texto para WhatsApp
+                  </Button>
+                  {!IS_DEMO && (
+                    <Button variant="outline" minH="12" loading={busy === "pdf"} disabled={busy !== null} onClick={handleGeneratePdf}>
+                      <FileText size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+                      {budget.pdf ? "Volver a generar el PDF archivado" : "Archivar PDF en el servidor"}
+                    </Button>
+                  )}
+                  {!IS_DEMO && budget.pdf && (
                     <>
                       <Button variant="outline" minH="12" loading={busy === "download"} disabled={busy !== null} onClick={handleDownloadPdf}>
                         <Download size={16} style={{ flexShrink: 0, marginRight: 8 }} />
@@ -347,6 +371,13 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
               </VStack>
             </Box>
           </SimpleGrid>
+
+          <Box mt={{ base: "6", md: "8" }}>
+            <Heading as="h2" size="md" color="text.heading" mb="3">
+              Hoja A4
+            </Heading>
+            <BudgetSheet data={budgetToSheetData(budget)} />
+          </Box>
         </>
       )}
 

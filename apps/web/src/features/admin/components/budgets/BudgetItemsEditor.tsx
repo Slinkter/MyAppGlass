@@ -8,8 +8,8 @@ import { Field } from "@/shared/ui/field";
 import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import { formatSoles } from "@/entities/quote";
 import type { Product } from "@/entities/product";
-import { MAX_ITEMS_PRESUPUESTO, UNIDAD_LABELS, unidadSchema, type Unidad } from "@/entities/budget";
-import { newEmptyLine, newLineFromProduct, previewTotals, type BudgetLineDraft } from "./budgetForm";
+import { APERTURA_LABELS, MAX_ITEMS_PRESUPUESTO, UNIDAD_LABELS, aperturaSchema, unidadSchema, type Apertura, type Unidad } from "@/entities/budget";
+import { newEmptyLine, newLineFromProduct, previewTotals, type BudgetLineDraft, type VanoDraft } from "./budgetForm";
 
 interface BudgetItemsEditorProps {
   lines: BudgetLineDraft[];
@@ -20,6 +20,19 @@ interface BudgetItemsEditorProps {
 
 const MAX_RESULTS = 8;
 const UNIDADES = unidadSchema.options;
+const APERTURAS = aperturaSchema.options;
+const PERFILES: [NonNullable<VanoDraft["perfil"]>, string][] = [
+  ["negro", "Negro"],
+  ["mate", "Mate"],
+  ["blanco", "Blanco"],
+  ["madera", "Madera"],
+  ["champagne", "Champagne"],
+];
+const VIDRIOS: [NonNullable<VanoDraft["vidrio"]>, string][] = [
+  ["incoloro", "Incoloro"],
+  ["bronce", "Bronce"],
+  ["gris", "Gris"],
+];
 
 /** Paso 2 del presupuesto: líneas del catálogo o escritas a mano, con cantidad y precio editables. */
 export const BudgetItemsEditor: React.FC<BudgetItemsEditorProps> = ({ lines, onChange, products, loadingProducts }) => {
@@ -39,6 +52,9 @@ export const BudgetItemsEditor: React.FC<BudgetItemsEditorProps> = ({ lines, onC
 
   const updateLine = (key: string, changes: Partial<BudgetLineDraft>) =>
     onChange(lines.map((line) => (line.key === key ? { ...line, ...changes } : line)));
+
+  const updateVano = (line: BudgetLineDraft, changes: Partial<VanoDraft>) =>
+    updateLine(line.key, { vano: { anchoM: "", altoM: "", apertura: "corrediza2", ...line.vano, ...changes } });
 
   const addProduct = (product: Product) => {
     onChange([...lines, newLineFromProduct(product)]);
@@ -114,6 +130,16 @@ export const BudgetItemsEditor: React.FC<BudgetItemsEditorProps> = ({ lines, onC
             <Plus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
             Servicio a mano
           </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            minH="11"
+            disabled={isFull}
+            onClick={() => onChange([...lines, { ...newEmptyLine("producto"), vano: { anchoM: "", altoM: "", apertura: "corrediza2" } }])}
+          >
+            <Plus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+            Ventana o mampara con dibujo
+          </Button>
         </HStack>
       </VStack>
 
@@ -156,6 +182,82 @@ export const BudgetItemsEditor: React.FC<BudgetItemsEditorProps> = ({ lines, onC
                     bg="surface.card"
                   />
                 </Field>
+
+                {line.vano ? (
+                  <Box p="3" borderRadius="xl" border="1px dashed" borderColor="border.default" bg="surface.card">
+                    <HStack justify="space-between" mb="2">
+                      <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
+                        Dibujo en la hoja
+                      </Text>
+                      <Button variant="ghost" size="sm" minH="9" onClick={() => updateLine(line.key, { vano: undefined })}>
+                        Quitar dibujo
+                      </Button>
+                    </HStack>
+                    <SimpleGrid columns={{ base: 1, sm: 3 }} gap="3">
+                      <Field label="Apertura">
+                        <NativeSelectRoot size="md" bg="surface.card" borderRadius="xl">
+                          <NativeSelectField
+                            value={line.vano.apertura}
+                            onChange={(e) => updateVano(line, { apertura: e.target.value as Apertura })}
+                          >
+                            {APERTURAS.map((a) => (
+                              <option key={a} value={a}>
+                                {APERTURA_LABELS[a]}
+                              </option>
+                            ))}
+                          </NativeSelectField>
+                        </NativeSelectRoot>
+                      </Field>
+                      <Field label="Ancho (m)">
+                        <Input inputMode="decimal" value={line.vano.anchoM} placeholder="1,20" onChange={(e) => updateVano(line, { anchoM: e.target.value })} borderRadius="xl" bg="surface.card" />
+                      </Field>
+                      <Field label="Alto (m)">
+                        <Input inputMode="decimal" value={line.vano.altoM} placeholder="1,45" onChange={(e) => updateVano(line, { altoM: e.target.value })} borderRadius="xl" bg="surface.card" />
+                      </Field>
+                    </SimpleGrid>
+                    <SimpleGrid columns={{ base: 1, sm: 2 }} gap="3" mt="3">
+                      <Field label="Color del perfil (solo dibujo)">
+                        <NativeSelectRoot size="md" bg="surface.card" borderRadius="xl">
+                          <NativeSelectField
+                            value={line.vano.perfil ?? "negro"}
+                            onChange={(e) => updateVano(line, { perfil: e.target.value as NonNullable<VanoDraft["perfil"]> })}
+                          >
+                            {PERFILES.map(([v, l]) => (
+                              <option key={v} value={v}>
+                                {l}
+                              </option>
+                            ))}
+                          </NativeSelectField>
+                        </NativeSelectRoot>
+                      </Field>
+                      <Field label="Color del vidrio (solo dibujo)">
+                        <NativeSelectRoot size="md" bg="surface.card" borderRadius="xl">
+                          <NativeSelectField
+                            value={line.vano.vidrio ?? "incoloro"}
+                            onChange={(e) => updateVano(line, { vidrio: e.target.value as NonNullable<VanoDraft["vidrio"]> })}
+                          >
+                            {VIDRIOS.map(([v, l]) => (
+                              <option key={v} value={v}>
+                                {l}
+                              </option>
+                            ))}
+                          </NativeSelectField>
+                        </NativeSelectRoot>
+                      </Field>
+                    </SimpleGrid>
+                  </Box>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    minH="9"
+                    alignSelf="start"
+                    onClick={() => updateLine(line.key, { vano: { anchoM: "", altoM: "", apertura: "corrediza2" } })}
+                  >
+                    <Plus size={14} style={{ flexShrink: 0, marginRight: 4 }} />
+                    Agregar dibujo 2D
+                  </Button>
+                )}
 
                 <SimpleGrid columns={{ base: 2, md: 4 }} gap="3" alignItems="end">
                   <Field label="Unidad">

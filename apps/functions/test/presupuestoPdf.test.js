@@ -58,10 +58,17 @@ test("un borrador sin fechas ni notas también se genera", async () => {
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });
 
+test("todas las aperturas se dibujan sin fallar", async () => {
+  const aperturas = ["fija", "corrediza2", "corrediza3", "corrediza4", "fijo_corrediza", "proyectante", "batiente", "ducha"];
+  const items = aperturas.map((apertura) => ({ ...item(1), vano: { anchoM: 1.5, altoM: 1.2, apertura } }));
+  const pdf = await renderPresupuestoPdf(base(items));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+});
+
 test("dibuja el vano de las ventanas configuradas y sigue siendo un PDF válido", async () => {
   const conVano = {
     ...item(1),
-    vano: { anchoM: 2.6, altoM: 1.2, hojas: ["fija", "corrediza", "corrediza", "fija"] },
+    vano: { anchoM: 2.6, altoM: 1.2, apertura: "corrediza4" },
   };
   const pdf = await renderPresupuestoPdf(base([conVano, item(2)]));
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
