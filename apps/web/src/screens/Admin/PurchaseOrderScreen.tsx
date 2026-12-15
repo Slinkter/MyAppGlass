@@ -152,7 +152,7 @@ export const PurchaseOrderScreen: React.FC = () => {
             <Button variant="outline" minH="11" onClick={() => setPreview(null)}>
               Volver
             </Button>
-            <Button variant="solid" minH="11" onClick={() => window.print()}>
+            <Button variant="primary" minH="11" onClick={() => window.print()}>
               Imprimir o guardar PDF
             </Button>
           </Flex>
@@ -178,14 +178,14 @@ export const PurchaseOrderScreen: React.FC = () => {
 
         <HStack gap="2" mb="6" wrap="wrap">
           <Button
-            variant={tab === "nuevo" ? "solid" : "outline"}
+            variant={tab === "nuevo" ? "primary" : "outline"}
             minH="11"
             onClick={() => setTab("nuevo")}
           >
             Nuevo pedido
           </Button>
           <Button
-            variant={tab === "guardados" ? "solid" : "outline"}
+            variant={tab === "guardados" ? "primary" : "outline"}
             minH="11"
             onClick={() => setTab("guardados")}
           >

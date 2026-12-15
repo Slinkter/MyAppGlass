@@ -55,7 +55,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
                 key={v.id}
                 role="tab"
                 aria-selected={view === v.id}
-                variant={view === v.id ? "solid" : "outline"}
+                variant={view === v.id ? "primary" : "outline"}
                 size="sm"
                 minH="11"
                 borderRadius="xl"

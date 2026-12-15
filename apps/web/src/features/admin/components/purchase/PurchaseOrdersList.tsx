@@ -66,7 +66,7 @@ function OrderActions({
         Ver
       </Button>
       {pendingApproval && (
-        <Button size="sm" minH="11" variant="solid" borderRadius="lg" onClick={() => onApprove(order)}>
+        <Button size="sm" minH="11" variant="primary" borderRadius="lg" onClick={() => onApprove(order)}>
           Aprobar
         </Button>
       )}

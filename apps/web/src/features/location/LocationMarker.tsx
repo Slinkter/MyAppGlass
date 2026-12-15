@@ -53,17 +53,17 @@ const LocationMarker: React.FC<LocationMarkerProps> = ({
         borderStyle="solid"
         cursor="pointer"
         zIndex={isSelected ? 100 : kind === "store" ? 50 : 1}
-        bg={isSelected || kind === "store" ? "primary.900" : "white"}
-        color={isSelected || kind === "store" ? "white" : "primary.900"}
-        borderColor={isSelected ? "white" : "primary.800"}
+        bg={isSelected || kind === "store" ? "brand.marino" : "white"}
+        color={isSelected || kind === "store" ? "white" : "brand.marino"}
+        borderColor={isSelected ? "white" : "brand.marino"}
         boxShadow={isSelected ? "elevatedLg" : "md"}
         transform={isSelected ? "scale(1.12)" : "scale(1)"}
         transition="transform 0.2s ease, box-shadow 0.2s ease"
-        _focusVisible={{ outline: "3px solid", outlineColor: "primary.500", outlineOffset: "2px" }}
+        _focusVisible={{ outline: "3px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
         _dark={{
-          bg: isSelected || kind === "store" ? "white" : "primary.900",
-          color: isSelected || kind === "store" ? "primary.900" : "white",
-          borderColor: isSelected ? "primary.900" : "whiteAlpha.400",
+          bg: isSelected || kind === "store" ? "white" : "brand.marino",
+          color: isSelected || kind === "store" ? "brand.marino" : "white",
+          borderColor: isSelected ? "brand.marino" : "whiteAlpha.400",
           boxShadow: isSelected ? "elevatedLg" : "md",
         }}
       >

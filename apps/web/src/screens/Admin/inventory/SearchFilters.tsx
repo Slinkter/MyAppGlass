@@ -55,7 +55,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
                 key={cat}
                 size="xs"
                 borderRadius="lg"
-                variant={isSelected ? "solid" : "ghost"}
+                variant={isSelected ? "primary" : "ghost"}
                 onClick={() => onCategoryChange(cat)}
                 textTransform="capitalize"
                 fontWeight={isSelected ? "bold" : "medium"}

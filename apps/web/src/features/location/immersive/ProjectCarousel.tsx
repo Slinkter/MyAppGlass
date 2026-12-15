@@ -37,7 +37,7 @@ const itemStyle = ({ active }: PillSharedProps) =>
     boxShadow: active ? "sm" : "none",
     transition: "border-color 0.2s ease, background-color 0.2s ease",
     _hover: { bg: "bg.surface/70" },
-    _focusVisible: { outline: "2px solid", outlineColor: "primary.500", outlineOffset: "2px" },
+    _focusVisible: { outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" },
   }) as const;
 
 interface StorePillProps {
@@ -61,11 +61,11 @@ const StorePill = React.memo(({ active, onSelectStore }: StorePillProps) => (
       h="40px"
       flexShrink={0}
       borderRadius="lg"
-      bg={active ? "primary.900" : "bg.subtle"}
+      bg={active ? "brand.marino" : "bg.subtle"}
       color={active ? "white" : "text.heading"}
       _dark={{
         bg: active ? "white" : "bg.subtle",
-        color: active ? "primary.900" : "text.heading",
+        color: active ? "brand.marino" : "text.heading",
       }}
       align="center"
       justify="center"

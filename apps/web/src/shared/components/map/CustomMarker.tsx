@@ -27,9 +27,9 @@ const CustomMarker: React.FC<CustomMarkerProps> = ({
     [],
   );
 
-  const markerBg = { base: isSelected ? "primary.900" : "white", _dark: isSelected ? "primary.100" : "primary.900" };
+  const markerBg = { base: isSelected ? "brand.marino" : "white", _dark: isSelected ? "primary.100" : "brand.marino" };
   const markerBorder = { base: isSelected ? "primary.700" : "border.default", _dark: isSelected ? "primary.600" : "whiteAlpha.200" };
-  const iconColor = { base: isSelected ? "white" : "primary.900", _dark: isSelected ? "primary.900" : "white" };
+  const iconColor = { base: isSelected ? "white" : "brand.marino", _dark: isSelected ? "brand.marino" : "white" };
 
   if (!map || !google) return null;
 

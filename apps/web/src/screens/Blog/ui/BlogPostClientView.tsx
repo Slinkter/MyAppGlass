@@ -79,7 +79,7 @@ export function BlogPostClientView() {
             <Text color="text.muted" fontSize="lg">
               El artículo que busca no está disponible o fue retirado del catálogo.
             </Text>
-            <Button asChild variant="solid">
+            <Button asChild variant="primary">
               <Link href="/blog">Volver al blog</Link>
             </Button>
           </VStack>

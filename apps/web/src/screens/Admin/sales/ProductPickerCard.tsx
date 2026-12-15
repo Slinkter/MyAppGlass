@@ -72,7 +72,7 @@ export const ProductPickerCard: React.FC<ProductPickerCardProps> = ({
                 key={cat}
                 size="2xs"
                 borderRadius="md"
-                variant={isSel ? "solid" : "ghost"}
+                variant={isSel ? "primary" : "ghost"}
                 onClick={() => onCategoryChange(cat)}
                 textTransform="capitalize"
               >
