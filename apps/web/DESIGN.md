@@ -1,13 +1,19 @@
 ---
 name: Glass & Aluminum Company S.A.C.
-description: Sistema de diseño del sitio corporativo de una vidriería y carpintería de aluminio de Lima. Blanco, negro de marca y Lora, con vidrio esmerilado solo sobre fotos.
+description: Sistema de diseño del sitio corporativo de una vidriería y carpintería de aluminio de Lima. Marca v2: azul marino, coral como único acento y azul hielo, con Lora e Inter; vidrio esmerilado solo sobre fotos.
 colors:
-  ink: "#111111"
-  ink-soft: "#4A4A4A"
+  marino: "#0B1F4B"
+  marino-hover: "#1A3068"
+  marino-active: "#07153A"
+  marino-soft: "#3B4A66"
+  hielo: "#DCEBF5"
   page: "#FFFFFF"
-  line: "#E6E3DE"
-  line-strong: "#D9D6D0"
+  line: "#D5E0EA"
+  line-strong: "#B6C6D6"
   coral: "#FF5A5F"
+  coral-text: "#BA2A31"
+  gris-texto: "#5B6573"
+  aluminio: "#8A94A0"
   whatsapp: "#15803D"
   whatsapp-hover: "#166534"
   whatsapp-active: "#14532D"
@@ -62,14 +68,14 @@ spacing:
   touch: "44px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
+    backgroundColor: "{colors.marino}"
     textColor: "{colors.page}"
     rounded: "{rounded.pill}"
     padding: "0 24px"
     height: "44px"
   button-outline:
     backgroundColor: "{colors.page}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.marino}"
     rounded: "{rounded.pill}"
     padding: "0 24px"
     height: "44px"
@@ -80,30 +86,30 @@ components:
     height: "44px"
   input:
     backgroundColor: "{colors.page}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.marino}"
     rounded: "{rounded.field}"
     height: "48px"
   card:
     backgroundColor: "{colors.page}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.marino}"
     rounded: "{rounded.card}"
     padding: "24px"
 ---
 
 # Design System: Glass & Aluminum Company S.A.C.
 
-> **Redefinido con el manual v1.0.** Este documento aplica el manual de marca (`docs/02-marca/MANUAL-DE-MARCA.md`) y se valida en `/design-system`: coral `#FF5A5F` como único acento, retiro de `#D62828` y `#FF5A5A`, y uso del coral limitado a texto grande. Las páginas públicas siguen congeladas hasta que el dueño apruebe el sistema y cada lote.
+> **Marca v2 (decidida el 2026-12-14, ADR 0005).** Aplica `docs/02-marca/MANUAL-DE-MARCA.md` y se valida en `/design-system` y `/marca`. Los hex viven solo en `src/shared/providers/theme/tokens/colors.ts`; los nombres `ink*` son alias de marino hasta migrar. Las páginas públicas siguen congeladas hasta que el dueño apruebe el sistema y cada lote.
 
 ## Overview
 
 **Creative North Star: "El Plano de Obra"**
 
-El sitio se lee como un plano de carpintería bien dibujado: fondo blanco, trazo negro, títulos serif y medidas claras. Una constructora que revisa capacidad, series y obras encuentra orden y precisión; una familia que pide un presupuesto desde el móvil encuentra el mismo orden con un tono amable. El vidrio, la materia del negocio, aparece donde tiene sentido: como una leyenda esmerilada sobre una foto de obra o como la barra de navegación.
+El sitio se lee como un plano de carpintería bien dibujado: fondo blanco, trazo marino, títulos serif y medidas claras. Una constructora que revisa capacidad, series y obras encuentra orden y precisión; una familia que pide un presupuesto desde el móvil encuentra el mismo orden con un tono amable. El vidrio, la materia del negocio, aparece donde tiene sentido: como una leyenda esmerilada sobre una foto de obra o como la barra de navegación.
 
-La densidad es de mucho aire: pocas tarjetas por pantalla, un ritmo vertical constante y una acción principal por sección. La calidez viene de las esquinas amplias, del serif y de los botones en minúsculas, no de colores extra. El negro es el único color protagonista.
+La densidad es de mucho aire: pocas tarjetas por pantalla, un ritmo vertical constante y una acción principal por sección. La calidez viene de las esquinas amplias, del serif y de los botones en minúsculas, no de colores extra. El azul marino es el color protagonista.
 
 **Key Characteristics:**
-- Fondo blanco, texto y botones en negro de marca; sin azul de marca.
+- Fondo blanco, texto y botones en azul marino; azul hielo para fondos de tabla, tarjetas y recuadros.
 - Lora 700 para títulos, Inter para todo lo demás.
 - Superficies planas con borde fino; vidrio esmerilado solo sobre fotos y en la barra de navegación.
 - Esquinas amplias (16 px en tarjetas, píldora en botones) y objetivos táctiles de 44 px.
@@ -111,26 +117,28 @@ La densidad es de mucho aire: pocas tarjetas por pantalla, un ritmo vertical con
 
 ## Colors
 
-Paleta mínima: blanco, negro y gris cálido para líneas. Los colores de estado solo aparecen en mensajes.
+Paleta: marino, blanco, azul hielo y grises fríos para líneas. Los colores de estado solo aparecen en mensajes.
 
 ### Primary
-- **Tinta de Plano** (#111111): texto principal, botón primario, títulos, íconos de acción. En modo oscuro se invierte a blanco.
+- **Marino** (#0B1F4B): texto principal, botón primario, títulos, cabeceras, íconos de acción. Contraste 16:1 sobre blanco. En modo oscuro se invierte a blanco. Token `marino`; `ink` es su alias.
+- **Azul hielo** (#DCEBF5): fondos de tabla, tarjetas y recuadros. Token `hielo`.
 
 ### Acento
-- **Coral de Marca** (#FF5A5F): el único acento. Se usa en el logo, en una palabra de un título grande y en la palabra "PRESUPUESTO" del documento impreso. Sobre blanco alcanza 3,0:1: solo para texto grande.
+- **Coral de Marca** (#FF5A5F): el único acento. Se usa en el logo, en una palabra de un título grande y en la palabra "PRESUPUESTO" del documento impreso. Sobre blanco alcanza 3,0:1: solo para texto grande. Para escribir en rojo sobre blanco se usa `coral-text` (#BA2A31, 6,1:1).
 - **Verde WhatsApp accesible** (#15803D): únicamente el botón y los accesos a WhatsApp (blanco sobre este verde, 5:1). El verde de marca de WhatsApp (#25D366) no se usa porque no pasa contraste.
 
 ### Neutral
-- **Blanco de Página** (#FFFFFF): fondo de página y de tarjetas. Reemplaza al papel cálido #F7F6F3.
-- **Tinta Suave** (#4A4A4A): etiquetas y texto secundario.
-- **Línea Cálida** (#E6E3DE): separadores y bordes de tarjeta.
-- **Línea Firme** (#D9D6D0): bordes con más presencia (campos en hover).
+- **Blanco de Página** (#FFFFFF): fondo de página y de tarjetas. El "blanco hielo" #F7F9FB del manual como fondo de página está pendiente de aprobar.
+- **Gris texto** (#5B6573, 5,9:1): texto secundario y etiquetas. **Marino suave** (#3B4A66) para texto intermedio.
+- **Gris aluminio** (#8A94A0, 3,1:1): bordes e íconos; nunca texto.
+- **Línea** (#D5E0EA): separadores y bordes de tarjeta.
+- **Línea firme** (#B6C6D6): bordes con más presencia (campos en hover).
 - **Fondo Oscuro** (#09090B) y **Sección Oscura** (#121215): equivalentes en modo oscuro.
 
 ### Named Rules
 **The One Coral Rule.** El coral `#FF5A5F` es el único acento. Aparece como máximo una vez por bloque: el logo, una palabra de un título grande o la palabra "PRESUPUESTO". Si aparece dos veces, una sobra.
-**The Large-Text Coral Rule.** El coral solo va en texto grande: 24 px o más en peso 700, o 19 px o más en peso 700. Nunca en texto corrido, etiquetas, botones ni íconos. Sobre blanco alcanza 3,0:1; sobre negro, 6,1:1.
-**The No Blue Rule.** El azul no es de marca. Solo existe como anillo de foco del teclado y en enlaces de texto.
+**The Large-Text Coral Rule.** El coral solo va en texto grande: 24 px o más en peso 700, o 19 px o más en peso 700. Nunca en texto corrido, etiquetas, botones ni íconos. Sobre blanco alcanza 3,0:1; para texto pequeño en rojo se usa `coral-text`.
+**The Marino Rule.** El marino reemplaza al negro como color de texto, de botón primario y de cabecera. Ya no hay negro de marca (#111111).
 
 ## Typography
 
@@ -163,7 +171,7 @@ Mobile-first: la mayor parte del tráfico llega desde WhatsApp en un móvil de 3
 
 ## Elevation & Depth
 
-Plano por defecto: las superficies son blancas, con borde fino de Línea Cálida. La profundidad se expresa con el borde y el espacio, no con sombras.
+Plano por defecto: las superficies son blancas, con borde fino de línea. La profundidad se expresa con el borde y el espacio, no con sombras.
 
 El vidrio esmerilado se usa en dos sitios: la leyenda sobre fotos de las tarjetas y la barra de navegación. Con transparencia reducida o contraste alto, pasa a fondo sólido.
 
@@ -184,11 +192,11 @@ Lenguaje cálido y redondeado: tarjetas con esquinas amplias (16 px), modales de
 
 ### Buttons
 - **Shape:** píldora completa (9999 px), alto mínimo 44 px.
-- **Primary:** fondo Tinta de Plano, texto blanco, en minúsculas, peso 600. En modo oscuro invierte colores. Al pasar el cursor se aclara a #2A2A2A; al presionar se escala a 0,98.
-- **Outline:** borde de 1,5 px en Tinta de Plano, fondo transparente. Hover con un velo negro de 4 %.
+- **Primary:** fondo marino, texto blanco, en minúsculas, peso 600. En modo oscuro invierte colores. Al pasar el cursor pasa a `marino-hover` (#1A3068); al presionar se escala a 0,98.
+- **Outline:** borde de 1,5 px en marino, fondo transparente. Hover con un velo oscuro de 4 %.
 - **WhatsApp:** fondo verde accesible; es la acción principal en móvil.
 - **Ghost:** solo texto, para acciones terciarias.
-- **Pill (píldora seleccionable):** 44 px, esquina de 12 px, sin borde en reposo; seleccionada (`aria-pressed` o `aria-current`) lleva superficie sólida y borde negro. Es la de la barra inferior del patrón B. Sin desenfoque propio.
+- **Pill (píldora seleccionable):** 44 px, esquina de 12 px, sin borde en reposo; seleccionada (`aria-pressed` o `aria-current`) lleva superficie sólida y borde marino. Es la de la barra inferior del patrón B. Sin desenfoque propio.
 - **Nota:** las únicas variantes son `primary`, `outline`, `ghost` y `whatsapp`. Las antiguas en mayúsculas (`aura`, `navy`, `studio`, `brand`) ya no existen en el tema.
 
 ### Chips and badges
@@ -198,25 +206,25 @@ Lenguaje cálido y redondeado: tarjetas con esquinas amplias (16 px), modales de
 
 ### Cards / Containers
 - **Corner Style:** 16 px.
-- **Background:** blanco con borde Línea Cálida.
+- **Background:** blanco con borde línea.
 - **Shadow Strategy:** ninguna en reposo (ver Elevación).
-- **Variante del tema:** `flat` (16 px, borde Línea Cálida, sin sombra, título en Lora 700).
+- **Variante del tema:** `flat` (16 px, borde línea, sin sombra, título en Lora 700).
 - **Internal Padding:** 16 px en móvil, 24 px desde `md`.
-- **Tarjeta con foto (servicio, proyecto):** la imagen llena la tarjeta; el título y la acción van en una leyenda de vidrio claro (90 % blanco, desenfoque 24 px) con texto negro. Alto 260, 280 y 310 px por ancho.
+- **Tarjeta con foto (servicio, proyecto):** la imagen llena la tarjeta; el título y la acción van en una leyenda de vidrio claro (90 % blanco, desenfoque 24 px) con texto marino. Alto 260, 280 y 310 px por ancho.
 
 ### Inputs / Fields
-- **Style:** fondo blanco, borde 1 px Línea Cálida, esquina 12 px, 48 px de alto.
+- **Style:** fondo blanco, borde 1 px línea, esquina 12 px, 48 px de alto.
 - **Focus:** borde en el color del anillo de foco y anillo de 2 px.
 - **Variante del tema:** `field`, con un solo anillo de foco y anillo también en estado inválido.
 - **Error / Disabled:** borde y mensaje en rojo de estado accesible (#B91C1C); el estado deshabilitado reduce la opacidad a 50 %.
 
 ### Navigation
-- **Escritorio:** píldora flotante de vidrio, items de 44 px, pastilla negra en el item activo y `aria-current="page"`.
+- **Escritorio:** píldora flotante de vidrio, items de 44 px, pastilla marino en el item activo y `aria-current="page"`.
 - **Móvil:** barra superior fija de 60 px con logo, botón de WhatsApp y menú; la hoja del menú cubre la pantalla en tres zonas (cabecera, lista con scroll y pie con acción de WhatsApp).
 - **Items principales (decisión del dueño, 2026-11-09):** solo Inicio, Servicios, Proyectos y Ubicación. Contacto, Mi cuenta y las páginas legales se registran en los sitelinks del footer (Explorar, Servicios, Herramientas y Corporativo).
 
 ### Patrón B: escenario, tarjeta de vidrio y barra de píldoras
-Referencia aprobada: el prototipo de ubicación inmersiva («Lente de Cristal y Aluminio»). Un escenario con foto a pantalla completa (esquina de 24 px), una tarjeta de vidrio flotante arriba a la izquierda (esquina de 16 px) con estado, título en Lora, una línea de texto y dos botones (uno principal negro y uno en contorno), y una barra inferior de vidrio con píldoras. Monocromo: el coral solo en una palabra del título. Un solo vidrio por zona. Se aplica al hero de inicio y a las landings de servicio, proyecto y distrito. Primitivas en `apps/web/src/screens/DesignSystem/components/PatternB.tsx`.
+Referencia aprobada: el prototipo de ubicación inmersiva («Lente de Cristal y Aluminio»). Un escenario con foto a pantalla completa (esquina de 24 px), una tarjeta de vidrio flotante arriba a la izquierda (esquina de 16 px) con estado, título en Lora, una línea de texto y dos botones (uno principal marino y uno en contorno), y una barra inferior de vidrio con píldoras. Monocromo: el coral solo en una palabra del título. Un solo vidrio por zona. Se aplica al hero de inicio y a las landings de servicio, proyecto y distrito. Primitivas en `apps/web/src/screens/DesignSystem/components/PatternB.tsx`.
 
 ### Foto con leyenda de vidrio (componente propio)
 Marco de foto con proporción fija, cobertura total y leyenda flotante de vidrio con el nombre del proyecto o servicio. Es la marca visual del sitio: la materia prima del negocio sobre la obra terminada.
@@ -224,7 +232,7 @@ Marco de foto con proporción fija, cobertura total y leyenda flotante de vidrio
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar fondo blanco, texto negro y Lora 700 para los títulos.
+- **Do** usar fondo blanco, texto marino y Lora 700 para los títulos.
 - **Do** reservar el coral #FF5A5F para una palabra destacada en un título grande, una vez por bloque.
 - **Do** mantener objetivos táctiles de 44 px y foco visible en todo elemento interactivo.
 - **Do** mostrar unidades (mm, m², S/) junto a cada medida y monto.
@@ -232,7 +240,7 @@ Marco de foto con proporción fija, cobertura total y leyenda flotante de vidrio
 - **Do** tomar los datos de la empresa de `companyData`.
 
 ### Don't:
-- **Don't** usar navy, azul de marca ni papel cálido #F7F6F3 como fondo.
+- **Don't** usar el negro #111111 como color de marca ni el papel cálido #F7F6F3 como fondo.
 - **Don't** usar #D62828 ni #FF5A5A: el único coral es #FF5A5F.
 - **Don't** usar el coral en texto pequeño, etiquetas, botones o íconos.
 - **Don't** usar degradados, emojis ni sombras fuertes.

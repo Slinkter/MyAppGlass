@@ -23,6 +23,7 @@ Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline`
 - **Motivo de cada cambio de estado:** requiere tocar las functions (`cambiarEstadoPresupuesto`); no se hizo sin pedido.
 - **Fase 5 por lotes:** migrar `TokensSection`/`BrandSection` de `/design-system` a la paleta v2; revisar páginas públicas con capturas a 360 y 1280 px antes de aprobarlas; fondo "blanco hielo" del manual (hoy blanco).
 
+- **`DESIGN.md`, sección "Deriva conocida":** las cifras (74 `_hover`, 19 variantes de `Badge`, `px` literales) son del 11/11, anteriores a la migración de botones a marca v2. Medir de nuevo y actualizar.
 - **Carpetas de otras herramientas** (`.agents/`, `.gemini/`, `.opencode/`, `.impeccable/`): se dejaron donde están; no se migraron skills a `.claude/`. Decidir si se conservan.
 - **Términos y condiciones, garantías, políticas:** solo con datos confirmados por el dueño.
 

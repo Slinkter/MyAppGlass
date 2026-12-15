@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-15] - DESIGN.md alineado con la marca v2
+
+### Changed
+- `apps/web/DESIGN.md`: paleta y reglas pasan de negro `#111111` y "sin azul" a marino `#0B1F4B`, azul hielo `#DCEBF5`, `coral-text` y grises fríos, según `tokens/colors.ts` y el ADR 0005. Botones, navegación, tarjetas y Do/Don't ajustados.
+
+### Notes
+- El fondo de página sigue en blanco; el blanco hielo `#F7F9FB` espera aprobación. La sección "Deriva conocida" conserva las cifras del 11/11 y falta medirla de nuevo.
+
 ## [2026-12-15] - Reforma AI-First (rama refactor/ai-first-docs-design-system)
 
 ### Added
