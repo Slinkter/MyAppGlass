@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-15] - Editor de presupuestos 100 % en la hoja A4 (rama feat/editor-hoja-a4)
+
+### Changed
+- `/admin/presupuestos/editor`: la hoja A4 es el único formulario. Cliente, líneas, medidas, notas y condiciones se escriben sobre ella; automáticos solo la fecha, el número y los totales. Un solo botón «Guardar borrador» al pie.
+- Medidas y dibujo: fila plegable por línea con apertura, ancho y alto; el dibujo 2D se genera de ahí. La hoja del cliente ya no muestra la columna «P. unit.»; plazo, garantía y forma de pago salen de lo escrito en la hoja.
+- Condiciones guardadas dentro de `notas` (`entities/budget/lib/condiciones.ts`), sin tocar las functions.
+
+### Removed
+- Modal «Agregar ventana Nova con medidas», selector de catálogo, cuadro «Escriba el pedido» con su parser, selector de cliente registrado y `BudgetItemsEditor` (y su test).
+
+### Notes
+- Sin autocompletado ni precio del motor en este prototipo. No se tocaron functions, reglas ni `presupuestoPdf.js`: el PDF archivado del servidor aún imprime «P. unit.».
+
 ## [2026-12-15] - DESIGN.md alineado con la marca v2
 
 ### Changed

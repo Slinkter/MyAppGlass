@@ -2,20 +2,21 @@
 
 /**
  * @file EditableBudgetSheet.tsx
- * @description Hoja A4 del presupuesto formal que se edita escribiendo directo sobre ella: cliente
- * (todo opcional), descripciones, cantidades y precios. La fecha se pone sola. Las medidas y el dibujo
- * de cada vano se ven y se editan solo aquí (al crear o reabrir el borrador): la hoja que ve el cliente
- * nunca lleva medidas y sus dibujos van en hoja aparte (`entities/budget`).
+ * @description Hoja A4 del presupuesto formal que se edita escribiendo directo sobre ella: cliente,
+ * líneas (descripción, cantidad y precio), medidas, notas y condiciones. Es lo único del editor: no hay
+ * formularios, ventanas ni paneles aparte. Solo son automáticos la fecha, el número y los totales.
+ * Las medidas y el dibujo de cada vano se ven aquí; la hoja del cliente nunca los lleva y sus dibujos
+ * van en hoja aparte (`entities/budget`).
  */
 
 import React, { useMemo, useState } from "react";
 import { Box, HStack, SimpleGrid, Text, chakra } from "@chakra-ui/react";
-import { Plus, Ruler, Trash2 } from "lucide-react";
+import { Plus, Ruler, Save, Trash2 } from "lucide-react";
 import { vanoPrimitivas } from "@gya/shared/lib/vano-dibujo";
 import { companyData } from "@/shared/config/company-data";
 import { Button } from "@/shared/ui/button";
 import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
-import { APERTURA_LABELS, MAX_ITEMS_PRESUPUESTO, aperturaSchema, formatBudgetDate, sheetSoles } from "@/entities/budget";
+import { APERTURA_LABELS, MAX_ITEMS_PRESUPUESTO, aperturaSchema, formatBudgetDate, sheetSoles, type Condiciones } from "@/entities/budget";
 import {
   newEmptyLine,
   previewTotals,
@@ -24,19 +25,6 @@ import {
   type ClienteDraft,
   type VanoDraft,
 } from "./budgetForm";
-
-const PERFILES: [NonNullable<VanoDraft["perfil"]>, string][] = [
-  ["negro", "Negro"],
-  ["mate", "Mate"],
-  ["blanco", "Blanco"],
-  ["madera", "Madera"],
-  ["champagne", "Champagne"],
-];
-const VIDRIOS: [NonNullable<VanoDraft["vidrio"]>, string][] = [
-  ["incoloro", "Incoloro"],
-  ["bronce", "Bronce"],
-  ["gris", "Gris"],
-];
 
 /** Campo de la hoja: parece papel, con línea punteada si está vacío y fondo hielo al escribir. */
 const Campo = chakra("input", {
@@ -106,8 +94,14 @@ interface EditableBudgetSheetProps {
   onLines: (l: BudgetLineDraft[]) => void;
   notas: string;
   onNotas: (n: string) => void;
+  condiciones: Condiciones;
+  onCondiciones: (c: Condiciones) => void;
   validezDias: string;
   onValidezDias: (v: string) => void;
+  onSave: () => void;
+  saving: boolean;
+  error: string | null;
+  saveLabel: string;
 }
 
 const CAMPOS_CLIENTE: [keyof ClienteDraft, string][] = [
@@ -128,8 +122,14 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
   onLines,
   notas,
   onNotas,
+  condiciones,
+  onCondiciones,
   validezDias,
   onValidezDias,
+  onSave,
+  saving,
+  error,
+  saveLabel,
 }) => {
   const [abierta, setAbierta] = useState<string | null>(null);
   const totals = useMemo(() => previewTotals(lines), [lines]);
@@ -151,7 +151,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         </Box>
         <Box textAlign="right">
           <Text fontSize="xs" color="text.muted">Fecha · N.º</Text>
-          <Text fontSize="sm" fontWeight="700" color="text.heading">{hoy} · {numero ?? "Borrador"}</Text>
+          <Text fontSize="sm" fontWeight="700" color="text.heading">{hoy} · {numero ?? "Se asigna al guardar"}</Text>
           <HStack justify="flex-end" gap="1" mt="1">
             <Text fontSize="xs" color="text.muted">Validez</Text>
             <Campo
@@ -237,9 +237,9 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
               {abiertoVano && (
                 <Box mt="2" p="3" borderRadius="lg" bg="brand.hielo">
                   <Text fontSize="xs" color="text.muted" mb="2">
-                    Las medidas solo se ven aquí. En la hoja del cliente salen solo el esquema y el nombre de la apertura, en hoja aparte.
+                    Ancho y alto en metros. Las medidas solo se ven aquí: en la hoja del cliente salen solo el esquema y el nombre de la apertura, en hoja aparte.
                   </Text>
-                  <SimpleGrid columns={{ base: 2, md: 5 }} gap="2" alignItems="end">
+                  <SimpleGrid columns={{ base: 1, sm: 3 }} gap="2" alignItems="end">
                     <Box>
                       <Text fontSize="xs">Apertura</Text>
                       <NativeSelectRoot>
@@ -257,26 +257,6 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                     <Box>
                       <Text fontSize="xs">Alto (m)</Text>
                       <Campo aria-label="Alto en metros" inputMode="decimal" value={l.vano?.altoM ?? ""} onChange={(e) => setVano(l, { altoM: e.target.value })} />
-                    </Box>
-                    <Box>
-                      <Text fontSize="xs">Perfil</Text>
-                      <NativeSelectRoot>
-                        <NativeSelectField aria-label="Color del perfil" value={l.vano?.perfil ?? "negro"} onChange={(e) => setVano(l, { perfil: e.target.value as VanoDraft["perfil"] })}>
-                          {PERFILES.map(([v, t]) => (
-                            <option key={v} value={v}>{t}</option>
-                          ))}
-                        </NativeSelectField>
-                      </NativeSelectRoot>
-                    </Box>
-                    <Box>
-                      <Text fontSize="xs">Vidrio</Text>
-                      <NativeSelectRoot>
-                        <NativeSelectField aria-label="Color del vidrio" value={l.vano?.vidrio ?? "incoloro"} onChange={(e) => setVano(l, { vidrio: e.target.value as VanoDraft["vidrio"] })}>
-                          {VIDRIOS.map(([v, t]) => (
-                            <option key={v} value={v}>{t}</option>
-                          ))}
-                        </NativeSelectField>
-                      </NativeSelectRoot>
                     </Box>
                   </SimpleGrid>
                   {l.vano && (
@@ -317,13 +297,13 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         <Texto aria-label="Notas para el cliente" rows={3} maxLength={1000} placeholder="Opcional (ej. plazo de instalación acordado)" value={notas} onChange={(e) => onNotas(e.target.value)} />
       </Box>
 
-      {/* Condiciones: líneas en blanco hasta que el dueño las defina */}
+      {/* Condiciones: se escriben a mano */}
       <Box mt="6">
         <Text fontSize="xs" fontWeight="700" color="brand.marino" letterSpacing="0.1em">CONDICIONES</Text>
-        {["Plazo de instalación", "Garantía", "Forma de pago"].map((t) => (
-          <HStack key={t} mt="2" align="end">
+        {([["plazo", "Plazo de instalación"], ["garantia", "Garantía"], ["pago", "Forma de pago"]] as const).map(([campo, t]) => (
+          <HStack key={campo} mt="2" align="end">
             <Text fontSize="sm" fontWeight="700" minW="9rem">{t}</Text>
-            <Box flex="1" borderBottom="1px solid" borderColor="border.default" h="4" />
+            <Campo aria-label={t} maxLength={160} value={condiciones[campo]} onChange={(e) => onCondiciones({ ...condiciones, [campo]: e.target.value })} />
           </HStack>
         ))}
         <HStack mt="2">
@@ -336,6 +316,19 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         <Box flex="1" borderTop="1px solid" borderColor="brand.marino" pt="1" textAlign="center">Cliente</Box>
         <Box flex="1" borderTop="1px solid" borderColor="brand.marino" pt="1" textAlign="center">{companyData.contactPerson} · {companyData.contactTitle}</Box>
       </HStack>
+
+      {/* Un solo botón al pie de la hoja */}
+      <Box mt="8" data-noprint>
+        {error && (
+          <Box role="alert" mb="3" p="3" borderRadius="xl" bg="status.dangerSoft" color="status.dangerText" border="1px solid" borderColor="status.dangerBorder" fontSize="sm">
+            {error}
+          </Box>
+        )}
+        <Button variant="primary" size="lg" w={{ base: "full", md: "auto" }} minH="12" loading={saving} onClick={onSave}>
+          <Save size={18} style={{ flexShrink: 0, marginRight: 8 }} />
+          {saveLabel}
+        </Button>
+      </Box>
     </Box>
   );
 };

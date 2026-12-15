@@ -5,8 +5,10 @@
  */
 import type { Presupuesto } from "../model";
 import type { BudgetSheetData } from "./sheetLayout";
+import { splitNotas } from "./condiciones";
 
 export function budgetToSheetData(b: Presupuesto): BudgetSheetData {
+  const { notas, condiciones } = splitNotas(b.notas);
   return {
     numero: b.numero,
     estado: b.estado,
@@ -26,6 +28,7 @@ export function budgetToSheetData(b: Presupuesto): BudgetSheetData {
     igv: b.igv,
     igvRate: b.igvRate,
     total: b.total,
-    notas: b.notas ?? "",
+    notas,
+    condiciones,
   };
 }

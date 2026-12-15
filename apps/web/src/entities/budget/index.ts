@@ -21,6 +21,7 @@ export { BudgetTimeline } from "./ui/BudgetTimeline";
 export { buildBudgetTimeline } from "./lib/budgetTimeline";
 export { layoutBudgetSheet, budgetWhatsappText, sheetSoles, type BudgetSheetData, type BudgetSheetItem } from "./lib/sheetLayout";
 export { budgetToSheetData } from "./lib/sheetData";
+export { joinNotas, splitNotas, emptyCondiciones, type Condiciones } from "./lib/condiciones";
 export { BudgetSheet } from "./ui/BudgetSheet";
 export { statsByStatus, statsByMonth } from "./lib/budgetStats";
 export type { StatusStat, MonthStat } from "./lib/budgetStats";

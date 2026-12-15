@@ -19,7 +19,8 @@ Bash: `NEXT_PUBLIC_DEMO=true pnpm run dev`. Abra `http://localhost:3000/admin/pr
 - `AdminRouteGuard` deja pasar sin sesión.
 - `subscribeToBudgets`, `subscribeToBudget`, `getBudget`, `saveBudget` y `changeBudgetStatus` usan `demoStore.ts` (misma interfaz que Firestore y las functions, mismas transiciones y mismo cálculo de totales con IGV).
 - `subscribeToClients` entrega 4 clientes ficticios (`shared/demo/demoClients.ts`); los productos salen de `INITIAL_PRODUCTS`.
-- El PDF archivado no está disponible en demo; el cotizador público (`/presupuesto`) sigue imprimiendo su hoja con `window.print()`.
+- El PDF archivado en el servidor no existe en demo. El PDF sale del navegador: en el detalle del presupuesto, «Imprimir o guardar PDF» (`window.print()`) imprime la hoja del cliente y la hoja de dibujos.
+- Sin `NEXT_PUBLIC_DEMO=true`, «Guardar borrador» llama a la function `guardarPresupuesto`; si no está desplegada, responde 404. En demo no se llama a ninguna function.
 
 ## Recorrido de prueba (10 pasos)
 1. Abra `/admin/presupuestos`: debe ver 6 presupuestos y las cifras (total cotizado, conteo por estado y cotizado por mes).
@@ -35,6 +36,15 @@ Bash: `NEXT_PUBLIC_DEMO=true pnpm run dev`. Abra `http://localhost:3000/admin/pr
 
 ## Verificación
 Probada en el navegador el 2026-12-15 (desarrollo, demo activa): lista, filtro, detalle, enviar, aprobar, historial, borrador nuevo (PRES-0007) y persistencia tras recargar; sin errores de consola.
+
+## Editor en la hoja A4 (`/admin/presupuestos/editor`)
+La hoja A4 es el único formulario: no hay ventanas, paneles ni selectores aparte. Solo son automáticos la fecha, el número (se asigna al guardar) y el subtotal, el IGV 18 % y el total. Todo lo demás se escribe a mano.
+- **Líneas:** «+ Agregar línea» dentro de la hoja; cada una lleva descripción, cantidad y precio. El importe se calcula solo.
+- **Medidas y dibujo:** fila plegable bajo cada línea con apertura, ancho y alto en metros; la web dibuja el vano (marco y hojas). Las medidas y el precio unitario son internos.
+- **Hoja del cliente** (detalle, imprimir): solo descripción, cantidad e importe; sin medidas ni precio unitario. Los dibujos van en una hoja aparte, sin medidas.
+- **Condiciones** (plazo, garantía, forma de pago): se escriben en la hoja y se guardan dentro de `notas` bajo la marca `[CONDICIONES]` (`entities/budget/lib/condiciones.ts`), porque el contrato de las functions no tiene campos propios.
+- **Un solo botón:** «Guardar borrador» al pie de la hoja.
+- Sin autocompletado de inventario, clientes ni historial, y sin precio calculado por el motor: quedan para una fase posterior.
 
 ## Límites
 - Hay 4 estados (borrador, enviado, aprobado, rechazado), los que hoy implementan las functions. Los 17 estados del ADR 0007 esperan los contratos de Gemini; no se inventaron.

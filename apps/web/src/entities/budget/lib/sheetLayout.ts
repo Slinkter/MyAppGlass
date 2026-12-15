@@ -11,6 +11,7 @@ import { companyData } from "@/shared/config/company-data";
 import { APERTURA_LABELS, UNIDAD_LABELS } from "../model";
 import type { Unidad, Vano } from "../model";
 import { formatBudgetDate } from "./budgetDates";
+import type { Condiciones } from "./condiciones";
 
 export type SheetRole = "ink" | "muted" | "navy" | "coral" | "line" | "hielo" | "white";
 
@@ -63,6 +64,8 @@ export interface BudgetSheetData {
   igvRate: number;
   total: number;
   notas: string;
+  /** Plazo, garantía y forma de pago escritos en la hoja; vacíos se imprimen como línea en blanco. */
+  condiciones?: Condiciones;
 }
 
 const M = 14;
@@ -102,9 +105,8 @@ interface Col {
 
 const colsBase = (): Col[] => [
   { label: "N.º", w: 10, align: "left" },
-  { label: "Descripción técnica", w: 102, align: "left" },
+  { label: "Descripción", w: 126, align: "left" },
   { label: "Cant.", w: 18, align: "right" },
-  { label: "P. unit.", w: 24, align: "right" },
   { label: "Importe", w: 28, align: "right" },
 ];
 const LIMITE = 276; // por debajo va el pie de página
@@ -242,9 +244,7 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
     x += cols[iDesc].w;
     text(x + cols[iDesc + 1].w - 2, y + 4, cantidadTexto(it), { size: 9, align: "right" });
     x += cols[iDesc + 1].w;
-    text(x + cols[iDesc + 2].w - 2, y + 4, fmt.format(it.precioUnitario), { size: 9, role: "muted", align: "right" });
-    x += cols[iDesc + 2].w;
-    text(x + cols[iDesc + 3].w - 2, y + 4, fmt.format(it.importe), { size: 9, bold: true, align: "right" });
+    text(x + cols[iDesc + 2].w - 2, y + 4, fmt.format(it.importe), { size: 9, bold: true, align: "right" });
     y += h;
     line(M, y, 210 - M, y);
     y += 2;
@@ -280,13 +280,15 @@ export function layoutBudgetSheet(data: BudgetSheetData): SheetPrim[][] {
     y += 8 + lines.length * 3.9;
   }
 
-  // Condiciones: líneas en blanco hasta que el dueño las defina
+  // Condiciones: lo escrito en la hoja; si falta, línea en blanco
   need(48);
   text(M, y, "CONDICIONES", { size: 7, bold: true, role: "navy", cs: 0.4 });
   y += 6;
-  ["Plazo de instalación", "Garantía", "Forma de pago"].forEach((label) => {
+  const cond = data.condiciones;
+  ([["Plazo de instalación", cond?.plazo], ["Garantía", cond?.garantia], ["Forma de pago", cond?.pago]] as const).forEach(([label, valor]) => {
     text(M, y, label, { size: 8.5, bold: true });
-    line(M + 40, y + 0.8, 210 - M, y + 0.8, "muted", 0.2);
+    if (valor?.trim()) text(M + 40, y, wrapText(valor, 8.5, W - 40)[0] ?? "", { size: 8.5 });
+    else line(M + 40, y + 0.8, 210 - M, y + 0.8, "muted", 0.2);
     y += 7;
   });
   text(M, y, "Vigencia", { size: 8.5, bold: true });
