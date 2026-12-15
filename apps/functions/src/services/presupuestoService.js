@@ -34,6 +34,15 @@ function copiarCliente(c) {
   };
 }
 
+/** Datos escritos en la hoja: solo los que traen texto pisan a los del directorio. */
+function escritos(c) {
+  const salida = {};
+  for (const [k, v] of Object.entries(c || {})) {
+    if (typeof v === "string" && v.trim() !== "") salida[k] = v.trim();
+  }
+  return salida;
+}
+
 /**
  * Crea un presupuesto en borrador (sin `numero`) o edita uno existente en borrador.
  * @param {object} db Firestore (Admin SDK)
@@ -51,13 +60,16 @@ async function guardarPresupuesto(db, entrada, actor, ahora = new Date()) {
 
   return db.runTransaction(async (tx) => {
     // --- Lecturas (todas antes de escribir) ---
-    const clienteSnap = await tx.get(db.collection(COL_CLIENTES).doc(datos.clienteId));
-    if (!clienteSnap.exists) {
-      throw new HttpsError("not-found", "El cliente elegido ya no existe.");
-    }
-    const cliente = clienteSnap.data();
-    if (cliente.isActive === false) {
-      throw new HttpsError("failed-precondition", "El cliente está desactivado. Actívelo para cotizarle.");
+    let cliente = {};
+    if (datos.clienteId) {
+      const clienteSnap = await tx.get(db.collection(COL_CLIENTES).doc(datos.clienteId));
+      if (!clienteSnap.exists) {
+        throw new HttpsError("not-found", "El cliente elegido ya no existe.");
+      }
+      cliente = clienteSnap.data();
+      if (cliente.isActive === false) {
+        throw new HttpsError("failed-precondition", "El cliente está desactivado. Actívelo para cotizarle.");
+      }
     }
 
     const idsProducto = [...new Set(datos.items.map((i) => i.productoId).filter(Boolean))];
@@ -92,7 +104,7 @@ async function guardarPresupuesto(db, entrada, actor, ahora = new Date()) {
 
     const comunes = {
       clienteId: datos.clienteId,
-      cliente: copiarCliente(cliente),
+      cliente: { ...copiarCliente(cliente), ...escritos(datos.cliente) },
       items,
       subtotal: totales.subtotal,
       igv: totales.igv,

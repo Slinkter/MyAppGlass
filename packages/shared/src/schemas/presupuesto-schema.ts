@@ -99,10 +99,25 @@ export const presupuestoItemInputSchema = z.object({
 });
 export type PresupuestoItemInput = z.infer<typeof presupuestoItemInputSchema>;
 
+/** Datos del cliente escritos en la hoja: todos opcionales, pueden quedar en blanco. */
+export const clienteLibreSchema = z.object({
+  fullName: z.string().trim().max(120).optional().default(""),
+  dniRuc: z.string().trim().max(20).optional().default(""),
+  contactName: z.string().trim().max(120).optional().default(""),
+  phone: z.string().trim().max(30).optional().default(""),
+  email: z.string().trim().max(120).optional().default(""),
+  address: z.string().trim().max(200).optional().default(""),
+  district: z.string().trim().max(60).optional().default(""),
+});
+export type ClienteLibre = z.infer<typeof clienteLibreSchema>;
+
 /** Entrada de `guardarPresupuesto`. Sin `numero` crea; con `numero` edita un borrador. */
 export const guardarPresupuestoInputSchema = z.object({
   numero: numeroSchema.optional(),
-  clienteId: z.string().min(1, "Elija un cliente").max(128),
+  /** Cliente del directorio (opcional): si viene, se copian sus datos y los escritos en `cliente` los pisan. */
+  clienteId: z.string().max(128).optional().default(""),
+  /** Datos escritos directamente en la hoja; pueden estar vacíos. */
+  cliente: clienteLibreSchema.optional(),
   items: z
     .array(presupuestoItemInputSchema)
     .min(1, "Agregue al menos un ítem")
@@ -179,7 +194,7 @@ export type PresupuestoCliente = z.infer<typeof presupuestoClienteSchema>;
 export const presupuestoSchema = z.object({
   numero: numeroSchema,
   estado: estadoPresupuestoSchema,
-  clienteId: z.string(),
+  clienteId: z.string().optional().default(""),
   cliente: presupuestoClienteSchema,
   items: z.array(presupuestoItemSchema),
   subtotal: z.number(),

@@ -2,7 +2,7 @@
 // GENERADO desde packages/shared/src/schemas/presupuesto-schema.ts. No editar: correr `pnpm run shared:sync`.
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
+exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.clienteLibreSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
 exports.puedeCambiarEstado = puedeCambiarEstado;
 /**
  * @file presupuesto-schema.ts
@@ -86,10 +86,23 @@ exports.presupuestoItemInputSchema = zod_1.z.object({
     precioUnitario: zod_1.z.number().nonnegative("El precio no puede ser negativo").max(10000000),
     vano: exports.vanoSchema.optional(),
 });
+/** Datos del cliente escritos en la hoja: todos opcionales, pueden quedar en blanco. */
+exports.clienteLibreSchema = zod_1.z.object({
+    fullName: zod_1.z.string().trim().max(120).optional().default(""),
+    dniRuc: zod_1.z.string().trim().max(20).optional().default(""),
+    contactName: zod_1.z.string().trim().max(120).optional().default(""),
+    phone: zod_1.z.string().trim().max(30).optional().default(""),
+    email: zod_1.z.string().trim().max(120).optional().default(""),
+    address: zod_1.z.string().trim().max(200).optional().default(""),
+    district: zod_1.z.string().trim().max(60).optional().default(""),
+});
 /** Entrada de `guardarPresupuesto`. Sin `numero` crea; con `numero` edita un borrador. */
 exports.guardarPresupuestoInputSchema = zod_1.z.object({
     numero: numeroSchema.optional(),
-    clienteId: zod_1.z.string().min(1, "Elija un cliente").max(128),
+    /** Cliente del directorio (opcional): si viene, se copian sus datos y los escritos en `cliente` los pisan. */
+    clienteId: zod_1.z.string().max(128).optional().default(""),
+    /** Datos escritos directamente en la hoja; pueden estar vacíos. */
+    cliente: exports.clienteLibreSchema.optional(),
     items: zod_1.z
         .array(exports.presupuestoItemInputSchema)
         .min(1, "Agregue al menos un ítem")
@@ -129,7 +142,7 @@ exports.presupuestoClienteSchema = zod_1.z.object({
 exports.presupuestoSchema = zod_1.z.object({
     numero: numeroSchema,
     estado: exports.estadoPresupuestoSchema,
-    clienteId: zod_1.z.string(),
+    clienteId: zod_1.z.string().optional().default(""),
     cliente: exports.presupuestoClienteSchema,
     items: zod_1.z.array(exports.presupuestoItemSchema),
     subtotal: zod_1.z.number(),

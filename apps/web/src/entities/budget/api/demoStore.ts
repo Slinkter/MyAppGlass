@@ -112,8 +112,10 @@ export const demoGetBudget = async (numero: string) => load().find((b) => b.nume
 
 export async function demoSaveBudget(input: GuardarPresupuestoInput): Promise<GuardarPresupuestoOutput> {
   const list = load();
-  const cliente = DEMO_CLIENTS.find((c) => c.userId === input.clienteId);
-  if (!cliente) throw new Error("Cliente no encontrado en la demo.");
+  const dir = input.clienteId ? DEMO_CLIENTS.find((c) => c.userId === input.clienteId) : undefined;
+  if (input.clienteId && !dir) throw new Error("Cliente no encontrado en la demo.");
+  const escritos = Object.fromEntries(Object.entries(input.cliente ?? {}).filter(([, v]) => typeof v === "string" && v.trim() !== ""));
+  const cliente = { userId: dir?.userId ?? "", fullName: dir?.fullName ?? "", dniRuc: dir?.dniRuc ?? "", contactName: dir?.contactName ?? "", phone: dir?.phone ?? "", email: dir?.email ?? "", address: dir?.address ?? "", district: dir?.district ?? "", ...escritos };
   const t = calcularTotales(input.items);
   const items = input.items.map((it, i) => ({ ...it, tipo: it.tipo ?? ("servicio" as const), importe: t.importes[i] }));
   const base = {
