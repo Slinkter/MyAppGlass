@@ -85,6 +85,7 @@ async function guardarPresupuesto(db, entrada, actor, ahora = new Date()) {
         importe: totales.importes[indice],
       };
       if (item.productoId) linea.productoId = item.productoId;
+      if (item.vano) linea.vano = item.vano;
       if (producto && producto.sku) linea.sku = String(producto.sku);
       return linea;
     });

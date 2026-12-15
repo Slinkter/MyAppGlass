@@ -7,6 +7,7 @@ const path = require("node:path");
 const PDFDocument = require("pdfkit");
 const { companyData } = require("../shared/company-data");
 const { UNIDAD_LABELS } = require("../shared/presupuesto-schema");
+const { dibujarVano } = require("./vanoDibujo");
 
 const TINTA = "#111111";
 const GRIS = "#555555";
@@ -38,20 +39,30 @@ const fecha = (valor) => {
 };
 
 // Columnas de la tabla: [título, ancho, alineación]. Suman 515 pt (ancho útil de A4 con margen 40).
-const COLUMNAS = [
+const COLUMNAS_BASE = [
   ["N.º", 30, "left"],
   ["Producto y especificación", 269, "left"],
   ["Cant.", 56, "right"],
   ["P. unit.", 76, "right"],
   ["Importe", 84, "right"],
 ];
+// Con dibujos 2D se suma una columna entre el número y la descripción.
+const COLUMNAS_CON_DIBUJO = [
+  ["N.º", 28, "left"],
+  ["Dibujo", 86, "left"],
+  ["Producto y especificación", 189, "left"],
+  ["Cant.", 52, "right"],
+  ["P. unit.", 76, "right"],
+  ["Importe", 84, "right"],
+];
+const ALTO_DIBUJO = 64;
 
 const PAD = 6;
 
 /** Cantidad con su unidad: "12 und", "2,5 m²". */
 const cantidadTexto = (item) => `${fmtCantidad.format(item.cantidad)} ${UNIDAD_LABELS[item.unidad] || item.unidad}`;
 
-function encabezadoTabla(doc, y, ancho) {
+function encabezadoTabla(doc, y, ancho, COLUMNAS) {
   doc.rect(MARGEN, y, ancho, 20).fill(HIELO);
   let x = MARGEN;
   doc.font("Helvetica-Bold").fontSize(7.5).fillColor(MARINO);
@@ -62,10 +73,15 @@ function encabezadoTabla(doc, y, ancho) {
   return y + 28;
 }
 
-function filaItem(doc, y, item, i) {
-  const wDesc = COLUMNAS[1][1] - PAD * 2;
+function altoFila(doc, item, COLUMNAS, conDibujo) {
+  const iDesc = conDibujo ? 2 : 1;
   doc.font("Helvetica").fontSize(9);
-  const alto = Math.max(22, doc.heightOfString(String(item.descripcion), { width: wDesc }));
+  const texto = doc.heightOfString(String(item.descripcion), { width: COLUMNAS[iDesc][1] - PAD * 2 });
+  return Math.max(22, texto, conDibujo && item.vano ? ALTO_DIBUJO : 0);
+}
+
+function filaItem(doc, y, item, i, COLUMNAS, conDibujo) {
+  const alto = altoFila(doc, item, COLUMNAS, conDibujo);
   let x = MARGEN;
   const celda = (texto, col, opts = {}) => {
     const [, w, alinea] = COLUMNAS[col];
@@ -74,10 +90,16 @@ function filaItem(doc, y, item, i) {
     x += w;
   };
   celda(String(i + 1).padStart(2, "0"), 0, { color: GRIS });
-  celda(item.descripcion, 1);
-  celda(cantidadTexto(item), 2);
-  celda(fmtSoles.format(item.precioUnitario), 3, { color: GRIS });
-  celda(fmtSoles.format(item.importe), 4, { negrita: true });
+  let c = 1;
+  if (conDibujo) {
+    if (item.vano) dibujarVano(doc, item.vano, x + PAD, y, COLUMNAS[1][1] - PAD * 2, ALTO_DIBUJO);
+    x += COLUMNAS[1][1];
+    c = 2;
+  }
+  celda(item.descripcion, c);
+  celda(cantidadTexto(item), c + 1);
+  celda(fmtSoles.format(item.precioUnitario), c + 2, { color: GRIS });
+  celda(fmtSoles.format(item.importe), c + 3, { negrita: true });
   return y + alto + 10;
 }
 
@@ -155,20 +177,21 @@ function renderPresupuestoPdf(p) {
     y = Math.max(yC, yO, yD) + 16;
 
     // --- Tabla de ítems ---
+    const conDibujo = (p.items || []).some((it) => it.vano);
+    const COLUMNAS = conDibujo ? COLUMNAS_CON_DIBUJO : COLUMNAS_BASE;
     const pagina = () => {
       doc.addPage();
       doc.font("Times-Bold").fontSize(11).fillColor(MARINO).text("Glass & Aluminum Company S.A.C.", MARGEN, MARGEN, { lineBreak: false });
       doc.font("Helvetica-Bold").fontSize(8.5).fillColor(GRIS).text(`PRESUPUESTO ${p.numero}`, MARGEN, MARGEN + 2, { width: ancho, align: "right", lineBreak: false });
       doc.moveTo(MARGEN, MARGEN + 18).lineTo(derecha, MARGEN + 18).lineWidth(0.8).strokeColor(TINTA).stroke();
-      return encabezadoTabla(doc, MARGEN + 28, ancho);
+      return encabezadoTabla(doc, MARGEN + 28, ancho, COLUMNAS);
     };
 
-    y = encabezadoTabla(doc, y, ancho);
+    y = encabezadoTabla(doc, y, ancho, COLUMNAS);
     (p.items || []).forEach((item, i) => {
-      doc.font("Helvetica").fontSize(9);
-      const alto = Math.max(22, doc.heightOfString(String(item.descripcion), { width: COLUMNAS[1][1] - PAD * 2 })) + 10;
+      const alto = altoFila(doc, item, COLUMNAS, conDibujo) + 10;
       if (y + alto > limite) y = pagina();
-      y = filaItem(doc, y, item, i);
+      y = filaItem(doc, y, item, i, COLUMNAS, conDibujo);
       doc.moveTo(MARGEN, y - 5).lineTo(derecha, y - 5).lineWidth(0.5).strokeColor(LINEA).stroke();
     });
 

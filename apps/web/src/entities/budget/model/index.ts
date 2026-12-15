@@ -24,6 +24,7 @@ export type {
   PresupuestoItem,
   PresupuestoItemInput,
   PresupuestoCliente,
+  Vano,
   EstadoPresupuesto,
   Unidad,
   GuardarPresupuestoInput,

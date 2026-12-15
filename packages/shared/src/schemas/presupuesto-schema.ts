@@ -48,6 +48,17 @@ const numeroSchema = z.string().regex(NUMERO_PRESUPUESTO_REGEX, "Número de pres
 export const VALIDEZ_DIAS_DEFECTO = 15;
 export const MAX_ITEMS_PRESUPUESTO = 100;
 
+/** Hojas de un vano, de izquierda a derecha. Sirve para dibujar la ventana en la hoja A4. */
+export const hojaVanoSchema = z.enum(["fija", "corrediza"]);
+
+/** Medidas y distribución de una ventana; opcional, solo para dibujarla en la hoja. */
+export const vanoSchema = z.object({
+  anchoM: z.number().positive().max(20),
+  altoM: z.number().positive().max(20),
+  hojas: z.array(hojaVanoSchema).min(1).max(6),
+});
+export type Vano = z.infer<typeof vanoSchema>;
+
 /** Línea tal como la envía el panel. */
 export const presupuestoItemInputSchema = z.object({
   productoId: z.string().min(1).max(128).optional(),
@@ -57,6 +68,7 @@ export const presupuestoItemInputSchema = z.object({
   unidad: unidadSchema,
   cantidad: z.number().positive("La cantidad debe ser mayor a 0").max(1000000),
   precioUnitario: z.number().nonnegative("El precio no puede ser negativo").max(10000000),
+  vano: vanoSchema.optional(),
 });
 export type PresupuestoItemInput = z.infer<typeof presupuestoItemInputSchema>;
 

@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - ADR 0001 a 0008, `docs/05-design-system/` (auditoría y guía) y `docs/06-presupuestos/demo.md`.
 
 ### Changed
+- La hoja A4 dibuja cada ventana configurada (medidas y hojas fijas/corredizas). El ítem del presupuesto admite un `vano` opcional (`anchoM`, `altoM`, `hojas`) en el contrato; se regeneraron `shared:sync` y `openapi.json`.
 - Hoja A4 del presupuesto formal rediseñada (membrete con logo, banda hielo, total en caja hielo, condiciones y firmas) según el diseño del 2026-12-15. Plazo, garantía y forma de pago salen como líneas en blanco; no se imprimen cuentas bancarias hasta confirmar cuáles.
 - El configurador de ventana Nova pasó al editor de `/admin/presupuestos` ("Agregar ventana Nova con medidas"); `/presupuesto` redirige al editor y la pestaña "Solicitudes de la web" queda oculta.
 - `/presupuesto` queda solo para admin con sesión (`AdminRouteGuard`), con `noindex`, `Disallow` en robots y fuera del sitemap, del footer, del simulador, de las páginas de servicio y del login de clientes. El enlace del panel admin se mantiene.

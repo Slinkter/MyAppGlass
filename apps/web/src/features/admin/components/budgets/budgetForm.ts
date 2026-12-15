@@ -11,6 +11,7 @@ import {
   type PresupuestoItemInput,
   type TotalesPresupuesto,
   type Unidad,
+  type Vano,
 } from "@/entities/budget";
 
 export interface BudgetLineDraft {
@@ -22,6 +23,8 @@ export interface BudgetLineDraft {
   unidad: Unidad;
   cantidad: string;
   precioUnitario: string;
+  /** Medidas y hojas de una ventana configurada; se dibuja en la hoja A4. */
+  vano?: Vano;
 }
 
 let lineCounter = 0;
@@ -65,6 +68,7 @@ export function budgetToLines(budget: Presupuesto): BudgetLineDraft[] {
     unidad: item.unidad,
     cantidad: String(item.cantidad),
     precioUnitario: String(item.precioUnitario),
+    ...(item.vano ? { vano: item.vano } : {}),
   }));
 }
 
@@ -88,6 +92,7 @@ function lineToInput(line: BudgetLineDraft): PresupuestoItemInput {
     cantidad: parseDecimal(line.cantidad),
     precioUnitario: parseDecimal(line.precioUnitario),
   };
+  if (line.vano) item.vano = line.vano;
   if (line.productoId) item.productoId = line.productoId;
   else item.tipo = line.tipo;
   return item;

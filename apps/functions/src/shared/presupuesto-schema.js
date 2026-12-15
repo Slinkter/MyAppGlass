@@ -2,7 +2,7 @@
 // GENERADO desde packages/shared/src/schemas/presupuesto-schema.ts. No editar: correr `pnpm run shared:sync`.
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.presupuestoItemInputSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
+exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.hojaVanoSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
 exports.puedeCambiarEstado = puedeCambiarEstado;
 /**
  * @file presupuesto-schema.ts
@@ -43,6 +43,14 @@ exports.NUMERO_PRESUPUESTO_REGEX = /^PRES-\d{4,}$/;
 const numeroSchema = zod_1.z.string().regex(exports.NUMERO_PRESUPUESTO_REGEX, "Número de presupuesto no válido");
 exports.VALIDEZ_DIAS_DEFECTO = 15;
 exports.MAX_ITEMS_PRESUPUESTO = 100;
+/** Hojas de un vano, de izquierda a derecha. Sirve para dibujar la ventana en la hoja A4. */
+exports.hojaVanoSchema = zod_1.z.enum(["fija", "corrediza"]);
+/** Medidas y distribución de una ventana; opcional, solo para dibujarla en la hoja. */
+exports.vanoSchema = zod_1.z.object({
+    anchoM: zod_1.z.number().positive().max(20),
+    altoM: zod_1.z.number().positive().max(20),
+    hojas: zod_1.z.array(exports.hojaVanoSchema).min(1).max(6),
+});
 /** Línea tal como la envía el panel. */
 exports.presupuestoItemInputSchema = zod_1.z.object({
     productoId: zod_1.z.string().min(1).max(128).optional(),
@@ -52,6 +60,7 @@ exports.presupuestoItemInputSchema = zod_1.z.object({
     unidad: exports.unidadSchema,
     cantidad: zod_1.z.number().positive("La cantidad debe ser mayor a 0").max(1000000),
     precioUnitario: zod_1.z.number().nonnegative("El precio no puede ser negativo").max(10000000),
+    vano: exports.vanoSchema.optional(),
 });
 /** Entrada de `guardarPresupuesto`. Sin `numero` crea; con `numero` edita un borrador. */
 exports.guardarPresupuestoInputSchema = zod_1.z.object({

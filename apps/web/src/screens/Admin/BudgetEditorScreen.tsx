@@ -111,10 +111,10 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
     };
   }, [numero, router]);
 
-  const addWindowLine = ({ descripcion, precioUnitario }: WindowLineData) => {
+  const addWindowLine = ({ descripcion, precioUnitario, vano }: WindowLineData) => {
     setLines((prev) => [
       ...prev,
-      { ...newEmptyLine("producto"), descripcion, precioUnitario: String(precioUnitario) },
+      { ...newEmptyLine("producto"), descripcion, precioUnitario: String(precioUnitario), vano },
     ]);
   };
 

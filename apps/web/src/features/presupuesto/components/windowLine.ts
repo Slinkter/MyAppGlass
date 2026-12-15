@@ -4,7 +4,7 @@
  * línea de presupuesto. El precio sale del motor (`priceWindow`, sin IGV); los textos, de `quoteTexts`.
  */
 
-import { formatMeasure, priceWindow, type WindowQuoteItem } from "@/entities/quote";
+import { computeSashes, formatMeasure, priceWindow, type WindowQuoteItem } from "@/entities/quote";
 import { QUOTE_TEXTS } from "./quoteTexts";
 
 const form = QUOTE_TEXTS.form;
@@ -13,6 +13,8 @@ export interface WindowLineData {
   descripcion: string;
   /** Precio unitario sin IGV. */
   precioUnitario: number;
+  /** Medidas y hojas, para dibujar la ventana en la hoja A4. */
+  vano: { anchoM: number; altoM: number; hojas: ("fija" | "corrediza")[] };
 }
 
 export function windowLineData(item: Omit<WindowQuoteItem, "id">): WindowLineData {
@@ -25,5 +27,6 @@ export function windowLineData(item: Omit<WindowQuoteItem, "id">): WindowLineDat
   return {
     descripcion: parts.join(", "),
     precioUnitario: priceWindow(item).subtotal,
+    vano: { anchoM: item.widthM, altoM: item.heightM, hojas: [...computeSashes(item.widthM).layout] },
   };
 }
