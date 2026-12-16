@@ -1,44 +1,28 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { HStack, Text } from "@chakra-ui/react";
+import { HStack } from "@chakra-ui/react";
 import { X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import logoGYA from "@/assets/branding/logosvg.svg";
-import { companyData } from "@/shared/config/company-data";
+import { ColorModeButton } from "@/shared/ui/color-mode";
 
 export interface MenuHeaderProps {
   onClose: () => void;
 }
 
 /**
- * Cabecera de la hoja móvil: logo + razón social / identificador + botón de cierre accesible.
+ * Cabecera de la hoja móvil: botón de tema a la izquierda y cierre accesible a la derecha.
  */
 export const MenuHeader: React.FC<MenuHeaderProps> = React.memo(({ onClose }) => {
   return (
     <HStack flexShrink={0} justify="space-between" align="center" w="full" px="6" pt="1">
-      <HStack gap="2.5" align="center" minH="11">
-        <Image
-          src={logoGYA}
-          alt={companyData.companyName}
-          width={32}
-          height={32}
-          unoptimized
-          loading="eager"
-          priority
-          style={{ flexShrink: 0 }}
-        />
-        <Text
-          fontFamily="heading"
-          fontWeight="700"
-          fontSize="md"
-          color="text.heading"
-          letterSpacing="tight"
-        >
-          GYA
-        </Text>
-      </HStack>
+      <ColorModeButton
+        aria-label="Cambiar modo claro u oscuro"
+        iconSize={20}
+        minH="11"
+        minW="11"
+        flexShrink={0}
+      />
 
       <Button
         variant="ghost"

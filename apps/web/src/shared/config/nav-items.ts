@@ -62,8 +62,8 @@ export const FOOTER_EXPLORE_ITEMS: NavItem[] = [
 ];
 
 /**
- * Arquitectura de información de la navbar móvil: 5 enlaces primarios,
- * donde "Servicios" despliega el acordeón.
+ * Arquitectura de información de la navbar móvil: 6 enlaces primarios,
+ * donde "Servicios" despliega el acordeón y "Mi cuenta" va como ítem 06.
  */
 export const MOBILE_NAV_ITEMS: NavItem[] = [
   { label: "Inicio", href: "/" },
@@ -71,6 +71,7 @@ export const MOBILE_NAV_ITEMS: NavItem[] = [
   { label: "Proyectos", href: "/#proyectos" },
   { label: "Ubicación", href: "/#ubicacion" },
   { label: "Contacto", href: "/contacto" },
+  ACCOUNT_NAV_ITEM,
 ];
 
 export default NAV_ITEMS;
