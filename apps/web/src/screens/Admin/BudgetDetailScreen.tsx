@@ -8,13 +8,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Box, HStack, Heading, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
+import { Box, HStack, Heading, Spinner, Text, VStack } from "@chakra-ui/react";
 import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Printer, Send, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
-import { formatSoles } from "@/entities/quote";
 import { IS_DEMO } from "@/shared/config/demo";
 import {
   BudgetStatusBadge,
@@ -23,14 +22,12 @@ import {
   BudgetSheet,
   budgetToSheetData,
   budgetWhatsappText,
-  UNIDAD_LABELS,
   budgetErrorMessage,
   changeBudgetStatus,
   formatBudgetDate,
   generateBudgetPdf,
   getBudgetPdfUrl,
   isBudgetExpired,
-  splitNotas,
   subscribeToBudget,
   toDate,
   type Presupuesto,
@@ -196,82 +193,9 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
             )}
           </HStack>
 
-          <SimpleGrid columns={{ base: 1, lg: 3 }} gap={{ base: "4", md: "6" }} alignItems="start">
-            <VStack align="stretch" gap={{ base: "4", md: "6" }} gridColumn={{ lg: "span 2" }}>
-              {/* Cliente */}
-              <Box {...cardProps}>
-                <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="2">
-                  Cliente
-                </Text>
-                <Text fontWeight="bold" fontSize="lg" color="text.heading">
-                  {budget.cliente.fullName}
-                </Text>
-                <VStack align="start" gap="0.5" mt="1" fontSize="sm" color="text.muted">
-                  <Text>
-                    {budget.cliente.dniRuc.length === 11 ? "RUC" : "DNI"} {budget.cliente.dniRuc}
-                  </Text>
-                  {budget.cliente.contactName && <Text>Contacto: {budget.cliente.contactName}</Text>}
-                  {(budget.cliente.phone || budget.cliente.email) && (
-                    <Text>{[budget.cliente.phone, budget.cliente.email].filter(Boolean).join(" · ")}</Text>
-                  )}
-                  <Text>{[budget.cliente.address, budget.cliente.district].filter(Boolean).join(", ")}</Text>
-                </VStack>
-              </Box>
-
-              {/* Ítems */}
-              <Box {...cardProps}>
-                <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="3">
-                  Productos y servicios
-                </Text>
-                <VStack align="stretch" gap="0" css={{ fontVariantNumeric: "tabular-nums" }}>
-                  {budget.items.map((item, index) => (
-                    <HStack
-                      key={`${index}-${item.descripcion}`}
-                      justify="space-between"
-                      align="start"
-                      gap="3"
-                      py="3"
-                      borderTop={index === 0 ? "none" : "1px solid"}
-                      borderColor="border.default"
-                    >
-                      <VStack align="start" gap="0.5" minW="0">
-                        <Text fontWeight="600" color="text.heading">
-                          {item.descripcion}
-                        </Text>
-                        <Text fontSize="sm" color="text.muted">
-                          {item.cantidad} {UNIDAD_LABELS[item.unidad]} × {formatSoles(item.precioUnitario)}
-                          {item.sku ? ` · ${item.sku}` : ""}
-                        </Text>
-                      </VStack>
-                      <Text fontWeight="600" color="text.heading" flexShrink={0}>
-                        {formatSoles(item.importe)}
-                      </Text>
-                    </HStack>
-                  ))}
-                </VStack>
-              </Box>
-
-              {splitNotas(budget.notas).notas && (
-                <Box {...cardProps}>
-                  <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="2">
-                    Notas para el cliente
-                  </Text>
-                  <Text fontSize="sm" color="text.heading" whiteSpace="pre-wrap">
-                    {splitNotas(budget.notas).notas}
-                  </Text>
-                </Box>
-              )}
-              {/* Historial */}
-              <Box {...cardProps}>
-                <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider" mb="3">
-                  Historial
-                </Text>
-                <BudgetTimeline budget={budget} />
-              </Box>
-            </VStack>
-
+          <Box maxW="28rem">
             {/* Totales y acciones */}
-            <Box {...cardProps} position={{ lg: "sticky" }} top={{ lg: "6" }}>
+            <Box {...cardProps}>
               <VStack align="stretch" gap="4">
                 <BudgetTotals subtotal={budget.subtotal} igv={budget.igv} total={budget.total} igvRate={budget.igvRate} />
 
@@ -302,6 +226,14 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                       <Text color="text.heading">{formatBudgetDate(budget.resueltoEl)}</Text>
                     </HStack>
                   )}
+                </VStack>
+
+                {/* Historial */}
+                <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
+                  <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
+                    Historial
+                  </Text>
+                  <BudgetTimeline budget={budget} />
                 </VStack>
 
                 {message && (
@@ -371,7 +303,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                 </VStack>
               </VStack>
             </Box>
-          </SimpleGrid>
+          </Box>
 
           <Box mt={{ base: "6", md: "8" }}>
             <Heading as="h2" size="md" color="text.heading" mb="3">

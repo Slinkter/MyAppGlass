@@ -9,7 +9,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Box, VStack, HStack, Heading, Text } from "@chakra-ui/react";
+import { Box, VStack, HStack, Heading, Icon, Text } from "@chakra-ui/react";
 import { Plus } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
@@ -31,7 +31,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
   const current = VIEWS.find((v) => v.id === view) ?? VIEWS[0];
 
   return (
-    <Box bg="bg.canvas" minH="100dvh" pb="12">
+    <Box bg="bg.page" minH="100dvh" pb="12">
       <AdminNav />
       <Box maxW="pageWide" mx="auto" px={{ base: "4", md: "8" }} pt="8">
         <VStack align="stretch" gap="6">
@@ -46,7 +46,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
             </VStack>
             <Button asChild variant="primary" minH="11">
               <Link href="/admin/presupuestos/editor">
-                <Plus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                <Icon as={Plus} boxSize="4" mr="1.5" flexShrink={0} />
                 Nuevo presupuesto
               </Link>
             </Button>

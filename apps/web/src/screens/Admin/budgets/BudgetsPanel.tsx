@@ -7,8 +7,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Box, HStack, Input, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
-import { FileText, Search } from "lucide-react";
+import { Box, HStack, Icon, Input, InputGroup, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
+import { FileText, Plus, Search } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { BudgetStats } from "./BudgetStats";
 import { logger } from "@/shared/utils/logger";
@@ -34,8 +34,10 @@ export const BudgetsPanel: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<StatusFilter>("todos");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    setLoading(true);
     const unsubscribe = subscribeToBudgets(
       (data) => {
         setBudgets(data);
@@ -49,7 +51,15 @@ export const BudgetsPanel: React.FC = () => {
       }
     );
     return () => unsubscribe();
-  }, []);
+  }, [attempt]);
+
+  const counts = useMemo(() => {
+    const c: Record<StatusFilter, number> = { todos: budgets.length, borrador: 0, enviado: 0, aprobado: 0, rechazado: 0 };
+    budgets.forEach((b) => {
+      c[b.estado] += 1;
+    });
+    return c;
+  }, [budgets]);
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -64,83 +74,121 @@ export const BudgetsPanel: React.FC = () => {
     });
   }, [budgets, search, status]);
 
+  const clearFilters = () => {
+    setSearch("");
+    setStatus("todos");
+  };
+
   return (
     <VStack align="stretch" gap="5">
-      {!loading && !error && budgets.length > 0 && <BudgetStats budgets={budgets} />}
-      <HStack gap="3" wrap="wrap" justify="space-between">
-        <HStack flex="1" minW="64" maxW="450px" bg="bg.panel" px="3" py="2" borderRadius="xl" border="1px solid" borderColor="border.subtle">
-          <Search size={18} color="var(--chakra-colors-text-muted)" style={{ flexShrink: 0 }} />
+      {/* Primero lo que se usa más: buscar y filtrar. Las cifras van debajo y siguen lo filtrado. */}
+      <VStack align="stretch" gap="3">
+        <InputGroup startElement={<Icon as={Search} boxSize="4" color="text.muted" />} w="full" maxW={{ md: "28rem" }}>
           <Input
+            type="search"
+            inputMode="search"
             aria-label="Buscar presupuesto"
-            placeholder="Buscar por número, cliente, DNI o RUC"
-            variant="subtle"
-            size="sm"
+            placeholder="Número, cliente, DNI o RUC"
+            minH="11"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-        </HStack>
+        </InputGroup>
 
-        <HStack gap="1.5" wrap="wrap" role="group" aria-label="Filtrar por estado">
-          {FILTERS.map((f) => (
-            <Button
-              key={f}
-              size="sm"
-              minH="11"
-              borderRadius="lg"
-              variant={status === f ? "primary" : "ghost"}
-              aria-pressed={status === f}
-              onClick={() => setStatus(f)}
-            >
-              {filterLabel(f)}
-            </Button>
-          ))}
-        </HStack>
-      </HStack>
+        <Box overflowX="auto" mx="-1" px="1" pb="1">
+          <HStack gap="1.5" wrap="nowrap" role="group" aria-label="Filtrar por estado">
+            {FILTERS.map((f) => (
+              <Button
+                key={f}
+                size="sm"
+                minH="11"
+                flexShrink={0}
+                justifyContent="center"
+                px="3"
+                variant="pill"
+                aria-pressed={status === f}
+                onClick={() => setStatus(f)}
+              >
+                {filterLabel(f)} ({counts[f]})
+              </Button>
+            ))}
+          </HStack>
+        </Box>
+        <Text fontSize="sm" color="text.muted" aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? "presupuesto" : "presupuestos"}
+          {filtered.length !== budgets.length ? ` de ${budgets.length}` : ""} · del más reciente al más antiguo
+        </Text>
+      </VStack>
+
+      {!loading && !error && budgets.length > 0 && <BudgetStats budgets={filtered} />}
 
       {loading ? (
         <HStack justify="center" py="16">
           <Spinner size="lg" color="brand.primary" />
         </HStack>
       ) : error ? (
-        <Box role="alert" bg="bg.panel" p="6" borderRadius="2xl" border="1px solid" borderColor="border.subtle">
+        <VStack role="alert" align="start" gap="3" bg="bg.surface" p="6" borderRadius="card" border="1px solid" borderColor="border.default">
           <Text color="text.heading">{error}</Text>
-        </Box>
+          <HStack gap="2" wrap="wrap">
+            <Button variant="primary" minH="11" onClick={() => setAttempt((n) => n + 1)}>
+              Reintentar
+            </Button>
+            <Button asChild variant="outline" minH="11">
+              <Link href="/admin">Ir al panel</Link>
+            </Button>
+          </HStack>
+        </VStack>
       ) : filtered.length === 0 ? (
-        <Box bg="bg.panel" p="8" borderRadius="2xl" border="1px solid" borderColor="border.subtle" textAlign="center">
-          <FileText size={40} style={{ margin: "0 auto", color: "var(--chakra-colors-text-muted)" }} />
-          <Text mt="3" fontWeight="medium" color="text.heading">
+        <VStack gap="2" bg="bg.surface" p="8" borderRadius="card" border="1px solid" borderColor="border.default" textAlign="center">
+          <Icon as={FileText} boxSize="10" color="text.muted" />
+          <Text fontWeight="medium" color="text.heading">
             {budgets.length === 0 ? "Aún no hay presupuestos" : "Ningún presupuesto coincide"}
           </Text>
           <Text fontSize="sm" color="text.muted">
-            {budgets.length === 0 ? "Cree el primero con «Nuevo presupuesto»." : "Pruebe con otro número, cliente o estado."}
+            {budgets.length === 0 ? "Cree el primero para empezar." : "Pruebe con otro número, cliente o estado."}
           </Text>
-        </Box>
+          {budgets.length === 0 ? (
+            <Button asChild variant="primary" minH="11" mt="2">
+              <Link href="/admin/presupuestos/editor">
+                <Icon as={Plus} boxSize="4" mr="1.5" />
+                Nuevo presupuesto
+              </Link>
+            </Button>
+          ) : (
+            <Button variant="outline" minH="11" mt="2" onClick={clearFilters}>
+              Limpiar filtros
+            </Button>
+          )}
+        </VStack>
       ) : (
         <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="4">
           {filtered.map((b) => (
             <Box
               key={b.numero}
               asChild
-              bg="bg.panel"
+              bg="bg.surface"
               p="5"
-              borderRadius="2xl"
+              borderRadius="card"
               border="1px solid"
-              borderColor="border.subtle"
-              boxShadow="cardLift"
-              transition="border-color 0.2s ease"
-              _hover={{ borderColor: "border.strong" }}
+              borderColor="border.default"
+              transition="border-color 0.2s ease, background-color 0.2s ease"
+              _hover={{ borderColor: "border.strong", bg: "bg.subtle" }}
+              _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
             >
-              <Link href={`/admin/presupuestos/ver?numero=${encodeURIComponent(b.numero)}`}>
+              <Link
+                href={`/admin/presupuestos/ver?numero=${encodeURIComponent(b.numero)}`}
+                aria-label={`Abrir ${b.numero}, ${b.cliente.fullName}`}
+              >
                 <VStack align="stretch" gap="3">
                   <HStack justify="space-between" align="center" gap="2" wrap="wrap">
-                    <Text fontWeight="bold" color="text.heading" fontFamily="mono">
+                    <Text fontSize="sm" fontWeight="600" color="text.muted" css={{ fontVariantNumeric: "tabular-nums" }}>
                       {b.numero}
                     </Text>
                     <BudgetStatusBadge estado={b.estado} expired={isBudgetExpired(b)} />
                   </HStack>
 
                   <VStack align="start" gap="0.5">
-                    <Text fontWeight="bold" color="text.heading" lineClamp={2}>
+                    <Text fontWeight="bold" fontSize="lg" color="text.heading" lineClamp={2}>
                       {b.cliente.fullName}
                     </Text>
                     <Text fontSize="sm" color="text.muted">
@@ -148,8 +196,8 @@ export const BudgetsPanel: React.FC = () => {
                     </Text>
                   </VStack>
 
-                  <HStack justify="space-between" align="baseline" pt="3" borderTop="1px solid" borderColor="border.subtle">
-                    <Text fontSize="xs" color="text.muted">
+                  <HStack justify="space-between" align="baseline" pt="3" borderTop="1px solid" borderColor="border.default">
+                    <Text fontSize="sm" color="text.muted">
                       Total con IGV
                     </Text>
                     <Text fontSize="lg" fontWeight="bold" color="text.heading" css={{ fontVariantNumeric: "tabular-nums" }}>

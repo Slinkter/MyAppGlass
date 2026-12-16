@@ -14,17 +14,17 @@ export const BudgetStats: React.FC<{ budgets: Presupuesto[] }> = ({ budgets }) =
 
   return (
     <VStack align="stretch" gap="4" aria-label="Cifras de presupuestos">
-      <SimpleGrid columns={{ base: 2, md: 5 }} gap="3">
-        <Box bg="bg.hielo" borderRadius="card" p="4">
-          <Text fontSize="xs" color="text.muted">Total cotizado</Text>
-          <Text fontWeight="700" color="text.heading" css={{ fontVariantNumeric: "tabular-nums" }}>{formatSoles(cotizado)}</Text>
-          <Text fontSize="xs" color="text.muted">{budgets.length} presupuestos</Text>
+      <SimpleGrid columns={{ base: 2, md: 5 }} gridTemplateColumns={{ md: "1.6fr repeat(4, 1fr)" }} gap="3">
+        <Box bg="bg.hielo" borderRadius="card" p="4" gridColumn={{ base: "span 2", md: "auto" }}>
+          <Text fontSize="sm" color="text.muted">Total cotizado</Text>
+          <Text fontFamily="heading" fontSize="xl" fontWeight="700" color="text.heading" whiteSpace="nowrap" css={{ fontVariantNumeric: "tabular-nums" }}>{formatSoles(cotizado)}</Text>
+          <Text fontSize="sm" color="text.muted">{budgets.length} {budgets.length === 1 ? "presupuesto" : "presupuestos"}</Text>
         </Box>
         {byStatus.map((s) => (
           <Box key={s.estado} borderWidth="1px" borderColor="border.default" borderRadius="card" p="4" bg="bg.surface">
-            <Text fontSize="xs" color="text.muted">{ESTADO_PRESUPUESTO_LABELS[s.estado]}</Text>
-            <Text fontWeight="700" color="text.heading">{s.cantidad}</Text>
-            <Text fontSize="xs" color="text.muted" css={{ fontVariantNumeric: "tabular-nums" }}>{formatSoles(s.total)}</Text>
+            <Text fontSize="sm" color="text.muted">{ESTADO_PRESUPUESTO_LABELS[s.estado]}</Text>
+            <Text fontFamily="heading" fontSize="xl" fontWeight="700" color="text.heading">{s.cantidad}</Text>
+            <Text fontSize="sm" color="text.muted" css={{ fontVariantNumeric: "tabular-nums" }}>{formatSoles(s.total)}</Text>
           </Box>
         ))}
       </SimpleGrid>
@@ -37,7 +37,7 @@ export const BudgetStats: React.FC<{ budgets: Presupuesto[] }> = ({ budgets }) =
               <HStack as="li" key={m.key} gap="3">
                 <Text w="20" fontSize="xs" color="text.muted" flexShrink={0}>{m.label}</Text>
                 <Box flex="1" h="3" bg="bg.subtle" borderRadius="full" overflow="hidden">
-                  <Box h="full" bg="brand.marino" borderRadius="full" style={{ width: `${(m.total / maxMonth) * 100}%` }} />
+                  <Box h="full" bg="brand.primary" borderRadius="full" style={{ width: `${(m.total / maxMonth) * 100}%` }} />
                 </Box>
                 <Text fontSize="xs" color="text.heading" w="28" textAlign="right" flexShrink={0} css={{ fontVariantNumeric: "tabular-nums" }}>{formatSoles(m.total)}</Text>
               </HStack>
