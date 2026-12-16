@@ -26,7 +26,7 @@ Estado: vigente · Fecha: 2026-12-15 · Fuentes: reforma AI-First (rama `refacto
 | `10-planes/` | Pendientes, preguntas al dueño | [PENDIENTES](./10-planes/PENDIENTES.md) · [PREGUNTAS](./10-planes/PREGUNTAS-PENDIENTES.md) |
 | `11-changelog/` | Historial | [CHANGELOG](./11-changelog/CHANGELOG.md) |
 | `12-auditorias/` | Informes que se conservan | [carpeta](./12-auditorias/) |
-| `99-archivo/` | Sin uso activo (marca v1, material del diplomado, prompts, JSON crudos, trabajo de Gemini) | Ver `inventario-inicial.md` |
+| `99-archivo/` | Sin uso activo (marca v1, material del diplomado, prompts, JSON crudos, trabajo de Gemini) | [carpeta](./99-archivo/) |
 
 ## Recuperar un documento borrado
 

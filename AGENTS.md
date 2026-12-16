@@ -14,7 +14,7 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 | `pnpm run dev`              | Next.js en `0.0.0.0:3000` (`@gya/web`)                                        |
 | `pnpm run build`            | Export estático → `apps/web/out/` (`next build --webpack`)                     |
 | `pnpm run typecheck`        | `pnpm -r --if-present` (web: `tsc --noEmit -p tsconfig.build.json`)            |
-| `pnpm run lint`             | ESLint **solo de `apps/web/src/`**                                            |
+| `pnpm run lint`             | Oxlint **solo de `apps/web/src/`** (`apps/web/oxlint.config.ts`)              |
 | `pnpm run test` / `test:run`| Vitest watch / una pasada (jsdom, specs en `apps/web/tests`)                   |
 | `pnpm run test:functions`   | `node --test` de `apps/functions/test`                                         |
 | `pnpm run contract:generate`| Regenera `docs/08-seguridad-y-backend/api/openapi.json` desde los schemas Zod de functions            |
@@ -73,7 +73,6 @@ apps/web/          @gya/web — Next.js 16, export estático
   src/   app > screens > widgets > features > entities > shared
 apps/functions/    @gya/functions — Firebase Functions v2, Node.js 22 (CommonJS)
 packages/shared/   @gya/shared — companyData, SITE_URL, schemas del contrato
-packages/eslint-config/  @gya/eslint-config — base del lint
 ```
 
 - **`src/app` es solo enrutado:** cada `page.tsx` renderiza una pantalla de `src/screens`. La lógica
@@ -158,7 +157,7 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
   `/proyectos/[projectId]`, `/vidrieria/[distrito]`, `/blog/[slug]`); lo publicado después del build se
   cubre con `/servicios/ver?slug=` y `/proyectos/ver?id=`. Imágenes por loader propio
   (`shared/utils/imageLoader.ts`).
-- **Fronteras FSD las aplica ESLint** (`apps/web/eslint.config.js`, `no-restricted-imports`): una capa
+- **Fronteras FSD las aplica Oxlint** (`apps/web/oxlint.config.ts`, `no-restricted-imports`): una capa
   solo importa hacia abajo; `shared` no importa capas superiores; una feature no importa otra feature;
   una pantalla no importa otra pantalla. **Solo detecta alias** (`@/features/...`): usa siempre el alias
   y nunca rutas relativas que crucen capas, porque el lint no las ve.

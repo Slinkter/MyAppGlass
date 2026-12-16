@@ -31,7 +31,7 @@ Los comandos (pruebas sueltas, E2E, emuladores, contrato y reglas de Firestore) 
 ## Arquitectura: lo que no se ve en un solo archivo
 
 - **Capas reales:** `app > screens > widgets > features > entities > shared`. En `entities` (`budget`, `client`, `order`, `product`, `project`, `quote`, `service`, `store`, `supplier`, `system`, `window`) va la lógica de dominio que comparten varias features.
-- **Una feature no puede importar otra feature**, y una pantalla no puede importar otra pantalla. Lo compartido baja a `entities` o `shared`. ESLint solo detecta imports por alias (`@/features/...`), así que no uses rutas relativas para cruzar capas.
+- **Una feature no puede importar otra feature**, y una pantalla no puede importar otra pantalla. Lo compartido baja a `entities` o `shared`. Oxlint solo detecta imports por alias (`@/features/...`), así que no uses rutas relativas para cruzar capas.
 - **`src/app` es solo enrutado:** cada `page.tsx` renderiza una pantalla de `src/screens`. La lógica nunca va en `app`.
 - **Export estático (`output: 'export'`, build con `--webpack`):** no hay servidor. Sin route handlers, server actions ni SSR; las imágenes pasan por un loader propio (`shared/utils/imageLoader.ts`). Las rutas dinámicas (`/servicios/[serviceSlug]`, `/proyectos/[projectId]`, `/vidrieria/[distrito]`, `/blog/[slug]`) salen de `generateStaticParams`; `/servicios/ver?slug=` y `/proyectos/ver?id=` cubren lo publicado después del build.
 - **Datos:** el cliente lee y escribe en Firestore (`shared/api`, repositorios en `entities/*/api`). Las excepciones son el presupuesto formal y los formularios que atienden las functions. `/admin` (servicios, proyectos, blog, clientes, inventario, pedidos, ventas, presupuestos, sistemas, reportes) está protegido con `AdminRouteGuard`.
@@ -44,7 +44,7 @@ Los comandos (pruebas sueltas, E2E, emuladores, contrato y reglas de Firestore) 
   - `features/presupuesto`: formulario, carrito de varias líneas (`hooks/useQuoteCart.ts`) y `services/quoteService.ts`, que reserva el número en `contadores/presupuesto-{año}` (la colección también guarda `pedidos-{año}`) y guarda en `presupuestos_solicitados/{número}` dentro de una transacción.
   - `screens/Presupuesto/PresupuestoWizardScreen.tsx`: arma el flujo; el PDF sale de `window.print()` sobre la hoja, no de una librería.
   - Un sistema sin precio confirmado lleva `pricePending: true` y se muestra como "Precio a definir". Las reglas se cubren en `tests/unit/window-rules.test.ts`, `quote-calculator.test.ts` y los demás `quote-*.test.ts`.
-- **Paquetes:** `@gya/shared` (datos de empresa y schemas del contrato) lo consumen web y functions; `@gya/eslint-config` es la base de lint.
+- **Paquetes:** `@gya/shared` (datos de empresa y schemas del contrato) lo consumen web y functions.
 
 ## Cómo trabajar
 
