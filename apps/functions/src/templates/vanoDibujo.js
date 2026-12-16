@@ -1,6 +1,6 @@
 // Dibuja en pdfkit las primitivas del dibujo 2D de un vano (definidas en `shared/vano-dibujo`,
 // la misma fuente que usa la hoja de la web).
-const { vanoPrimitivas } = require("../shared/vano-dibujo");
+const { vanoPrimitivas, croquisPrimitivas } = require("../shared/vano-dibujo");
 
 const MARINO = "#0B1F4B";
 const GRIS = "#555555";
@@ -39,4 +39,32 @@ function dibujarVano(doc, vano, x, y, w, h) {
   doc.restore();
 }
 
-module.exports = { dibujarVano };
+module.exports = { dibujarVano, dibujarCroquis };
+
+/**
+ * Dibuja el croquis de la hoja 2: trazo ink de un solo color, sin cotas ni relleno.
+ * @param {object} doc PDFDocument de pdfkit
+ * @param {{apertura:string}} vano
+ * @param {number} x esquina superior izquierda de la caja
+ * @param {number} y esquina superior izquierda de la caja
+ * @param {number} w ancho de la caja en puntos
+ * @param {number} h alto de la caja en puntos
+ */
+function dibujarCroquis(doc, vano, x, y, w, h) {
+  doc.save();
+  croquisPrimitivas(vano, x, y, w, h, 1.1, 10.5).forEach((p) => {
+    if (p.t === "rect") {
+      doc.rect(p.x, p.y, p.w, p.h).lineWidth(p.lw).strokeColor(MARINO).stroke();
+    } else if (p.t === "line") {
+      doc.save();
+      doc.lineWidth(p.lw).strokeColor(MARINO).lineCap("round");
+      if (p.dash) doc.dash(3, { space: 2.4 });
+      doc.moveTo(p.x1, p.y1).lineTo(p.x2, p.y2).stroke();
+      doc.restore();
+    } else {
+      doc.font("Helvetica-Bold").fontSize(p.size).fillColor(MARINO);
+      doc.text(p.s, p.x - 30, p.y - p.size * 0.8, { width: 60, align: "center", lineBreak: false });
+    }
+  });
+  doc.restore();
+}

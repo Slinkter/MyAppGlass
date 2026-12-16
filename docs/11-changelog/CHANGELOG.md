@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [2026-12-16] - Diseño de Figma para la hoja del presupuesto (rama feat/editor-hoja-a4)
 
+### Changed (ajustes del dueño sobre el Figma)
+- Hoja y PDF del servidor con el diseño ajustado por el dueño: cliente sin caja, etapas con ícono (Visita técnica · Presupuesto · Fecha de instalación · Producto instalado), plano 2D en la primera columna de la tabla, total en una sola barra y ocho términos con vigencia y garantía escritas en su cláusula. Detalle: `docs/06-presupuestos/diseno-hoja-figma.md`.
+- `/admin/presupuestos`: buscador y filtros con conteos arriba de las cifras, estados vacío y de error con acción, foco visible en tarjetas y tokens existentes. El detalle quita las tarjetas que repetían la hoja y muestra el historial dentro de la tarjeta de totales.
+
 ### Added
 - Hoja 1 y anexo de croquis del cliente con el diseño de Figma (`entities/budget/ui/sheet/`), en Chakra v3 con tokens `sheet.*`. Detalle y decisiones: `docs/06-presupuestos/diseno-hoja-figma.md`.
 - Campos editables Comprobante (Boleta o Factura) y % de anticipo (50 por defecto); franja ANTICIPO · FINIQUITO · TOTAL, términos y condiciones fijos, pago por QR y transferencia.

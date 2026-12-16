@@ -18,7 +18,7 @@ import {
   SheetNotes,
   SheetPayQr,
   SheetPaper,
-  SheetPaymentStrip,
+  SheetTotal,
   SheetSignatures,
   SheetStages,
   SheetTerms,
@@ -35,14 +35,14 @@ export const BudgetSheetPage1: React.FC<{ data: BudgetSheetData }> = ({ data }) 
           Borrador interno · No válido como presupuesto definitivo
         </Text>
       )}
-      <SheetClientCard nombre={m.clienteNombre} dniRuc={m.dniRuc} telefono={m.telefono} comprobante={m.comprobante} direccion={m.direccion} />
+      <SheetClientCard nombre={m.clienteNombre} dniRuc={m.dniRuc} telefono={m.telefono} direccion={m.direccion} />
       <SheetStages />
-      <SheetDetailTitle conDibujo={m.conDibujo > 0} />
+      <SheetDetailTitle />
       <SheetItemsTable items={m.items} />
       <SheetNotes notas={m.notas} />
-      <SheetPaymentStrip total={m.total} pct={m.anticipoPct} anticipo={m.anticipo} finiquito={m.finiquito} />
+      <SheetTotal total={m.total} />
       <SheetTerms terms={m.terms} />
-      <SheetPayQr anticipo={m.anticipo} />
+      <SheetPayQr />
       <SheetSignatures />
       <SheetFooter hoja={1} hojas={m.hojas} />
     </SheetPaper>

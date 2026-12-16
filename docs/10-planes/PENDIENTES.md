@@ -11,13 +11,14 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-12-15, rama `feat/editor-hoja-a4`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+Última revisión: 2026-12-16, rama `feat/editor-hoja-a4`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
 ### Bloque en curso: editor A4 de presupuestos y planos 2D (rama `feat/editor-hoja-a4`)
 
 Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), lámina paginada a 6 planos por página, PDF sin hoja en blanco final y auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`). Abierto:
 
 - **Integrar `feat/editor-hoja-a4` en `main`** cuando el dueño lo autorice.
+- **Commit pendiente del PDF de functions:** `presupuestoPdf.js`, `vanoDibujo.js`, `qr-bbva.png` y su test están en stage; los docs (ADR 0009, auditoría A4, `HANDOFF-IA.md`, `demo.md`) sin añadir. Antes de commit: `typecheck && lint && build` y `test:functions`.
 - **Formato de moneda en tarjeta superior del detalle (`UX-P06`):** hoy muestra `S/ 12 555,20` frente a `S/ 12,555.20` en la hoja A4; unificar con `sheetSoles` (baja prioridad).
 - **Nota interna separada de "Notas para el cliente"** (baja prioridad).
 - **Confirmar con el dueño** (diseño de Figma, `docs/06-presupuestos/diseno-hoja-figma.md`): dirección de la empresa ("Av. Los Fresnos 1250" o "Mz H Lt 16"), cuentas BBVA y QR que se imprimen, y si copiar los hex exactos de Figma. Falta numerar "Hoja N de M" cuando la hoja 1 crece más de un A4 en la web.
@@ -42,7 +43,7 @@ Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` es
 
 - **Probar en el emulador** (falta `firebase-tools` y Java). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
 - **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos).
-- **Condiciones del PDF** (forma de pago, cuentas, plazo, garantía): `presupuestoPdf.js` no las incluye. Bloqueado por el dueño (A4).
+- **Condiciones del PDF:** `presupuestoPdf.js` ya incluye anticipo/finiquito, términos, QR y cuentas (diseño de Figma, 2026-12-16), pero el rediseño sigue sin commit. Falta que el dueño confirme cuentas, QR y dirección.
 - **`costPrice` en `productos`** (lectura pública): mover a colección solo admin. Bloqueado por el dueño (A5).
 - **Decisiones D1 a D7 del plan:** IGV en precios de `productos`, recargo 5 % por tarjeta, anular o vencer presupuestos (A1 a A3).
 - **Desplegar, solo con autorización, en este orden:** functions → claims en producción (`--apply --prod`) → hosting → `firestore.rules` y `storage.rules`.

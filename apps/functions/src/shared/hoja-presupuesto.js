@@ -9,13 +9,21 @@
  * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.HOJA_GIRO = exports.HOJA_PAGO = exports.TERMS_FIRST_COLUMN = exports.VIGENCIA_DIAS_DEFECTO = exports.hojasDeCroquis = exports.CROQUIS_POR_HOJA = exports.ANTICIPO_PCT_DEFECTO = exports.emptyCondiciones = void 0;
+exports.HOJA_GIRO = exports.HOJA_PAGO = exports.TERM_GARANTIA = exports.TERM_VIGENCIA = exports.TERMS_FIRST_COLUMN = exports.GARANTIA_ALCANCE = exports.VIGENCIA_DIAS_DEFECTO = exports.hojasDeCroquis = exports.CROQUIS_POR_HOJA = exports.ANTICIPO_PCT_DEFECTO = exports.emptyCondiciones = exports.ETAPAS_SERVICIO = exports.TITULO_ETAPAS = void 0;
 exports.joinNotas = joinNotas;
 exports.splitNotas = splitNotas;
 exports.parseAnticipoPct = parseAnticipoPct;
 exports.calcularAnticipo = calcularAnticipo;
 exports.buildTerms = buildTerms;
 exports.buildSheetTerms = buildSheetTerms;
+exports.TITULO_ETAPAS = "Etapas de su servicio";
+/** Proceso del servicio, en orden. Para agregar una etapa basta sumarla aquí y darle ícono en la web y el PDF. */
+exports.ETAPAS_SERVICIO = [
+    { clave: "visita", titulo: "Visita técnica", estado: "hecha" },
+    { clave: "presupuesto", titulo: "Presupuesto", estado: "actual" },
+    { clave: "instalacion", titulo: "Fecha de instalación", estado: "pendiente" },
+    { clave: "completado", titulo: "Producto instalado", estado: "pendiente" },
+];
 const MARCA = "[CONDICIONES]";
 const ETIQUETAS = [
     ["plazo", "Plazo de instalación"],
@@ -71,16 +79,18 @@ exports.hojasDeCroquis = hojasDeCroquis;
 /** Vigencia por defecto (días) cuando el campo queda vacío. */
 exports.VIGENCIA_DIAS_DEFECTO = 15;
 const GARANTIA_VACIA = "[por definir]";
-const GARANTIA_ALCANCE = "Cubre defectos de fabricación e instalación hecha por nuestro personal; no cubre mal uso, accidentes, negligencia ni instalaciones de terceros.";
+exports.GARANTIA_ALCANCE = "Cubre defectos de fabricación e instalación hecha por nuestro personal; no cubre mal uso, accidentes, negligencia ni instalaciones de terceros.";
 /** Cuántas cláusulas van en la primera columna del diseño. */
 exports.TERMS_FIRST_COLUMN = 4;
-/** Las nueve cláusulas fijas; solo cambian la vigencia y la garantía, que se escriben en cada presupuesto. */
+/** Posición de la vigencia y de la garantía dentro de las cláusulas: el editor las escribe en su sitio. */
+exports.TERM_VIGENCIA = 0;
+exports.TERM_GARANTIA = 1;
+/** Las ocho cláusulas fijas; solo cambian la vigencia y la garantía, que se escriben en cada presupuesto. */
 function buildTerms(input) {
     const g = input.garantia.trim() || GARANTIA_VACIA;
     return [
         "La oferta tiene una validez de " + input.vigenciaDias + " días desde la fecha de emisión.",
-        "Anticipo al aprobar el presupuesto; saldo al entregar el trabajo.",
-        "Garantía: " + g + ". " + GARANTIA_ALCANCE,
+        "Garantía: " + g + ". " + exports.GARANTIA_ALCANCE,
         "Todo reclamo se presenta con copia de la boleta o factura emitida.",
         "No se aceptan reclamos después de 30 días calendario desde la entrega.",
         "Pagos con tarjeta de crédito o débito: recargo adicional del 5 % sobre el total.",

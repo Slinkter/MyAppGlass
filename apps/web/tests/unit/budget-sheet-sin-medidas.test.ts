@@ -39,9 +39,17 @@ describe("hoja del cliente sin medidas", () => {
     expect(budgetWhatsappText(d)).not.toMatch(/2,60|1,20/);
   });
 
+  it("el plano de cada ítem usa la proporción nominal, no las medidas reales", () => {
+    const real = { anchoM: 1.37, altoM: 1.52, apertura: "corrediza2" };
+    const m = buildSheetModel(data([item(1, { descripcion: "Ventana corrediza Nova, vidrio incoloro", vano: real })]));
+    expect(m.items[0].vano).toMatchObject({ apertura: "corrediza2", anchoM: 1.6, altoM: 1 });
+    expect(JSON.stringify(m.items)).not.toMatch(/1\.37|1\.52/);
+  });
+
   it("la hoja 1 no lleva precio unitario: solo cantidad e importe", () => {
     const m = buildSheetModel(data([item(1, { cantidad: 2, precioUnitario: 77, importe: 154 })]));
-    expect(Object.keys(m.items[0]).sort()).toEqual(["cantidad", "detalle", "importe", "n", "titulo"]);
+    expect(Object.keys(m.items[0]).sort()).toEqual(["cantidad", "detalle", "importe", "n", "titulo", "vano"]);
+    expect(JSON.stringify(m.items[0])).not.toContain("77");
   });
 });
 
@@ -80,6 +88,6 @@ describe("anticipo y términos", () => {
     const m = buildSheetModel(d);
     expect(m).toMatchObject({ anticipo: 332, finiquito: 498, comprobante: "Factura" });
     expect(m.terms[0]).toContain("15 días");
-    expect(m.terms[2]).toContain("1 año");
+    expect(m.terms[1]).toContain("1 año");
   });
 });

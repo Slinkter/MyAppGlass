@@ -32,12 +32,14 @@ export {
   SheetStages,
   SheetDetailTitle,
   SheetNotes,
-  SheetPaymentStrip,
+  SheetTotal,
+  SheetSection,
   SheetTerms,
   SheetPayQr,
   SheetSignatures,
   SheetFooter,
 } from "./ui/sheet/SheetParts";
+export { SheetVanoDrawing } from "./ui/sheet/SheetVanoDrawing";
 export { rem as sheetRem } from "./ui/sheet/sheetUnits";
 export { statsByStatus, statsByMonth } from "./lib/budgetStats";
 export type { StatusStat, MonthStat } from "./lib/budgetStats";

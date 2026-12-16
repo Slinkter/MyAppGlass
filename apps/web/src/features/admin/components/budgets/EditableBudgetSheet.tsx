@@ -12,7 +12,7 @@
 import React, { useMemo, useState } from "react";
 import { Box, HStack, SimpleGrid, Text, chakra } from "@chakra-ui/react";
 import { Plus, Ruler, Save, Trash2 } from "lucide-react";
-import { vanoPrimitivas } from "@gya/shared/lib/vano-dibujo";
+import { GARANTIA_ALCANCE, TERM_GARANTIA, TERM_VIGENCIA, buildTerms } from "@gya/shared/lib/hoja-presupuesto";
 import { Button } from "@/shared/ui/button";
 import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import {
@@ -20,22 +20,20 @@ import {
   ClientCardFrame,
   MAX_ITEMS_PRESUPUESTO,
   SheetDetailTitle,
-  SheetField,
   SheetFooter,
   SheetHeader,
   SheetPayQr,
   SheetPaper,
-  SheetPaymentStrip,
+  SheetTotal,
+  SheetSection,
+  SheetVanoDrawing,
   SheetSignatures,
   SheetStages,
   SheetTerms,
   VALIDEZ_DIAS_DEFECTO,
   aperturaSchema,
-  buildSheetTerms,
-  calcularAnticipo,
   formatSheetDate,
   hojasDeCroquis,
-  parseAnticipoPct,
   sheetRem,
   sheetSoles,
   type Condiciones,
@@ -97,92 +95,6 @@ const autoResize = (el: HTMLTextAreaElement | null) => {
   el.style.height = `${Math.max(44, el.scrollHeight)}px`;
 };
 
-/** Miniatura del plano arquitectónico 2D con cotas reales: solo se ve en el editor. */
-const VanoMiniatura: React.FC<{ vano: VanoDraft }> = ({ vano }) => {
-  const v = vanoFromDraft(vano);
-  const prims = useMemo(
-    () => (v ? vanoPrimitivas(v, 2, 2, 72, 46, 0.3528, true) : []),
-    [v],
-  );
-  if (!v)
-    return (
-      <Text fontSize="xs" color="brand.grisTexto">
-        Escriba ancho y alto en metros para ver el plano 2D.
-      </Text>
-    );
-  return (
-    <Box
-      bg="white"
-      border="1px solid"
-      borderColor="brand.line"
-      borderRadius="md"
-      p="2"
-      display="inline-block"
-    >
-      <svg
-        viewBox="0 0 76 50"
-        width="190"
-        height="125"
-        role="img"
-        aria-label="Plano arquitectónico 2D del vano con cotas"
-      >
-        {prims.map((p, i) =>
-          p.t === "rect" ? (
-            <rect
-              key={i}
-              x={p.x}
-              y={p.y}
-              width={p.w}
-              height={p.h}
-              rx={p.rx}
-              fill={p.fill ?? "none"}
-              stroke={p.stroke ?? "none"}
-              strokeWidth={p.lw}
-            />
-          ) : p.t === "line" ? (
-            <line
-              key={i}
-              x1={p.x1}
-              y1={p.y1}
-              x2={p.x2}
-              y2={p.y2}
-              stroke={p.stroke}
-              strokeWidth={p.lw}
-              strokeDasharray={p.dash ? "1.4 1.0" : undefined}
-              strokeLinecap={p.round ? "round" : undefined}
-              opacity={p.opacity}
-            />
-          ) : (
-            <text
-              key={i}
-              x={p.x}
-              y={p.y}
-              fill={
-                p.muted
-                  ? "var(--chakra-colors-brand-gris-texto)"
-                  : "var(--chakra-colors-brand-marino)"
-              }
-              textAnchor={
-                p.align === "center"
-                  ? "middle"
-                  : p.align === "right"
-                    ? "end"
-                    : "start"
-              }
-              style={{
-                fontSize: p.size * 0.3528,
-                fontWeight: p.bold ? 700 : 400,
-              }}
-            >
-              {p.s}
-            </text>
-          ),
-        )}
-      </svg>
-    </Box>
-  );
-};
-
 interface EditableBudgetSheetProps {
   numero?: string;
   cliente: ClienteDraft;
@@ -201,14 +113,8 @@ interface EditableBudgetSheetProps {
   saveLabel: string;
 }
 
-const CAMPOS_CLIENTE: [keyof ClienteDraft, string][] = [
-  ["dniRuc", "DNI / RUC"],
-  ["phone", "Teléfono"],
-  ["address", "Dirección"],
-];
-
-/** ÍT. · DESCRIPCIÓN · CANT. · PRECIO CON IGV · IMPORTE · quitar. */
-const GRID = "1.5rem 1fr 5rem 7rem 7rem 2.75rem";
+/** REFERENCIA · DESCRIPCIÓN · CANT. · PRECIO CON IGV · IMPORTE · quitar. */
+const GRID = "7rem 1fr 5rem 7rem 7rem 2.75rem";
 
 export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
   numero,
@@ -245,22 +151,75 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
     });
 
   const dibujos = lines.filter((l) => vanoFromDraft(l.vano)).length;
-  const pct = parseAnticipoPct(condiciones.anticipoPct);
-  const { anticipo, finiquito } = calcularAnticipo(totals.total, pct);
-  const terms = buildSheetTerms(
-    Number(validezDias) || VALIDEZ_DIAS_DEFECTO,
-    condiciones,
-  );
+  const vigencia = Number(validezDias) || VALIDEZ_DIAS_DEFECTO;
   const setCond = (cambios: Partial<Condiciones>) =>
     onCondiciones({ ...condiciones, ...cambios });
+
+  /** Términos con la vigencia, la garantía, el plazo y la forma de pago escritos en su propia cláusula. */
+  const terms: React.ReactNode[] = buildTerms({
+    vigenciaDias: vigencia,
+    garantia: condiciones.garantia,
+  });
+  /** Campo dentro de una frase: fluye con el texto en vez de partir la cláusula en filas. */
+  const enFrase = { display: "inline-block", w: "14", minH: "8", verticalAlign: "baseline", mx: "1" } as const;
+  terms[TERM_VIGENCIA] = (
+    <Text as="span">
+      La oferta tiene una validez de
+      <Campo
+        {...enFrase}
+        aria-label="Vigencia en días"
+        inputMode="numeric"
+        textAlign="center"
+        value={validezDias}
+        onChange={(e) => onValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))}
+      />
+      días desde la fecha de emisión.
+    </Text>
+  );
+  terms[TERM_GARANTIA] = (
+    <Box>
+      <Text as="span" fontWeight="600">Garantía:</Text>
+      <Campo
+        display="block"
+        minH="9"
+        aria-label="Garantía"
+        maxLength={160}
+        placeholder="Ej. 1 año en vidrio y 2 años en perfiles"
+        value={condiciones.garantia}
+        onChange={(e) => setCond({ garantia: e.target.value })}
+      />
+      <Text as="span">{GARANTIA_ALCANCE}</Text>
+    </Box>
+  );
+  (
+    [
+      ["plazo", "Plazo de instalación"],
+      ["pago", "Forma de pago"],
+    ] as const
+  ).forEach(([campo, etiqueta]) =>
+    terms.push(
+      <Box>
+        <Text as="span" fontWeight="600">{etiqueta}:</Text>
+        <Campo
+          display="block"
+          minH="9"
+          aria-label={etiqueta}
+          maxLength={160}
+          placeholder="Opcional"
+          value={condiciones[campo]}
+          onChange={(e) => setCond({ [campo]: e.target.value })}
+        />
+      </Box>,
+    ),
+  );
 
   return (
     <SheetPaper label="Hoja A4 del presupuesto, editable">
       <SheetHeader numero={numero ?? "Se asigna al guardar"} fecha={hoy} />
 
-      {/* Tarjeta Cliente: todo se escribe aquí; los campos son opcionales */}
+      {/* Tarjeta Cliente en dos filas: nombre + DNI/RUC y dirección + teléfono; todo es opcional */}
       <ClientCardFrame
-        nombre={
+        cliente={
           <Campo
             aria-label="Nombre o razón social"
             placeholder="Nombre o razón social del cliente"
@@ -269,49 +228,37 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
             fontFamily="heading"
             fontSize="xl"
             fontWeight="600"
-            onChange={(e) =>
-              onCliente({ ...cliente, fullName: e.target.value })
-            }
+            onChange={(e) => onCliente({ ...cliente, fullName: e.target.value })}
           />
         }
-      >
-        {CAMPOS_CLIENTE.filter(([campo]) => campo !== "address").map(([campo, etiqueta]) => (
-          <SheetField key={campo} label={etiqueta.toUpperCase()}>
-            <Campo
-              aria-label={etiqueta}
-              value={cliente[campo]}
-              maxLength={120}
-              w="8rem"
-              onChange={(e) => onCliente({ ...cliente, [campo]: e.target.value })}
-            />
-          </SheetField>
-        ))}
-        <SheetField label="COMPROBANTE">
-          <NativeSelectRoot w="8rem">
-            <NativeSelectField
-              aria-label="Comprobante"
-              minH="11"
-              value={condiciones.comprobante || "Boleta"}
-              onChange={(e) => setCond({ comprobante: e.target.value })}
-            >
-              <option value="Boleta">Boleta</option>
-              <option value="Factura">Factura</option>
-            </NativeSelectField>
-          </NativeSelectRoot>
-        </SheetField>
-        <SheetField label="DIRECCIÓN" grow>
+        dniRuc={
+          <Campo
+            aria-label="DNI / RUC"
+            value={cliente.dniRuc}
+            maxLength={120}
+            onChange={(e) => onCliente({ ...cliente, dniRuc: e.target.value })}
+          />
+        }
+        direccion={
           <Campo
             aria-label="Dirección"
             value={cliente.address}
             maxLength={200}
-            w="full"
             onChange={(e) => onCliente({ ...cliente, address: e.target.value })}
           />
-        </SheetField>
-      </ClientCardFrame>
+        }
+        telefono={
+          <Campo
+            aria-label="Teléfono"
+            value={cliente.phone}
+            maxLength={120}
+            onChange={(e) => onCliente({ ...cliente, phone: e.target.value })}
+          />
+        }
+      />
 
       <SheetStages />
-      <SheetDetailTitle conDibujo={dibujos > 0} />
+      <SheetDetailTitle />
 
       <Box>
         {/* Tabla de ítems: la hoja del cliente muestra solo ÍT., DESCRIPCIÓN, CANT. e IMPORTE; el precio se escribe aquí */}
@@ -319,17 +266,18 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
           display={{ base: "none", md: "grid" }}
           gridTemplateColumns={GRID}
           gap="2"
-          borderBottom="1px solid"
-          borderColor="sheet.navy"
-          px="2"
-          py="1.5"
+          bg="sheet.tint"
+          borderRadius="lg"
+          px="3"
+          py="2"
+          mb="1"
           fontSize={sheetRem(10)}
           fontWeight="600"
           color="sheet.soft"
           letterSpacing={sheetRem(0.4)}
         >
-          <span>ÍT.</span>
-          <span>DESCRIPCIÓN</span>
+          <span>REFERENCIA</span>
+          <span>DESCRIPCIÓN / MEDIDAS</span>
           <span style={{ textAlign: "right" }}>CANT.</span>
           <span style={{ textAlign: "right" }}>PRECIO CON IGV</span>
           <span style={{ textAlign: "right" }}>IMPORTE</span>
@@ -339,6 +287,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         {lines.map((l, i) => {
           const importe = totals.importes[i] ?? 0;
           const abiertoVano = abierta === l.key;
+          const vanoCotas = vanoFromDraft(l.vano);
           return (
             <Box
               key={l.key}
@@ -355,14 +304,18 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                 alignItems="start"
                 px={{ md: "2" }}
               >
-                <Text
-                  fontSize="sm"
-                  fontWeight="700"
-                  color="brand.grisTexto"
-                  pt="1.5"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </Text>
+                <Box>
+                  <Text fontSize="xs" fontWeight="700" color="brand.grisTexto">
+                    {String(i + 1).padStart(2, "0")}
+                  </Text>
+                  {vanoCotas && (
+                    <SheetVanoDrawing
+                      vano={vanoCotas}
+                      conMedidas
+                      label={`Plano 2D con cotas del ítem ${i + 1}`}
+                    />
+                  )}
+                </Box>
                 <Box
                   gridColumn={{ base: "1 / -1", md: "auto" }}
                   order={{ base: 3, md: 0 }}
@@ -380,6 +333,22 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                       setLine(l.key, { descripcion: e.target.value });
                     }}
                   />
+                  {vanoCotas && (
+                    <Box
+                      mt="1.5"
+                      display="inline-flex"
+                      alignItems="center"
+                      h={sheetRem(26)}
+                      px="2.5"
+                      bg="sheet.tint"
+                      borderRadius="md"
+                      fontSize="xs"
+                      color="brand.marino"
+                      css={{ fontVariantNumeric: "tabular-nums" }}
+                    >
+                      {vanoCotas.anchoM.toFixed(2)} × {vanoCotas.altoM.toFixed(2)} m
+                    </Box>
+                  )}
                 </Box>
                 <Box>
                   <Text
@@ -478,9 +447,9 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                     borderColor="brand.line"
                   >
                     <Text fontSize="xs" color="brand.grisTexto" mb="2.5">
-                      Ancho y alto en metros. Las cotas solo se ven aquí: en la
-                      hoja del cliente sale el plano 2D arquitectónico sin
-                      medidas, en lámina aparte.
+                      Ancho y alto en metros. Las cotas y la etiqueta de medidas solo
+                      se ven aquí: en la hoja del cliente sale el plano 2D sin
+                      medidas y el espacio queda vacío.
                     </Text>
                     <SimpleGrid
                       columns={{ base: 1, sm: 3 }}
@@ -563,7 +532,11 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                         wrap="wrap"
                         gap="3"
                       >
-                        <VanoMiniatura vano={l.vano} />
+                        <Text fontSize="xs" color="brand.grisTexto">
+                          {vanoFromDraft(l.vano)
+                            ? "El plano con cotas se ve en la columna Referencia."
+                            : "Escriba ancho y alto en metros para ver el plano 2D."}
+                        </Text>
                         <Button
                           variant="outline"
                           size="sm"
@@ -595,7 +568,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         </Box>
       </Box>
 
-      {/* Pie de la hoja: anticipo editable, términos y pago, igual que lo que recibe el cliente */}
+      {/* Pie de la hoja: total, términos y pago, igual que lo que recibe el cliente */}
       <Text fontSize="xs" color="text.muted" data-noprint>
         Cada precio ya incluye IGV: el total es la suma. Desglose interno, no se
         muestra al cliente: subtotal {sheetSoles(totals.subtotal)} + IGV{" "}
@@ -603,16 +576,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
       </Text>
 
       {/* Notas */}
-      <Box bg="sheet.tint" borderRadius="md" p="3.5">
-        <Text
-          fontSize={sheetRem(10)}
-          fontWeight="700"
-          color="sheet.navy"
-          letterSpacing={sheetRem(0.4)}
-          mb="1"
-        >
-          NOTAS
-        </Text>
+      <SheetSection title="NOTAS">
         <Texto
           ref={autoResize}
           aria-label="Notas para el cliente"
@@ -626,85 +590,12 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
             onNotas(e.target.value);
           }}
         />
-      </Box>
+      </SheetSection>
 
-      <SheetPaymentStrip
-        total={totals.total}
-        pct={pct}
-        anticipo={anticipo}
-        finiquito={finiquito}
-        pctSlot={
-          <HStack gap="1">
-            <Campo
-              aria-label="Porcentaje de anticipo"
-              inputMode="numeric"
-              w="12"
-              textAlign="center"
-              placeholder="50"
-              value={condiciones.anticipoPct}
-              onChange={(e) =>
-                setCond({
-                  anticipoPct: e.target.value.replace(/\D/g, "").slice(0, 3),
-                })
-              }
-            />
-            <span>%</span>
-          </HStack>
-        }
-      />
-
-      {/* Datos que alimentan los términos */}
-      <Box bg="sheet.tint" borderRadius="md" p="4">
-        <Text
-          fontSize={sheetRem(10)}
-          fontWeight="700"
-          color="sheet.navy"
-          letterSpacing={sheetRem(0.4)}
-        >
-          CONDICIONES QUE SE ESCRIBEN
-        </Text>
-        <HStack mt="2" gap="3" align="end">
-          <Text fontSize="sm" fontWeight="600" minW="9.5rem">
-            Vigencia (días)
-          </Text>
-          <Campo
-            aria-label="Vigencia en días"
-            inputMode="numeric"
-            w="16"
-            value={validezDias}
-            onChange={(e) =>
-              onValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))
-            }
-          />
-        </HStack>
-        {(
-          [
-            ["garantia", "Garantía"],
-            ["plazo", "Plazo de instalación"],
-            ["pago", "Forma de pago"],
-          ] as const
-        ).map(([campo, t]) => (
-          <HStack key={campo} mt="1" align="end" gap="3">
-            <Text fontSize="sm" fontWeight="600" minW="9.5rem">
-              {t}
-            </Text>
-            <Campo
-              aria-label={t}
-              maxLength={160}
-              placeholder={
-                campo === "garantia"
-                  ? "Ej. 1 año en vidrio y 2 años en perfiles"
-                  : "Opcional — si queda vacío no se imprime"
-              }
-              value={condiciones[campo]}
-              onChange={(e) => setCond({ [campo]: e.target.value })}
-            />
-          </HStack>
-        ))}
-      </Box>
+      <SheetTotal total={totals.total} />
 
       <SheetTerms terms={terms} />
-      <SheetPayQr anticipo={anticipo} />
+      <SheetPayQr />
       <SheetSignatures />
       <SheetFooter hoja={1} hojas={1 + hojasDeCroquis(dibujos)} />
 

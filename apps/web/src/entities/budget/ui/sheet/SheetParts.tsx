@@ -9,10 +9,12 @@ import React from "react";
 import { Box, HStack, Text, VStack, chakra } from "@chakra-ui/react";
 import { SHEET_COMPANY, SHEET_PAYMENT } from "@/shared/config/company";
 import { croquisPrimitivas } from "@gya/shared/lib/vano-dibujo";
-import { TERMS_FIRST_COLUMN } from "@gya/shared/lib/hoja-presupuesto";
+import { ETAPAS_SERVICIO, TERMS_FIRST_COLUMN, TITULO_ETAPAS, type EtapaServicio } from "@gya/shared/lib/hoja-presupuesto";
+import { CalendarCheck, FileText, PackageCheck, Ruler, type LucideIcon } from "lucide-react";
 import { sheetSoles } from "../../lib/sheetLayout";
 import type { CroquisCard, SheetModelItem } from "../../lib/sheetModel";
-import { SHEET_COLS, rem } from "./sheetUnits";
+import { SHEET_CHIP_H, SHEET_COLS, rem } from "./sheetUnits";
+import { SheetVanoDrawing } from "./SheetVanoDrawing";
 
 const LABEL = { fontSize: rem(10), fontWeight: "600", color: "sheet.soft", letterSpacing: rem(0.4) } as const;
 
@@ -83,101 +85,161 @@ export const SheetField: React.FC<React.PropsWithChildren<{ label: string; grow?
   </VStack>
 );
 
-/** Tarjeta "Cliente" de solo lectura. */
-export const SheetClientCard: React.FC<{ nombre: string; dniRuc: string; telefono: string; comprobante: string; direccion: string }> = (p) => (
-  <ClientCardFrame nombre={<Text fontFamily="heading" fontSize={rem(19)} fontWeight="600" color="sheet.navy">{p.nombre}</Text>}>
-    <SheetField label="DNI / RUC"><Text fontSize={rem(11)}>{p.dniRuc}</Text></SheetField>
-    <SheetField label="TELÉFONO"><Text fontSize={rem(11)}>{p.telefono}</Text></SheetField>
-    <SheetField label="COMPROBANTE"><Text fontSize={rem(11)}>{p.comprobante}</Text></SheetField>
-    <SheetField label="DIRECCIÓN" grow><Text fontSize={rem(11)}>{p.direccion}</Text></SheetField>
-  </ClientCardFrame>
+/** Tarjeta "Cliente" de solo lectura: dos filas, nombre y DNI/RUC arriba, dirección y teléfono abajo. */
+export const SheetClientCard: React.FC<{ nombre: string; dniRuc: string; telefono: string; direccion: string }> = (p) => (
+  <ClientCardFrame
+    cliente={<Text fontFamily="heading" fontSize={rem(19)} fontWeight="600" color="sheet.navy">{p.nombre}</Text>}
+    dniRuc={<Text fontSize={rem(11)}>{p.dniRuc}</Text>}
+    direccion={<Text fontSize={rem(11)}>{p.direccion}</Text>}
+    telefono={<Text fontSize={rem(11)}>{p.telefono}</Text>}
+  />
 );
 
-/** Marco de la tarjeta Cliente; el editor pone campos en `nombre` y en los hijos. */
-export const ClientCardFrame: React.FC<React.PropsWithChildren<{ nombre: React.ReactNode }>> = ({ nombre, children }) => (
-  <VStack align="stretch" gap="2" bg="sheet.tint" borderRadius="lg" p="4">
-    <Text {...LABEL}>CLIENTE</Text>
-    {nombre}
-    <HStack align="start" gap={{ base: "4", md: rem(28) }} wrap="wrap">
-      {children}
-    </HStack>
-  </VStack>
+/** Datos del cliente (2 × 2), sin caja ni fondo; el editor pone campos en cada celda. */
+export const ClientCardFrame: React.FC<{
+  cliente: React.ReactNode;
+  dniRuc: React.ReactNode;
+  direccion: React.ReactNode;
+  telefono: React.ReactNode;
+}> = (p) => (
+  <Box
+    className="sheet-client-grid"
+    display="grid"
+    gridTemplateColumns={{ base: "1fr", md: `1fr ${rem(190)}` }}
+    columnGap={{ base: "4", md: rem(28) }}
+    rowGap="2"
+  >
+    <SheetField label="CLIENTE" grow>{p.cliente}</SheetField>
+    <SheetField label="DNI / RUC">{p.dniRuc}</SheetField>
+    <SheetField label="DIRECCIÓN" grow>{p.direccion}</SheetField>
+    <SheetField label="TELÉFONO">{p.telefono}</SheetField>
+  </Box>
 );
 
-const ETAPAS = ["Presupuesto aprobado", "Anticipo", "Fecha de instalación", "Entrega"];
+const ETAPA_ICONOS: Record<EtapaServicio["clave"], LucideIcon> = {
+  visita: Ruler,
+  presupuesto: FileText,
+  instalacion: CalendarCheck,
+  completado: PackageCheck,
+};
 
+const ETAPA_CIRCULO = 34;
+
+/** Etapas del servicio con ícono, enumeradas y unidas por una línea (como el seguimiento de un pedido). */
 export const SheetStages: React.FC = () => (
-  <VStack align="stretch" gap="2" bg="sheet.paper" border="1px solid" borderColor="sheet.line" borderRadius="lg" px="4" pt="3" pb="4">
+  <VStack align="stretch" gap="3" bg="sheet.paper" border="1px solid" borderColor="sheet.line" borderRadius="lg" px="4" pt="3" pb="4" css={{ breakInside: "avoid" }}>
     <Text fontFamily="heading" fontSize={rem(13)} fontWeight="600" color="sheet.navy">
-      Etapas de tu servicio
+      {TITULO_ETAPAS}
     </Text>
-    <HStack align="start" gap="2" wrap="wrap">
-      {ETAPAS.map((t, i) => (
-        <HStack key={t} flex="1" minW={rem(130)} gap="2">
-          <Box
-            bg="sheet.navy"
-            color="sheet.paper"
-            w={rem(20)}
-            h={rem(20)}
-            borderRadius="full"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            fontSize={rem(10.5)}
-            fontWeight="700"
-            flexShrink={0}
-          >
-            {i + 1}
-          </Box>
-          <Text fontSize={rem(11)} fontWeight="600" lineHeight={rem(13)}>
-            {t}
-          </Text>
-        </HStack>
-      ))}
+    <HStack as="ol" listStyleType="none" m="0" p="0" align="start" gap="0">
+      {ETAPAS_SERVICIO.map((e, i) => {
+        const Icono = ETAPA_ICONOS[e.clave];
+        const hecha = e.estado !== "pendiente";
+        return (
+          <VStack as="li" key={e.clave} flex="1" minW="0" position="relative" gap="1.5" aria-current={e.estado === "actual" ? "step" : undefined}>
+            {i < ETAPAS_SERVICIO.length - 1 && (
+              <Box
+                aria-hidden
+                position="absolute"
+                top={rem(ETAPA_CIRCULO / 2 - 1)}
+                left={`calc(50% + ${rem(ETAPA_CIRCULO / 2 + 4)})`}
+                w={`calc(100% - ${rem(ETAPA_CIRCULO + 8)})`}
+                h="2px"
+                bg={e.estado === "hecha" ? "sheet.navy" : "sheet.line"}
+              />
+            )}
+            <Box position="relative" w={rem(ETAPA_CIRCULO)} h={rem(ETAPA_CIRCULO)}>
+              <Box
+                w="full"
+                h="full"
+                borderRadius="full"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                bg={hecha ? "sheet.navy" : "sheet.tint"}
+                color={hecha ? "sheet.paper" : "sheet.navy"}
+                border="1px solid"
+                borderColor={hecha ? "sheet.navy" : "sheet.line"}
+              >
+                <Icono size={16} strokeWidth={2} aria-hidden />
+              </Box>
+              <Box
+                aria-hidden
+                position="absolute"
+                top={rem(-4)}
+                right={rem(-6)}
+                minW={rem(15)}
+                h={rem(15)}
+                borderRadius="full"
+                bg="sheet.paper"
+                color="sheet.navy"
+                border="1px solid"
+                borderColor="sheet.navy"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                fontSize={rem(9)}
+                fontWeight="700"
+                lineHeight="1"
+              >
+                {i + 1}
+              </Box>
+            </Box>
+            <Text fontSize={rem(10.5)} fontWeight={e.estado === "actual" ? "700" : "600"} lineHeight={rem(13)} textAlign="center" px="1">
+              {e.titulo}
+            </Text>
+          </VStack>
+        );
+      })}
     </HStack>
   </VStack>
 );
 
-export const SheetDetailTitle: React.FC<{ conDibujo: boolean }> = ({ conDibujo }) => (
+export const SheetDetailTitle: React.FC = () => (
   <HStack justify="space-between" align="baseline" wrap="wrap" gap="2">
     <Text fontFamily="heading" fontSize={rem(15)} fontWeight="600" color="sheet.navy">
       Detalle del presupuesto
     </Text>
-    {conDibujo && (
-      <Text fontSize={rem(10.5)} color="sheet.soft">
-        Croquis de los vanos en la hoja 2 (Anexo)
-      </Text>
-    )}
+    <Text fontSize={rem(10)} fontWeight="600" color="sheet.soft" letterSpacing={rem(0.8)}>
+      SUMINISTRO + INSTALACIÓN
+    </Text>
   </HStack>
 );
 
-export const SheetTableHead: React.FC = () => (
-  <HStack gap={rem(10)} px={rem(10)} py={rem(6)} borderBottom="1px solid" borderColor="sheet.navy" {...LABEL}>
-    <Text w={SHEET_COLS.n}>ÍT.</Text>
-    <Text flex="1">DESCRIPCIÓN</Text>
+/** Cabecera de la tabla: barra suave con REFERENCIA, DESCRIPCIÓN, CANT. e IMPORTE. */
+export const SheetTableHead: React.FC<{ descripcion?: string }> = ({ descripcion = "DESCRIPCIÓN" }) => (
+  <HStack gap={rem(10)} px={rem(12)} py={rem(8)} bg="sheet.tint" borderRadius="lg" {...LABEL}>
+    <Text w={SHEET_COLS.ref} display={{ base: "none", md: "block" }}>REFERENCIA</Text>
+    <Text flex="1">{descripcion}</Text>
     <Text w={SHEET_COLS.cant} textAlign="center">CANT.</Text>
     <Text w={SHEET_COLS.importe} textAlign="right">IMPORTE</Text>
   </HStack>
 );
 
+/**
+ * Tabla del cliente: plano 2D sin cotas, número, título, detalle, cantidad e importe. Donde el editor
+ * muestra la etiqueta de medidas, aquí queda el mismo hueco vacío para que nada se desalinee.
+ */
 export const SheetItemsTable: React.FC<{ items: SheetModelItem[] }> = ({ items }) => (
   <Box w="full">
     <SheetTableHead />
     {items.map((it) => (
-      <HStack key={it.n} gap={rem(10)} p={rem(10)} borderBottom="1px solid" borderColor="sheet.line" align="center" css={{ breakInside: "avoid" }}>
-        <Text w={SHEET_COLS.n} fontSize={rem(11)} fontWeight="600" color="sheet.navy">
-          {it.n}
-        </Text>
+      <HStack key={it.n} gap={rem(10)} px={rem(12)} py={rem(12)} borderBottom="1px solid" borderColor="sheet.line" align="center" css={{ breakInside: "avoid" }}>
+        <Box w={SHEET_COLS.ref} flexShrink={0} display={{ base: "none", md: "block" }}>
+          {it.vano && <SheetVanoDrawing vano={it.vano} label={`Plano 2D del ítem ${it.n}`} />}
+        </Box>
         <VStack flex="1" minW="0" align="start" gap={rem(3)}>
-          <Text fontSize={rem(11.5)} fontWeight="600">{it.titulo}</Text>
+          <Text fontSize={rem(10)} color="sheet.soft">{it.n}</Text>
+          <Text fontFamily="heading" fontSize={rem(15)} fontWeight="700" color="sheet.navy" lineHeight="1.2">{it.titulo}</Text>
           {it.detalle && (
             <Text fontSize={rem(11)} color="sheet.soft" lineHeight={rem(15)}>
               {it.detalle}
             </Text>
           )}
+          {it.vano && <Box h={SHEET_CHIP_H} aria-hidden />}
         </VStack>
         <Text w={SHEET_COLS.cant} fontSize={rem(11)} textAlign="center">{it.cantidad}</Text>
-        <Text w={SHEET_COLS.importe} fontSize={rem(11)} fontWeight="600" textAlign="right" css={{ fontVariantNumeric: "tabular-nums" }}>
+        <Text w={SHEET_COLS.importe} fontSize={rem(12)} fontWeight="700" textAlign="right" css={{ fontVariantNumeric: "tabular-nums" }}>
           {sheetSoles(it.importe)}
         </Text>
       </HStack>
@@ -185,58 +247,55 @@ export const SheetItemsTable: React.FC<{ items: SheetModelItem[] }> = ({ items }
   </Box>
 );
 
-export const SheetNotes: React.FC<{ notas: string }> = ({ notas }) =>
-  notas ? (
-    <Box bg="sheet.tint" borderRadius="md" px="4" py="3" css={{ breakInside: "avoid" }}>
-      <Text fontSize={rem(10)} fontWeight="700" color="sheet.navy" letterSpacing={rem(0.4)} mb="1">NOTAS</Text>
-      <Text fontSize={rem(10)} lineHeight={rem(14)} whiteSpace="pre-line">{notas}</Text>
-    </Box>
-  ) : null;
-
-const PayBox: React.FC<{ title: string; subtitle: string; amount: number; pctSlot?: React.ReactNode }> = ({ title, subtitle, amount, pctSlot }) => (
-  <VStack className="sheet-paybox" align="start" justify="center" gap={rem(2)} bg="sheet.tint" px={rem(12)} py={rem(8)} w={{ base: "full", md: rem(200) }} flexShrink={0}>
-    <HStack gap="1" fontSize={rem(11)} fontWeight="700" color="sheet.navy" letterSpacing={rem(0.4)}>
-      <span>{title}</span>
-      {pctSlot}
-    </HStack>
-    <Text fontSize={rem(10.5)} color="sheet.soft">{subtitle}</Text>
-    <Text fontFamily="heading" fontSize={rem(18)} fontWeight="700" color="sheet.navy">{sheetSoles(amount)}</Text>
+/** Bloque sin caja: título y texto bajo un filete, para no llenar la hoja de recuadros. */
+export const SheetSection: React.FC<React.PropsWithChildren<{ title: string }>> = ({ title, children }) => (
+  <VStack align="stretch" gap="1" borderTop="1px solid" borderColor="sheet.line" pt="3" css={{ breakInside: "avoid" }}>
+    <Text fontSize={rem(10)} fontWeight="700" color="sheet.navy" letterSpacing={rem(0.4)}>
+      {title}
+    </Text>
+    {children}
   </VStack>
 );
 
-/** Franja ANTICIPO · FINIQUITO · TOTAL. `pctSlot` deja que el editor escriba el porcentaje. */
-export const SheetPaymentStrip: React.FC<{ total: number; pct: number; anticipo: number; finiquito: number; pctSlot?: React.ReactNode }> = (p) => (
-  <HStack className="sheet-pay-strip" align="stretch" gap="2" wrap={{ base: "wrap", md: "nowrap" }} css={{ breakInside: "avoid" }}>
-    <PayBox title={p.pctSlot ? "ANTICIPO" : `ANTICIPO ${p.pct} %`} subtitle="Al aprobar el presupuesto" amount={p.anticipo} pctSlot={p.pctSlot} />
-    <PayBox title={`FINIQUITO ${Number((100 - p.pct).toFixed(2))} %`} subtitle="A la entrega" amount={p.finiquito} />
-    <VStack align="start" justify="center" gap={rem(2)} bg="sheet.navy" color="sheet.paper" px={rem(12)} py={rem(8)} flex="1" minW={rem(160)}>
-      <Text fontSize={rem(11)} fontWeight="700" letterSpacing={rem(0.4)}>TOTAL</Text>
+export const SheetNotes: React.FC<{ notas: string }> = ({ notas }) =>
+  notas ? (
+    <SheetSection title="NOTAS">
+      <Text fontSize={rem(10)} lineHeight={rem(14)} whiteSpace="pre-line">{notas}</Text>
+    </SheetSection>
+  ) : null;
+
+/** Total a pagar, en una sola barra: la forma de pago se explica en los términos y en el bloque de pago. */
+export const SheetTotal: React.FC<{ total: number }> = ({ total }) => (
+  <HStack justify="space-between" align="center" bg="sheet.navy" color="sheet.paper" borderRadius="lg" px="4" py="3" css={{ breakInside: "avoid" }}>
+    <VStack align="start" gap={rem(1)}>
+      <Text fontSize={rem(11)} fontWeight="700" letterSpacing={rem(0.4)}>TOTAL A PAGAR</Text>
       <Text fontSize={rem(10.5)}>Incluye IGV</Text>
-      <Text fontFamily="heading" fontSize={rem(28)} fontWeight="700" lineHeight="1.1">{sheetSoles(p.total)}</Text>
     </VStack>
+    <Text fontFamily="heading" fontSize={rem(28)} fontWeight="700" lineHeight="1.1" css={{ fontVariantNumeric: "tabular-nums" }}>
+      {sheetSoles(total)}
+    </Text>
   </HStack>
 );
 
-export const SheetTerms: React.FC<{ terms: string[] }> = ({ terms }) => {
-  const col = (list: string[], from: number) => (
+/** Términos y condiciones. Cada cláusula puede ser texto o, en el editor, un campo escrito en su sitio. */
+export const SheetTerms: React.FC<{ terms: React.ReactNode[] }> = ({ terms }) => {
+  const col = (list: React.ReactNode[], from: number) => (
     <VStack flex="1" align="stretch" gap="1" minW="0">
       {list.map((t, i) => (
-        <Text key={from + i} fontSize={rem(10)} lineHeight={rem(14)}>
-          {from + i + 1}. {t}
-        </Text>
+        <HStack key={from + i} align="start" gap={rem(4)} fontSize={rem(10)} lineHeight={rem(14)}>
+          <Text as="span" flexShrink={0}>{from + i + 1}.</Text>
+          <Box flex="1" minW="0">{t}</Box>
+        </HStack>
       ))}
     </VStack>
   );
   return (
-    <VStack align="stretch" gap="1" bg="sheet.tint" borderRadius="md" px="4" py="3" css={{ breakInside: "avoid" }}>
-      <Text fontSize={rem(10)} fontWeight="700" color="sheet.navy" letterSpacing={rem(0.4)}>
-        TÉRMINOS Y CONDICIONES
-      </Text>
+    <SheetSection title="TÉRMINOS Y CONDICIONES">
       <HStack className="sheet-terms-cols" align="start" gap={rem(20)} flexDirection={{ base: "column", md: "row" }}>
         {col(terms.slice(0, TERMS_FIRST_COLUMN), 0)}
         {col(terms.slice(TERMS_FIRST_COLUMN), TERMS_FIRST_COLUMN)}
       </HStack>
-    </VStack>
+    </SheetSection>
   );
 };
 
@@ -246,20 +305,18 @@ const PayTitle: React.FC<React.PropsWithChildren> = ({ children }) => (
   </Text>
 );
 
-export const SheetPayQr: React.FC<{ anticipo: number }> = ({ anticipo }) => {
+/** Cómo pagar: QR con Yape o Plin y transferencia. No lleva montos: el monto lo marca el presupuesto. */
+export const SheetPayQr: React.FC = () => {
   const { qr, billeteras, transferencia } = SHEET_PAYMENT;
   return (
-    <HStack className="sheet-qr" align="center" gap="4" bg="sheet.tint" borderRadius="md" px="4" py="3" wrap={{ base: "wrap", md: "nowrap" }} css={{ breakInside: "avoid" }}>
+    <HStack className="sheet-qr" align="center" gap="4" border="1px solid" borderColor="sheet.line" borderRadius="lg" px="4" py="3" wrap={{ base: "wrap", md: "nowrap" }} css={{ breakInside: "avoid" }}>
       <Box bg="sheet.paper" w={rem(104)} h={rem(104)} flexShrink={0}>
         <chakra.img src={qr.src} alt={qr.alt} w="full" h="full" objectFit="contain" />
       </Box>
       <VStack flex="1" align="start" gap="2" minW={rem(180)}>
         <PayTitle>PAGA POR QR</PayTitle>
         <Text fontSize={rem(10.5)} lineHeight={rem(14)}>
-          Escanea el QR con Yape, Plin o la app de tu banco e ingresa el monto.
-        </Text>
-        <Text fontSize={rem(12)} fontWeight="700" color="sheet.navy" letterSpacing={rem(0.4)}>
-          ANTICIPO A PAGAR: {sheetSoles(anticipo)}
+          Escanee el QR con Yape, Plin o la app de su banco e ingrese el monto.
         </Text>
         <HStack gap="2">
           <Box bg="brand.yape" w={rem(34)} h={rem(34)} borderRadius="full" display="flex" alignItems="center" justifyContent="center" flexShrink={0}>

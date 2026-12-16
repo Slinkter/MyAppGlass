@@ -17,6 +17,25 @@ export interface Condiciones {
   anticipoPct: string;
 }
 
+/** Estado de una etapa en la hoja: la visita ya ocurrió y el presupuesto es el documento que se está leyendo. */
+export type EtapaEstado = "hecha" | "actual" | "pendiente";
+
+export interface EtapaServicio {
+  clave: "visita" | "presupuesto" | "instalacion" | "completado";
+  titulo: string;
+  estado: EtapaEstado;
+}
+
+export const TITULO_ETAPAS = "Etapas de su servicio";
+
+/** Proceso del servicio, en orden. Para agregar una etapa basta sumarla aquí y darle ícono en la web y el PDF. */
+export const ETAPAS_SERVICIO: EtapaServicio[] = [
+  { clave: "visita", titulo: "Visita técnica", estado: "hecha" },
+  { clave: "presupuesto", titulo: "Presupuesto", estado: "actual" },
+  { clave: "instalacion", titulo: "Fecha de instalación", estado: "pendiente" },
+  { clave: "completado", titulo: "Producto instalado", estado: "pendiente" },
+];
+
 const MARCA = "[CONDICIONES]";
 const ETIQUETAS: Array<[keyof Condiciones, string]> = [
   ["plazo", "Plazo de instalación"],
@@ -79,18 +98,21 @@ export const hojasDeCroquis = (conDibujo: number): number => (conDibujo > 0 ? Ma
 export const VIGENCIA_DIAS_DEFECTO = 15;
 
 const GARANTIA_VACIA = "[por definir]";
-const GARANTIA_ALCANCE =
+export const GARANTIA_ALCANCE =
   "Cubre defectos de fabricación e instalación hecha por nuestro personal; no cubre mal uso, accidentes, negligencia ni instalaciones de terceros.";
 
 /** Cuántas cláusulas van en la primera columna del diseño. */
 export const TERMS_FIRST_COLUMN = 4;
 
-/** Las nueve cláusulas fijas; solo cambian la vigencia y la garantía, que se escriben en cada presupuesto. */
+/** Posición de la vigencia y de la garantía dentro de las cláusulas: el editor las escribe en su sitio. */
+export const TERM_VIGENCIA = 0;
+export const TERM_GARANTIA = 1;
+
+/** Las ocho cláusulas fijas; solo cambian la vigencia y la garantía, que se escriben en cada presupuesto. */
 export function buildTerms(input: { vigenciaDias: number; garantia: string }): string[] {
   const g = input.garantia.trim() || GARANTIA_VACIA;
   return [
     "La oferta tiene una validez de " + input.vigenciaDias + " días desde la fecha de emisión.",
-    "Anticipo al aprobar el presupuesto; saldo al entregar el trabajo.",
     "Garantía: " + g + ". " + GARANTIA_ALCANCE,
     "Todo reclamo se presenta con copia de la boleta o factura emitida.",
     "No se aceptan reclamos después de 30 días calendario desde la entrega.",

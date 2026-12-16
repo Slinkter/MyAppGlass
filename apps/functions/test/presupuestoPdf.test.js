@@ -19,9 +19,9 @@ const base = (items) => ({
     district: "La Molina",
   },
   items,
-  subtotal: 380.5,
-  igv: 68.49,
-  total: 448.99,
+  subtotal: 322.46,
+  igv: 58.04,
+  total: 380.5,
   igvRate: 0.18,
   validezDias: 15,
   enviadoEl: new Date("2026-11-16T15:00:00.000Z"),
@@ -74,4 +74,19 @@ test("dibuja el vano de las ventanas configuradas y sigue siendo un PDF válido"
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   const sinVano = await renderPresupuestoPdf(base([item(1), item(2)]));
   assert.ok(pdf.length > sinVano.length, "el dibujo agrega contenido a la hoja");
+});
+
+test("el anexo reparte los croquis de 9 en 9 sin perder ninguno", async () => {
+  const conVano = (n) => Array.from({ length: n }, (_, i) => ({ ...item(i + 1), vano: { anchoM: 1.5, altoM: 1.2, apertura: "corrediza2" } }));
+  const sinAnexo = paginas(await renderPresupuestoPdf(base([item(1), item(2)])));
+  assert.ok(paginas(await renderPresupuestoPdf(base(conVano(2)))) > sinAnexo, "con planos hay hoja de anexo");
+  // Cada línea con plano ocupa más alto en la hoja 1; con 13 vanos hay al menos la segunda hoja de anexo más que con 9.
+  const nueve = paginas(await renderPresupuestoPdf(base(conVano(9))));
+  const trece = paginas(await renderPresupuestoPdf(base(conVano(13))));
+  assert.ok(trece >= nueve + 1);
+});
+
+test("una línea sin dibujo (baranda) no genera hoja de anexo", async () => {
+  const baranda = { ...item(1), descripcion: "Baranda de vidrio templado, 10 mm", vano: { anchoM: 3, altoM: 1, apertura: "fija" } };
+  assert.equal(paginas(await renderPresupuestoPdf(base([baranda]))), paginas(await renderPresupuestoPdf(base([item(1)]))));
 });

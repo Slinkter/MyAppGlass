@@ -5,7 +5,7 @@
  * repartidas de 9 en 9. Función pura, sin React.
  * @module entities/budget/lib
  */
-import { codigoVano, partirDescripcion, sinDibujo } from "@gya/shared/lib/vano-dibujo";
+import { codigoVano, partirDescripcion, sinDibujo, vanoEsquema } from "@gya/shared/lib/vano-dibujo";
 import {
   CROQUIS_POR_HOJA,
   buildSheetTerms,
@@ -39,6 +39,8 @@ export interface SheetModelItem {
   detalle: string;
   cantidad: string;
   importe: number;
+  /** Esquema del vano con proporción nominal: nunca lleva las medidas reales del cliente. */
+  vano?: Vano;
 }
 
 /** Tarjeta del anexo: una por línea con vano dibujable. */
@@ -109,6 +111,7 @@ export function buildSheetModel(data: BudgetSheetData): SheetModel {
       ...partirDescripcion(it.descripcion),
       cantidad: cantidadTexto(it),
       importe: it.importe,
+      ...(it.vano && !sinDibujo(it.descripcion) ? { vano: vanoEsquema(it.vano) } : {}),
     })),
     total: data.total,
     anticipoPct,

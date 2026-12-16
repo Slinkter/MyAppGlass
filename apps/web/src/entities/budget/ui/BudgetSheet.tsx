@@ -23,8 +23,8 @@ const PRINT_CSS = `
   /* Los puntos de quiebre de Chakra solo valen en pantalla: al imprimir se fuerza el diseño ancho. */
   .budget-sheet-page { padding: 2.5rem 2.75rem !important; }
   .sheet-annex-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  .sheet-pay-strip, .sheet-qr { flex-wrap: nowrap !important; }
-  .sheet-paybox { width: 12.5rem !important; }
+  .sheet-qr { flex-wrap: nowrap !important; }
+  .sheet-client-grid { grid-template-columns: 1fr 11.875rem !important; }
   .sheet-terms-cols { flex-direction: row !important; }
   .sheet-qr-divider { display: block !important; }
   .sheet-head-right { align-items: flex-end !important; }
