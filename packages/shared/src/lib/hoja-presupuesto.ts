@@ -83,9 +83,10 @@ export function formatVigencia(dias: number): string {
   return dias === 1 ? "24 horas" : dias + " días";
 }
 
-const GARANTIA_VACIA = "[por definir]";
+/** Regla de negocio: garantía unificada de 3 meses para todo trabajo instalado. */
+export const GARANTIA_FIJA = "3 meses";
 export const GARANTIA_ALCANCE =
-  "Cubre defectos de fabricación e instalación hecha por nuestro personal; no cubre mal uso, accidentes, negligencia ni instalaciones de terceros.";
+  "Cubre defectos de fabricación, materiales e instalación realizada por nuestro personal; no cubre mal uso, golpes, accidentes, negligencia ni intervenciones de terceros.";
 
 /** Cuántas cláusulas van en la primera columna del diseño. */
 export const TERMS_FIRST_COLUMN = 4;
@@ -94,18 +95,18 @@ export const TERMS_FIRST_COLUMN = 4;
 export const TERM_VIGENCIA = 0;
 export const TERM_GARANTIA = 1;
 
-/** Las ocho cláusulas fijas; solo cambian la vigencia y la garantía, que se escriben en cada presupuesto. */
-export function buildTerms(input: { vigenciaDias: number; garantia: string }): string[] {
-  const g = input.garantia.trim() || GARANTIA_VACIA;
+/** Las ocho cláusulas fijas estandarizadas (vigencia 24 h y garantía fija de 3 meses). */
+export function buildTerms(input: { vigenciaDias: number; garantia?: string }): string[] {
+  const g = input.garantia && input.garantia.trim() ? input.garantia.trim() : GARANTIA_FIJA;
   return [
-    "La oferta tiene una validez de " + formatVigencia(input.vigenciaDias) + " desde la fecha de emisión.",
-    "Garantía: " + g + ". " + GARANTIA_ALCANCE,
-    "Todo reclamo se presenta con copia de la boleta o factura emitida.",
-    "No se aceptan reclamos después de 30 días calendario desde la entrega.",
-    "Pagos con tarjeta de crédito o débito: recargo adicional del 5 % sobre el total.",
-    "Depósitos o transferencias bancarias: sin comisiones adicionales.",
-    "Días hábiles: de lunes a viernes, sin feriados ni festivos.",
-    "El plazo de entrega e instalación es estimado y puede variar según disponibilidad de materiales y condiciones externas.",
+    "El presente presupuesto tiene una validez de " + formatVigencia(input.vigenciaDias) + " desde su fecha de emisión.",
+    "Garantía fija de " + g + " en todo trabajo instalado. " + GARANTIA_ALCANCE,
+    "Todo reclamo o atención por garantía debe presentarse adjuntando copia de la boleta o factura emitida.",
+    "Al momento de la entrega e instalación, el cliente verifica el acabado superficial del vidrio y aluminio; las observaciones estéticas por golpes o rayaduras deben reportarse en el acto.",
+    "Los pagos con tarjeta de crédito o débito tienen un recargo adicional del 5 % sobre el total.",
+    "Los pagos por transferencia bancaria, depósito, Yape o Plin (mediante el QR) no generan comisiones adicionales.",
+    "Se consideran días hábiles de lunes a viernes, sin incluir sábados, domingos ni feriados.",
+    "El plazo estimado de entrega e instalación puede ajustarse según la disponibilidad de materiales y condiciones externas de obra.",
   ];
 }
 

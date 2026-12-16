@@ -2,7 +2,7 @@
 // GENERADO desde packages/shared/src/schemas/presupuesto-schema.ts. No editar: correr `pnpm run shared:sync`.
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEtapaInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.clienteLibreSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.ETAPA_PRESUPUESTO_DEFECTO = exports.ETAPA_PRESUPUESTO_LABELS = exports.ETAPAS_PRESUPUESTO = exports.etapaPresupuestoSchema = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
+exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEtapaInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.clienteLibreSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.PRESUPUESTO_CATEGORIA_LABELS = exports.categoriaPresupuestoSchema = exports.PRESUPUESTO_CATEGORIAS = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.ETAPA_PRESUPUESTO_DEFECTO = exports.ETAPA_PRESUPUESTO_LABELS = exports.ETAPAS_PRESUPUESTO = exports.etapaPresupuestoSchema = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
 exports.puedeCambiarEstado = puedeCambiarEstado;
 exports.puedeCambiarEtapa = puedeCambiarEtapa;
 /**
@@ -51,7 +51,7 @@ exports.ETAPA_PRESUPUESTO_LABELS = {
     visita_tecnica: "Visita técnica",
     presupuesto: "Presupuesto",
     instalacion: "Fecha de instalación",
-    entregado: "Producto instalado",
+    entregado: "Entregado",
 };
 /** Etapa con la que nace un presupuesto: la visita técnica ya ocurrió y se está cotizando. */
 exports.ETAPA_PRESUPUESTO_DEFECTO = "presupuesto";
@@ -68,6 +68,40 @@ const numeroSchema = zod_1.z.string().regex(exports.NUMERO_PRESUPUESTO_REGEX, "N
 /** Regla de negocio: el presupuesto vale 24 horas (1 día). */
 exports.VALIDEZ_DIAS_DEFECTO = 1;
 exports.MAX_ITEMS_PRESUPUESTO = 100;
+/** 13 categorías oficiales de servicio + "otros" para ítems libres o accesorios. */
+exports.PRESUPUESTO_CATEGORIAS = [
+    "ventana",
+    "mampara",
+    "ducha",
+    "pvidrio",
+    "pserie",
+    "parapeto",
+    "baranda",
+    "balcones",
+    "techo",
+    "celosias",
+    "espejos",
+    "frenos-hidraulicos",
+    "mantenimiento",
+    "otros",
+];
+exports.categoriaPresupuestoSchema = zod_1.z.enum(exports.PRESUPUESTO_CATEGORIAS);
+exports.PRESUPUESTO_CATEGORIA_LABELS = {
+    ventana: "Ventanas",
+    mampara: "Mamparas",
+    ducha: "Puertas de ducha",
+    pvidrio: "Puertas de vidrio",
+    pserie: "Puertas de aluminio",
+    parapeto: "Parapetos",
+    baranda: "Barandas",
+    balcones: "Balcones",
+    techo: "Techos",
+    celosias: "Celosías",
+    espejos: "Espejos",
+    "frenos-hidraulicos": "Frenos hidráulicos",
+    mantenimiento: "Mantenimiento",
+    otros: "Otros",
+};
 /** Tipos de apertura de un vano. Definen el dibujo 2D de la hoja A4. */
 exports.aperturaSchema = zod_1.z.enum([
     "fija",
@@ -103,6 +137,7 @@ exports.vanoSchema = zod_1.z.object({
 /** Línea tal como la envía el panel. */
 exports.presupuestoItemInputSchema = zod_1.z.object({
     productoId: zod_1.z.string().min(1).max(128).optional(),
+    categoria: exports.categoriaPresupuestoSchema.optional(),
     /** Solo para líneas escritas a mano; si hay `productoId`, manda la categoría del catálogo. */
     tipo: zod_1.z.enum(["producto", "servicio"]).optional(),
     descripcion: zod_1.z.string().trim().min(2, "Describa el ítem").max(300, "Máximo 300 caracteres"),
@@ -160,14 +195,23 @@ exports.presupuestoItemSchema = exports.presupuestoItemInputSchema.extend({
 });
 /** Copia de los datos del cliente tomada al guardar el presupuesto. */
 exports.presupuestoClienteSchema = zod_1.z.object({
-    fullName: zod_1.z.string(),
-    dniRuc: zod_1.z.string(),
+    fullName: zod_1.z.string().optional().default(""),
+    dniRuc: zod_1.z.string().optional().default(""),
     contactName: zod_1.z.string().optional().default(""),
     phone: zod_1.z.string().optional().default(""),
     email: zod_1.z.string().optional().default(""),
     address: zod_1.z.string().optional().default(""),
     district: zod_1.z.string().optional().default(""),
 });
+const EMPTY_CLIENTE = {
+    fullName: "",
+    dniRuc: "",
+    contactName: "",
+    phone: "",
+    email: "",
+    address: "",
+    district: "",
+};
 /** Documento `presupuestos/{numero}` tal como lo lee el panel. Las fechas son Timestamp de Firestore. */
 exports.presupuestoSchema = zod_1.z.object({
     numero: numeroSchema,
@@ -176,7 +220,7 @@ exports.presupuestoSchema = zod_1.z.object({
     etapa: exports.etapaPresupuestoSchema.optional(),
     etapaEl: zod_1.z.any().nullable().optional(),
     clienteId: zod_1.z.string().optional().default(""),
-    cliente: exports.presupuestoClienteSchema,
+    cliente: exports.presupuestoClienteSchema.optional().default(EMPTY_CLIENTE),
     items: zod_1.z.array(exports.presupuestoItemSchema),
     subtotal: zod_1.z.number(),
     igv: zod_1.z.number(),

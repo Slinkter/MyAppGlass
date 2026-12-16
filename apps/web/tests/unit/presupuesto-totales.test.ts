@@ -111,7 +111,7 @@ describe("clienteCrmSchema", () => {
 describe("etapas del servicio (ADR 0010)", () => {
   it("son cuatro, en orden, con su nombre", () => {
     expect(ETAPAS_PRESUPUESTO).toEqual(["visita_tecnica", "presupuesto", "instalacion", "entregado"]);
-    expect(ETAPA_PRESUPUESTO_LABELS.entregado).toBe("Producto instalado");
+    expect(ETAPA_PRESUPUESTO_LABELS.entregado).toBe("Entregado");
   });
 
   it("la instalación y la entrega exigen el presupuesto aprobado; el rechazado no avanza", () => {

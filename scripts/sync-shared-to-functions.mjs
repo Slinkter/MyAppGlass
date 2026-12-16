@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIR = join(ROOT, "packages", "shared", "src");
 const TARGET_DIR = join(ROOT, "apps", "functions", "src", "shared");
-const TSC_BIN = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "tsc.cmd" : "tsc");
+const TSC_JS = join(ROOT, "node_modules", "typescript", "bin", "tsc");
 
 /** Módulos que consumen las functions. No deben importarse entre sí con rutas relativas. */
 const MODULES = [
@@ -46,8 +46,9 @@ function transpileAll() {
   const outDir = mkdtempSync(join(tmpdir(), "gya-shared-sync-"));
   try {
     execFileSync(
-      TSC_BIN,
+      process.execPath,
       [
+        TSC_JS,
         "--module", "commonjs",
         "--target", "es2022",
         "--esModuleInterop",

@@ -41,10 +41,11 @@ function vanoEsquema(vano) {
     const [anchoM, altoM] = NOMINAL[vano.apertura] ?? [1.4, 1];
     return { ...vano, anchoM, altoM };
 }
-/** Quita del texto las medidas tipo "1,20 × 2,10 m" (el cliente no debe verlas). */
+/** Quita del texto las medidas tipo "1,20 × 2,10 m", "1.80 x 1.20" o "ancho 1.80" (el cliente no debe verlas). */
 function sinMedidas(texto) {
     return String(texto)
-        .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\s*[x×X]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)\b/g, "")
+        .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\s*[x×X]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\b/g, "")
+        .replace(/\s*\b(?:ancho|alto|largo)\s*(?:de\s*)?:?\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\b/gi, "")
         .replace(/\s{2,}/g, " ")
         .replace(/\s+,/g, ",")
         .trim();
