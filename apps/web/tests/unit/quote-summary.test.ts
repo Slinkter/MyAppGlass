@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { summarizeQuote } from "@/features/presupuesto/utils/quoteSummary";
-import { quoteCalculator } from "@/features/presupuesto/utils/quoteCalculator";
-import { createQuoteLine, parseSystemParam } from "@/features/presupuesto/utils/quoteLines";
+import { summarizeQuote } from "@/entities/quote/lib/quoteSummary";
+import { quoteCalculator } from "@/entities/quote/lib/quoteCalculator";
+import { createQuoteLine, parseSystemParam } from "@/entities/quote/lib/quoteLines";
 
 describe("summarizeQuote", () => {
   it("una sola línea equivale al cálculo directo", () => {

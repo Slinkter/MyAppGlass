@@ -66,6 +66,9 @@ jobs:
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
 
+      - name: Generate Chakra UI Theme Types
+        run: pnpm --filter @gya/web run typegen
+
       - name: Run Production Build
         env:
           NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || 'ci_placeholder_key' }}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { formatQuoteNumber, limaYear, counterDocId } from "@/features/presupuesto/utils/quoteNumber";
+import { formatQuoteNumber, limaYear, counterDocId } from "@/entities/quote/lib/quoteNumber";
 
 describe("Correlativo de presupuestos", () => {
   it("formatea GYA-AAAA-XXXX con ceros a la izquierda", () => {

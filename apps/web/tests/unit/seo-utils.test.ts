@@ -33,7 +33,7 @@ describe('SEO JSON-LD Generators & Metadata Helpers', () => {
     expect(organization?.email).toBe('acueva@gyacompany.com');
     expect(organization?.address?.addressCountry).toBe('PE');
     expect(organization?.geo?.latitude).toBe(-12.0867);
-    expect(organization?.knowsAbout).toContain('Ventanas antirruido');
+    expect(organization?.knowsAbout).toContain('Ventana de aluminio y vidrio');
     expect(organization?.knowsAbout).toContain('Sistema Nova');
 
     const sitelinks = jsonLd['@graph'].find((item) => item['@id'] === 'https://www.gyacompany.com/#sitelinks');

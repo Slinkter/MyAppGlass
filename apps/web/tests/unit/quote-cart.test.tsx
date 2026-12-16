@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import React from "react";
 import { ChakraProvider } from "@chakra-ui/react";
 import { system } from "@/shared/providers/theme";
@@ -56,7 +56,7 @@ describe("QuoteCart", () => {
 
   it("estado vacío: genera deshabilitado y sin Limpiar", () => {
     setup({ items: [] });
-    const gen = screen.getByRole("button", { name: "Generar presupuesto" });
+    const gen = screen.getByRole("button", { name: "PREVISUALIZAR PRESUPUESTO" });
     expect(gen).toBeDisabled();
     expect(gen).toHaveAttribute("aria-describedby");
     expect(screen.getByText("Agregue al menos una ventana para generar su presupuesto.")).toBeInTheDocument();
@@ -71,9 +71,13 @@ describe("QuoteCart", () => {
     expect(p.onRemove).toHaveBeenCalledWith("c");
   });
 
-  it("cambia la zona de instalación", () => {
+  it("cambia la zona de instalación", async () => {
     const p = setup();
-    fireEvent.click(screen.getByRole("radio", { name: "No" }));
-    expect(p.onOutsideLaMolinaChange).toHaveBeenCalledWith(true);
+    const checkbox = screen.getByRole("checkbox");
+    expect(checkbox).toBeChecked();
+    fireEvent.click(checkbox);
+    await waitFor(() => {
+      expect(p.onOutsideLaMolinaChange).toHaveBeenCalledWith(true);
+    });
   });
 });

@@ -8,7 +8,7 @@ import {
   reconcileWithCatalog,
   getCrossSells,
 } from "@/features/tienda/cart-engine";
-import { INITIAL_PRODUCTS } from "@/features/products/data/initial-products";
+import { INITIAL_PRODUCTS } from "@/entities/product/data/initial-products";
 
 const perfil = INITIAL_PRODUCTS.find((p) => p.sku === "ALU-SERIE25-NEGRO")!;
 

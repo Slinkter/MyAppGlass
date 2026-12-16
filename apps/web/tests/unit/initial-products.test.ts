@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { INITIAL_PRODUCTS } from "@/features/products/data/initial-products";
+import { INITIAL_PRODUCTS } from "@/entities/product/data/initial-products";
 import { productSchema } from "@/shared/schemas/ecommerce-schemas";
 
 describe("Initial Products Data Integrity", () => {
