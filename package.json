@@ -9,6 +9,8 @@
         "build": "pnpm --filter @gya/web build",
         "start": "pnpm dlx serve apps/web/out",
         "lint": "pnpm --filter @gya/web lint",
+        "fmt": "oxfmt",
+        "fmt:check": "oxfmt --check",
         "typecheck": "pnpm -r --if-present typecheck",
         "test": "pnpm --filter @gya/web test",
         "test:run": "pnpm --filter @gya/web test:run",
@@ -23,7 +25,8 @@
         "@firebase/rules-unit-testing": "^6.0.0",
         "firebase": "^12.19.0",
         "heic-convert": "^2.1.0",
-        "sharp": "^0.35.5",
-        "typescript": "^6.0.3"
+        "oxfmt": "^0.83.0",
+        "sharp": "^0.35.6",
+        "typescript": "^7.0.2"
     }
 }

@@ -12,14 +12,16 @@
  *
  * `apps/functions/test/sharedSync.test.js` ejecuta el modo --check.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_DIR = join(ROOT, "packages", "shared", "src");
 const TARGET_DIR = join(ROOT, "apps", "functions", "src", "shared");
+const TSC_BIN = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "tsc.cmd" : "tsc");
 
 /** Módulos que consumen las functions. No deben importarse entre sí con rutas relativas. */
 const MODULES = [
@@ -33,31 +35,52 @@ const MODULES = [
 
 const normalize = (text) => text.replace(/\r\n/g, "\n");
 
-function transpile(relativePath) {
-  const source = readFileSync(join(SOURCE_DIR, relativePath), "utf8");
-  if (/from\s+["']\.\.?\//.test(source)) {
-    throw new Error(`${relativePath} tiene imports relativos: agréguelos a MODULES y ajuste el script.`);
+function transpileAll() {
+  for (const relativePath of MODULES) {
+    const source = readFileSync(join(SOURCE_DIR, relativePath), "utf8");
+    if (/from\s+["']\.\.?\//.test(source)) {
+      throw new Error(`${relativePath} tiene imports relativos: agréguelos a MODULES y ajuste el script.`);
+    }
   }
-  const { outputText } = ts.transpileModule(source, {
-    fileName: relativePath,
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-      removeComments: false,
-      esModuleInterop: true,
-    },
-  });
-  const header = `/* eslint-disable */\n// GENERADO desde packages/shared/src/${relativePath}. No editar: correr \`pnpm run shared:sync\`.\n`;
-  return normalize(header + outputText);
+
+  const outDir = mkdtempSync(join(tmpdir(), "gya-shared-sync-"));
+  try {
+    execFileSync(
+      TSC_BIN,
+      [
+        "--module", "commonjs",
+        "--target", "es2022",
+        "--esModuleInterop",
+        "--isolatedModules",
+        "--skipLibCheck",
+        "--noCheck",
+        "--rootDir", SOURCE_DIR,
+        "--outDir", outDir,
+        ...MODULES.map((m) => join(SOURCE_DIR, m)),
+      ],
+      { cwd: ROOT, stdio: "pipe" }
+    );
+
+    const outputs = new Map();
+    for (const relativePath of MODULES) {
+      const emitted = readFileSync(join(outDir, relativePath.replace(/\.ts$/, ".js")), "utf8");
+      const header = `/* eslint-disable */\n// GENERADO desde packages/shared/src/${relativePath}. No editar: correr \`pnpm run shared:sync\`.\n`;
+      outputs.set(relativePath, normalize(header + emitted));
+    }
+    return outputs;
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
 }
 
 const check = process.argv.includes("--check");
 const stale = [];
+const outputs = transpileAll();
 
 for (const relativePath of MODULES) {
   const fileName = relativePath.split("/").pop().replace(/\.ts$/, ".js");
   const target = join(TARGET_DIR, fileName);
-  const output = transpile(relativePath);
+  const output = outputs.get(relativePath);
   const current = existsSync(target) ? normalize(readFileSync(target, "utf8")) : null;
   if (current === output) continue;
   if (check) {
