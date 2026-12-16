@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file.
 - Hoja y PDF del servidor con el diseño ajustado por el dueño: cliente sin caja, etapas con ícono (Visita técnica · Presupuesto · Fecha de instalación · Producto instalado), plano 2D en la primera columna de la tabla, total en una sola barra y ocho términos con vigencia y garantía escritas en su cláusula. Detalle: `docs/06-presupuestos/diseno-hoja-figma.md`.
 - `/admin/presupuestos`: buscador y filtros con conteos arriba de las cifras, estados vacío y de error con acción, foco visible en tarjetas y tokens existentes. El detalle quita las tarjetas que repetían la hoja y muestra el historial dentro de la tarjeta de totales.
 
+### Changed (layout del detalle del presupuesto)
+- `/admin/presupuestos/ver`: desde 1024 px, las hojas A4 a la izquierda (794 px, pegadas al borde) y una sola card sticky de 340 px a la derecha (número y estado con "Editar borrador", totales, fechas, historial, etapa y acciones), con 32 px entre columnas; debajo de 1024 px la card va arriba y la hoja debajo. El encabezado de la página queda solo con "Volver a presupuestos".
+
 ### Added (etapa del servicio en el registro, ADR 0010)
 - Campo `etapa` y `etapaEl` en `presupuestos/{numero}` (`visita_tecnica` → `presupuesto` → `instalacion` → `entregado`), callable `cambiarEtapaPresupuesto` (solo admin; instalación y entrega exigen el presupuesto aprobado) y selector "Etapa del servicio" en el detalle. Pruebas de functions y de web, y demo.
 

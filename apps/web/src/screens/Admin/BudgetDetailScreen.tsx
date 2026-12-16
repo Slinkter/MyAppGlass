@@ -198,29 +198,39 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
         </Box>
       ) : (
         <>
-          <HStack justify="space-between" align="start" wrap="wrap" gap="3" mb="6">
-            <VStack align="start" gap="2">
-              <Heading as="h1" size="2xl" color="text.heading" letterSpacing="-0.02em">
-                {budget.numero}
-              </Heading>
-              <BudgetStatusBadge estado={budget.estado} expired={expired} />
-            </VStack>
-            {budget.estado === "borrador" && (
-              <Button asChild variant="outline" minH="11">
-                <Link href={`/admin/presupuestos/editor?numero=${encodeURIComponent(budget.numero)}`}>
-                  <Pencil size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-                  Editar borrador
-                </Link>
-              </Button>
-            )}
-          </HStack>
-
-          <Box maxW="28rem">
-            {/* Totales y acciones */}
-            <Box {...cardProps}>
+          {/* ≥1024 px: hojas a la izquierda (794 px) y una sola card sticky de 340 px a la derecha; debajo, la card va arriba */}
+          <Box
+            display="grid"
+            gridTemplateColumns={{ base: "minmax(0, 1fr)", lg: "minmax(0, 49.625rem) 21.25rem" }}
+            columnGap="8"
+            rowGap="6"
+            alignItems="start"
+            justifyContent="start"
+          >
+            <Box {...cardProps} gridColumn={{ lg: "2" }} gridRow={{ lg: "1" }} position={{ lg: "sticky" }} top={{ lg: "6" }}>
               <VStack align="stretch" gap="4">
+                {/* 1. Número, estado y editar */}
+                <HStack justify="space-between" align="start" gap="3" wrap="wrap">
+                  <VStack align="start" gap="2">
+                    <Heading as="h1" size="lg" color="text.heading" letterSpacing="-0.02em" whiteSpace="nowrap">
+                      {budget.numero}
+                    </Heading>
+                    <BudgetStatusBadge estado={budget.estado} expired={expired} />
+                  </VStack>
+                  {budget.estado === "borrador" && (
+                    <Button asChild variant="outline" size="sm" minH="11" flexShrink={0}>
+                      <Link href={`/admin/presupuestos/editor?numero=${encodeURIComponent(budget.numero)}`}>
+                        <Pencil size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                        Editar borrador
+                      </Link>
+                    </Button>
+                  )}
+                </HStack>
+
+                {/* 2. Subtotal, IGV y total */}
                 <BudgetTotals subtotal={budget.subtotal} igv={budget.igv} total={budget.total} igvRate={budget.igvRate} />
 
+                {/* 3. Fechas */}
                 <VStack align="stretch" gap="1" fontSize="sm" color="text.muted">
                   <HStack justify="space-between">
                     <Text>Creado</Text>
@@ -250,7 +260,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   )}
                 </VStack>
 
-                {/* Historial */}
+                {/* 4. Historial */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
                   <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
                     Historial
@@ -258,7 +268,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   <BudgetTimeline budget={budget} />
                 </VStack>
 
-                {/* Etapa del servicio: se guarda en el registro y no se imprime en la hoja */}
+                {/* 5. Etapa del servicio: se guarda en el registro y no se imprime en la hoja */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
                   <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
                     Etapa del servicio
@@ -323,7 +333,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   </HStack>
                 )}
 
-                {/* Hoja A4: se imprime desde el navegador (Guardar como PDF) */}
+                {/* 6. Hoja A4: se imprime desde el navegador (Guardar como PDF) */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
                   <Button variant="outline" minH="12" onClick={() => window.print()}>
                     <Printer size={16} style={{ flexShrink: 0, marginRight: 8 }} />
@@ -355,13 +365,11 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                 </VStack>
               </VStack>
             </Box>
-          </Box>
 
-          <Box mt={{ base: "6", md: "8" }}>
-            <Heading as="h2" size="md" color="text.heading" mb="3">
-              Hoja A4
-            </Heading>
-            <BudgetSheet data={budgetToSheetData(budget)} />
+            {/* Hojas A4 (hoja 1 y anexo), pegadas a la izquierda y una debajo de la otra */}
+            <Box gridColumn={{ lg: "1" }} gridRow={{ lg: "1" }} minW="0">
+              <BudgetSheet data={budgetToSheetData(budget)} />
+            </Box>
           </Box>
         </>
       )}
