@@ -38,11 +38,12 @@ Bash: `NEXT_PUBLIC_DEMO=true pnpm run dev`. Abra `http://localhost:3000/admin/pr
 Probada en el navegador el 2026-12-15 (desarrollo, demo activa): lista, filtro, detalle, enviar, aprobar, historial, borrador nuevo (PRES-0007) y persistencia tras recargar; sin errores de consola.
 
 ## Editor en la hoja A4 (`/admin/presupuestos/editor`)
-La hoja A4 es el único formulario: no hay ventanas, paneles ni selectores aparte. Solo son automáticos la fecha, el número (se asigna al guardar) y el subtotal, el IGV 18 % y el total. Todo lo demás se escribe a mano.
-- **Líneas:** «+ Agregar línea» dentro de la hoja; cada una lleva descripción, cantidad y precio. El importe se calcula solo.
-- **Medidas y dibujo:** fila plegable bajo cada línea con apertura, ancho y alto en metros; la web dibuja el vano (marco y hojas). Las medidas y el precio unitario son internos.
-- **Hoja del cliente** (detalle, imprimir): solo descripción, cantidad e importe; sin medidas ni precio unitario. Los dibujos van en una hoja aparte, sin medidas.
-- **Condiciones** (plazo, garantía, forma de pago): se escriben en la hoja y se guardan dentro de `notas` bajo la marca `[CONDICIONES]` (`entities/budget/lib/condiciones.ts`), porque el contrato de las functions no tiene campos propios.
+La hoja A4 es el único formulario: no hay ventanas, paneles ni selectores aparte. Solo son automáticos la fecha, el número (se asigna al guardar) y el subtotal, el IGV 18 % y el total. Todo lo demás se escribe a mano (ver ADR 0009).
+- **Cliente:** solo 4 campos opcionales (Nombre o razón social, DNI o RUC, Teléfono y Dirección de obra); pueden quedar en blanco.
+- **Líneas:** «+ Agregar línea» dentro de la hoja; cada una lleva descripción (auto-expandible), cantidad y precio. El importe se calcula solo.
+- **Medidas y plano 2D:** fila plegable bajo cada línea con apertura, ancho y alto en metros; el editor muestra el plano arquitectónico 2D CAD con cotas (`F` en fijos, flechas en corredizas, líneas discontinuas en proyectante/batiente/ducha). Las medidas y el precio unitario son internos.
+- **Hoja del cliente** (detalle, imprimir): hoja editorial alineada a `DESIGN.md` con descripción, cantidad e importe (sin medidas ni precio unitario). Los planos 2D van en lámina aparte (6 por página), sin cotas y con proporción nominal.
+- **Condiciones** (plazo, garantía, forma de pago): se escriben en la hoja y se guardan dentro de `notas` bajo la marca `[CONDICIONES]` (`entities/budget/lib/condiciones.ts`); las que queden vacías no se imprimen.
 - **Un solo botón:** «Guardar borrador» al pie de la hoja.
 - Sin autocompletado de inventario, clientes ni historial, y sin precio calculado por el motor: quedan para una fase posterior.
 

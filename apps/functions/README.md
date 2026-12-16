@@ -75,6 +75,7 @@ Definidas en `src/callable/presupuestos.js`. No usan `withGuards`: son `onCall` 
 |---|---|---|
 | `guardarPresupuesto` | Crea o edita un borrador; calcula subtotal, IGV y total y reserva el correlativo `PRES-0001` en una transacción | `presupuestos`, `contadores/presupuestos-formales` |
 | `cambiarEstadoPresupuesto` | borrador → enviado → aprobado \| rechazado; fija la fecha de vencimiento al enviar | `presupuestos` |
+| `cambiarEtapaPresupuesto` | Etapa del servicio (visita técnica, presupuesto, instalación, entregado); instalación y entrega exigen el presupuesto aprobado, y uno rechazado no avanza | `presupuestos` |
 | `generarPresupuestoPdf` | Arma la hoja A4 (`src/templates/presupuestoPdf.js`, `pdfkit`) y la archiva | Storage `presupuestos/{numero}/`, `presupuestos` |
 | `setAdminRole` | Asigna o retira el claim de admin a un correo | Auth, `users` |
 

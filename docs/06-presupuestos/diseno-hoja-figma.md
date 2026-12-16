@@ -5,13 +5,16 @@ Punto de partida: Figma `yuDaFAdDpP5PnI8YZm1OwI`, hoja 1 (nodo `21:2`) y hoja 2 
 ## Ajustes del dueño sobre el Figma (2026-12-15)
 
 - **Cliente sin caja**, en dos filas: CLIENTE y DNI / RUC arriba; DIRECCIÓN y TELÉFONO abajo. Ya no se muestra el comprobante.
-- **Etapas con ícono**, numeradas y unidas por una línea: Visita técnica (hecha) · Presupuesto (actual) · Fecha de instalación · Producto instalado. Título "Etapas de su servicio". Definidas en `ETAPAS_SERVICIO` (`hoja-presupuesto.ts`).
+- **Sin bloque de etapas** (2026-12-16): se quitó para ganar espacio; el avance del servicio se registrará en la base de datos (ADR 0010).
 - **Detalle** con la etiqueta SUMINISTRO + INSTALACIÓN.
-- **Tabla:** REFERENCIA (plano 2D con proporción nominal, sin cotas) · DESCRIPCIÓN (número, título en Lora, detalle) · CANT. · IMPORTE. En el editor, la primera columna muestra el plano **con** cotas.
+- **Tabla:** DESCRIPCIÓN (número, título en Lora, detalle) · CANT. · IMPORTE. **El dibujo 2D ya no va en la tabla** (era redundante): sale solo en el Anexo "Croquis por ambiente", con proporción nominal y sin cotas. El editor muestra ese Anexo debajo de la hoja, con cotas, y una vista previa dentro del panel de medidas de cada línea.
+- **Sin fondo celeste:** `sheet.tint` es gris neutro (`primary.100`); la cabecera de tabla, las tarjetas del Anexo y el foco de los campos ya no usan azul hielo.
+- **Editor ordenado y responsivo (2026-12-16):** cada línea en dos filas (descripción a todo el ancho; debajo cantidad, precio con IGV e importe). Verificado sin desborde a 375, 768 y 1280 px y con todos los targets ≥ 44 px. Informe: `docs/12-auditorias/2026-12-16-generador-presupuesto-ux.md`.
 - **Total:** una sola barra "TOTAL A PAGAR · Incluye IGV". Ya no hay franja ANTICIPO · FINIQUITO; el pago por QR no lleva monto.
 - **Términos:** ocho cláusulas, sin caja (bajo un filete). En el editor, la vigencia, la garantía, el plazo y la forma de pago se escriben dentro de su cláusula.
 - **Trato de usted** en los textos de la hoja.
-- El PDF del servidor (`presupuestoPdf.js`) sigue el mismo diseño, con los íconos de etapa dibujados como trazos.
+- **Vigencia de 24 horas** y **firma con el nombre de la empresa**, sin el nombre del dueño (ADR 0010).
+- El PDF del servidor (`presupuestoPdf.js`) sigue el mismo diseño.
 
 ## Dónde vive
 
@@ -36,9 +39,9 @@ Figma → marca v2: `navy`→marino, `red`→coral (solo el título de 28 px), `
 
 1. **La hoja del cliente no lleva medidas ni precio unitario** (regla del dueño, 2026-12-15). El Figma muestra "Medidas" y "P. UNIT.": se omiten; queda IMPORTE. Los croquis siguen sin cotas.
 2. **El precio de línea incluye IGV.** El total es la suma de los importes; el IGV se desglosa aparte (subtotal = total ÷ 1,18) y solo se ve como nota interna en el editor. Cambia `calcularTotales` (`packages/shared`), que usan la function y el demo. Los presupuestos ya guardados conservan sus totales.
-3. **Campos editables:** Vigencia (15 días por defecto), Garantía, Plazo y Forma de pago; además Comprobante y % de anticipo siguen guardándose aunque la hoja ya no los muestre. Viajan dentro de `notas` (`[CONDICIONES]`), sin tocar el contrato de las functions.
+3. **Campos editables:** Garantía, Plazo y Forma de pago (la vigencia es fija: 24 horas); además Comprobante y % de anticipo siguen guardándose aunque la hoja ya no los muestre. Viajan dentro de `notas` (`[CONDICIONES]`), sin tocar el contrato de las functions.
 4. **Anticipo = total × %; finiquito = total − anticipo**, en céntimos (`calcularAnticipo`); hoy no se imprime.
-5. **Términos:** ocho cláusulas fijas en `buildTerms`; solo cambian la vigencia (cláusula 1) y la garantía (cláusula 2; vacía → `[por definir]`). Plazo y forma de pago, si se escriben, se agregan al final.
+5. **Términos:** ocho cláusulas fijas en `buildTerms`; solo cambia la garantía (cláusula 2; vacía → `[por definir]`). Plazo y forma de pago, si se escriben, se agregan al final.
 6. **Anexo de croquis:** 3 columnas, 9 tarjetas por hoja; si hay más, sigue otra hoja sin perder vanos (antes se perdían el 7 y el 8). Código = letra por tipo (V ventana, M mampara o ducha, P puerta) + número de línea. Baranda, parapeto, muro cortina, celosía y techo no generan tarjeta; la línea sí se cobra.
 7. **Impresión:** los puntos de quiebre de Chakra solo valen en pantalla, así que `BudgetSheet.tsx` fuerza el diseño ancho al imprimir.
 8. **Dirección de la empresa:** una sola constante (`companyData.direccion` = "Av. Los Fresnos 1250 - La Molina"). El Figma dice "Mz H Lt 16". Pendiente de confirmar con el dueño.

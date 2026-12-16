@@ -11,5 +11,6 @@ exports.checkStatus = require("./src/http/checkStatus").checkStatus;
 const presupuestos = require("./src/callable/presupuestos");
 exports.guardarPresupuesto = presupuestos.guardarPresupuesto;
 exports.cambiarEstadoPresupuesto = presupuestos.cambiarEstadoPresupuesto;
+exports.cambiarEtapaPresupuesto = presupuestos.cambiarEtapaPresupuesto;
 exports.generarPresupuestoPdf = presupuestos.generarPresupuestoPdf;
 exports.setAdminRole = presupuestos.setAdminRole;

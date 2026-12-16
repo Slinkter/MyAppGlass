@@ -12,7 +12,7 @@
 import React, { useMemo, useState } from "react";
 import { Box, HStack, SimpleGrid, Text, chakra } from "@chakra-ui/react";
 import { Plus, Ruler, Save, Trash2 } from "lucide-react";
-import { GARANTIA_ALCANCE, TERM_GARANTIA, TERM_VIGENCIA, buildTerms } from "@gya/shared/lib/hoja-presupuesto";
+import { GARANTIA_ALCANCE, TERM_GARANTIA, buildTerms } from "@gya/shared/lib/hoja-presupuesto";
 import { Button } from "@/shared/ui/button";
 import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import {
@@ -23,23 +23,23 @@ import {
   SheetFooter,
   SheetHeader,
   SheetPayQr,
+  SheetAnnexPage,
   SheetPaper,
   SheetTotal,
   SheetSection,
   SheetVanoDrawing,
   SheetSignatures,
-  SheetStages,
   SheetTerms,
   VALIDEZ_DIAS_DEFECTO,
   aperturaSchema,
+  buildCroquisPages,
   formatSheetDate,
-  hojasDeCroquis,
-  sheetRem,
   sheetSoles,
   type Condiciones,
 } from "@/entities/budget";
 import {
   newEmptyLine,
+  parseDecimal,
   previewTotals,
   vanoFromDraft,
   type BudgetLineDraft,
@@ -47,7 +47,7 @@ import {
   type VanoDraft,
 } from "./budgetForm";
 
-/** Campo de la hoja: papel limpio con target táctil >= 44 px (DESIGN.md) y foco en azul hielo. */
+/** Campo de la hoja: papel limpio con target táctil >= 44 px (DESIGN.md) y foco en gris suave. */
 const Campo = chakra("input", {
   base: {
     w: "full",
@@ -61,7 +61,7 @@ const Campo = chakra("input", {
     fontSize: "sm",
     color: "brand.marino",
     outline: "none",
-    _focus: { bg: "hielo.100", borderColor: "brand.marino" },
+    _focus: { bg: "sheet.tint", borderColor: "brand.marino" },
     _placeholder: { color: "brand.grisTexto" },
   },
 });
@@ -83,7 +83,7 @@ const Texto = chakra("textarea", {
     resize: "none",
     overflow: "hidden",
     outline: "none",
-    _focus: { bg: "hielo.100", borderColor: "brand.marino" },
+    _focus: { bg: "sheet.tint", borderColor: "brand.marino" },
     _placeholder: { color: "brand.grisTexto" },
   },
 });
@@ -91,6 +91,11 @@ const Texto = chakra("textarea", {
 /** Ajusta la altura de un textarea al contenido (fallback cuando field-sizing no aplica). */
 const autoResize = (el: HTMLTextAreaElement | null) => {
   if (!el) return;
+  // Con field-sizing el navegador ajusta la altura solo (también al girar el celular); sin él se calcula a mano.
+  if (typeof CSS !== "undefined" && CSS.supports("field-sizing", "content")) {
+    el.style.height = "";
+    return;
+  }
   el.style.height = "auto";
   el.style.height = `${Math.max(44, el.scrollHeight)}px`;
 };
@@ -106,15 +111,11 @@ interface EditableBudgetSheetProps {
   condiciones: Condiciones;
   onCondiciones: (c: Condiciones) => void;
   validezDias: string;
-  onValidezDias: (v: string) => void;
   onSave: () => void;
   saving: boolean;
   error: string | null;
   saveLabel: string;
 }
-
-/** REFERENCIA · DESCRIPCIÓN · CANT. · PRECIO CON IGV · IMPORTE · quitar. */
-const GRID = "7rem 1fr 5rem 7rem 7rem 2.75rem";
 
 export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
   numero,
@@ -127,7 +128,6 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
   condiciones,
   onCondiciones,
   validezDias,
-  onValidezDias,
   onSave,
   saving,
   error,
@@ -150,7 +150,6 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
       },
     });
 
-  const dibujos = lines.filter((l) => vanoFromDraft(l.vano)).length;
   const vigencia = Number(validezDias) || VALIDEZ_DIAS_DEFECTO;
   const setCond = (cambios: Partial<Condiciones>) =>
     onCondiciones({ ...condiciones, ...cambios });
@@ -160,28 +159,12 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
     vigenciaDias: vigencia,
     garantia: condiciones.garantia,
   });
-  /** Campo dentro de una frase: fluye con el texto en vez de partir la cláusula en filas. */
-  const enFrase = { display: "inline-block", w: "14", minH: "8", verticalAlign: "baseline", mx: "1" } as const;
-  terms[TERM_VIGENCIA] = (
-    <Text as="span">
-      La oferta tiene una validez de
-      <Campo
-        {...enFrase}
-        aria-label="Vigencia en días"
-        inputMode="numeric"
-        textAlign="center"
-        value={validezDias}
-        onChange={(e) => onValidezDias(e.target.value.replace(/\D/g, "").slice(0, 2))}
-      />
-      días desde la fecha de emisión.
-    </Text>
-  );
   terms[TERM_GARANTIA] = (
     <Box>
       <Text as="span" fontWeight="600">Garantía:</Text>
       <Campo
         display="block"
-        minH="9"
+        minH="11"
         aria-label="Garantía"
         maxLength={160}
         placeholder="Ej. 1 año en vidrio y 2 años en perfiles"
@@ -202,7 +185,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         <Text as="span" fontWeight="600">{etiqueta}:</Text>
         <Campo
           display="block"
-          minH="9"
+          minH="11"
           aria-label={etiqueta}
           maxLength={160}
           placeholder="Opcional"
@@ -213,7 +196,21 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
     ),
   );
 
+  /** Anexo "Croquis por ambiente" tal como saldrá, pero con las cotas (solo el editor las ve). */
+  const croquis = buildCroquisPages(
+    lines.map((l, i) => ({
+      descripcion: l.descripcion,
+      unidad: l.unidad,
+      cantidad: parseDecimal(l.cantidad) || 0,
+      precioUnitario: parseDecimal(l.precioUnitario) || 0,
+      importe: totals.importes[i] ?? 0,
+      vano: vanoFromDraft(l.vano),
+    }))
+  );
+  const todasLasTarjetas = croquis.flat();
+
   return (
+    <>
     <SheetPaper label="Hoja A4 del presupuesto, editable">
       <SheetHeader numero={numero ?? "Se asigna al guardar"} fecha={hoy} />
 
@@ -257,156 +254,33 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         }
       />
 
-      <SheetStages />
       <SheetDetailTitle />
 
       <Box>
-        {/* Tabla de ítems: la hoja del cliente muestra solo ÍT., DESCRIPCIÓN, CANT. e IMPORTE; el precio se escribe aquí */}
-        <Box
-          display={{ base: "none", md: "grid" }}
-          gridTemplateColumns={GRID}
-          gap="2"
-          bg="sheet.tint"
-          borderRadius="lg"
-          px="3"
-          py="2"
-          mb="1"
-          fontSize={sheetRem(10)}
-          fontWeight="600"
-          color="sheet.soft"
-          letterSpacing={sheetRem(0.4)}
-        >
-          <span>REFERENCIA</span>
-          <span>DESCRIPCIÓN / MEDIDAS</span>
-          <span style={{ textAlign: "right" }}>CANT.</span>
-          <span style={{ textAlign: "right" }}>PRECIO CON IGV</span>
-          <span style={{ textAlign: "right" }}>IMPORTE</span>
-          <span />
-        </Box>
-
+        {/* Cada línea en dos filas: descripción a todo el ancho y debajo cantidad, precio e importe. La hoja del cliente muestra ÍT., DESCRIPCIÓN, CANT. e IMPORTE. */}
         {lines.map((l, i) => {
           const importe = totals.importes[i] ?? 0;
           const abiertoVano = abierta === l.key;
           const vanoCotas = vanoFromDraft(l.vano);
           return (
-            <Box
-              key={l.key}
-              borderBottom="1px solid"
-              borderColor="brand.line"
-              bg={i % 2 === 1 ? "hielo.50" : "white"}
-              py="2.5"
-              px={{ md: "1" }}
-            >
-              <Box
-                display="grid"
-                gridTemplateColumns={{ base: "1fr 1fr", md: GRID }}
-                gap="2"
-                alignItems="start"
-                px={{ md: "2" }}
-              >
-                <Box>
-                  <Text fontSize="xs" fontWeight="700" color="brand.grisTexto">
-                    {String(i + 1).padStart(2, "0")}
-                  </Text>
-                  {vanoCotas && (
-                    <SheetVanoDrawing
-                      vano={vanoCotas}
-                      conMedidas
-                      label={`Plano 2D con cotas del ítem ${i + 1}`}
-                    />
-                  )}
-                </Box>
-                <Box
-                  gridColumn={{ base: "1 / -1", md: "auto" }}
-                  order={{ base: 3, md: 0 }}
-                >
-                  <Texto
-                    ref={autoResize}
-                    aria-label={`Descripción del ítem ${i + 1}`}
-                    rows={1}
-                    css={{ fieldSizing: "content" }}
-                    placeholder="Ej. Ventana corrediza Nova, cristal incoloro 6 mm, perfil negro – Dormitorio"
-                    value={l.descripcion}
-                    maxLength={300}
-                    onChange={(e) => {
-                      autoResize(e.currentTarget);
-                      setLine(l.key, { descripcion: e.target.value });
-                    }}
-                  />
-                  {vanoCotas && (
-                    <Box
-                      mt="1.5"
-                      display="inline-flex"
-                      alignItems="center"
-                      h={sheetRem(26)}
-                      px="2.5"
-                      bg="sheet.tint"
-                      borderRadius="md"
-                      fontSize="xs"
-                      color="brand.marino"
-                      css={{ fontVariantNumeric: "tabular-nums" }}
-                    >
-                      {vanoCotas.anchoM.toFixed(2)} × {vanoCotas.altoM.toFixed(2)} m
-                    </Box>
-                  )}
-                </Box>
-                <Box>
-                  <Text
-                    display={{ base: "block", md: "none" }}
-                    fontSize="2xs"
-                    color="brand.grisTexto"
-                  >
-                    Cant.
-                  </Text>
-                  <Campo
-                    aria-label={`Cantidad del ítem ${i + 1}`}
-                    inputMode="decimal"
-                    textAlign="right"
-                    value={l.cantidad}
-                    onChange={(e) =>
-                      setLine(l.key, { cantidad: e.target.value })
-                    }
-                  />
-                </Box>
-                <Box>
-                  <Text
-                    display={{ base: "block", md: "none" }}
-                    fontSize="2xs"
-                    color="brand.grisTexto"
-                  >
-                    Precio con IGV
-                  </Text>
-                  <Campo
-                    aria-label={`Precio con IGV del ítem ${i + 1}`}
-                    inputMode="decimal"
-                    textAlign="right"
-                    placeholder="0.00"
-                    value={l.precioUnitario}
-                    onChange={(e) =>
-                      setLine(l.key, { precioUnitario: e.target.value })
-                    }
-                  />
-                </Box>
-                <Box>
-                  <Text
-                    display={{ base: "block", md: "none" }}
-                    fontSize="2xs"
-                    color="brand.grisTexto"
-                    textAlign="right"
-                  >
-                    Importe
-                  </Text>
-                  <Text
-                    fontSize="sm"
-                    fontWeight="700"
-                    textAlign="right"
-                    color="brand.marino"
-                    pt={{ md: "2.5" }}
-                    css={{ fontVariantNumeric: "tabular-nums" }}
-                  >
-                    {sheetSoles(importe)}
-                  </Text>
-                </Box>
+            <Box key={l.key} borderTop="1px solid" borderColor="brand.line" py="3">
+              <Box display="grid" gridTemplateColumns="2rem 1fr 2.75rem" columnGap="2" alignItems="start">
+                <Text fontSize="xs" fontWeight="700" color="brand.grisTexto" pt="3">
+                  {String(i + 1).padStart(2, "0")}
+                </Text>
+                <Texto
+                  ref={autoResize}
+                  aria-label={`Descripción del ítem ${i + 1}`}
+                  rows={1}
+                  css={{ fieldSizing: "content" }}
+                  placeholder="Ej. Ventana corrediza Nova, cristal incoloro 6 mm, perfil negro – Dormitorio"
+                  value={l.descripcion}
+                  maxLength={300}
+                  onChange={(e) => {
+                    autoResize(e.currentTarget);
+                    setLine(l.key, { descripcion: e.target.value });
+                  }}
+                />
                 <Button
                   variant="ghost"
                   size="sm"
@@ -423,59 +297,70 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                 </Button>
               </Box>
 
-              {/* Medidas y plano 2D: solo en el editor */}
-              <Box mt="1" px={{ md: "2" }} data-noprint>
+              <Box display="grid" gridTemplateColumns="repeat(3, minmax(0, 1fr))" columnGap="3" pl={{ base: "0", md: "2.5rem" }} pr={{ base: "0", md: "2.75rem" }} mt="1">
+                <Box>
+                  <Text fontSize="2xs" color="brand.grisTexto">Cant.</Text>
+                  <Campo
+                    aria-label={`Cantidad del ítem ${i + 1}`}
+                    inputMode="decimal"
+                    textAlign="right"
+                    value={l.cantidad}
+                    onChange={(e) => setLine(l.key, { cantidad: e.target.value })}
+                  />
+                </Box>
+                <Box>
+                  <Text fontSize="2xs" color="brand.grisTexto" whiteSpace="nowrap">Precio con IGV</Text>
+                  <Campo
+                    aria-label={`Precio con IGV del ítem ${i + 1}`}
+                    inputMode="decimal"
+                    textAlign="right"
+                    placeholder="0.00"
+                    value={l.precioUnitario}
+                    onChange={(e) => setLine(l.key, { precioUnitario: e.target.value })}
+                  />
+                </Box>
+                <Box>
+                  <Text fontSize="2xs" color="brand.grisTexto" textAlign="right">Importe</Text>
+                  <Text fontSize="sm" fontWeight="700" textAlign="right" color="brand.marino" pt="2.5" whiteSpace="nowrap" css={{ fontVariantNumeric: "tabular-nums" }}>
+                    {sheetSoles(importe)}
+                  </Text>
+                </Box>
+              </Box>
+
+              {/* Medidas y dibujo 2D: solo en el editor; el dibujo sale en el Anexo */}
+              <Box mt="1" pl={{ base: "0", md: "2.5rem" }} data-noprint>
                 <Button
                   variant="ghost"
                   size="sm"
                   minH="11"
+                  h="auto"
+                  py="2"
+                  maxW="full"
+                  whiteSpace="normal"
+                  textAlign="left"
+                  justifyContent="flex-start"
                   onClick={() => setAbierta(abiertoVano ? null : l.key)}
                   aria-expanded={abiertoVano}
                 >
                   <Ruler size={16} style={{ flexShrink: 0, marginRight: 6 }} />
                   {l.vano
-                    ? `Plano 2D: ${APERTURA_LABELS[l.vano.apertura]}${l.vano.anchoM && l.vano.altoM ? ` · ${l.vano.anchoM} × ${l.vano.altoM} m` : ""}`
-                    : "Agregar medidas y plano 2D"}
+                    ? `Dibujo 2D: ${APERTURA_LABELS[l.vano.apertura]}${l.vano.anchoM && l.vano.altoM ? ` · ${l.vano.anchoM} × ${l.vano.altoM} m` : ""}`
+                    : "Agregar medidas y dibujo 2D"}
                 </Button>
                 {abiertoVano && (
-                  <Box
-                    mt="2"
-                    p="3.5"
-                    borderRadius="md"
-                    bg="hielo.100"
-                    border="1px solid"
-                    borderColor="brand.line"
-                  >
+                  <Box mt="2" p="3.5" borderRadius="md" bg="sheet.tint" border="1px solid" borderColor="brand.line">
                     <Text fontSize="xs" color="brand.grisTexto" mb="2.5">
-                      Ancho y alto en metros. Las cotas y la etiqueta de medidas solo
-                      se ven aquí: en la hoja del cliente sale el plano 2D sin
-                      medidas y el espacio queda vacío.
+                      Ancho y alto en metros. Las cotas solo se ven aquí; el dibujo sale en el Anexo, sin medidas.
                     </Text>
-                    <SimpleGrid
-                      columns={{ base: 1, sm: 3 }}
-                      gap="2.5"
-                      alignItems="end"
-                    >
+                    <SimpleGrid columns={{ base: 1, sm: 3 }} gap="2.5" alignItems="end">
                       <Box>
-                        <Text
-                          fontSize="xs"
-                          fontWeight="600"
-                          color="brand.marino"
-                          mb="1"
-                        >
-                          Apertura
-                        </Text>
+                        <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Apertura</Text>
                         <NativeSelectRoot>
                           <NativeSelectField
                             aria-label="Apertura"
                             minH="11"
                             value={l.vano?.apertura ?? "corrediza2"}
-                            onChange={(e) =>
-                              setVano(l, {
-                                apertura: e.target
-                                  .value as VanoDraft["apertura"],
-                              })
-                            }
+                            onChange={(e) => setVano(l, { apertura: e.target.value as VanoDraft["apertura"] })}
                           >
                             {aperturaSchema.options.map((a) => (
                               <option key={a} value={a}>
@@ -486,64 +371,25 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                         </NativeSelectRoot>
                       </Box>
                       <Box>
-                        <Text
-                          fontSize="xs"
-                          fontWeight="600"
-                          color="brand.marino"
-                          mb="1"
-                        >
-                          Ancho (m)
-                        </Text>
-                        <Campo
-                          aria-label="Ancho en metros"
-                          inputMode="decimal"
-                          bg="white"
-                          value={l.vano?.anchoM ?? ""}
-                          onChange={(e) =>
-                            setVano(l, { anchoM: e.target.value })
-                          }
-                        />
+                        <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Ancho (m)</Text>
+                        <Campo aria-label="Ancho en metros" inputMode="decimal" bg="white" value={l.vano?.anchoM ?? ""} onChange={(e) => setVano(l, { anchoM: e.target.value })} />
                       </Box>
                       <Box>
-                        <Text
-                          fontSize="xs"
-                          fontWeight="600"
-                          color="brand.marino"
-                          mb="1"
-                        >
-                          Alto (m)
-                        </Text>
-                        <Campo
-                          aria-label="Alto en metros"
-                          inputMode="decimal"
-                          bg="white"
-                          value={l.vano?.altoM ?? ""}
-                          onChange={(e) =>
-                            setVano(l, { altoM: e.target.value })
-                          }
-                        />
+                        <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Alto (m)</Text>
+                        <Campo aria-label="Alto en metros" inputMode="decimal" bg="white" value={l.vano?.altoM ?? ""} onChange={(e) => setVano(l, { altoM: e.target.value })} />
                       </Box>
                     </SimpleGrid>
                     {l.vano && (
-                      <HStack
-                        mt="3"
-                        justify="space-between"
-                        align="center"
-                        wrap="wrap"
-                        gap="3"
-                      >
-                        <Text fontSize="xs" color="brand.grisTexto">
-                          {vanoFromDraft(l.vano)
-                            ? "El plano con cotas se ve en la columna Referencia."
-                            : "Escriba ancho y alto en metros para ver el plano 2D."}
-                        </Text>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          minH="11"
-                          onClick={() => setLine(l.key, { vano: undefined })}
-                        >
-                          Quitar plano
+                      <HStack mt="3" justify="space-between" align="center" wrap="wrap" gap="3">
+                        {vanoCotas ? (
+                          <Box maxW="12rem" w="full" bg="white" borderRadius="md" border="1px solid" borderColor="brand.line" p="1">
+                            <SheetVanoDrawing vano={vanoCotas} conMedidas label={`Dibujo 2D con cotas del ítem ${i + 1}`} />
+                          </Box>
+                        ) : (
+                          <Text fontSize="xs" color="brand.grisTexto">Escriba ancho y alto en metros para ver el dibujo.</Text>
+                        )}
+                        <Button variant="outline" size="sm" minH="11" onClick={() => setLine(l.key, { vano: undefined })}>
+                          Quitar dibujo
                         </Button>
                       </HStack>
                     )}
@@ -597,7 +443,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
       <SheetTerms terms={terms} />
       <SheetPayQr />
       <SheetSignatures />
-      <SheetFooter hoja={1} hojas={1 + hojasDeCroquis(dibujos)} />
+      <SheetFooter hoja={1} hojas={1 + croquis.length} />
 
       {/* Un solo botón al pie de la hoja */}
       <Box data-noprint>
@@ -629,5 +475,21 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         </Button>
       </Box>
     </SheetPaper>
+
+    {croquis.map((tarjetas, k) => (
+      <SheetAnnexPage
+        key={k}
+        numero={numero ?? "Se asigna al guardar"}
+        fecha={hoy}
+        cliente={cliente.fullName.trim() || "—"}
+        tarjetas={tarjetas}
+        totalVanos={todasLasTarjetas.length}
+        totalImporte={todasLasTarjetas.reduce((acc, t) => acc + t.importe, 0)}
+        hoja={k + 2}
+        hojas={1 + croquis.length}
+        conMedidas
+      />
+    ))}
+    </>
   );
 };

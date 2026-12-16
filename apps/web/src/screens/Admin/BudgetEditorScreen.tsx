@@ -54,7 +54,8 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
   const [clienteId, setClienteId] = useState("");
   const [cliente, setCliente] = useState<ClienteDraft>(emptyCliente());
   const [lines, setLines] = useState<BudgetLineDraft[]>(() => (numero ? [] : [{ ...newEmptyLine("producto"), cantidad: "" }]));
-  const [validezDias, setValidezDias] = useState(String(VALIDEZ_DIAS_DEFECTO));
+  /** Regla de negocio: el presupuesto vale 24 horas (1 día); no se escribe en la hoja. */
+  const validezDias = String(VALIDEZ_DIAS_DEFECTO);
   const [notas, setNotas] = useState("");
   const [condiciones, setCondiciones] = useState<Condiciones>(emptyCondiciones());
 
@@ -97,7 +98,6 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           setClienteId(budget.clienteId ?? "");
           setCliente({ ...emptyCliente(), ...budget.cliente });
           setLines(budgetToLines(budget));
-          setValidezDias(String(budget.validezDias));
           setNotas(separadas.notas);
           setCondiciones(separadas.condiciones);
         }
@@ -152,7 +152,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
   };
 
   return (
-    <Box maxW="64rem" mx="auto" py={{ base: "5", md: "8" }} px={{ base: "4", md: "6" }}>
+    <Box maxW="64rem" mx="auto" py={{ base: "5", md: "8" }} px={{ base: "2", md: "6" }}>
       <AdminNav />
 
       <VStack align="start" gap="1" mb="6">
@@ -192,7 +192,6 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           condiciones={condiciones}
           onCondiciones={setCondiciones}
           validezDias={validezDias}
-          onValidezDias={setValidezDias}
           onSave={handleSave}
           saving={saving}
           error={formError}

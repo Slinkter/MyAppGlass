@@ -10,6 +10,10 @@ import {
   calcularTotales,
   IGV_RATE,
   puedeCambiarEstado,
+  puedeCambiarEtapa,
+  ETAPA_PRESUPUESTO_DEFECTO,
+  type CambiarEtapaInput,
+  type CambiarEtapaOutput,
   type CambiarEstadoInput,
   type CambiarEstadoOutput,
   type EstadoPresupuesto,
@@ -42,6 +46,8 @@ function build(
   return {
     numero: `PRES-${String(seq).padStart(4, "0")}`,
     estado,
+    etapa: estado === "aprobado" ? "instalacion" : ETAPA_PRESUPUESTO_DEFECTO,
+    etapaEl: iso(daysAgo),
     clienteId: c.userId,
     cliente: { fullName: c.fullName, dniRuc: c.dniRuc, contactName: c.contactName ?? "", phone: c.phone, email: c.email, address: c.address, district: c.district },
     items: items.map((it, i) => ({ ...it, tipo: "servicio" as const, importe: t.importes[i] })),
@@ -50,8 +56,8 @@ function build(
     total: t.total,
     igvRate: IGV_RATE,
     moneda: "PEN",
-    validezDias: 15,
-    venceEl: enviado ? iso(daysAgo - 15) : null,
+    validezDias: 1,
+    venceEl: enviado ? iso(daysAgo - 1) : null,
     notas,
     createdAt: iso(daysAgo),
     updatedAt: iso(Math.max(daysAgo - 1, 0)),
@@ -138,7 +144,7 @@ export async function demoSaveBudget(input: GuardarPresupuestoInput): Promise<Gu
   }
   const seq = list.reduce((max, b) => Math.max(max, Number(b.numero.slice(5))), 0) + 1;
   const numero = `PRES-${String(seq).padStart(4, "0")}`;
-  const nuevo: Presupuesto = { numero, estado: "borrador", igvRate: IGV_RATE, moneda: "PEN", venceEl: null, createdAt: new Date().toISOString(), enviadoEl: null, resueltoEl: null, ...base };
+  const nuevo: Presupuesto = { numero, estado: "borrador", etapa: ETAPA_PRESUPUESTO_DEFECTO, etapaEl: new Date().toISOString(), igvRate: IGV_RATE, moneda: "PEN", venceEl: null, createdAt: new Date().toISOString(), enviadoEl: null, resueltoEl: null, ...base };
   persist([nuevo, ...list]);
   return { numero, estado: "borrador", subtotal: t.subtotal, igv: t.igv, total: t.total };
 }
@@ -158,6 +164,16 @@ export async function demoChangeBudgetStatus(input: CambiarEstadoInput): Promise
     )
   );
   return { numero: input.numero, estado: input.estado, venceEl };
+}
+
+export async function demoChangeBudgetStage(input: CambiarEtapaInput): Promise<CambiarEtapaOutput> {
+  const list = load();
+  const current = list.find((b) => b.numero === input.numero);
+  if (!current) throw new Error("Presupuesto no encontrado.");
+  if (!puedeCambiarEtapa(current.estado, input.etapa)) throw new Error("Apruebe el presupuesto antes de pasar a esa etapa.");
+  const etapaEl = new Date().toISOString();
+  persist(list.map((b) => (b.numero === input.numero ? { ...b, etapa: input.etapa, etapaEl, updatedAt: etapaEl } : b)));
+  return { numero: input.numero, etapa: input.etapa, etapaEl };
 }
 
 /** Vuelve a los datos de ejemplo. */

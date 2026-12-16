@@ -12,6 +12,7 @@ import { Box, HStack, Heading, Spinner, Text, VStack } from "@chakra-ui/react";
 import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Printer, Send, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { IS_DEMO } from "@/shared/config/demo";
@@ -20,11 +21,18 @@ import {
   BudgetTotals,
   BudgetTimeline,
   BudgetSheet,
+  ETAPAS_PRESUPUESTO,
+  ETAPA_PRESUPUESTO_DEFECTO,
+  ETAPA_PRESUPUESTO_LABELS,
+  changeBudgetStage,
+  puedeCambiarEtapa,
+  type EtapaPresupuesto,
   budgetToSheetData,
   budgetWhatsappText,
   budgetErrorMessage,
   changeBudgetStatus,
   formatBudgetDate,
+  formatVigencia,
   generateBudgetPdf,
   getBudgetPdfUrl,
   isBudgetExpired,
@@ -71,7 +79,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [pendingStatus, setPendingStatus] = useState<NextStatus | null>(null);
-  const [busy, setBusy] = useState<"status" | "pdf" | "download" | null>(null);
+  const [busy, setBusy] = useState<"status" | "stage" | "pdf" | "download" | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   useEffect(() => {
@@ -105,6 +113,20 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
     } finally {
       setBusy(null);
       setPendingStatus(null);
+    }
+  };
+
+  const handleChangeStage = async (etapa: EtapaPresupuesto) => {
+    setBusy("stage");
+    setMessage(null);
+    try {
+      await changeBudgetStage({ numero, etapa });
+      setMessage({ type: "success", text: "Etapa actualizada." });
+    } catch (error: unknown) {
+      logger.warn("No se pudo cambiar la etapa del presupuesto", error);
+      setMessage({ type: "error", text: budgetErrorMessage(error) });
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -206,7 +228,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   </HStack>
                   <HStack justify="space-between">
                     <Text>Validez</Text>
-                    <Text color="text.heading">{budget.validezDias} días</Text>
+                    <Text color="text.heading">{formatVigencia(budget.validezDias)}</Text>
                   </HStack>
                   {budget.enviadoEl && (
                     <HStack justify="space-between">
@@ -234,6 +256,36 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                     Historial
                   </Text>
                   <BudgetTimeline budget={budget} />
+                </VStack>
+
+                {/* Etapa del servicio: se guarda en el registro y no se imprime en la hoja */}
+                <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
+                  <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
+                    Etapa del servicio
+                  </Text>
+                  <NativeSelectRoot disabled={busy !== null || budget.estado === "rechazado"}>
+                    <NativeSelectField
+                      aria-label="Etapa del servicio"
+                      minH="11"
+                      value={budget.etapa ?? ETAPA_PRESUPUESTO_DEFECTO}
+                      onChange={(e) => void handleChangeStage(e.target.value as EtapaPresupuesto)}
+                    >
+                      {ETAPAS_PRESUPUESTO.map((et) => (
+                        <option key={et} value={et} disabled={!puedeCambiarEtapa(budget.estado, et)}>
+                          {ETAPA_PRESUPUESTO_LABELS[et]}
+                        </option>
+                      ))}
+                    </NativeSelectField>
+                  </NativeSelectRoot>
+                  <Text fontSize="xs" color="text.muted">
+                    {budget.estado === "aprobado"
+                      ? budget.etapaEl
+                        ? `Actualizada el ${formatBudgetDate(budget.etapaEl)}.`
+                        : "Marque cada avance del trabajo."
+                      : budget.estado === "rechazado"
+                        ? "Un presupuesto rechazado ya no avanza de etapa."
+                        : "La instalación y la entrega se habilitan al aprobar el presupuesto."}
+                  </Text>
                 </VStack>
 
                 {message && (

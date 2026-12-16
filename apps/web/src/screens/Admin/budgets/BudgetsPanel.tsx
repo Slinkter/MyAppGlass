@@ -12,12 +12,12 @@ import { FileText, Plus, Search } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { BudgetStats } from "./BudgetStats";
 import { logger } from "@/shared/utils/logger";
-import { formatSoles } from "@/entities/quote";
 import {
   BudgetStatusBadge,
   ESTADO_PRESUPUESTO_LABELS,
   formatBudgetDate,
   isBudgetExpired,
+  sheetSoles,
   subscribeToBudgets,
   type EstadoPresupuesto,
   type Presupuesto,
@@ -171,8 +171,8 @@ export const BudgetsPanel: React.FC = () => {
               borderRadius="card"
               border="1px solid"
               borderColor="border.default"
-              transition="border-color 0.2s ease, background-color 0.2s ease"
-              _hover={{ borderColor: "border.strong", bg: "bg.subtle" }}
+              transition="border-color 0.2s ease"
+              _hover={{ borderColor: "border.strong" }}
               _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
             >
               <Link
@@ -201,7 +201,7 @@ export const BudgetsPanel: React.FC = () => {
                       Total con IGV
                     </Text>
                     <Text fontSize="lg" fontWeight="bold" color="text.heading" css={{ fontVariantNumeric: "tabular-nums" }}>
-                      {formatSoles(b.total)}
+                      {sheetSoles(b.total)}
                     </Text>
                   </HStack>
                 </VStack>

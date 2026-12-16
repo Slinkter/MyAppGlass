@@ -6,7 +6,7 @@ const logger = require("firebase-functions/logger");
 const admin = require("firebase-admin");
 const { ALLOWED_ORIGINS } = require("../config/cors");
 const { requireAdmin, validarEntrada } = require("../guards/requireAdmin");
-const { guardarPresupuesto, cambiarEstadoPresupuesto, COL_PRESUPUESTOS } = require("../services/presupuestoService");
+const { guardarPresupuesto, cambiarEstadoPresupuesto, cambiarEtapaPresupuesto, COL_PRESUPUESTOS } = require("../services/presupuestoService");
 const { setAdminRole } = require("../services/adminRoleService");
 const { generarPdfInputSchema } = require("../shared/presupuesto-schema");
 const { renderPresupuestoPdf } = require("../templates/presupuestoPdf");
@@ -35,6 +35,13 @@ exports.cambiarEstadoPresupuesto = onCall(OPCIONES, (request) =>
   ejecutar("cambiarEstadoPresupuesto", () => {
     const actor = requireAdmin(request);
     return cambiarEstadoPresupuesto(admin.firestore(), request.data, actor);
+  })
+);
+
+exports.cambiarEtapaPresupuesto = onCall(OPCIONES, (request) =>
+  ejecutar("cambiarEtapaPresupuesto", () => {
+    const actor = requireAdmin(request);
+    return cambiarEtapaPresupuesto(admin.firestore(), request.data, actor);
   })
 );
 

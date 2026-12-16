@@ -5,8 +5,12 @@ const { calcularTotales, formatNumeroPresupuesto, IGV_RATE } = require("../share
 const {
   guardarPresupuestoInputSchema,
   cambiarEstadoInputSchema,
+  cambiarEtapaInputSchema,
   puedeCambiarEstado,
+  puedeCambiarEtapa,
   ESTADO_PRESUPUESTO_LABELS,
+  ETAPA_PRESUPUESTO_LABELS,
+  ETAPA_PRESUPUESTO_DEFECTO,
 } = require("../shared/presupuesto-schema");
 const { validarEntrada } = require("../guards/requireAdmin");
 
@@ -148,6 +152,8 @@ async function guardarPresupuesto(db, entrada, actor, ahora = new Date()) {
       ...comunes,
       numero,
       estado: "borrador",
+      etapa: ETAPA_PRESUPUESTO_DEFECTO,
+      etapaEl: ahora,
       venceEl: null,
       pdf: null,
       enviadoEl: null,
@@ -198,9 +204,40 @@ async function cambiarEstadoPresupuesto(db, entrada, actor, ahora = new Date()) 
   });
 }
 
+/**
+ * Cambia la etapa del servicio (visita técnica, presupuesto, instalación, entregado). Es independiente del
+ * estado, pero la instalación y la entrega exigen el presupuesto aprobado.
+ * @param {object} db Firestore (Admin SDK)
+ * @param {unknown} entrada ver `cambiarEtapaInputSchema`
+ * @param {{ uid: string }} actor
+ * @param {Date} [ahora]
+ * @return {Promise<{ numero: string, etapa: string, etapaEl: string }>}
+ */
+async function cambiarEtapaPresupuesto(db, entrada, actor, ahora = new Date()) {
+  const datos = validarEntrada(cambiarEtapaInputSchema, entrada);
+
+  return db.runTransaction(async (tx) => {
+    const ref = db.collection(COL_PRESUPUESTOS).doc(datos.numero);
+    const snap = await tx.get(ref);
+    if (!snap.exists) {
+      throw new HttpsError("not-found", `No existe el presupuesto ${datos.numero}.`);
+    }
+    const actual = snap.data();
+    if (!puedeCambiarEtapa(actual.estado, datos.etapa)) {
+      const mensaje = actual.estado === "rechazado" ?
+        "Un presupuesto rechazado ya no avanza de etapa." :
+        `Apruebe el presupuesto antes de pasar a "${ETAPA_PRESUPUESTO_LABELS[datos.etapa]}".`;
+      throw new HttpsError("failed-precondition", mensaje);
+    }
+    tx.set(ref, { etapa: datos.etapa, etapaEl: ahora, actualizadoPor: actor.uid, updatedAt: ahora }, { merge: true });
+    return { numero: datos.numero, etapa: datos.etapa, etapaEl: ahora.toISOString() };
+  });
+}
+
 module.exports = {
   guardarPresupuesto,
   cambiarEstadoPresupuesto,
+  cambiarEtapaPresupuesto,
   copiarCliente,
   COL_PRESUPUESTOS,
   CONTADOR_ID,

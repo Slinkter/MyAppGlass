@@ -12,3 +12,5 @@ Formato corto: contexto, decisión, consecuencias. Un archivo por decisión, num
 | [0006](./0006-md3.md) | Medidas MD3 | vigente |
 | [0007](./0007-estados-de-presupuesto.md) | Estados del presupuesto | borrador |
 | [0008](./0008-demo-de-presupuestos.md) | Demo de presupuestos | vigente |
+| [0009](./0009-planos-2d-y-hoja-a4-editorial.md) | Hoja A4 editorial y planos 2D arquitectónicos | vigente |
+| [0010](./0010-vigencia-24-horas-y-hoja-sin-nombre-del-dueno.md) | Vigencia de 24 horas y hoja sin nombre del dueño | vigente |

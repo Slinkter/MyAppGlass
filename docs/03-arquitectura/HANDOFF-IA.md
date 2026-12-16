@@ -5,7 +5,7 @@
 ## 1. Orden de lectura
 
 1. `AGENTS.md`: comandos, arquitectura, reglas de negocio y código congelado.
-2. `docs/02-marca/MANUAL-DE-MARCA.md`: fuente de verdad de la marca (v1.0).
+2. `docs/02-marca/MANUAL-DE-MARCA.md` y `docs/04-adr/0005-paleta-marino-coral.md`: marca v2 (marino, coral y azul hielo; ver conflictos con `AGENTS.md` en `PENDIENTES.md`).
 3. `apps/web/PRODUCT.md` y `apps/web/DESIGN.md`: producto y sistema de diseño.
 4. `docs/07-datos/catalogo/`: catálogo, proveedores y fichas de servicio.
 5. `docs/10-planes/PENDIENTES.md`: única lista de trabajo abierto.
@@ -29,9 +29,10 @@
 
 ## 3. Estado actual
 
-- **Marca:** manual v1.0 cerrado, brand kit y UI kit documentados, sistema de diseño alineado con `brand.coral #FF5A5F`. Las **páginas públicas siguen congeladas** hasta que el dueño apruebe cada lote.
-- **Diseño:** `/design-system` es el showcase de validación; los tokens reales viven en `apps/web/src/shared/providers/theme/index.ts`.
-- **Backend:** Firebase Functions v2 (Node.js 22, `us-central1`) con `submitReclamo`, `submitContacto` y `checkStatus`. Código congelado; desplegar solo si el usuario lo pide.
+- **Marca:** marca v2 vigente (ADR 0005: marino `#0B1F4B`, coral `#FF5A5F`, azul hielo `#DCEBF5`, Lora + Inter) alineada en `apps/web/DESIGN.md`, `/marca` y `/design-system`. Las **páginas públicas siguen congeladas** hasta que el dueño apruebe cada lote.
+- **Diseño:** `/design-system` es el showcase de validación; los tokens reales viven en `apps/web/src/shared/providers/theme/` (`tokens/`, `recipes/`, `semanticTokens.ts`).
+- **Presupuestos A4:** editor directo sobre hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`packages/shared/src/lib/vano-dibujo.ts`) y lámina de 6 planos/página sin cotas para el cliente (ADR 0009). Modo demo disponible con `NEXT_PUBLIC_DEMO=true` (ADR 0008).
+- **Backend:** Firebase Functions v2 (Node.js 22, `us-central1`) con 3 endpoints HTTP (`submitReclamo`, `submitContacto`, `checkStatus`) y 4 callables admin (`guardarPresupuesto`, `cambiarEstadoPresupuesto`, `generarPresupuestoPdf`, `setAdminRole`). Tocar o desplegar solo si el usuario lo pide.
 - **Datos de empresa:** dirección Av. Los Fresnos 1250 - La Molina; WhatsApp 974 278 303; correo acueva@gyacompany.com; RUC 20606432870. La ficha RUC de SUNAT (2022) está desactualizada y no se usa.
 - **Build:** export estático en `apps/web/out/`. El número de rutas depende de los servicios y proyectos publicados en Firestore.
 - **Deploy:** manual con `pnpm run deploy:hosting`; el despliegue automático sigue desactivado.

@@ -9,21 +9,14 @@
  * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.HOJA_GIRO = exports.HOJA_PAGO = exports.TERM_GARANTIA = exports.TERM_VIGENCIA = exports.TERMS_FIRST_COLUMN = exports.GARANTIA_ALCANCE = exports.VIGENCIA_DIAS_DEFECTO = exports.hojasDeCroquis = exports.CROQUIS_POR_HOJA = exports.ANTICIPO_PCT_DEFECTO = exports.emptyCondiciones = exports.ETAPAS_SERVICIO = exports.TITULO_ETAPAS = void 0;
+exports.HOJA_GIRO = exports.HOJA_PAGO = exports.TERM_GARANTIA = exports.TERM_VIGENCIA = exports.TERMS_FIRST_COLUMN = exports.GARANTIA_ALCANCE = exports.VIGENCIA_DIAS_DEFECTO = exports.hojasDeCroquis = exports.CROQUIS_POR_HOJA = exports.ANTICIPO_PCT_DEFECTO = exports.emptyCondiciones = void 0;
 exports.joinNotas = joinNotas;
 exports.splitNotas = splitNotas;
 exports.parseAnticipoPct = parseAnticipoPct;
 exports.calcularAnticipo = calcularAnticipo;
+exports.formatVigencia = formatVigencia;
 exports.buildTerms = buildTerms;
 exports.buildSheetTerms = buildSheetTerms;
-exports.TITULO_ETAPAS = "Etapas de su servicio";
-/** Proceso del servicio, en orden. Para agregar una etapa basta sumarla aquí y darle ícono en la web y el PDF. */
-exports.ETAPAS_SERVICIO = [
-    { clave: "visita", titulo: "Visita técnica", estado: "hecha" },
-    { clave: "presupuesto", titulo: "Presupuesto", estado: "actual" },
-    { clave: "instalacion", titulo: "Fecha de instalación", estado: "pendiente" },
-    { clave: "completado", titulo: "Producto instalado", estado: "pendiente" },
-];
 const MARCA = "[CONDICIONES]";
 const ETIQUETAS = [
     ["plazo", "Plazo de instalación"],
@@ -76,8 +69,12 @@ exports.CROQUIS_POR_HOJA = 9;
 /** Hojas de anexo con croquis: 9 tarjetas por hoja. */
 const hojasDeCroquis = (conDibujo) => (conDibujo > 0 ? Math.ceil(conDibujo / exports.CROQUIS_POR_HOJA) : 0);
 exports.hojasDeCroquis = hojasDeCroquis;
-/** Vigencia por defecto (días) cuando el campo queda vacío. */
-exports.VIGENCIA_DIAS_DEFECTO = 15;
+/** Regla de negocio (2026-12-16): el presupuesto vale 24 horas, es decir 1 día. */
+exports.VIGENCIA_DIAS_DEFECTO = 1;
+/** "24 horas" cuando la vigencia es de un día; "N días" para presupuestos antiguos con otra vigencia. */
+function formatVigencia(dias) {
+    return dias === 1 ? "24 horas" : dias + " días";
+}
 const GARANTIA_VACIA = "[por definir]";
 exports.GARANTIA_ALCANCE = "Cubre defectos de fabricación e instalación hecha por nuestro personal; no cubre mal uso, accidentes, negligencia ni instalaciones de terceros.";
 /** Cuántas cláusulas van en la primera columna del diseño. */
@@ -89,7 +86,7 @@ exports.TERM_GARANTIA = 1;
 function buildTerms(input) {
     const g = input.garantia.trim() || GARANTIA_VACIA;
     return [
-        "La oferta tiene una validez de " + input.vigenciaDias + " días desde la fecha de emisión.",
+        "La oferta tiene una validez de " + formatVigencia(input.vigenciaDias) + " desde la fecha de emisión.",
         "Garantía: " + g + ". " + exports.GARANTIA_ALCANCE,
         "Todo reclamo se presenta con copia de la boleta o factura emitida.",
         "No se aceptan reclamos después de 30 días calendario desde la entrega.",

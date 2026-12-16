@@ -6,6 +6,7 @@
  */
 import { sinMedidas } from "@gya/shared/lib/vano-dibujo";
 import { companyData } from "@/shared/config/company-data";
+import { formatVigencia } from "@gya/shared/lib/hoja-presupuesto";
 import { UNIDAD_LABELS } from "../model";
 import type { Unidad, Vano } from "../model";
 import type { Condiciones } from "./condiciones";
@@ -61,7 +62,7 @@ export function budgetWhatsappText(data: BudgetSheetData): string {
     ...data.items.map((it, i) => `• ${String(i + 1).padStart(2, "0")} ${sinMedidas(it.descripcion)} (${cantidadTexto(it)}) — ${sheetSoles(it.importe)}`),
     "",
     `*Total: ${sheetSoles(data.total)}* (IGV incluido)`,
-    `Validez: ${data.validezDias} días`,
+    `Validez: ${formatVigencia(data.validezDias)}`,
     "Para confirmar, responda este mensaje.",
   ];
   return lines.filter((l, i) => l !== "" || lines[i - 1] !== "").join("\n").replace(/\n{3,}/g, "\n\n");

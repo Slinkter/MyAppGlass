@@ -17,25 +17,6 @@ export interface Condiciones {
   anticipoPct: string;
 }
 
-/** Estado de una etapa en la hoja: la visita ya ocurrió y el presupuesto es el documento que se está leyendo. */
-export type EtapaEstado = "hecha" | "actual" | "pendiente";
-
-export interface EtapaServicio {
-  clave: "visita" | "presupuesto" | "instalacion" | "completado";
-  titulo: string;
-  estado: EtapaEstado;
-}
-
-export const TITULO_ETAPAS = "Etapas de su servicio";
-
-/** Proceso del servicio, en orden. Para agregar una etapa basta sumarla aquí y darle ícono en la web y el PDF. */
-export const ETAPAS_SERVICIO: EtapaServicio[] = [
-  { clave: "visita", titulo: "Visita técnica", estado: "hecha" },
-  { clave: "presupuesto", titulo: "Presupuesto", estado: "actual" },
-  { clave: "instalacion", titulo: "Fecha de instalación", estado: "pendiente" },
-  { clave: "completado", titulo: "Producto instalado", estado: "pendiente" },
-];
-
 const MARCA = "[CONDICIONES]";
 const ETIQUETAS: Array<[keyof Condiciones, string]> = [
   ["plazo", "Plazo de instalación"],
@@ -94,8 +75,13 @@ export const CROQUIS_POR_HOJA = 9;
 /** Hojas de anexo con croquis: 9 tarjetas por hoja. */
 export const hojasDeCroquis = (conDibujo: number): number => (conDibujo > 0 ? Math.ceil(conDibujo / CROQUIS_POR_HOJA) : 0);
 
-/** Vigencia por defecto (días) cuando el campo queda vacío. */
-export const VIGENCIA_DIAS_DEFECTO = 15;
+/** Regla de negocio (2026-12-16): el presupuesto vale 24 horas, es decir 1 día. */
+export const VIGENCIA_DIAS_DEFECTO = 1;
+
+/** "24 horas" cuando la vigencia es de un día; "N días" para presupuestos antiguos con otra vigencia. */
+export function formatVigencia(dias: number): string {
+  return dias === 1 ? "24 horas" : dias + " días";
+}
 
 const GARANTIA_VACIA = "[por definir]";
 export const GARANTIA_ALCANCE =
@@ -112,7 +98,7 @@ export const TERM_GARANTIA = 1;
 export function buildTerms(input: { vigenciaDias: number; garantia: string }): string[] {
   const g = input.garantia.trim() || GARANTIA_VACIA;
   return [
-    "La oferta tiene una validez de " + input.vigenciaDias + " días desde la fecha de emisión.",
+    "La oferta tiene una validez de " + formatVigencia(input.vigenciaDias) + " desde la fecha de emisión.",
     "Garantía: " + g + ". " + GARANTIA_ALCANCE,
     "Todo reclamo se presenta con copia de la boleta o factura emitida.",
     "No se aceptan reclamos después de 30 días calendario desde la entrega.",

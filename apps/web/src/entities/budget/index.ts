@@ -10,6 +10,7 @@ export { subscribeToBudgets, subscribeToBudget, getBudget } from "./api/budgetsR
 export {
   saveBudget,
   changeBudgetStatus,
+  changeBudgetStage,
   generateBudgetPdf,
   getBudgetPdfUrl,
   budgetErrorMessage,
@@ -23,13 +24,12 @@ export { budgetWhatsappText, sheetSoles, type BudgetSheetData, type BudgetSheetI
 export { budgetToSheetData } from "./lib/sheetData";
 export { joinNotas, splitNotas, emptyCondiciones, type Condiciones } from "./lib/condiciones";
 export { BudgetSheet } from "./ui/BudgetSheet";
-export { buildSheetModel, buildCroquisPages, buildSheetTerms, calcularAnticipo, parseAnticipoPct, formatSheetDate, hojasDeCroquis, CROQUIS_POR_HOJA } from "./lib/sheetModel";
+export { buildSheetModel, buildCroquisPages, buildSheetTerms, calcularAnticipo, parseAnticipoPct, formatSheetDate, formatVigencia, hojasDeCroquis, CROQUIS_POR_HOJA } from "./lib/sheetModel";
 export {
   SheetPaper,
   SheetHeader,
   SheetField,
   ClientCardFrame,
-  SheetStages,
   SheetDetailTitle,
   SheetNotes,
   SheetTotal,
@@ -40,6 +40,7 @@ export {
   SheetFooter,
 } from "./ui/sheet/SheetParts";
 export { SheetVanoDrawing } from "./ui/sheet/SheetVanoDrawing";
+export { SheetAnnexPage } from "./ui/sheet/SheetParts";
 export { rem as sheetRem } from "./ui/sheet/sheetUnits";
 export { statsByStatus, statsByMonth } from "./lib/budgetStats";
 export type { StatusStat, MonthStat } from "./lib/budgetStats";

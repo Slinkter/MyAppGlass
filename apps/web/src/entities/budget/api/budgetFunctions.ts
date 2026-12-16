@@ -6,10 +6,12 @@
  */
 import { getFirebaseFunctions, storage } from "@/shared/lib/firebase";
 import { IS_DEMO } from "@/shared/config/demo";
-import { demoChangeBudgetStatus, demoSaveBudget } from "./demoStore";
+import { demoChangeBudgetStage, demoChangeBudgetStatus, demoSaveBudget } from "./demoStore";
 import type {
   CambiarEstadoInput,
   CambiarEstadoOutput,
+  CambiarEtapaInput,
+  CambiarEtapaOutput,
   GenerarPdfOutput,
   GuardarPresupuestoInput,
   GuardarPresupuestoOutput,
@@ -28,6 +30,10 @@ export const saveBudget = (input: GuardarPresupuestoInput): Promise<GuardarPresu
 /** borrador → enviado → aprobado | rechazado. */
 export const changeBudgetStatus = (input: CambiarEstadoInput): Promise<CambiarEstadoOutput> =>
   IS_DEMO ? demoChangeBudgetStatus(input) : call("cambiarEstadoPresupuesto", input);
+
+/** Etapa del servicio (visita técnica, presupuesto, instalación, entregado); se guarda en el registro, no en la hoja. */
+export const changeBudgetStage = (input: CambiarEtapaInput): Promise<CambiarEtapaOutput> =>
+  IS_DEMO ? demoChangeBudgetStage(input) : call("cambiarEtapaPresupuesto", input);
 
 /** Genera el PDF en el servidor y lo archiva en Storage. */
 export const generateBudgetPdf = (numero: string): Promise<GenerarPdfOutput> =>

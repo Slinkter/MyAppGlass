@@ -2,8 +2,9 @@
 // GENERADO desde packages/shared/src/schemas/presupuesto-schema.ts. No editar: correr `pnpm run shared:sync`.
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.clienteLibreSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
+exports.presupuestoSchema = exports.presupuestoClienteSchema = exports.presupuestoItemSchema = exports.setAdminRoleInputSchema = exports.generarPdfInputSchema = exports.cambiarEtapaInputSchema = exports.cambiarEstadoInputSchema = exports.guardarPresupuestoInputSchema = exports.clienteLibreSchema = exports.presupuestoItemInputSchema = exports.vanoSchema = exports.vidrioColorSchema = exports.perfilColorSchema = exports.APERTURA_LABELS = exports.aperturaSchema = exports.MAX_ITEMS_PRESUPUESTO = exports.VALIDEZ_DIAS_DEFECTO = exports.NUMERO_PRESUPUESTO_REGEX = exports.ETAPA_PRESUPUESTO_DEFECTO = exports.ETAPA_PRESUPUESTO_LABELS = exports.ETAPAS_PRESUPUESTO = exports.etapaPresupuestoSchema = exports.TRANSICIONES_PRESUPUESTO = exports.ESTADO_PRESUPUESTO_LABELS = exports.estadoPresupuestoSchema = exports.UNIDAD_LABELS = exports.unidadSchema = void 0;
 exports.puedeCambiarEstado = puedeCambiarEstado;
+exports.puedeCambiarEtapa = puedeCambiarEtapa;
 /**
  * @file presupuesto-schema.ts
  * @description Contrato del presupuesto formal (colección `presupuestos`, id PRES-0001).
@@ -39,9 +40,33 @@ exports.TRANSICIONES_PRESUPUESTO = {
 function puedeCambiarEstado(desde, hacia) {
     return exports.TRANSICIONES_PRESUPUESTO[desde].includes(hacia);
 }
+/**
+ * Etapa del servicio (ADR 0010): el avance del trabajo se guarda en el registro y no se imprime en la hoja.
+ * Es independiente del estado del presupuesto (borrador, enviado, aprobado, rechazado).
+ */
+exports.etapaPresupuestoSchema = zod_1.z.enum(["visita_tecnica", "presupuesto", "instalacion", "entregado"]);
+/** Orden de las etapas, de la primera a la última. */
+exports.ETAPAS_PRESUPUESTO = exports.etapaPresupuestoSchema.options;
+exports.ETAPA_PRESUPUESTO_LABELS = {
+    visita_tecnica: "Visita técnica",
+    presupuesto: "Presupuesto",
+    instalacion: "Fecha de instalación",
+    entregado: "Producto instalado",
+};
+/** Etapa con la que nace un presupuesto: la visita técnica ya ocurrió y se está cotizando. */
+exports.ETAPA_PRESUPUESTO_DEFECTO = "presupuesto";
+/** La instalación y la entrega solo corren con el presupuesto aprobado; uno rechazado ya no avanza. */
+function puedeCambiarEtapa(estado, etapa) {
+    if (estado === "rechazado")
+        return false;
+    if (etapa === "instalacion" || etapa === "entregado")
+        return estado === "aprobado";
+    return true;
+}
 exports.NUMERO_PRESUPUESTO_REGEX = /^PRES-\d{4,}$/;
 const numeroSchema = zod_1.z.string().regex(exports.NUMERO_PRESUPUESTO_REGEX, "Número de presupuesto no válido");
-exports.VALIDEZ_DIAS_DEFECTO = 15;
+/** Regla de negocio: el presupuesto vale 24 horas (1 día). */
+exports.VALIDEZ_DIAS_DEFECTO = 1;
 exports.MAX_ITEMS_PRESUPUESTO = 100;
 /** Tipos de apertura de un vano. Definen el dibujo 2D de la hoja A4. */
 exports.aperturaSchema = zod_1.z.enum([
@@ -115,6 +140,11 @@ exports.cambiarEstadoInputSchema = zod_1.z.object({
     numero: numeroSchema,
     estado: zod_1.z.enum(["enviado", "aprobado", "rechazado"]),
 });
+/** Entrada de `cambiarEtapaPresupuesto`. */
+exports.cambiarEtapaInputSchema = zod_1.z.object({
+    numero: numeroSchema,
+    etapa: exports.etapaPresupuestoSchema,
+});
 /** Entrada de `generarPresupuestoPdf`. */
 exports.generarPdfInputSchema = zod_1.z.object({ numero: numeroSchema });
 /** Entrada de `setAdminRole`. */
@@ -142,6 +172,9 @@ exports.presupuestoClienteSchema = zod_1.z.object({
 exports.presupuestoSchema = zod_1.z.object({
     numero: numeroSchema,
     estado: exports.estadoPresupuestoSchema,
+    /** Etapa del servicio; los presupuestos anteriores a ADR 0010 no la tienen. */
+    etapa: exports.etapaPresupuestoSchema.optional(),
+    etapaEl: zod_1.z.any().nullable().optional(),
     clienteId: zod_1.z.string().optional().default(""),
     cliente: exports.presupuestoClienteSchema,
     items: zod_1.z.array(exports.presupuestoItemSchema),

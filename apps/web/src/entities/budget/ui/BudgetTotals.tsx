@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { formatSoles } from "@/entities/quote";
+import { sheetSoles } from "../lib/sheetLayout";
 import {
   TotalsNote,
   TotalsRoot,
@@ -28,15 +28,15 @@ export const BudgetTotals: React.FC<BudgetTotalsProps> = ({ subtotal, igv, total
   <TotalsRoot>
     <TotalsRow>
       <TotalsLabel>Subtotal</TotalsLabel>
-      <TotalsValue>{formatSoles(subtotal)}</TotalsValue>
+      <TotalsValue>{sheetSoles(subtotal)}</TotalsValue>
     </TotalsRow>
     <TotalsRow>
       <TotalsLabel>IGV ({Math.round(igvRate * 100)} %)</TotalsLabel>
-      <TotalsValue>{formatSoles(igv)}</TotalsValue>
+      <TotalsValue>{sheetSoles(igv)}</TotalsValue>
     </TotalsRow>
     <TotalsTotal>
       <TotalsTotalLabel>Total</TotalsTotalLabel>
-      <TotalsTotalValue>{formatSoles(total)}</TotalsTotalValue>
+      <TotalsTotalValue>{sheetSoles(total)}</TotalsTotalValue>
     </TotalsTotal>
     {preview && <TotalsNote>Vista previa. El total definitivo se calcula al guardar.</TotalsNote>}
   </TotalsRoot>

@@ -17,7 +17,8 @@ export const SHEET_COMPANY = {
   telefono: companyData.whatsappDisplay,
   web: SITE_URL.replace(/^https?:\/\//, ""),
   logo: "/brand/logo-empresa.svg",
-  firmante: { nombre: companyData.contactPerson, cargo: companyData.contactTitle },
+  /** La firma lleva el nombre de la empresa, no el de una persona. */
+  firmante: companyData.razonSocial,
 } as const;
 
 /** Medios de pago de la hoja. Activos en `public/pago/`; el QR de BBVA se genera desde la app del banco. */

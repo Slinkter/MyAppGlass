@@ -5,7 +5,7 @@
 const { describe, test, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
 const { crearFakeDb } = require("./fakeDb");
-const { guardarPresupuesto, cambiarEstadoPresupuesto } = require("../src/services/presupuestoService");
+const { guardarPresupuesto, cambiarEstadoPresupuesto, cambiarEtapaPresupuesto } = require("../src/services/presupuestoService");
 const { requireAdmin } = require("../src/guards/requireAdmin");
 
 const ACTOR = { uid: "admin-1" };
@@ -171,5 +171,45 @@ describe("requireAdmin", () => {
 
   test("claim role=admin → devuelve el actor", () => {
     assert.deepEqual(requireAdmin({ auth: { uid: "u1", token: { role: "admin", email: "a@b.com" } } }), { uid: "u1", email: "a@b.com" });
+  });
+});
+
+describe("cambiarEtapaPresupuesto (ADR 0010)", () => {
+  const aprobar = async () => {
+    await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
+    await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
+    await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA);
+  };
+
+  test("el presupuesto nace en la etapa \"presupuesto\"", async () => {
+    await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
+    assert.equal(db.almacen.get("presupuestos/PRES-0001").etapa, "presupuesto");
+  });
+
+  test("con el presupuesto aprobado avanza a instalación y entregado y guarda quién y cuándo", async () => {
+    await aprobar();
+    const r = await cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "instalacion" }, { uid: "admin-2" }, AHORA);
+    assert.deepEqual(r, { numero: "PRES-0001", etapa: "instalacion", etapaEl: AHORA.toISOString() });
+    await cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "entregado" }, ACTOR, AHORA);
+    const doc = db.almacen.get("presupuestos/PRES-0001");
+    assert.equal(doc.etapa, "entregado");
+    assert.equal(doc.actualizadoPor, ACTOR.uid);
+  });
+
+  test("la instalación exige el presupuesto aprobado", async () => {
+    await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
+    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "instalacion" }, ACTOR, AHORA), { code: "failed-precondition" });
+  });
+
+  test("un presupuesto rechazado no avanza de etapa", async () => {
+    await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
+    await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
+    await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "rechazado" }, ACTOR, AHORA);
+    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "visita_tecnica" }, ACTOR, AHORA), { code: "failed-precondition" });
+  });
+
+  test("rechaza una etapa inventada y un presupuesto que no existe", async () => {
+    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "volando" }, ACTOR, AHORA), { code: "invalid-argument" });
+    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0099", etapa: "presupuesto" }, ACTOR, AHORA), { code: "not-found" });
   });
 });

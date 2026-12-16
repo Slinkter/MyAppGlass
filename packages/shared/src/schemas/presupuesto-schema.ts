@@ -42,10 +42,38 @@ export function puedeCambiarEstado(desde: EstadoPresupuesto, hacia: EstadoPresup
   return TRANSICIONES_PRESUPUESTO[desde].includes(hacia);
 }
 
+/**
+ * Etapa del servicio (ADR 0010): el avance del trabajo se guarda en el registro y no se imprime en la hoja.
+ * Es independiente del estado del presupuesto (borrador, enviado, aprobado, rechazado).
+ */
+export const etapaPresupuestoSchema = z.enum(["visita_tecnica", "presupuesto", "instalacion", "entregado"]);
+export type EtapaPresupuesto = z.infer<typeof etapaPresupuestoSchema>;
+
+/** Orden de las etapas, de la primera a la última. */
+export const ETAPAS_PRESUPUESTO = etapaPresupuestoSchema.options;
+
+export const ETAPA_PRESUPUESTO_LABELS: Record<EtapaPresupuesto, string> = {
+  visita_tecnica: "Visita técnica",
+  presupuesto: "Presupuesto",
+  instalacion: "Fecha de instalación",
+  entregado: "Producto instalado",
+};
+
+/** Etapa con la que nace un presupuesto: la visita técnica ya ocurrió y se está cotizando. */
+export const ETAPA_PRESUPUESTO_DEFECTO: EtapaPresupuesto = "presupuesto";
+
+/** La instalación y la entrega solo corren con el presupuesto aprobado; uno rechazado ya no avanza. */
+export function puedeCambiarEtapa(estado: EstadoPresupuesto, etapa: EtapaPresupuesto): boolean {
+  if (estado === "rechazado") return false;
+  if (etapa === "instalacion" || etapa === "entregado") return estado === "aprobado";
+  return true;
+}
+
 export const NUMERO_PRESUPUESTO_REGEX = /^PRES-\d{4,}$/;
 const numeroSchema = z.string().regex(NUMERO_PRESUPUESTO_REGEX, "Número de presupuesto no válido");
 
-export const VALIDEZ_DIAS_DEFECTO = 15;
+/** Regla de negocio: el presupuesto vale 24 horas (1 día). */
+export const VALIDEZ_DIAS_DEFECTO = 1;
 export const MAX_ITEMS_PRESUPUESTO = 100;
 
 /** Tipos de apertura de un vano. Definen el dibujo 2D de la hoja A4. */
@@ -149,6 +177,20 @@ export interface CambiarEstadoOutput {
   venceEl?: string;
 }
 
+/** Entrada de `cambiarEtapaPresupuesto`. */
+export const cambiarEtapaInputSchema = z.object({
+  numero: numeroSchema,
+  etapa: etapaPresupuestoSchema,
+});
+export type CambiarEtapaInput = z.infer<typeof cambiarEtapaInputSchema>;
+
+export interface CambiarEtapaOutput {
+  numero: string;
+  etapa: EtapaPresupuesto;
+  /** ISO 8601 del momento del cambio. */
+  etapaEl: string;
+}
+
 /** Entrada de `generarPresupuestoPdf`. */
 export const generarPdfInputSchema = z.object({ numero: numeroSchema });
 export type GenerarPdfInput = z.infer<typeof generarPdfInputSchema>;
@@ -194,6 +236,9 @@ export type PresupuestoCliente = z.infer<typeof presupuestoClienteSchema>;
 export const presupuestoSchema = z.object({
   numero: numeroSchema,
   estado: estadoPresupuestoSchema,
+  /** Etapa del servicio; los presupuestos anteriores a ADR 0010 no la tienen. */
+  etapa: etapaPresupuestoSchema.optional(),
+  etapaEl: z.any().nullable().optional(),
   clienteId: z.string().optional().default(""),
   cliente: presupuestoClienteSchema,
   items: z.array(presupuestoItemSchema),

@@ -20,7 +20,6 @@ import {
   SheetPaper,
   SheetTotal,
   SheetSignatures,
-  SheetStages,
   SheetTerms,
 } from "./SheetParts";
 import { rem } from "./sheetUnits";
@@ -36,7 +35,6 @@ export const BudgetSheetPage1: React.FC<{ data: BudgetSheetData }> = ({ data }) 
         </Text>
       )}
       <SheetClientCard nombre={m.clienteNombre} dniRuc={m.dniRuc} telefono={m.telefono} direccion={m.direccion} />
-      <SheetStages />
       <SheetDetailTitle />
       <SheetItemsTable items={m.items} />
       <SheetNotes notas={m.notas} />

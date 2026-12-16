@@ -6,12 +6,13 @@
 
 ## Functions callables del panel (fuera de OpenAPI)
 
-`guardarPresupuesto`, `cambiarEstadoPresupuesto`, `generarPresupuestoPdf` y `setAdminRole` son callables (`onCall`), no endpoints REST, y no figuran en `openapi.json`. Su contrato son los schemas Zod de `packages/shared/src/schemas/presupuesto-schema.ts`:
+`guardarPresupuesto`, `cambiarEstadoPresupuesto`, `cambiarEtapaPresupuesto`, `generarPresupuestoPdf` y `setAdminRole` son callables (`onCall`), no endpoints REST, y no figuran en `openapi.json`. Su contrato son los schemas Zod de `packages/shared/src/schemas/presupuesto-schema.ts`:
 
 | Function | Entrada | Salida |
 | --- | --- | --- |
 | `guardarPresupuesto` | `guardarPresupuestoInputSchema` | `{ numero, estado, subtotal, igv, total }` |
 | `cambiarEstadoPresupuesto` | `cambiarEstadoInputSchema` | `{ numero, estado, venceEl? }` |
+| `cambiarEtapaPresupuesto` | `cambiarEtapaInputSchema` | `{ numero, etapa, etapaEl }` |
 | `generarPresupuestoPdf` | `generarPdfInputSchema` | `{ path, version }` |
 | `setAdminRole` | `setAdminRoleInputSchema` | `{ uid, role }` |
 

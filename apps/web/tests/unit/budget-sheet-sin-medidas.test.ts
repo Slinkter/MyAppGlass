@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sinMedidas } from "@gya/shared/lib/vano-dibujo";
+import { sinMedidas, vanoEsquema } from "@gya/shared/lib/vano-dibujo";
 import { budgetWhatsappText, buildSheetModel, type BudgetSheetData } from "@/entities/budget";
 
 const item = (n: number, extra: Partial<BudgetSheetData["items"][number]> = {}): BudgetSheetData["items"][number] => ({
@@ -16,7 +16,7 @@ const data = (items: BudgetSheetData["items"]): BudgetSheetData => ({
   numero: "PRES-0001",
   estado: "enviado",
   fecha: new Date(),
-  validezDias: 15,
+  validezDias: 1,
   cliente: null,
   items,
   subtotal: 84.75,
@@ -39,16 +39,17 @@ describe("hoja del cliente sin medidas", () => {
     expect(budgetWhatsappText(d)).not.toMatch(/2,60|1,20/);
   });
 
-  it("el plano de cada ítem usa la proporción nominal, no las medidas reales", () => {
+  it("el dibujo va solo en el anexo y con proporción nominal, no con las medidas reales", () => {
     const real = { anchoM: 1.37, altoM: 1.52, apertura: "corrediza2" };
     const m = buildSheetModel(data([item(1, { descripcion: "Ventana corrediza Nova, vidrio incoloro", vano: real })]));
-    expect(m.items[0].vano).toMatchObject({ apertura: "corrediza2", anchoM: 1.6, altoM: 1 });
-    expect(JSON.stringify(m.items)).not.toMatch(/1\.37|1\.52/);
+    expect(m.items[0]).not.toHaveProperty("vano");
+    expect(m.croquis.flat()).toHaveLength(1);
+    expect(vanoEsquema(m.croquis[0][0].vano)).toMatchObject({ apertura: "corrediza2", anchoM: 1.6, altoM: 1 });
   });
 
   it("la hoja 1 no lleva precio unitario: solo cantidad e importe", () => {
     const m = buildSheetModel(data([item(1, { cantidad: 2, precioUnitario: 77, importe: 154 })]));
-    expect(Object.keys(m.items[0]).sort()).toEqual(["cantidad", "detalle", "importe", "n", "titulo", "vano"]);
+    expect(Object.keys(m.items[0]).sort()).toEqual(["cantidad", "detalle", "importe", "n", "titulo"]);
     expect(JSON.stringify(m.items[0])).not.toContain("77");
   });
 });
@@ -87,7 +88,7 @@ describe("anticipo y términos", () => {
     d.condiciones = { plazo: "", garantia: "1 año", pago: "", comprobante: "Factura", anticipoPct: "40" };
     const m = buildSheetModel(d);
     expect(m).toMatchObject({ anticipo: 332, finiquito: 498, comprobante: "Factura" });
-    expect(m.terms[0]).toContain("15 días");
+    expect(m.terms[0]).toContain("24 horas");
     expect(m.terms[1]).toContain("1 año");
   });
 });

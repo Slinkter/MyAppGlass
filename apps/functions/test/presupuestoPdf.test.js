@@ -23,7 +23,7 @@ const base = (items) => ({
   igv: 58.04,
   total: 380.5,
   igvRate: 0.18,
-  validezDias: 15,
+  validezDias: 1,
   enviadoEl: new Date("2026-11-16T15:00:00.000Z"),
   venceEl: { toDate: () => new Date("2026-12-01T15:00:00.000Z") },
   notas: "Medidas por confirmar en obra.",

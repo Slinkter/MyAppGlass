@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const PDFDocument = require("pdfkit");
 const { companyData } = require("../shared/company-data");
-const { dibujarCroquis, dibujarVano } = require("./vanoDibujo");
+const { dibujarVano } = require("./vanoDibujo");
 const { UNIDAD_LABELS } = require("../shared/presupuesto-schema");
 const { sinDibujo, codigoVano, partirDescripcion, vanoEsquema } = require("../shared/vano-dibujo");
 const {
@@ -17,14 +17,12 @@ const {
   HOJA_PAGO,
   buildSheetTerms,
   splitNotas,
-  ETAPAS_SERVICIO,
-  TITULO_ETAPAS,
 } = require("../shared/hoja-presupuesto");
 
 const INK = "#0B1F4B";
 const SOFT = "#5B6573";
 const LINE = "#D5E0EA";
-const TINT = "#EDF4F9";
+const TINT = "#F4F4F5"; // gris neutro: el dueño no quiere fondos celestes
 const NAVY = "#0B1F4B";
 const RED = "#FF5A5F"; // coral: solo en el título grande
 const PAPER = "#FFFFFF";
@@ -127,88 +125,31 @@ function tarjetaCliente(doc, c, y, ancho) {
   return y + h + 9;
 }
 
-/** Íconos de las etapas (trazos de Lucide, 24 × 24), uno por clave de `ETAPAS_SERVICIO`. */
-const ICONOS_ETAPA = {
-  visita: [
-    "M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z",
-    "m14.5 12.5 2-2", "m11.5 9.5 2-2", "m8.5 6.5 2-2", "m17.5 15.5 2-2",
-  ],
-  presupuesto: [
-    "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
-    "M14 2v5a1 1 0 0 0 1 1h5", "M10 9H8", "M16 13H8", "M16 17H8",
-  ],
-  instalacion: [
-    "M8 2v3", "M16 2v3",
-    "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
-    "M3 9h18", "m9 15 2 2 4-4",
-  ],
-  completado: [
-    "M12 22V12", "m16 17 2 2 4-4",
-    "M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753",
-    "M3.29 7 12 12l8.71-5", "m7.5 4.27 8.997 5.148",
-  ],
-};
-
-/** Dibuja un ícono de 24 × 24 con centro en (cx, cy) y lado `lado` pt. */
-function icono(doc, trazos, cx, cy, lado, color) {
-  const k = lado / 24;
-  doc.save().translate(cx - lado / 2, cy - lado / 2).scale(k).lineWidth(2).lineCap("round").lineJoin("round").strokeColor(color);
-  trazos.forEach((d) => doc.path(d).stroke());
-  doc.restore();
-}
-
-function tarjetaEtapas(doc, y, ancho) {
-  const h = 62;
-  caja(doc, MX, y, ancho, h, PAPER, 6, LINE);
-  doc.font("Times-Bold").fontSize(9.75).fillColor(NAVY).text(TITULO_ETAPAS, MX + 12, y + 8, { lineBreak: false });
-  const n = ETAPAS_SERVICIO.length;
-  const paso = (ancho - 24) / n;
-  const r = 11;
-  const cy = y + 34;
-  ETAPAS_SERVICIO.forEach((e, i) => {
-    const cx = MX + 12 + paso * i + paso / 2;
-    const hecha = e.estado !== "pendiente";
-    if (i < n - 1) {
-      caja(doc, cx + r + 3, cy - 0.75, paso - 2 * r - 6, 1.5, e.estado === "hecha" ? NAVY : LINE);
-    }
-    doc.circle(cx, cy, r).lineWidth(0.75).fillAndStroke(hecha ? NAVY : TINT, hecha ? NAVY : LINE);
-    icono(doc, ICONOS_ETAPA[e.clave], cx, cy, 11, hecha ? PAPER : NAVY);
-    doc.circle(cx + r - 1, cy - r + 1, 4.6).lineWidth(0.75).fillAndStroke(PAPER, NAVY);
-    texto(doc, String(i + 1), cx + r - 6.2, cy - r - 0.9, { font: "Helvetica-Bold", size: 6, color: NAVY, o: { width: 10, align: "center", lineBreak: false } });
-    texto(doc, e.titulo, cx - paso / 2 + 4, cy + r + 4, { font: "Helvetica-Bold", size: 7.9, o: { width: paso - 8, align: "center" } });
-  });
-  return y + h + 9;
-}
-
-const COL = { ref: 78, cant: 36 * PX, importe: 84 * PX, gap: 10 * PX };
-const CHIP_H = 14; // hueco de la etiqueta de medidas del editor: en el PDF del cliente queda vacío
+const COL = { ref: 0, cant: 36 * PX, importe: 84 * PX, gap: 0 };
 
 function cabeceraTabla(doc, y, ancho) {
   const xImp = MX + ancho - 12 - COL.importe;
   const xCant = xImp - COL.gap - COL.cant;
   const o = { characterSpacing: 0.3 };
   caja(doc, MX, y, ancho, 19, TINT, 5);
-  texto(doc, "REFERENCIA", MX + 12, y + 6, { font: "Helvetica-Bold", size: 7.5, color: SOFT, o });
   texto(doc, "DESCRIPCIÓN", MX + 12 + COL.ref + COL.gap, y + 6, { font: "Helvetica-Bold", size: 7.5, color: SOFT, o });
   texto(doc, "CANT.", xCant, y + 6, { font: "Helvetica-Bold", size: 7.5, color: SOFT, o: { ...o, width: COL.cant, align: "center" } });
   texto(doc, "IMPORTE", xImp, y + 6, { font: "Helvetica-Bold", size: 7.5, color: SOFT, o: { ...o, width: COL.importe, align: "right" } });
   return y + 23;
 }
 
-/** Dibuja una fila y devuelve la y siguiente (o solo su alto si `medir`). Plano sin cotas y con proporción nominal. */
+/** Dibuja una fila y devuelve la y siguiente (o solo su alto si `medir`). El dibujo va solo en el anexo de croquis. */
 function fila(doc, y, it, i, ancho, medir) {
   const { titulo, detalle } = partirDescripcion(it.descripcion);
-  const conPlano = Boolean(it.vano) && !sinDibujo(it.descripcion);
   const xImp = MX + ancho - 12 - COL.importe;
   const xCant = xImp - COL.gap - COL.cant;
   const xDesc = MX + 12 + COL.ref + COL.gap;
   const wDesc = xCant - COL.gap - xDesc;
   const hT = alto(doc, titulo, wDesc, "Helvetica-Bold", 10);
   const hD = detalle ? alto(doc, detalle, wDesc, "Helvetica", 8.25, 2) + 3 : 0;
-  const hTexto = 10 + hT + hD + (conPlano ? CHIP_H : 0);
-  const h = Math.max(hTexto, conPlano ? 48 : 0, 14) + 16;
+  const hTexto = 10 + hT + hD;
+  const h = Math.max(hTexto, 14) + 16;
   if (medir) return h;
-  if (conPlano) dibujarVano(doc, vanoEsquema(it.vano), MX + 12, y + 8, COL.ref, h - 16);
   texto(doc, String(i + 1).padStart(2, "0"), xDesc, y + 8, { size: 7.5, color: SOFT });
   doc.font("Helvetica-Bold").fontSize(10).fillColor(NAVY).text(titulo, xDesc, y + 18, { width: wDesc });
   if (detalle) doc.font("Helvetica").fontSize(8.25).fillColor(SOFT).text(detalle, xDesc, doc.y + 3, { width: wDesc, lineGap: 2 });
@@ -275,8 +216,7 @@ function firmas(doc, y, ancho) {
   caja(doc, MX, yy, w, 0.75, INK);
   caja(doc, MX + w + 42, yy, w, 0.75, INK);
   texto(doc, "Cliente", MX, yy + 4, { font: "Helvetica-Bold", size: 7.9, o: { width: w, align: "center" } });
-  texto(doc, companyData.contactPerson, MX + w + 42, yy + 4, { font: "Helvetica-Bold", size: 7.9, o: { width: w, align: "center" } });
-  texto(doc, companyData.contactTitle, MX + w + 42, yy + 15, { size: 7.5, color: SOFT, o: { width: w, align: "center" } });
+  texto(doc, companyData.razonSocial, MX + w + 42, yy + 4, { font: "Helvetica-Bold", size: 7.9, o: { width: w, align: "center" } });
   return yy + 30;
 }
 
@@ -310,7 +250,7 @@ function hojaAnexo(doc, p, ancho, tarjetas, todas, total) {
     caja(doc, x, yt, cw, ch, TINT, 6);
     doc.font("Times-Bold").fontSize(10).fillColor(NAVY).text(t.codigo, x + 9, yt + 9, { lineBreak: false });
     texto(doc, soles(t.importe), x + 9, yt + 10, { font: "Helvetica-Bold", size: 8.25, o: { width: cw - 18, align: "right" } });
-    dibujarCroquis(doc, t.vano, x + 9, yt + 26, cw - 18, 60);
+    dibujarVano(doc, vanoEsquema(t.vano), x + 9, yt + 26, cw - 18, 60);
     doc.font("Helvetica-Bold").fontSize(8.25).fillColor(INK).text(t.titulo, x + 9, yt + 94, { width: cw - 18, height: 12, ellipsis: true });
     if (t.detalle) doc.font("Helvetica").fontSize(7.9).fillColor(SOFT).text(t.detalle, x + 9, yt + 107, { width: cw - 18, height: 22, ellipsis: true });
   });
@@ -363,7 +303,6 @@ function renderPresupuestoPdf(p) {
       y += 10;
     }
     y = tarjetaCliente(doc, p.cliente || {}, y, ancho);
-    y = tarjetaEtapas(doc, y, ancho);
     doc.font("Times-Bold").fontSize(11.25).fillColor(NAVY).text("Detalle del presupuesto", MX, y, { lineBreak: false });
     texto(doc, "SUMINISTRO + INSTALACIÓN", MX, y + 3, { font: "Helvetica-Bold", size: 7.5, color: SOFT, o: { width: ancho, align: "right", characterSpacing: 0.6 } });
     y += 20;

@@ -5,6 +5,9 @@ import {
   formatNumeroPresupuesto,
   guardarPresupuestoInputSchema,
   puedeCambiarEstado,
+  puedeCambiarEtapa,
+  ETAPAS_PRESUPUESTO,
+  ETAPA_PRESUPUESTO_LABELS,
   clienteCrmSchema,
 } from "@/shared/schemas/presupuesto-schema";
 
@@ -51,7 +54,7 @@ describe("contrato de guardarPresupuesto", () => {
   const base = {
     clienteId: "cli-1",
     items: [{ descripcion: "Vidrio templado 8 mm", unidad: "m2", cantidad: 1, precioUnitario: 10 }],
-    validezDias: 15,
+    validezDias: 1,
   };
 
   it("descarta totales e importes que envíe el cliente", () => {
@@ -102,5 +105,20 @@ describe("clienteCrmSchema", () => {
     expect(clienteCrmSchema.safeParse({ ...cliente, dniRuc: "12345678" }).success).toBe(true);
     expect(clienteCrmSchema.safeParse({ ...cliente, dniRuc: "123456789" }).success).toBe(false);
     expect(clienteCrmSchema.safeParse({ ...cliente, email: "no-es-correo" }).success).toBe(false);
+  });
+});
+
+describe("etapas del servicio (ADR 0010)", () => {
+  it("son cuatro, en orden, con su nombre", () => {
+    expect(ETAPAS_PRESUPUESTO).toEqual(["visita_tecnica", "presupuesto", "instalacion", "entregado"]);
+    expect(ETAPA_PRESUPUESTO_LABELS.entregado).toBe("Producto instalado");
+  });
+
+  it("la instalación y la entrega exigen el presupuesto aprobado; el rechazado no avanza", () => {
+    expect(puedeCambiarEtapa("enviado", "instalacion")).toBe(false);
+    expect(puedeCambiarEtapa("aprobado", "instalacion")).toBe(true);
+    expect(puedeCambiarEtapa("aprobado", "entregado")).toBe(true);
+    expect(puedeCambiarEtapa("borrador", "presupuesto")).toBe(true);
+    expect(puedeCambiarEtapa("rechazado", "presupuesto")).toBe(false);
   });
 });
