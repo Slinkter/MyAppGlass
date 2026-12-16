@@ -72,6 +72,20 @@ export const semanticTokens = {
     "text.muted": { value: { _light: "{colors.brand.grisTexto}", _dark: "{colors.hielo.400}" } },
     "text.accent": { value: { _light: "{colors.marino.600}", _dark: "{colors.hielo.300}" } },
 
+    /* Hoja del presupuesto (diseño de Figma, nodos 21:2 y 21:142). La hoja es papel: no cambia con el modo oscuro.
+       Mapeo Figma → marca v2: navy→marino, red→coral, soft→grisTexto, line→line, tint→hielo, ink→marino.
+       Para copiar los valores exactos de Figma, solo se cambian estas referencias. */
+    sheet: {
+      paper: { value: "white" },
+      ink: { value: "{colors.brand.ink}" },
+      soft: { value: "{colors.brand.grisTexto}" },
+      line: { value: "{colors.brand.line}" },
+      tint: { value: "{colors.hielo.100}" },
+      navy: { value: "{colors.marino.800}" },
+      /* El coral solo va en texto grande (el título PRESUPUESTO de 28 px). */
+      red: { value: "{colors.coral.500}" },
+    },
+
     // Payment
     payment: {
       yape: { value: "{colors.payment.yape}" },

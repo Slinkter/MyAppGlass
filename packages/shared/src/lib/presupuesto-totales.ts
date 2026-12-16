@@ -14,7 +14,7 @@ export interface LineaCalculable {
 }
 
 export interface TotalesPresupuesto {
-  /** Importe de cada línea (cantidad × precio unitario), en soles, sin IGV. */
+  /** Importe de cada línea (cantidad × precio unitario), en soles, con IGV incluido. */
   importes: number[];
   subtotal: number;
   igv: number;
@@ -27,20 +27,21 @@ function aCentimos(soles: number): number {
 }
 
 /**
- * Subtotal, IGV y total de un presupuesto. Los precios unitarios van sin IGV.
+ * Totales de un presupuesto. Los precios unitarios ya incluyen IGV: el total es la suma de los
+ * importes y el IGV se desglosa aparte (subtotal = total ÷ 1,18), sin sumarse al total.
  */
 export function calcularTotales(
   items: readonly LineaCalculable[],
   igvRate: number = IGV_RATE
 ): TotalesPresupuesto {
   const importesCent = items.map((item) => aCentimos(item.cantidad * item.precioUnitario));
-  const subtotalCent = importesCent.reduce((suma, importe) => suma + importe, 0);
-  const igvCent = Math.round(Number((subtotalCent * igvRate).toFixed(4)));
+  const totalCent = importesCent.reduce((suma, importe) => suma + importe, 0);
+  const subtotalCent = Math.round(Number((totalCent / (1 + igvRate)).toFixed(4)));
   return {
     importes: importesCent.map((c) => c / 100),
     subtotal: subtotalCent / 100,
-    igv: igvCent / 100,
-    total: (subtotalCent + igvCent) / 100,
+    igv: (totalCent - subtotalCent) / 100,
+    total: totalCent / 100,
   };
 }
 

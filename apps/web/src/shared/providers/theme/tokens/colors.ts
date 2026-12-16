@@ -57,6 +57,8 @@ export const colors = {
     hielo: { value: "#DCEBF5" },
     /* Rojo para escribir sobre blanco (6,06:1). El coral puro solo va en texto grande. */
     coralText: { value: "#BA2A31" },
+    /* Morado de Yape (círculo del ícono en la hoja del presupuesto). */
+    yape: { value: "#9117A0" },
     /* Grises de la marca: texto secundario (5,9:1) y aluminio (bordes e íconos, no texto). */
     grisTexto: { value: "#5B6573" },
     aluminio: { value: "#8A94A0" },

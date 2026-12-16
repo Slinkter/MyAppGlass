@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-16] - Diseño de Figma para la hoja del presupuesto (rama feat/editor-hoja-a4)
+
+### Added
+- Hoja 1 y anexo de croquis del cliente con el diseño de Figma (`entities/budget/ui/sheet/`), en Chakra v3 con tokens `sheet.*`. Detalle y decisiones: `docs/06-presupuestos/diseno-hoja-figma.md`.
+- Campos editables Comprobante (Boleta o Factura) y % de anticipo (50 por defecto); franja ANTICIPO · FINIQUITO · TOTAL, términos y condiciones fijos, pago por QR y transferencia.
+- `packages/shared/src/lib/hoja-presupuesto.ts`: condiciones, anticipo, términos, cuentas y paginación del anexo, compartidos con el PDF de las functions (`shared:sync`).
+- `croquisPrimitivas`, `sinDibujo`, `codigoVano` y `partirDescripcion` en `vano-dibujo.ts`.
+
+### Changed
+- **Precio de línea con IGV incluido:** `calcularTotales` suma los importes como total y desglosa el IGV aparte (antes lo sumaba). Pruebas de web y functions actualizadas.
+- El anexo de croquis pasa a 3 columnas y 9 tarjetas por hoja, en trazo ink de 1,5 px, y ya no pierde los vanos 7 y 8.
+- `apps/functions/src/templates/presupuestoPdf.js` rehecho con el mismo diseño: sin P. UNIT ni fila de IGV, anticipo/finiquito/total, términos, QR y anexo.
+
+### Removed
+- Maqueta SVG antigua de la hoja (`layoutBudgetSheet`, láminas de 6 planos) y `entities/budget/config/terms.ts` (pasó a `@gya/shared`).
+
+## [2026-12-15] - Hoja A4 editorial y planos 2D arquitectónicos (rama feat/editor-hoja-a4)
+
+### Added
+- `docs/04-adr/0009-planos-2d-y-hoja-a4-editorial.md`: decisión de planos 2D tipo arquitectura CAD, hoja A4 editorial alineada a `DESIGN.md` y formulario de cliente de 4 campos opcionales.
+- `docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`: informe de auditoría UX/UI sobre el presupuesto A4 y PDF, criterios de aceptación (`AC-01`–`AC-11`) y prompt de diseño reutilizable.
+
+### Changed
+- `packages/shared/src/lib/vano-dibujo.ts` (y `apps/functions/src/shared/vano-dibujo.js` vía `pnpm run shared:sync`): rediseño de los vanos a planos arquitectónicos 2D CAD (tinta marino `#0B1F4B`, doble línea de marco/hoja, cristal blanco con símbolo técnico, **`F`** centrada en hojas fijas, flechas `←`/`→` en corredizas, líneas discontinuas en proyectante/batiente/ducha y cotas a 45° con `" m"` solo dentro del editor).
+- `apps/web/src/entities/budget/lib/sheetLayout.ts` y `BudgetSheet.tsx`: rediseño editorial con marca v2 cumpliendo `DESIGN.md` (*One Coral Rule* con franja 100 % marino, *Large-Text Coral Rule* con `brand.coralText`, *Tabular Money Rule* con `tabular-nums`, tabla y caja Total en marino sólido, tarjeta de cliente con barra inscrita, especificaciones capitalizadas y condiciones vacías omitidas). Lámina de planos 2D paginada a 6 por página (`2 × 3`) con leyenda y cajetín sanitizado (`sinMedidas`).
+- `apps/web/src/features/admin/components/budgets/EditableBudgetSheet.tsx`: datos del cliente simplificados a 4 campos opcionales (Nombre o razón social, DNI o RUC, Teléfono, Dirección de obra); inputs y select a `minH="11"` (44 px); descripciones/notas auto-expandibles sin recorte; etiquetas visibles en móvil y resumen de medidas en el botón de plano del editor.
+
+### Fixed
+- `sheetLayout.ts`: ahora renderiza las primitivas `text` de `vanoPrimitivas` (habilitando la `F` en la hoja del cliente), elimina la cabecera de tabla fantasma cuando Totales/Condiciones/Firmas saltan de página y corrige el desborde con ≥ 7 vanos en la lámina de planos.
+- `BudgetSheet.tsx`: `break-after: auto` en `.budget-sheet-page:last-child` elimina la página en blanco extra al imprimir/guardar PDF desde el navegador.
+
+### Notes
+- Verificado en Chrome MCP (modo demo) con 5 presupuestos completos (`PRES-0009` con 8 aperturas en 4 páginas y `PRES-0010` a `PRES-0013` de casos reales del corpus en 2 páginas exactas cada uno). Validado con `shared:sync`, `typecheck`, `lint`, tests de functions (6/6) y `build` (83/83 páginas).
+
 ## [2026-12-15] - Editor de presupuestos 100 % en la hoja A4 (rama feat/editor-hoja-a4)
 
 ### Changed

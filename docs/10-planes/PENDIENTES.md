@@ -11,13 +11,22 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-12-15, rama `main`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+Última revisión: 2026-12-15, rama `feat/editor-hoja-a4`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+
+### Bloque en curso: editor A4 de presupuestos y planos 2D (rama `feat/editor-hoja-a4`)
+
+Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), lámina paginada a 6 planos por página, PDF sin hoja en blanco final y auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`). Abierto:
+
+- **Integrar `feat/editor-hoja-a4` en `main`** cuando el dueño lo autorice.
+- **Formato de moneda en tarjeta superior del detalle (`UX-P06`):** hoy muestra `S/ 12 555,20` frente a `S/ 12,555.20` en la hoja A4; unificar con `sheetSoles` (baja prioridad).
+- **Nota interna separada de "Notas para el cliente"** (baja prioridad).
+- **Confirmar con el dueño** (diseño de Figma, `docs/06-presupuestos/diseno-hoja-figma.md`): dirección de la empresa ("Av. Los Fresnos 1250" o "Mz H Lt 16"), cuentas BBVA y QR que se imprimen, y si copiar los hex exactos de Figma. Falta numerar "Hoja N de M" cuando la hoja 1 crece más de un A4 en la web.
 
 ### Bloque en curso: reforma AI-First (rama `refactor/ai-first-docs-design-system`)
 
-Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Sin push ni merge. Abierto:
+Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Abierto:
 
-- **Acceso a `/presupuesto` (regla del dueño, 2026-12-15):** solo vendedor con sesión o administrador; el cliente aún no. Hoy la ruta es pública y escribe en `presupuestos_solicitados`. Falta decidir: (a) crear el rol/claim `vendedor` (hoy solo hay `admin` y `cliente`; toca functions, `AuthContext` y reglas, y no se hace sin orden) o limitarlo a admin por ahora; (b) guardia en el cliente al estilo `AdminRouteGuard`; (c) sacar `/presupuesto` del sitemap, del footer, de los CTA y del enlace de `LoginScreen`; (d) las reglas de Firestore siguen permitiendo crear solicitudes sin sesión: el guardia de la web no las protege. Los hallazgos UX-01, 02, 07, 08, 09, 10 y UI-06, 10, 14 de las auditorías del 2026-12-15 asumían un cotizador público: quedan en pausa hasta que se abra al cliente.
+- **Acceso a `/presupuesto` (regla del dueño, 2026-12-15):** solo vendedor con sesión o administrador; el cliente aún no. En la web ya está restringido con `AdminRouteGuard`, `noindex`, `Disallow` y fuera del sitemap/footer/CTAs (`2b88ece8`, `75ccee58`). Falta decidir: (a) crear el rol/claim `vendedor` (hoy solo hay `admin` y `cliente`; toca functions, `AuthContext` y reglas, y no se hace sin orden) o mantenerlo solo para admin; (b) endurecer las reglas de Firestore de `presupuestos_solicitados` para que no permitan crear solicitudes sin sesión. Los hallazgos UX-01, 02, 07, 08, 09, 10 y UI-06, 10, 14 de las auditorías del 2026-12-15 asumían un cotizador público: quedan en pausa hasta que se abra al cliente.
 - **Conciliar el manual de marca v2 con AGENTS.md** (decide el dueño): el manual dice que la empresa "fabrica", "atiende solo en La Molina", constitución 26-ago-2020, RUC 20606432870 y nombre comercial "G&A Company"; AGENTS.md dice que no fabrica, zona de 5 distritos, fundada 2021, razón social sin nombre corto y RUC de SUNAT desactualizado. También: el manual pide solo Inter; el dueño decidió Lora para títulos.
 - **Contratos de Gemini** (`tipos.ts`, `openapi.yaml`, SQLite): no están en este equipo. Con ellos se implementan los 17 estados (ADR 0007) y se escriben los ADR base. Hoy hay 4 estados.
 - **Motivo de cada cambio de estado:** requiere tocar las functions (`cambiarEstadoPresupuesto`); no se hizo sin pedido.

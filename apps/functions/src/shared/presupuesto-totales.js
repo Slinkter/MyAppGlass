@@ -18,17 +18,18 @@ function aCentimos(soles) {
     return Math.round(Number((soles * 100).toFixed(4)));
 }
 /**
- * Subtotal, IGV y total de un presupuesto. Los precios unitarios van sin IGV.
+ * Totales de un presupuesto. Los precios unitarios ya incluyen IGV: el total es la suma de los
+ * importes y el IGV se desglosa aparte (subtotal = total ÷ 1,18), sin sumarse al total.
  */
 function calcularTotales(items, igvRate = exports.IGV_RATE) {
     const importesCent = items.map((item) => aCentimos(item.cantidad * item.precioUnitario));
-    const subtotalCent = importesCent.reduce((suma, importe) => suma + importe, 0);
-    const igvCent = Math.round(Number((subtotalCent * igvRate).toFixed(4)));
+    const totalCent = importesCent.reduce((suma, importe) => suma + importe, 0);
+    const subtotalCent = Math.round(Number((totalCent / (1 + igvRate)).toFixed(4)));
     return {
         importes: importesCent.map((c) => c / 100),
         subtotal: subtotalCent / 100,
-        igv: igvCent / 100,
-        total: (subtotalCent + igvCent) / 100,
+        igv: (totalCent - subtotalCent) / 100,
+        total: totalCent / 100,
     };
 }
 /** Correlativo corrido del presupuesto formal: 1 → "PRES-0001". */

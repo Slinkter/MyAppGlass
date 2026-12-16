@@ -9,24 +9,24 @@ import {
 } from "@/shared/schemas/presupuesto-schema";
 
 describe("calcularTotales (presupuesto formal)", () => {
-  it("calcula subtotal, IGV 18 % y total", () => {
+  it("el total es la suma de los importes y el IGV 18 % se desglosa", () => {
     const t = calcularTotales([
       { cantidad: 2.5, precioUnitario: 120 },
       { cantidad: 1, precioUnitario: 80.5 },
     ]);
     expect(IGV_RATE).toBe(0.18);
     expect(t.importes).toEqual([300, 80.5]);
-    expect(t.subtotal).toBe(380.5);
-    expect(t.igv).toBe(68.49);
-    expect(t.total).toBe(448.99);
+    expect(t.total).toBe(380.5);
+    expect(t.subtotal).toBe(322.46);
+    expect(t.igv).toBe(58.04);
   });
 
   it("redondea cada línea a céntimos sin arrastrar el error binario", () => {
     expect(calcularTotales([{ cantidad: 1, precioUnitario: 1.005 }]).importes).toEqual([1.01]);
-    expect(calcularTotales([{ cantidad: 3, precioUnitario: 0.1 }]).subtotal).toBe(0.3);
+    expect(calcularTotales([{ cantidad: 3, precioUnitario: 0.1 }]).total).toBe(0.3);
     const t = calcularTotales([{ cantidad: 1, precioUnitario: 0.1 }, { cantidad: 1, precioUnitario: 0.2 }]);
-    expect(t.subtotal).toBe(0.3);
-    expect(t.total).toBe(0.35);
+    expect(t.total).toBe(0.3);
+    expect(t.subtotal).toBe(0.25);
   });
 
   it("sin líneas todo es cero", () => {

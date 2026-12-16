@@ -38,7 +38,7 @@ beforeEach(() => {
 describe("guardarPresupuesto", () => {
   test("crea PRES-0001 en borrador con totales calculados en el servidor", async () => {
     const r = await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
-    assert.deepEqual(r, { numero: "PRES-0001", estado: "borrador", subtotal: 380.5, igv: 68.49, total: 448.99 });
+    assert.deepEqual(r, { numero: "PRES-0001", estado: "borrador", subtotal: 322.46, igv: 58.04, total: 380.5 });
 
     const doc = db.almacen.get("presupuestos/PRES-0001");
     assert.equal(doc.numero, "PRES-0001");
@@ -57,7 +57,7 @@ describe("guardarPresupuesto", () => {
     const manipulada = entrada({ subtotal: 1, igv: 0, total: 1 });
     manipulada.items[0].importe = 1;
     const r = await guardarPresupuesto(db, manipulada, ACTOR, AHORA);
-    assert.equal(r.total, 448.99);
+    assert.equal(r.total, 380.5);
     assert.equal(db.almacen.get("presupuestos/PRES-0001").items[0].importe, 300);
   });
 
@@ -79,7 +79,7 @@ describe("guardarPresupuesto", () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
     const r = await guardarPresupuesto(db, entrada({ numero: "PRES-0001", items: [entrada().items[1]] }), ACTOR, AHORA);
     assert.equal(r.numero, "PRES-0001");
-    assert.equal(r.subtotal, 80.5);
+    assert.equal(r.total, 80.5);
     assert.equal(db.almacen.get("contadores/presupuestos-formales").seq, 1);
     assert.equal(db.almacen.get("presupuestos/PRES-0001").items.length, 1);
   });
@@ -132,7 +132,7 @@ describe("cambiarEstadoPresupuesto", () => {
     assert.equal(r.venceEl, "2026-12-01T15:00:00.000Z");
     const doc = db.almacen.get("presupuestos/PRES-0001");
     assert.equal(doc.enviadoEl.toISOString(), AHORA.toISOString());
-    assert.equal(doc.total, 448.99);
+    assert.equal(doc.total, 380.5);
   });
 
   test("enviado → aprobado registra la fecha de resolución", async () => {
