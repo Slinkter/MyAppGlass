@@ -1,11 +1,18 @@
 // Función HTTP: Contacto General y Cotizaciones.
-const { onRequest, HttpsError } = require("firebase-functions/v2/https");
+const { onRequest } = require("firebase-functions/v2/https");
 const logger = require("firebase-functions/logger");
 const admin = require("firebase-admin");
 const { ALLOWED_ORIGINS } = require("../config/cors");
 const { withGuards } = require("../guards/withGuards");
 const { RATE_LIMITS } = require("../config/limits");
+const { ERROR_CODES } = require("../domain/errors");
+const { mapHttpError } = require("./errorMapper");
 const { sendContactEmailLogic } = require("../services/contactoService");
+
+const HTTP_ERROR_OVERRIDES = {
+  "failed-precondition": 500,
+  [ERROR_CODES.PRECONDITION]: 500,
+};
 
 /**
  * Función HTTP para procesar Contacto General y Cotizaciones.
@@ -28,9 +35,8 @@ exports.submitContacto = onRequest(
       });
     } catch (error) {
       logger.error("Error en submitContacto:", error);
-      response
-        .status(error.code === "invalid-argument" ? 400 : error.code === "permission-denied" ? 403 : 500)
-        .json({ success: false, message: error instanceof HttpsError ? error.message : "Error interno del servidor." });
+      const { status, body } = mapHttpError(error, { statusOverrides: HTTP_ERROR_OVERRIDES });
+      response.status(status).json(body);
     }
   })
 );

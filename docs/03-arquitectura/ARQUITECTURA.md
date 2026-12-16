@@ -3,9 +3,9 @@
 Este documento detalla la estructura técnica, flujos de datos y patrones de diseño utilizados en el proyecto.
 
 ## 📐 Principios Fundamentales
-- **Feature-Based Architecture (FBA):** Organización por dominios de negocio.
-- **Chakra UI v3 + componentes propios:** Sistema de diseño basado en tokens nativos de Chakra UI (spacing 4px base, color, typography); los componentes base viven en `shared/components/aura/`.
-- **Clean Architecture:** Desacoplamiento total entre servicios de datos y UI.
+- **Feature-Sliced Design (FSD):** Organización estricta por capas (`app > screens > widgets > features > entities > shared`) con fronteras validadas por Oxlint (`apps/web/oxlint.config.ts`).
+- **Chakra UI v3 + primitivos en `shared/ui`:** Sistema de diseño basado en tokens nativos de Chakra UI (spacing 4px base, color, typography); los primitivos y wrappers base viven en `apps/web/src/shared/ui/`.
+- **Desacoplamiento y fronteras claras:** Servicios/repositorios en `entities/` y `shared/api`, separados de la capa de presentación.
 
 ## 🔄 Flujo de Datos (Filtrado e Infinite Scroll)
 
@@ -56,45 +56,54 @@ Utilizamos el patrón de componentes compuestos para elementos complejos como la
 
 ## ⚙️ Backend (`apps/functions/`)
 
-Las funciones de Firebase (Node.js 22, CommonJS) atienden los formularios del sitio: Libro de Reclamaciones (`submitReclamo`), contacto y cotizaciones (`submitContacto`) y consulta del estado de una solicitud (`checkStatus`). El código está organizado en capas (`http/`, `guards/`, `services/`, `adapters/`, `schemas/`, `templates/` y `config/`). La arquitectura, el flujo de un reclamo, la tabla de funciones y el procedimiento de despliegue están en [apps/functions/README.md](../../apps/functions/README.md).
+Las funciones de Firebase v2 (Node.js 22, CommonJS) exponen **3 endpoints HTTP públicos** y **5 callables del panel `/admin`**:
+
+- **HTTP públicos** (pasan por `guards/withGuards.js`, anti-bot y captcha):
+  - `submitReclamo`: Libro de Reclamaciones.
+  - `submitContacto`: formulario de contacto y cotizaciones.
+  - `checkStatus`: consulta pública del estado de una solicitud por código de seguimiento.
+- **Callables de `/admin`** (`src/callable/presupuestos.js`, protegidas con `guards/requireAdmin.js` — custom claim `role: 'admin'`):
+  - `guardarPresupuesto`, `cambiarEstadoPresupuesto`, `cambiarEtapaPresupuesto`, `generarPresupuestoPdf` y `setAdminRole`.
+
+El código está organizado en `http/`, `callable/`, `guards/`, `services/`, `adapters/`, `schemas/`, `templates/`, `config/` y `shared/` (copia sincronizada desde `packages/shared` con `pnpm run shared:sync`). Mientras `apps/functions` permanezca en CommonJS usa ESLint 8; la evolución por fases hacia `handler → service → repository / adapter` y TypeScript está definida en el [ADR 0012](../04-adr/0012-monorepo-pnpm-y-capas-backend.md). El detalle operativo se encuentra en [apps/functions/README.md](../../apps/functions/README.md).
 
 ## 🧭 Monorepo (pnpm workspace)
 
-El repositorio es un workspace pnpm (`pnpm-workspace.yaml`: `apps/*` y `packages/*`). Todos los comandos se ejecutan desde la raíz.
+El repositorio es un workspace pnpm (`pnpm-workspace.yaml`: `apps/*` y `packages/*`). Todos los comandos se ejecutan desde la raíz. El lint web lo aplica **Oxlint** (`apps/web/oxlint.config.ts`) y el formato **Oxfmt** (`.oxfmtrc.json`); ya no existe `packages/eslint-config` ([ADR 0011](../04-adr/0011-oxlint-oxfmt-y-typescript-7.md)).
 
 ```text
 MyAppGlass/
 ├── apps/
-│   ├── web/          @gya/web        Next.js 16, export estático → apps/web/out/
-│   └── functions/    @gya/functions  Firebase Functions v2 (Node.js 22)
+│   ├── web/          @gya/web        Next.js 16, export estático → apps/web/out/ (Oxlint + TS 7)
+│   └── functions/    @gya/functions  Firebase Functions v2 (Node.js 22, CommonJS, ESLint 8)
 ├── packages/
-│   ├── shared/       @gya/shared     companyData, SITE_URL, CompanyInfo
-│   └── eslint-config/@gya/eslint-config  Reglas ESLint compartidas
-├── docs/             Documentación, planes, auditorías y material no-producto
-├── scripts/          Mantenimiento (contrato OpenAPI, auditorías, migración)
+│   └── shared/       @gya/shared     companyData, SITE_URL, schemas Zod y utilidades compartidas
+├── docs/             Documentación, ADRs, planes y material no-producto
+├── scripts/          Mantenimiento (contrato OpenAPI, shared:sync, auditorías, migración)
 ├── tests/            Pruebas transversales (reglas de Firestore)
 ├── gcp/              Configuración de observabilidad, presupuesto y BigQuery
+├── .oxfmtrc.json     Configuración de Oxfmt (raíz, web y shared)
 ├── firebase.json     hosting.public = apps/web/out; functions.source = apps/functions
-├── firestore.rules   escritura solo administradores
+├── firestore.rules   reglas de acceso en Firestore
 └── storage.rules     lectura pública; subida y borrado solo administradores
 ```
 
 ## 📁 Estructura de Directorios (`apps/web/src/`)
 
-El proyecto sigue una variante **parcial de Feature-Sliced Design (FSD)**: existen las capas `app`, `screens`, `widgets`, `features` y `shared`, pero **no hay capa `entities/`**. Con `output: 'export'`, las rutas se prerenderizan como HTML estático en `apps/web/out/`.
+El proyecto sigue **Feature-Sliced Design (FSD)**: `app > screens > widgets > features > entities > shared`. Oxlint (`apps/web/oxlint.config.ts`) impone que ninguna capa importe hacia arriba ni una feature importe otra feature. Con `output: 'export'`, las rutas se prerenderizan como HTML estático en `apps/web/out/`.
 
 - `apps/web/src/app/`: Rutas de Next.js App Router (wrappers ligeros: `page.tsx`, `layout.tsx`, además de `sitemap.ts` y `robots.ts`).
-- `apps/web/src/screens/`: Composición de vistas completas de página (Admin, Auth, Blog, DesignSystem, DesignSystemUbicacion, Error, Home, Legal, Presupuesto, Projects, Services, SimuladorAI, Tienda). Nombres de componentes y subdirectorios en PascalCase.
-- `apps/web/src/widgets/`: Bloques globales de UI (AdminNav, FloatingActions, Footer, Navbar).
-- `apps/web/src/features/`: Lógica de dominio: `admin`, `ai-simulator`, `auth`, `blog`, `contacto`, `home`, `presupuesto`, `products`, `projects`, `reclamation-book`, `services` y `tienda`.
-  - `features/admin/`: CRUD de servicios y proyectos; componentes de formulario comunes en `components/form`; seed en `seed/`.
+- `apps/web/src/screens/`: Composición de vistas completas de página (`Admin`, `Auth`, `Blog`, `DesignSystem`, `Home`, `ImagenGenerator`, `Legal`, `Marca`, `NavbarLab`, `Presupuesto`, `Projects`, `Services`, `SimuladorAI`, `Tienda`).
+- `apps/web/src/widgets/`: Bloques globales de UI (`AdminLayout`, `AdminNav`, `FloatingActions`, `Footer`, `Navbar`, `StoreSection`).
+- `apps/web/src/features/`: Lógica de dominio por flujo: `admin`, `ai-simulator`, `auth`, `blog`, `contacto`, `home`, `local-landings`, `location`, `presupuesto`, `reclamation-book`, `services` y `tienda`.
+  - `features/admin/`: CRUD del panel, formularios, despachos y contexto de órdenes.
   - `features/auth/`: `AdminRouteGuard`, `AccountRouteGuard`.
-  - `features/tienda/`: Motor de carrito (`cart-engine.ts`), store Zustand (`useCartStore.ts`) y hooks de inventario para la tienda.
-  - `features/*/hooks/`: hooks públicos (`useServices`/`useService`, `useProjects`/`useProject`) que leen de Firestore.
-- `apps/web/src/shared/ui/`: Primitivas y wrappers base de Chakra UI v3 (alert, button, dialog, drawer, tooltip, toaster, etc.), la base atómica del sistema de componentes. Vive en `shared` porque es la capa más baja; antes estaba en `src/components/ui` (movido el 2026-11-11).
-- `apps/web/src/shared/`: Código transversal: `api/firebase` (repositorios de servicios, proyectos, clientes y usuarios), `components`, `config`, `constants`, `data`, `hooks` (incluye `hooks/data/useAsyncResource.ts` y `hooks/ui/useFilterableList.ts`), `lib`, `providers`, `schemas`, `services`, `types` y `utils`.
+  - `features/tienda/`: Motor de carrito (`cart-engine.ts`), store Zustand (`useCartStore.ts`) y catálogo público (`useShopProducts.ts`).
+- `apps/web/src/entities/`: Dominio y modelos/repositorios compartidos entre features: `budget`, `client`, `order`, `product`, `project`, `quote`, `service`, `store`, `supplier`, `system` y `window`.
+- `apps/web/src/shared/ui/`: Primitivos y wrappers base de Chakra UI v3 (alert, button, dialog, drawer, tooltip, toaster, etc.), la base atómica del sistema de componentes.
+- `apps/web/src/shared/`: Código transversal: `api`, `components`, `config`, `constants`, `data`, `demo`, `hooks`, `lib`, `providers`, `schemas`, `types`, `ui` y `utils`.
 - `apps/web/public/images/`: Assets WebP optimizados.
-- `packages/shared/src/`: `company-data.ts` (fuente real de `companyData`, reexportada en `apps/web/src/shared/config/company-data.ts`) e `index.ts`.
+- `packages/shared/src/`: `company-data.ts` (fuente real de `companyData`, reexportada en `apps/web/src/shared/config/company-data.ts`), `schemas/` y `lib/`.
 
 ## 🔌 Acceso a datos público y admin
 
@@ -112,10 +121,14 @@ El proyecto sigue una variante **parcial de Feature-Sliced Design (FSD)**: exist
 ## ✅ Estado actual
 
 - El build genera el export estático en `apps/web/out/`; el número de rutas depende de los servicios y proyectos publicados en Firestore.
-- Stack: Next.js 16, React 19, TypeScript; `framer-motion` fue retirado.
-- El sistema de diseño está alineado con el manual de marca v1.0 y se valida en `/design-system`.
-- Las reglas de Firestore/Storage del repo no están desplegadas; ver `docs/10-planes/PENDIENTES.md` §4.
-- **Pendiente:** pruebas e2e y fixtures de presupuesto; job de Playwright en CI; revisar el redirect del slug antiguo del blog (requiere `firebase.json`, congelado).
+- Stack web: Next.js 16, React 19, TypeScript 7, Chakra UI v3, Oxlint (`apps/web/oxlint.config.ts`) y Oxfmt (`.oxfmtrc.json`); `framer-motion` fue retirado.
+- El sistema de diseño está alineado con el manual de marca v2 (marino `#0B1F4B`, coral `#FF5A5F`, azul hielo `#DCEBF5`, Lora/Inter) y se valida en `/design-system`.
+- Las reglas de Firestore/Storage del repo y su estado de despliegue se documentan en `docs/10-planes/PENDIENTES.md`.
+
+## 📚 Decisiones de Arquitectura (ADRs)
+
+- [ADR 0011: Migración a Oxlint, Oxfmt y TypeScript 7](../04-adr/0011-oxlint-oxfmt-y-typescript-7.md)
+- [ADR 0012: Monorepo pnpm y arquitectura por capas en backend](../04-adr/0012-monorepo-pnpm-y-capas-backend.md)
 
 ---
 *Documentación generada con ascii-diagram-boxflow.*

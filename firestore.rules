@@ -154,11 +154,12 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
-    // F5.4: solicitud de presupuesto desde /presupuesto. El id del documento es el
-    // correlativo GYA-AAAA-XXXX. Creación pública con validación de campos; lectura
-    // (también del dueño por userId) y actualización solo admin / dueño; borrar solo admin.
+    // F5.4: solicitud de presupuesto desde /presupuesto (prototipo restringido a admin,
+    // ADR 0012 / AGENTS.md). El id del documento es el correlativo GYA-AAAA-XXXX.
+    // Mientras siga en prototipo, solo isAdmin() puede leer, crear, actualizar o borrar.
     match /presupuestos_solicitados/{solicitudId} {
-      allow create: if solicitudId.matches('^GYA-[0-9]{4}-[0-9]{4,}$')
+      allow create: if isAdmin()
+        && solicitudId.matches('^GYA-[0-9]{4}-[0-9]{4,}$')
         && request.resource.data.keys().hasOnly(
              ['number', 'userId', 'fullName', 'dniRuc', 'email', 'phone', 'address', 'district', 'params', 'total', 'status', 'createdAt'])
         && request.resource.data.keys().hasAll(
@@ -166,7 +167,7 @@ service cloud.firestore {
         && request.resource.data.number == solicitudId
         && request.resource.data.status == 'PENDIENTE'
         && request.resource.data.userId is string && request.resource.data.userId.size() <= 128
-        && (!isSignedIn() || request.resource.data.userId == request.auth.uid)
+        && request.resource.data.userId == request.auth.uid
         && request.resource.data.fullName is string && request.resource.data.fullName.size() > 0 && request.resource.data.fullName.size() <= 200
         && request.resource.data.get('dniRuc', '') is string && request.resource.data.get('dniRuc', '').size() <= 20
         && request.resource.data.get('email', '') is string && request.resource.data.get('email', '').size() <= 254
@@ -176,21 +177,21 @@ service cloud.firestore {
         && request.resource.data.params is map
         && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total < 10000000
         && request.resource.data.createdAt == request.time;
-      allow read: if isAdmin()
-        || (isSignedIn() && resource.data.get('userId', '') == request.auth.uid);
-      allow update, delete: if isAdmin();
+      allow read, update, delete: if isAdmin();
     }
 
     // Contador atómico del correlativo (contadores/presupuesto-AAAA).
-    // Permite inicializar en 1 o incrementar en 1 de forma atómica en la transacción del presupuesto.
+    // Mientras /presupuesto siga en prototipo, solo isAdmin() puede leer, inicializar en 1 o incrementar en 1.
     match /contadores/{counterId} {
-      allow create: if counterId.matches('^presupuesto-[0-9]{4}$')
+      allow create: if isAdmin()
+        && counterId.matches('^presupuesto-[0-9]{4}$')
         && request.resource.data.keys().hasOnly(['seq'])
         && request.resource.data.seq == 1;
-      allow update: if counterId.matches('^presupuesto-[0-9]{4}$')
+      allow update: if isAdmin()
+        && counterId.matches('^presupuesto-[0-9]{4}$')
         && request.resource.data.keys().hasOnly(['seq'])
         && request.resource.data.seq == resource.data.seq + 1;
-      allow read: if counterId.matches('^presupuesto-[0-9]{4}$');
+      allow read: if isAdmin() && counterId.matches('^presupuesto-[0-9]{4}$');
       allow delete: if isAdmin();
       // Correlativo de pedidos a proveedor (contadores/pedidos-AAAA): solo admin.
       // Regla aparte (se combina por OR): no altera lo anterior de presupuesto-AAAA.

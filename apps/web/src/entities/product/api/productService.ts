@@ -37,18 +37,24 @@ export const productService = {
         INITIAL_PRODUCTS.forEach((prod) => {
           const docId = prod.id || `prod_${prod.sku.toLowerCase().replace(/[^a-z0-9]/g, "_")}`;
           const prodRef = doc(db, PRODUCTS_COLL, docId);
-          batch.set(prodRef, {
-            ...prod,
-            id: docId,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          }, { merge: true });
+          batch.set(
+            prodRef,
+            {
+              ...prod,
+              id: docId,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true },
+          );
         });
         await batch.commit();
         logger.info("[GYA Almacén] Catálogo inicial sembrado con éxito en Firestore.");
       }
     } catch (_err) {
-      logger.warn("No se pudo auto-sembrar productos en Firestore (modo offline o reglas pendientes)");
+      logger.warn(
+        "No se pudo auto-sembrar productos en Firestore (modo offline o reglas pendientes)",
+      );
     }
   },
 
@@ -70,11 +76,8 @@ export const productService = {
 
   listenToProducts(
     onData: (products: Product[]) => void,
-    onError?: (err: unknown) => void
+    onError?: (err: unknown) => void,
   ): () => void {
-    // Intentar auto-siembra si Firestore está vacío
-    this.seedInitialProductsIfEmpty();
-
     try {
       const q = query(collection(db, PRODUCTS_COLL));
       const unsubscribe = onSnapshot(
@@ -94,7 +97,7 @@ export const productService = {
           logger.warn("Listener de productos Firestore falló, activando catálogo base en memoria");
           if (onError) onError(error);
           onData(INITIAL_PRODUCTS);
-        }
+        },
       );
       return unsubscribe;
     } catch (_err) {
@@ -120,75 +123,53 @@ export const productService = {
 
   async createProduct(productData: Omit<Product, "id">): Promise<string> {
     const validated = productSchema.parse(productData);
-    try {
-      const docRef = await addDoc(collection(db, PRODUCTS_COLL), {
-        ...validated,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-      return docRef.id;
-    } catch (_err) {
-      logger.warn("[Firestore Fallback] No se pudo guardar producto en la nube, usando ID local");
-      return `prod_loc_${Date.now()}`;
-    }
+    const docRef = await addDoc(collection(db, PRODUCTS_COLL), {
+      ...validated,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    return docRef.id;
   },
 
   async updateProduct(id: string, updates: Partial<Product>): Promise<void> {
-    try {
-      const docRef = doc(db, PRODUCTS_COLL, id);
-      await updateDoc(docRef, {
-        ...updates,
-        updatedAt: serverTimestamp(),
-      });
-    } catch (_err) {
-      logger.warn("[Firestore Fallback] No se pudo actualizar producto en la nube");
-    }
+    const docRef = doc(db, PRODUCTS_COLL, id);
+    await updateDoc(docRef, {
+      ...updates,
+      updatedAt: serverTimestamp(),
+    });
   },
 
   async replenishStock(id: string, quantityToAdd: number): Promise<void> {
     if (quantityToAdd <= 0) {
       throw new Error("La cantidad a ingresar debe ser mayor a 0");
     }
-    try {
-      const docRef = doc(db, PRODUCTS_COLL, id);
-      await updateDoc(docRef, {
-        stock: increment(quantityToAdd),
-        updatedAt: serverTimestamp(),
-      });
-    } catch (_err) {
-      logger.warn("[Firestore Fallback] No se pudo reponer stock en la nube");
-    }
+    const docRef = doc(db, PRODUCTS_COLL, id);
+    await updateDoc(docRef, {
+      stock: increment(quantityToAdd),
+      updatedAt: serverTimestamp(),
+    });
   },
 
   async updateStock(id: string, quantityToDecrease: number): Promise<void> {
     if (quantityToDecrease <= 0) {
       throw new Error("La cantidad a descontar debe ser mayor a 0");
     }
-    try {
-      const docRef = doc(db, PRODUCTS_COLL, id);
-      await updateDoc(docRef, {
-        stock: increment(-quantityToDecrease),
-        updatedAt: serverTimestamp(),
-      });
-    } catch (_err) {
-      logger.warn("[Firestore Fallback] No se pudo descontar stock en la nube");
-    }
+    const docRef = doc(db, PRODUCTS_COLL, id);
+    await updateDoc(docRef, {
+      stock: increment(-quantityToDecrease),
+      updatedAt: serverTimestamp(),
+    });
   },
 
   /**
    * Activa o desactiva un producto o servicio. Un ítem inactivo no se puede cotizar.
-   * A diferencia de los métodos tolerantes de arriba, propaga el error para que la pantalla lo muestre.
    */
   async setProductActive(id: string, isActive: boolean): Promise<void> {
     await updateDoc(doc(db, PRODUCTS_COLL, id), { isActive, updatedAt: serverTimestamp() });
   },
 
   async deleteProduct(id: string): Promise<void> {
-    try {
-      const docRef = doc(db, PRODUCTS_COLL, id);
-      await deleteDoc(docRef);
-    } catch (_err) {
-      logger.warn("[Firestore Fallback] No se pudo eliminar producto en la nube");
-    }
+    const docRef = doc(db, PRODUCTS_COLL, id);
+    await deleteDoc(docRef);
   },
 };
