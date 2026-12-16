@@ -5,10 +5,28 @@ import { defineConfig } from "oxlint";
  * Fronteras de capas FSD: `app > screens > widgets > features > entities > shared`.
  * Una capa solo puede importar hacia abajo. Se aplica con `no-restricted-imports`.
  *
- * Nota: solo cubre los alias (`@/features/**`). Los imports relativos que escapan
- * de la capa (`../../features/...`) no se detectan; la convención del repo es usar
- * siempre el alias.
+ * Cubre tanto los alias (`@/features/**`, `@features/**`) como imports relativos
+ * profundos que cruzan capas (`../../features/**`, `../../../shared/**`, etc.).
  */
+const ALL_FSD_LAYERS = [
+  "shared",
+  "entities",
+  "features",
+  "widgets",
+  "screens",
+  "app",
+] as const;
+
+const DEEP_RELATIVE_PREFIXES = ["../..", "../../..", "../../../.."] as const;
+
+const CROSS_LAYER_RELATIVE_PATTERN = {
+  group: ALL_FSD_LAYERS.flatMap((layer) =>
+    DEEP_RELATIVE_PREFIXES.flatMap((prefix) => [`${prefix}/${layer}`, `${prefix}/${layer}/**`]),
+  ),
+  message:
+    "Violación FSD: no uses imports relativos profundos para cruzar capas (`../../<capa>/...`). Usa el alias `@/<capa>/...`.",
+};
+
 const restrictUpwards = (blockedLayers: string[]) => [
   "error" as const,
   {
@@ -23,6 +41,7 @@ const restrictUpwards = (blockedLayers: string[]) => [
         message:
           "Violación FSD: esta capa no puede importar de una capa superior. Baja la dependencia a `shared` (o a `entities` cuando exista).",
       },
+      CROSS_LAYER_RELATIVE_PATTERN,
     ],
   },
 ];
@@ -114,6 +133,7 @@ export default defineConfig({
                 message:
                   "Violación FSD: una feature no puede importar otra feature ni una capa superior. Baja la dependencia a `entities` o `shared`.",
               },
+              CROSS_LAYER_RELATIVE_PATTERN,
             ],
           },
         ],

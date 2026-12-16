@@ -6,7 +6,8 @@ const { withGuards } = require("../guards/withGuards");
 const { RATE_LIMITS } = require("../config/limits");
 const { DomainError } = require("../domain/errors");
 const { mapHttpError } = require("./errorMapper");
-const { consultarEstadoSolicitud } = require("../services/statusService");
+const { createStatusRepository } = require("../repositories/statusRepository");
+const { createStatusService } = require("../services/statusService");
 
 /**
  * Función HTTP para consultar estado de una solicitud (Contacto o Reclamo).
@@ -23,7 +24,8 @@ exports.checkStatus = onRequest(
     const { id } = ((request.query && request.query.id) ? request.query : request.body) || {};
 
     try {
-      const data = await consultarEstadoSolicitud(db, id);
+      const statusService = createStatusService({ statusRepo: createStatusRepository(db) });
+      const data = await statusService.consultarEstadoSolicitud(id);
       response.status(200).json({ success: true, data });
     } catch (error) {
       if (!(error instanceof DomainError)) {
