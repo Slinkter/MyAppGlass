@@ -6,12 +6,13 @@
  */
 import { sinMedidas } from "@gya/shared/lib/vano-dibujo";
 import { companyData } from "@/shared/config/company-data";
-import { formatVigencia } from "@gya/shared/lib/hoja-presupuesto";
+import { GARANTIA_FIJA, formatVigencia } from "@gya/shared/lib/hoja-presupuesto";
 import { UNIDAD_LABELS } from "../model";
-import type { Unidad, Vano } from "../model";
+import type { PresupuestoCategoria, Unidad, Vano } from "../model";
 import type { Condiciones } from "./condiciones";
 
 export interface BudgetSheetItem {
+  categoria?: PresupuestoCategoria;
   descripcion: string;
   unidad: Unidad;
   cantidad: number;
@@ -28,8 +29,8 @@ export interface BudgetSheetData {
   validezDias: number;
   venceEl?: unknown;
   cliente: {
-    fullName: string;
-    dniRuc: string;
+    fullName?: string;
+    dniRuc?: string;
     contactName?: string;
     phone?: string;
     email?: string;
@@ -54,15 +55,17 @@ export const sheetSoles = (n: number): string => `S/ ${fmt.format(Number(n) || 0
 
 /** Resumen en texto para pegar en WhatsApp junto al PDF. */
 export function budgetWhatsappText(data: BudgetSheetData): string {
+  const obra = [data.cliente?.address?.trim(), data.cliente?.district?.trim()].filter(Boolean).join(", ");
   const lines = [
     `*${companyData.razonSocial}* · Presupuesto ${data.numero ?? "(borrador)"}`,
-    `Cliente: ${data.cliente?.fullName ?? "—"}`,
-    data.cliente?.address ? `Obra: ${[data.cliente.address, data.cliente.district].filter(Boolean).join(", ")}` : "",
+    `Cliente: ${data.cliente?.fullName?.trim() || "—"}`,
+    obra ? `Obra: ${obra}` : "",
     "",
     ...data.items.map((it, i) => `• ${String(i + 1).padStart(2, "0")} ${sinMedidas(it.descripcion)} (${cantidadTexto(it)}) — ${sheetSoles(it.importe)}`),
     "",
     `*Total: ${sheetSoles(data.total)}* (IGV incluido)`,
-    `Validez: ${formatVigencia(data.validezDias)}`,
+    `Vigencia: ${formatVigencia(data.validezDias || 1)}`,
+    `Garantía fija: ${data.condiciones?.garantia?.trim() || GARANTIA_FIJA}`,
     "Para confirmar, responda este mensaje.",
   ];
   return lines.filter((l, i) => l !== "" || lines[i - 1] !== "").join("\n").replace(/\n{3,}/g, "\n\n");

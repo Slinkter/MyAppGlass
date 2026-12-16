@@ -20,7 +20,31 @@ import {
   type GuardarPresupuestoInput,
   type GuardarPresupuestoOutput,
   type Presupuesto,
+  type PresupuestoCategoria,
+  type PresupuestoCliente,
 } from "../model";
+
+const EMPTY_CLIENTE: PresupuestoCliente = {
+  fullName: "",
+  dniRuc: "",
+  contactName: "",
+  phone: "",
+  email: "",
+  address: "",
+  district: "",
+};
+
+function normalizeBudget(b: Presupuesto): Presupuesto {
+  return {
+    ...b,
+    clienteId: b.clienteId ?? "",
+    cliente: { ...EMPTY_CLIENTE, ...(b.cliente ?? {}) },
+    items: (b.items ?? []).map((it) => ({
+      ...it,
+      ...(it.categoria ? { categoria: it.categoria } : {}),
+    })),
+  };
+}
 
 const STORAGE_KEY = "gya-demo-presupuestos-v1";
 const DAY = 86_400_000;
@@ -37,7 +61,7 @@ function build(
   clienteIdx: number,
   estado: EstadoPresupuesto,
   daysAgo: number,
-  items: { descripcion: string; unidad: "m2" | "ml" | "unidad" | "servicio"; cantidad: number; precioUnitario: number }[],
+  items: { descripcion: string; unidad: "m2" | "ml" | "unidad" | "servicio"; cantidad: number; precioUnitario: number; categoria?: PresupuestoCategoria }[],
   notas = ""
 ): Presupuesto {
   const c = DEMO_CLIENTS[clienteIdx];
@@ -82,7 +106,7 @@ function load(): Presupuesto[] {
   try {
     const raw = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
     if (raw) {
-      cache = JSON.parse(raw) as Presupuesto[];
+      cache = (JSON.parse(raw) as Presupuesto[]).map(normalizeBudget);
       return cache;
     }
   } catch {
@@ -118,12 +142,20 @@ export const demoGetBudget = async (numero: string) => load().find((b) => b.nume
 
 export async function demoSaveBudget(input: GuardarPresupuestoInput): Promise<GuardarPresupuestoOutput> {
   const list = load();
-  const dir = input.clienteId ? DEMO_CLIENTS.find((c) => c.userId === input.clienteId) : undefined;
-  if (input.clienteId && !dir) throw new Error("Cliente no encontrado en la demo.");
-  const escritos = Object.fromEntries(Object.entries(input.cliente ?? {}).filter(([, v]) => typeof v === "string" && v.trim() !== ""));
-  const cliente = { userId: dir?.userId ?? "", fullName: dir?.fullName ?? "", dniRuc: dir?.dniRuc ?? "", contactName: dir?.contactName ?? "", phone: dir?.phone ?? "", email: dir?.email ?? "", address: dir?.address ?? "", district: dir?.district ?? "", ...escritos };
+  const clienteId = input.clienteId?.trim() ?? "";
+  const dir = clienteId ? DEMO_CLIENTS.find((c) => c.userId === clienteId) : undefined;
+  if (clienteId && !dir) throw new Error("Cliente no encontrado en la demo.");
+  const escritos = Object.fromEntries(
+    Object.entries(input.cliente ?? {}).filter(([, v]) => typeof v === "string" && v.trim() !== "")
+  );
+  const cliente = { userId: dir?.userId ?? "", ...EMPTY_CLIENTE, ...(dir ? { fullName: dir.fullName, dniRuc: dir.dniRuc, contactName: dir.contactName ?? "", phone: dir.phone, email: dir.email, address: dir.address, district: dir.district } : {}), ...escritos };
   const t = calcularTotales(input.items);
-  const items = input.items.map((it, i) => ({ ...it, tipo: it.tipo ?? ("servicio" as const), importe: t.importes[i] }));
+  const items = input.items.map((it, i) => ({
+    ...it,
+    ...(it.categoria ? { categoria: it.categoria } : {}),
+    tipo: it.tipo ?? ("servicio" as const),
+    importe: t.importes[i],
+  }));
   const base = {
     clienteId: cliente.userId,
     cliente: { fullName: cliente.fullName, dniRuc: cliente.dniRuc, contactName: cliente.contactName ?? "", phone: cliente.phone, email: cliente.email, address: cliente.address, district: cliente.district },

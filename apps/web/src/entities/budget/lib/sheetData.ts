@@ -17,6 +17,7 @@ export function budgetToSheetData(b: Presupuesto): BudgetSheetData {
     venceEl: b.venceEl,
     cliente: b.cliente,
     items: b.items.map((i) => ({
+      categoria: i.categoria,
       descripcion: i.descripcion,
       unidad: i.unidad,
       cantidad: i.cantidad,

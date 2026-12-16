@@ -100,6 +100,7 @@ function createPresupuestoService({ presupuestoRepo }) {
           cantidad: item.cantidad,
           precioUnitario: item.precioUnitario,
           importe: totales.importes[indice],
+          ...(item.categoria ? { categoria: item.categoria } : {}),
         };
         if (item.productoId) linea.productoId = item.productoId;
         if (item.vano) linea.vano = item.vano;

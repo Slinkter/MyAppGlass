@@ -14,11 +14,13 @@ import {
   type Apertura,
   type Vano,
 } from "@/entities/budget";
+import type { PresupuestoCategoria } from "@/shared/schemas/presupuesto-schema";
 
 export interface BudgetLineDraft {
   /** Clave estable para React; no se envía. */
   key: string;
   productoId?: string;
+  categoria?: PresupuestoCategoria;
   tipo: "producto" | "servicio";
   descripcion: string;
   unidad: Unidad;
@@ -57,6 +59,7 @@ export function parseDecimal(text: string): number {
 export function newEmptyLine(tipo: BudgetLineDraft["tipo"] = "producto"): BudgetLineDraft {
   return {
     key: nextKey(),
+    categoria: undefined,
     tipo,
     descripcion: "",
     unidad: tipo === "servicio" ? "servicio" : "unidad",
@@ -81,6 +84,7 @@ export function budgetToLines(budget: Presupuesto): BudgetLineDraft[] {
   return budget.items.map((item) => ({
     key: nextKey(),
     productoId: item.productoId,
+    ...(item.categoria ? { categoria: item.categoria } : {}),
     tipo: item.tipo,
     descripcion: item.descripcion,
     unidad: item.unidad,
@@ -110,6 +114,7 @@ function lineToInput(line: BudgetLineDraft): PresupuestoItemInput {
     cantidad: parseDecimal(line.cantidad),
     precioUnitario: parseDecimal(line.precioUnitario),
   };
+  if (line.categoria) item.categoria = line.categoria;
   const vano = vanoFromDraft(line.vano);
   if (vano) item.vano = vano;
   if (line.productoId) item.productoId = line.productoId;

@@ -68,6 +68,63 @@ describe("guardarPresupuesto", () => {
     assert.equal(cliente.email, "");
   });
 
+  test("guarda presupuesto con cliente vacío u omitido e ítem libre categoría 'otros'", async () => {
+    const r1 = await guardarPresupuesto(
+      db,
+      {
+        items: [
+          {
+            categoria: "otros",
+            descripcion: "01 seguro de ventana color negro",
+            unidad: "unidad",
+            cantidad: 1,
+            precioUnitario: 5,
+          },
+        ],
+        validezDias: 1,
+      },
+      ACTOR,
+      AHORA
+    );
+    assert.deepEqual(r1, { numero: "PRES-0001", estado: "borrador", subtotal: 4.24, igv: 0.76, total: 5 });
+    const doc1 = db.almacen.get("presupuestos/PRES-0001");
+    assert.equal(doc1.clienteId, "");
+    assert.deepEqual(doc1.cliente, {
+      fullName: "",
+      dniRuc: "",
+      contactName: "",
+      phone: "",
+      email: "",
+      address: "",
+      district: "",
+    });
+    assert.equal(doc1.items[0].categoria, "otros");
+    assert.equal(doc1.items[0].descripcion, "01 seguro de ventana color negro");
+    assert.equal(doc1.items[0].cantidad, 1);
+    assert.equal(doc1.items[0].importe, 5);
+
+    const r2 = await guardarPresupuesto(
+      db,
+      {
+        cliente: {},
+        items: [
+          {
+            categoria: "otros",
+            descripcion: "01 seguro de ventana color negro",
+            unidad: "unidad",
+            cantidad: 1,
+            precioUnitario: 5,
+          },
+        ],
+        validezDias: 1,
+      },
+      ACTOR,
+      AHORA
+    );
+    assert.equal(r2.numero, "PRES-0002");
+    assert.equal(db.almacen.get("presupuestos/PRES-0002").cliente.fullName, "");
+  });
+
   test("altas simultáneas reciben correlativos distintos y consecutivos", async () => {
     const resultados = await Promise.all([1, 2, 3, 4, 5].map(() => guardarPresupuesto(db, entrada(), ACTOR, AHORA)));
     const numeros = resultados.map((r) => r.numero).sort();

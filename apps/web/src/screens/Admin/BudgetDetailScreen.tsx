@@ -2,42 +2,52 @@
 
 /**
  * @file BudgetDetailScreen.tsx
- * @description Detalle del presupuesto formal: datos, cambio de estado y PDF archivado.
+ * @description Detalle del presupuesto formal: datos, cambio de estado, etapa del servicio y PDF archivado.
  * Todas las escrituras pasan por las Cloud Functions; la pantalla solo lee en tiempo real.
  */
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Box, HStack, Heading, Spinner, Text, VStack } from "@chakra-ui/react";
-import { ArrowLeft, Check, Copy, Download, FileText, Pencil, Printer, Send, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  Download,
+  FileText,
+  Lock,
+  Pencil,
+  Printer,
+  Send,
+  X,
+} from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { IS_DEMO } from "@/shared/config/demo";
 import {
-  BudgetStatusBadge,
-  BudgetTotals,
-  BudgetTimeline,
   BudgetSheet,
+  BudgetStatusBadge,
+  BudgetTimeline,
+  BudgetTotals,
   ETAPAS_PRESUPUESTO,
   ETAPA_PRESUPUESTO_DEFECTO,
   ETAPA_PRESUPUESTO_LABELS,
-  changeBudgetStage,
-  puedeCambiarEtapa,
-  type EtapaPresupuesto,
+  budgetErrorMessage,
   budgetToSheetData,
   budgetWhatsappText,
-  budgetErrorMessage,
+  changeBudgetStage,
   changeBudgetStatus,
   formatBudgetDate,
   formatVigencia,
   generateBudgetPdf,
   getBudgetPdfUrl,
   isBudgetExpired,
+  puedeCambiarEtapa,
   subscribeToBudget,
   toDate,
+  type EtapaPresupuesto,
   type Presupuesto,
 } from "@/entities/budget";
 
@@ -67,8 +77,8 @@ const CONFIRM_COPY: Record<NextStatus, { title: string; description: string; con
 
 const cardProps = {
   p: { base: "4", md: "6" },
-  borderRadius: "2xl",
-  bg: "surface.card",
+  borderRadius: "card",
+  bg: "bg.surface",
   border: "1px solid",
   borderColor: "border.default",
 } as const;
@@ -81,6 +91,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
   const [pendingStatus, setPendingStatus] = useState<NextStatus | null>(null);
   const [busy, setBusy] = useState<"status" | "stage" | "pdf" | "download" | null>(null);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [fallbackPdfUrl, setFallbackPdfUrl] = useState<string | null>(null);
 
   useEffect(() => {
     setLoading(true);
@@ -133,9 +144,10 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
   const handleGeneratePdf = async () => {
     setBusy("pdf");
     setMessage(null);
+    setFallbackPdfUrl(null);
     try {
       await generateBudgetPdf(numero);
-      setMessage({ type: "success", text: "PDF generado y archivado. Ya puede descargarlo." });
+      setMessage({ type: "success", text: "PDF generado y archivado. Ya puede abrirlo." });
     } catch (error: unknown) {
       logger.warn("No se pudo generar el PDF", error);
       setMessage({ type: "error", text: budgetErrorMessage(error) });
@@ -148,10 +160,28 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
     if (!budget?.pdf?.path) return;
     setBusy("download");
     setMessage(null);
+    setFallbackPdfUrl(null);
+    // Abrir la pestaña de forma síncrona antes del await evita bloqueos de popup en Safari iOS y Chrome móvil.
+    const popup = window.open("", "_blank");
+    if (popup) {
+      popup.opener = null;
+    }
     try {
       const url = await getBudgetPdfUrl(budget.pdf.path);
-      window.open(url, "_blank", "noopener,noreferrer");
+      if (popup && !popup.closed) {
+        popup.location.replace(url);
+      } else {
+        setFallbackPdfUrl(url);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.click();
+      }
     } catch (error: unknown) {
+      if (popup && !popup.closed) {
+        popup.close();
+      }
       logger.warn("No se pudo obtener el enlace del PDF", error);
       setMessage({ type: "error", text: "No se pudo abrir el PDF. Genérelo otra vez e inténtelo nuevamente." });
     } finally {
@@ -159,8 +189,6 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
     }
   };
 
-  const expired = budget ? isBudgetExpired(budget) : false;
-  // El PDF quedó atrás si el presupuesto cambió después de generarlo (se editó o cambió de estado).
   const handleCopyWhatsapp = async () => {
     if (!budget) return;
     try {
@@ -171,12 +199,16 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
     }
   };
 
+  const expired = budget ? isBudgetExpired(budget) : false;
   const pdfDate = toDate(budget?.pdf?.generadoEl);
   const updatedDate = toDate(budget?.updatedAt);
   const pdfOutdated = Boolean(pdfDate && updatedDate && updatedDate.getTime() > pdfDate.getTime());
 
+  const currentStage = budget?.etapa ?? ETAPA_PRESUPUESTO_DEFECTO;
+  const currentStageIndex = ETAPAS_PRESUPUESTO.indexOf(currentStage);
+
   return (
-    <Box maxW="84rem" mx="auto" py={{ base: "5", md: "8" }} px={{ base: "4", md: "6" }}>
+    <Box maxW="84rem" mx="auto" py={{ base: "4", md: "8" }} px={{ base: "0", md: "2" }}>
       <AdminNav />
 
       <Button asChild variant="ghost" size="sm" minH="11" px="0" mb="2">
@@ -198,6 +230,45 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
         </Box>
       ) : (
         <>
+          {/* Barra rápida móvil: acceso inmediato a WhatsApp y PDF sin scrollear */}
+          <VStack
+            display={{ base: "flex", lg: "none" }}
+            align="stretch"
+            gap="2"
+            mb="4"
+            p="3"
+            borderRadius="card"
+            bg="bg.surface"
+            border="1px solid"
+            borderColor="border.default"
+            data-noprint
+            className="no-print"
+          >
+            <Button variant="whatsapp" minH="12" w="full" onClick={handleCopyWhatsapp}>
+              <Copy size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+              Copiar para WhatsApp
+            </Button>
+            <HStack gap="2" wrap="wrap" w="full">
+              <Button variant="outline" minH="11" flex="1" onClick={() => window.print()}>
+                <Printer size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                Imprimir / Guardar PDF
+              </Button>
+              {!IS_DEMO && budget.pdf && (
+                <Button
+                  variant="outline"
+                  minH="11"
+                  flex="1"
+                  loading={busy === "download"}
+                  disabled={busy !== null}
+                  onClick={handleDownloadPdf}
+                >
+                  <Download size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                  Abrir PDF
+                </Button>
+              )}
+            </HStack>
+          </VStack>
+
           {/* ≥1024 px: hojas a la izquierda (794 px) y una sola card sticky de 340 px a la derecha; debajo, la card va arriba */}
           <Box
             display="grid"
@@ -207,7 +278,15 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
             alignItems="start"
             justifyContent="start"
           >
-            <Box {...cardProps} gridColumn={{ lg: "2" }} gridRow={{ lg: "1" }} position={{ lg: "sticky" }} top={{ lg: "6" }}>
+            <Box
+              {...cardProps}
+              gridColumn={{ lg: "2" }}
+              gridRow={{ lg: "1" }}
+              position={{ lg: "sticky" }}
+              top={{ lg: "6" }}
+              data-noprint
+              className="no-print"
+            >
               <VStack align="stretch" gap="4">
                 {/* 1. Número, estado y editar */}
                 <HStack justify="space-between" align="start" gap="3" wrap="wrap">
@@ -268,33 +347,78 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   <BudgetTimeline budget={budget} />
                 </VStack>
 
-                {/* 5. Etapa del servicio: se guarda en el registro y no se imprime en la hoja */}
+                {/* 5. Etapa del servicio: stepper interactivo (solo en app, nunca impresa) */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
                   <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
                     Etapa del servicio
                   </Text>
-                  <NativeSelectRoot disabled={busy !== null || budget.estado === "rechazado"}>
-                    <NativeSelectField
-                      aria-label="Etapa del servicio"
-                      minH="11"
-                      value={budget.etapa ?? ETAPA_PRESUPUESTO_DEFECTO}
-                      onChange={(e) => void handleChangeStage(e.target.value as EtapaPresupuesto)}
-                    >
-                      {ETAPAS_PRESUPUESTO.map((et) => (
-                        <option key={et} value={et} disabled={!puedeCambiarEtapa(budget.estado, et)}>
-                          {ETAPA_PRESUPUESTO_LABELS[et]}
-                        </option>
-                      ))}
-                    </NativeSelectField>
-                  </NativeSelectRoot>
+                  <VStack align="stretch" gap="1.5" role="group" aria-label="Etapa del servicio">
+                    {ETAPAS_PRESUPUESTO.map((et, idx) => {
+                      const isCurrent = et === currentStage;
+                      const isCompleted = idx < currentStageIndex;
+                      const allowed = puedeCambiarEtapa(budget.estado, et);
+                      const requiresApproved =
+                        (et === "instalacion" || et === "entregado") &&
+                        budget.estado !== "aprobado" &&
+                        budget.estado !== "rechazado";
+
+                      return (
+                        <Button
+                          key={et}
+                          type="button"
+                          variant={isCurrent ? "primary" : "outline"}
+                          size="sm"
+                          minH="11"
+                          w="full"
+                          px="3"
+                          borderRadius="xl"
+                          justifyContent="space-between"
+                          aria-current={isCurrent ? "step" : undefined}
+                          disabled={busy !== null || !allowed}
+                          onClick={() => {
+                            if (!isCurrent && allowed && busy === null) {
+                              void handleChangeStage(et);
+                            }
+                          }}
+                        >
+                          <HStack gap="2" minW="0">
+                            <Text
+                              as="span"
+                              fontSize="xs"
+                              fontWeight="700"
+                              css={{ fontVariantNumeric: "tabular-nums" }}
+                              flexShrink={0}
+                            >
+                              {isCompleted ? <Check size={14} aria-hidden /> : `${idx + 1}.`}
+                            </Text>
+                            <Text as="span" fontSize="sm" truncate>
+                              {ETAPA_PRESUPUESTO_LABELS[et]}
+                            </Text>
+                          </HStack>
+                          <Text as="span" fontSize="xs" fontWeight="600" flexShrink={0}>
+                            {isCurrent ? (
+                              "Actual"
+                            ) : requiresApproved ? (
+                              <HStack as="span" gap="1" display="inline-flex" alignItems="center">
+                                <Lock size={12} aria-hidden />
+                                <span>Requiere aprobado</span>
+                              </HStack>
+                            ) : isCompleted ? (
+                              "Completado"
+                            ) : null}
+                          </Text>
+                        </Button>
+                      );
+                    })}
+                  </VStack>
                   <Text fontSize="xs" color="text.muted">
                     {budget.estado === "aprobado"
                       ? budget.etapaEl
                         ? `Actualizada el ${formatBudgetDate(budget.etapaEl)}.`
-                        : "Marque cada avance del trabajo."
+                        : "Marque cada avance del trabajo (solo interno, no se imprime)."
                       : budget.estado === "rechazado"
                         ? "Un presupuesto rechazado ya no avanza de etapa."
-                        : "La instalación y la entrega se habilitan al aprobar el presupuesto."}
+                        : "Fecha de instalación y Entregado requieren estado aprobado."}
                   </Text>
                 </VStack>
 
@@ -302,7 +426,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   <Box
                     role={message.type === "error" ? "alert" : "status"}
                     p="3"
-                    borderRadius="xl"
+                    borderRadius="md"
                     fontSize="sm"
                     border="1px solid"
                     bg={message.type === "success" ? "status.successSoft" : "status.dangerSoft"}
@@ -310,6 +434,20 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                     borderColor={message.type === "success" ? "status.successBorder" : "status.dangerBorder"}
                   >
                     {message.text}
+                  </Box>
+                )}
+
+                {fallbackPdfUrl && (
+                  <Box p="3" borderRadius="md" bg="bg.tint" border="1px solid" borderColor="border.default" fontSize="sm">
+                    <Text color="text.heading" fontWeight="600" mb="1">
+                      Si el navegador bloqueó la pestaña:
+                    </Text>
+                    <Button asChild variant="primary" size="sm" minH="11" w="full">
+                      <a href={fallbackPdfUrl} target="_blank" rel="noopener noreferrer">
+                        <Download size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                        Abrir PDF directamente
+                      </a>
+                    </Button>
                   </Box>
                 )}
 
@@ -333,15 +471,15 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                   </HStack>
                 )}
 
-                {/* 6. Hoja A4: se imprime desde el navegador (Guardar como PDF) */}
+                {/* 6. Hoja A4: acciones de impresión, WhatsApp y PDF */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
+                  <Button variant="whatsapp" minH="12" onClick={handleCopyWhatsapp}>
+                    <Copy size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+                    Copiar para WhatsApp
+                  </Button>
                   <Button variant="outline" minH="12" onClick={() => window.print()}>
                     <Printer size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-                    Imprimir o guardar PDF
-                  </Button>
-                  <Button variant="outline" minH="12" onClick={handleCopyWhatsapp}>
-                    <Copy size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-                    Copiar texto para WhatsApp
+                    Imprimir / Guardar PDF
                   </Button>
                   {!IS_DEMO && (
                     <Button variant="outline" minH="12" loading={busy === "pdf"} disabled={busy !== null} onClick={handleGeneratePdf}>
@@ -380,6 +518,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
           onClose={() => setPendingStatus(null)}
           onConfirm={handleConfirmStatus}
           loading={busy === "status"}
+          isDestructive={pendingStatus === "rechazado"}
           {...CONFIRM_COPY[pendingStatus]}
         />
       )}

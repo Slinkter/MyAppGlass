@@ -10,14 +10,15 @@ import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { FloatingWhatsAppWrapper as FloatingWhatsApp, ThemeToggle } from "@/widgets/FloatingActions";
 import SkipLink from "@/shared/components/navigation/SkipLink";
 import { HideOnRoutes } from "@/shared/components/HideOnRoutes";
+import { RootShell } from "./RootShell";
 import { MotionCssVars } from "@/shared/components/motion/MotionCssVars";
 import GoogleMetricsProvider from "@/shared/components/Analytics/GoogleMetricsProvider";
 import { getCompanyJsonLd, serializeJsonLd } from "@/shared/utils/seo-utils";
 
 import { env } from "@/shared/config/env";
 
-/** Rutas de prueba de variantes de navbar móvil: sin navbar, footer ni botones flotantes globales. */
-const LAB_ROUTE_PREFIXES = ["/navbarmobil"] as const;
+/** Rutas sin navbar, footer ni botones flotantes globales (laboratorio móvil y panel admin). */
+const CHROME_HIDDEN_PREFIXES = ["/navbarmobil", "/admin"] as const;
 
 const lora = Lora({
     subsets: ["latin"],
@@ -127,17 +128,8 @@ export default function RootLayout({
                     <Box minH="100dvh" position="relative">
                         <SkipLink />
 
-                        <Box
-                            position="relative"
-                            maxW="1440px"
-                            mx="auto"
-                            pl={{ base: "max(var(--chakra-spacing-6), env(safe-area-inset-left, 0px))", md: "14" }}
-                            pr={{ base: "max(var(--chakra-spacing-6), env(safe-area-inset-right, 0px))", md: "14" }}
-                            pt="env(safe-area-inset-top, 0px)"
-                            pb="calc(var(--chakra-spacing-6) + env(safe-area-inset-bottom, 0px))"
-                            zIndex={1}
-                        >
-                            <HideOnRoutes prefixes={LAB_ROUTE_PREFIXES}>
+                        <RootShell>
+                            <HideOnRoutes prefixes={CHROME_HIDDEN_PREFIXES}>
                                 <Navbar />
                             </HideOnRoutes>
                             <Box as="main" id="main-content">
@@ -145,11 +137,11 @@ export default function RootLayout({
                                     {children}
                                 </ComponentErrorBoundary>
                             </Box>
-                            <HideOnRoutes prefixes={LAB_ROUTE_PREFIXES}>
+                            <HideOnRoutes prefixes={CHROME_HIDDEN_PREFIXES}>
                                 <Footer />
                             </HideOnRoutes>
-                        </Box>
-                        <HideOnRoutes prefixes={LAB_ROUTE_PREFIXES}>
+                        </RootShell>
+                        <HideOnRoutes prefixes={CHROME_HIDDEN_PREFIXES}>
                             <FloatingWhatsApp />
                             <ThemeToggle />
                         </HideOnRoutes>

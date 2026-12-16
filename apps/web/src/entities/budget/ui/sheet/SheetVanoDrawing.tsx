@@ -9,13 +9,19 @@ import { vanoPrimitivas, type VanoDibujoInput } from "@gya/shared/lib/vano-dibuj
 
 const PT = 0.3528;
 
+const svgColor = (color?: string): string => {
+  if (!color) return "none";
+  if (color === "ink") return "var(--chakra-colors-brand-marino)";
+  return color;
+};
+
 export const SheetVanoDrawing: React.FC<{ vano: VanoDibujoInput; conMedidas?: boolean; label?: string }> = ({ vano, conMedidas = false, label }) => {
   const prims = useMemo(() => vanoPrimitivas(vano, 2, 2, 72, 46, PT, conMedidas), [vano, conMedidas]);
   return (
     <svg viewBox="0 0 76 50" width="100%" role="img" aria-label={label ?? "Plano 2D del vano"} style={{ display: "block" }}>
       {prims.map((p, i) =>
         p.t === "rect" ? (
-          <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.rx} fill={p.fill ?? "none"} stroke={p.stroke ?? "none"} strokeWidth={p.lw} />
+          <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.rx} fill={svgColor(p.fill)} stroke={svgColor(p.stroke)} strokeWidth={p.lw} />
         ) : p.t === "line" ? (
           <line
             key={i}
@@ -23,7 +29,7 @@ export const SheetVanoDrawing: React.FC<{ vano: VanoDibujoInput; conMedidas?: bo
             y1={p.y1}
             x2={p.x2}
             y2={p.y2}
-            stroke={p.stroke}
+            stroke={svgColor(p.stroke)}
             strokeWidth={p.lw}
             strokeDasharray={p.dash ? "1.4 1.0" : undefined}
             strokeLinecap={p.round ? "round" : undefined}

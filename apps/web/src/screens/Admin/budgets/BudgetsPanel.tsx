@@ -85,11 +85,13 @@ export const BudgetsPanel: React.FC = () => {
       <VStack align="stretch" gap="3">
         <InputGroup startElement={<Icon as={Search} boxSize="4" color="text.muted" />} w="full" maxW={{ md: "28rem" }}>
           <Input
+            variant="field"
+            ps="10"
             type="search"
             inputMode="search"
             aria-label="Buscar presupuesto"
             placeholder="Número, cliente, DNI o RUC"
-            minH="11"
+            minH="12"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -162,52 +164,55 @@ export const BudgetsPanel: React.FC = () => {
         </VStack>
       ) : (
         <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap="4">
-          {filtered.map((b) => (
-            <Box
-              key={b.numero}
-              asChild
-              bg="bg.surface"
-              p="5"
-              borderRadius="card"
-              border="1px solid"
-              borderColor="border.default"
-              transition="border-color 0.2s ease"
-              _hover={{ borderColor: "border.strong" }}
-              _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
-            >
-              <Link
-                href={`/admin/presupuestos/ver?numero=${encodeURIComponent(b.numero)}`}
-                aria-label={`Abrir ${b.numero}, ${b.cliente.fullName}`}
+          {filtered.map((b) => {
+            const clientLabel = b.cliente.fullName.trim() || "Cliente sin especificar";
+            return (
+              <Box
+                key={b.numero}
+                asChild
+                bg="bg.surface"
+                p="5"
+                borderRadius="card"
+                border="1px solid"
+                borderColor="border.default"
+                transition="background-color 0.2s ease, border-color 0.2s ease"
+                _hover={{ bg: "state.hover", borderColor: "border.strong" }}
+                _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
               >
-                <VStack align="stretch" gap="3">
-                  <HStack justify="space-between" align="center" gap="2" wrap="wrap">
-                    <Text fontSize="sm" fontWeight="600" color="text.muted" css={{ fontVariantNumeric: "tabular-nums" }}>
-                      {b.numero}
-                    </Text>
-                    <BudgetStatusBadge estado={b.estado} expired={isBudgetExpired(b)} />
-                  </HStack>
+                <Link
+                  href={`/admin/presupuestos/ver?numero=${encodeURIComponent(b.numero)}`}
+                  aria-label={`Abrir ${b.numero}, ${clientLabel}`}
+                >
+                  <VStack align="stretch" gap="3">
+                    <HStack justify="space-between" align="center" gap="2" wrap="wrap">
+                      <Text fontSize="sm" fontWeight="600" color="text.muted" css={{ fontVariantNumeric: "tabular-nums" }}>
+                        {b.numero}
+                      </Text>
+                      <BudgetStatusBadge estado={b.estado} expired={isBudgetExpired(b)} />
+                    </HStack>
 
-                  <VStack align="start" gap="0.5">
-                    <Text fontWeight="bold" fontSize="lg" color="text.heading" lineClamp={2}>
-                      {b.cliente.fullName}
-                    </Text>
-                    <Text fontSize="sm" color="text.muted">
-                      {b.items.length} {b.items.length === 1 ? "ítem" : "ítems"} · {formatBudgetDate(b.createdAt)}
-                    </Text>
+                    <VStack align="start" gap="0.5">
+                      <Text fontWeight="bold" fontSize="lg" color="text.heading" lineClamp={2}>
+                        {clientLabel}
+                      </Text>
+                      <Text fontSize="sm" color="text.muted">
+                        {b.items.length} {b.items.length === 1 ? "ítem" : "ítems"} · {formatBudgetDate(b.createdAt)}
+                      </Text>
+                    </VStack>
+
+                    <HStack justify="space-between" align="baseline" pt="3" borderTop="1px solid" borderColor="border.default">
+                      <Text fontSize="sm" color="text.muted">
+                        Total con IGV
+                      </Text>
+                      <Text fontSize="lg" fontWeight="bold" color="text.heading" css={{ fontVariantNumeric: "tabular-nums" }}>
+                        {sheetSoles(b.total)}
+                      </Text>
+                    </HStack>
                   </VStack>
-
-                  <HStack justify="space-between" align="baseline" pt="3" borderTop="1px solid" borderColor="border.default">
-                    <Text fontSize="sm" color="text.muted">
-                      Total con IGV
-                    </Text>
-                    <Text fontSize="lg" fontWeight="bold" color="text.heading" css={{ fontVariantNumeric: "tabular-nums" }}>
-                      {sheetSoles(b.total)}
-                    </Text>
-                  </HStack>
-                </VStack>
-              </Link>
-            </Box>
-          ))}
+                </Link>
+              </Box>
+            );
+          })}
         </SimpleGrid>
       )}
     </VStack>
