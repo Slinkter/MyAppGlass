@@ -162,22 +162,54 @@ export const LoginScreen: React.FC = () => {
             <VStack w="full" gap="3" pt="2">
               {isAdmin ? (
                 <>
-                  <Button asChild variant="primary" size="lg" w="full">
+                  <Button
+                    asChild
+                    variant="primary"
+                    size="lg"
+                    w="full"
+                    whiteSpace="normal"
+                    textAlign="center"
+                    h="auto"
+                    minH="12"
+                    py="2.5"
+                    px="4"
+                    lineHeight="short"
+                  >
                     <Link href="/admin">
-                      <LayoutDashboard size={18} style={{ marginRight: 8 }} />
+                      <LayoutDashboard size={18} style={{ marginRight: 8, flexShrink: 0 }} />
                       Ir al Dashboard de Administración
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" size="md" w="full">
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="md"
+                    w="full"
+                    whiteSpace="normal"
+                    textAlign="center"
+                    h="auto"
+                    minH="11"
+                    py="2.5"
+                    px="4"
+                    lineHeight="short"
+                  >
                     <Link href="/presupuesto">
-                      <Calculator size={18} style={{ marginRight: 8 }} />
+                      <Calculator size={18} style={{ marginRight: 8, flexShrink: 0 }} />
                       Cotizador de Presupuestos
                     </Link>
                   </Button>
                 </>
               ) : null}
 
-              <Button color="status.danger" variant="ghost" w="full" size="sm" onClick={logout}>
+              <Button
+                color="status.dangerText"
+                _dark={{ color: "status.dangerText", _hover: { color: "status.dangerText" } }}
+                variant="ghost"
+                w="full"
+                size="sm"
+                minH="11"
+                onClick={logout}
+              >
                 Cerrar Sesión
               </Button>
             </VStack>
@@ -227,6 +259,7 @@ export const LoginScreen: React.FC = () => {
                   </Field.Label>
                   <Input
                     type="email"
+                    autoComplete="email"
                     placeholder="usuario@ejemplo.com"
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
@@ -239,6 +272,7 @@ export const LoginScreen: React.FC = () => {
                   </Field.Label>
                   <Input
                     type="password"
+                    autoComplete="current-password"
                     placeholder="••••••••"
                     value={loginPass}
                     onChange={(e) => setLoginPass(e.target.value)}
@@ -322,6 +356,7 @@ export const LoginScreen: React.FC = () => {
                   </Field.Label>
                   <Input
                     type="email"
+                    autoComplete="email"
                     placeholder="cliente@ejemplo.com"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
@@ -334,6 +369,7 @@ export const LoginScreen: React.FC = () => {
                   </Field.Label>
                   <Input
                     type="password"
+                    autoComplete="new-password"
                     placeholder="Mínimo 6 caracteres"
                     value={regPass}
                     onChange={(e) => setRegPass(e.target.value)}

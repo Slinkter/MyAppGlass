@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Box, HStack, VStack, Text, Input, IconButton } from "@chakra-ui/react";
+import { Box, Flex, HStack, VStack, Text, Input, IconButton, chakra } from "@chakra-ui/react";
 import { RotateCcw, ShieldCheck, AlertCircle } from "lucide-react";
 import { generateMathChallenge, MathChallenge } from "@/shared/utils/mathCaptcha";
 
@@ -10,6 +10,7 @@ interface MathCaptchaFieldProps {
   onChange: (value: string, token: string) => void;
   error?: string;
   id?: string;
+  name?: string;
 }
 
 export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
@@ -17,6 +18,7 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
   onChange,
   error,
   id = "math-captcha-input",
+  name = "mathCaptchaAnswer",
 }) => {
   const [challenge, setChallenge] = useState<MathChallenge | null>(null);
   const [isRotating, setIsRotating] = useState(false);
@@ -78,30 +80,39 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
           </IconButton>
         </HStack>
 
-        <HStack gap="3" align="center">
-          <Box
+        <Flex
+          flexDirection={{ base: "column", sm: "row" }}
+          alignItems={{ base: "stretch", sm: "center" }}
+          gap="3"
+          w="full"
+        >
+          <chakra.label
+            htmlFor={id}
             px="3.5"
             py="2"
             minH="12"
-            display="inline-flex"
+            w={{ base: "full", sm: "auto" }}
+            flexShrink={0}
+            display="flex"
             alignItems="center"
             justifyContent="center"
+            textAlign="center"
             bg={{ base: "white", _dark: "whiteAlpha.100" }}
             borderRadius="lg"
             borderWidth="1px"
             borderColor={error ? "red.300" : { base: "gray.300", _dark: "whiteAlpha.300" }}
             fontWeight="700"
-            fontSize={{ base: "16px", md: "md" }}
+            fontSize="md"
             color="text.heading"
             userSelect="none"
-            whiteSpace="nowrap"
+            cursor="pointer"
           >
             {challenge ? challenge.question : "¿Cuánto es ...?"}
-          </Box>
+          </chakra.label>
 
           <Input
             id={id}
-            name="mathCaptchaAnswer"
+            name={name}
             type="text"
             inputMode="numeric"
             aria-label={challenge ? `Pregunta de seguridad: ${challenge.question}` : "Respuesta al reto de seguridad matemático"}
@@ -111,6 +122,9 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             value={value}
             onChange={handleInputChange}
             size="md"
+            w={{ base: "full", sm: "auto" }}
+            flex={{ base: "none", sm: "1" }}
+            minW="0"
             minH="12"
             borderRadius="lg"
             bg={{ base: "white", _dark: "blackAlpha.600" }}
@@ -123,13 +137,12 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
                 : "0 0 0 1px var(--chakra-colors-primary-500)",
             }}
             fontWeight="700"
-            fontSize={{ base: "16px", md: "md" }}
+            fontSize="md"
             textAlign="center"
             maxLength={4}
             autoComplete="off"
-            flex="1"
           />
-        </HStack>
+        </Flex>
 
         {error && (
           <HStack id={`${id}-error`} role="alert" aria-live="polite" gap="1.5" color="red.500" fontSize="xs" fontWeight="600" pt="0.5">

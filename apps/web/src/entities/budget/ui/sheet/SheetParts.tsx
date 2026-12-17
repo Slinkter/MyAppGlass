@@ -222,8 +222,8 @@ export const SheetPayQr: React.FC = () => {
   const { qr, billeteras, transferencia } = SHEET_PAYMENT;
   return (
     <HStack className="sheet-qr" align="center" gap="4" border="1px solid" borderColor="sheet.line" borderRadius="lg" px="4" py="3" wrap={{ base: "wrap", md: "nowrap" }} css={{ breakInside: "avoid" }}>
-      <Box bg="sheet.paper" w={{ base: "22", sm: rem(104) }} h={{ base: "22", sm: rem(104) }} flexShrink={0}>
-        <chakra.img src={qr.src} alt={qr.alt} w="full" h="full" objectFit="contain" />
+      <Box bg="sheet.paper" w={{ base: rem(88), sm: rem(104) }} h={{ base: rem(88), sm: rem(104) }} maxW="full" flexShrink={0} overflow="hidden">
+        <chakra.img src={qr.src} alt={qr.alt} w="full" h="full" maxW="full" maxH="full" objectFit="contain" display="block" />
       </Box>
       <VStack flex="1" align="start" gap="2" minW="0">
         <PayTitle>PAGA POR QR</PayTitle>
