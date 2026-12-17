@@ -15,9 +15,9 @@
 
 ### Bloque en curso: migración de `apps/functions` a TypeScript (ADR 0012, Fase 2)
 
-Rama `chore/migrate-ts7-oxlint-oxfmt`, línea base `4eb0f47b`. Checklist:
+Rama `chore/migrate-ts7-oxlint-oxfmt`, línea base `4eb0f47b`. Commit de control: `chore(backend): registra línea base de la migración TS (ADR 0012 Fase 2)`. Checklist:
 
-- [ ] Ejecutar línea base: `pnpm run typecheck`, `pnpm run lint`, `pnpm run build`, `pnpm run test:functions` y `pnpm run fmt:check`.
+- [x] Ejecutar línea base: `typecheck`, `lint` y `build` pasan. `test:functions` y `fmt:check` fallan solo por CRLF de este clon Windows (`core.autocrlf=true`): `openapi.test.js` compara `\r\n` contra LF y Oxfmt marca 1230/1267 archivos; validar en checkout LF antes de cerrar la fase.
 - [ ] Añadir TypeScript 7 y `tsconfig.json` en `apps/functions/`; compilar a `lib/` y ajustar `main`/`firebase.json`.
 - [ ] Migrar `index.js`, `src/**/*.js` y shims (`emailSender.js`, `mathCaptchaValidator.js`) a `.ts` sin cambiar el contrato ni los exports de Functions.
 - [ ] Empaquetar `@gya/shared` en el build de functions y retirar `pnpm run shared:sync` y `apps/functions/src/shared/`.
