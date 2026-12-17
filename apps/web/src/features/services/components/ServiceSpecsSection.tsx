@@ -150,12 +150,12 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
 
                 <Grid templateColumns="repeat(2, 1fr)" gap="3" w="full">
                   <Field
+                    ids={{ control: "spec-width-cm" }}
                     label="Ancho (cm)"
                     invalid={widthInvalid}
                     errorText={widthInvalid ? "40–400 cm" : undefined}
                   >
                     <Input
-                      id="spec-width-cm"
                       inputMode="numeric"
                       minH="12"
                       borderRadius="md"
@@ -183,12 +183,12 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                   </Field>
 
                   <Field
+                    ids={{ control: "spec-height-cm" }}
                     label="Altura (cm)"
                     invalid={heightInvalid}
                     errorText={heightInvalid ? "40–300 cm" : undefined}
                   >
                     <Input
-                      id="spec-height-cm"
                       inputMode="numeric"
                       minH="12"
                       borderRadius="md"

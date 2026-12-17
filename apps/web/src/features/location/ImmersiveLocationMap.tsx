@@ -76,25 +76,15 @@ export const ImmersiveLocationMap: React.FC<ImmersiveLocationMapProps> = ({ init
       ref={containerRef}
       position="relative"
       overflow="hidden"
-      h={{ base: "560px", md: "620px", lg: "680px" }}
+      display={{ base: "flex", md: "block" }}
+      flexDirection={{ base: "column", md: undefined }}
+      h={{ base: "auto", md: "620px", lg: "680px" }}
       borderRadius={{ base: "2xl", lg: "3xl" }}
       borderWidth="1px"
       borderColor="border.default"
-      bg="bg.subtle"
+      bg="bg.surface"
       boxShadow="sm"
     >
-      <Box position="absolute" inset={0}>
-        {shouldLoadMap ? (
-          <LocationMapLazy projects={projects} selectedId={selectedId} onSelect={handleSelect} showStore showRecenter />
-        ) : (
-          <Box w="full" h="full" bg="bg.subtle" display="flex" alignItems="center" justifyContent="center">
-            <Button variant="outline" size="sm" minH="11" minW="11" px="4" onClick={() => setShouldLoadMap(true)}>
-              Ver mapa interactivo
-            </Button>
-          </Box>
-        )}
-      </Box>
-
       {selectedProject ? (
         <ProjectDetail key={selectedProject.id} project={selectedProject} onClose={handleClose} />
       ) : (
@@ -106,23 +96,44 @@ export const ImmersiveLocationMap: React.FC<ImmersiveLocationMapProps> = ({ init
         />
       )}
 
+      <Box
+        position={{ base: "relative", md: "absolute" }}
+        inset={{ base: "auto", md: 0 }}
+        h={{ base: "340px", sm: "380px", md: "full" }}
+        w="full"
+        flexShrink={0}
+      >
+        {shouldLoadMap ? (
+          <LocationMapLazy projects={projects} selectedId={selectedId} onSelect={handleSelect} showStore showRecenter />
+        ) : (
+          <Box w="full" h="full" bg="bg.subtle" display="flex" alignItems="center" justifyContent="center">
+            <Button variant="outline" size="sm" minH="11" minW="11" px="4" onClick={() => setShouldLoadMap(true)}>
+              Ver mapa interactivo
+            </Button>
+          </Box>
+        )}
+      </Box>
+
       {projects.length > 0 ? (
         <ProjectCarousel projects={projects} selectedId={selectedId} onSelect={handleSelect} />
       ) : (
         <Box
-          position="absolute"
-          left={{ base: "3", lg: "5" }}
-          right={{ base: "3", lg: "5" }}
-          bottom={{ base: "3", lg: "4" }}
+          position={{ base: "relative", md: "absolute" }}
+          left={{ base: "auto", md: "3", lg: "5" }}
+          right={{ base: "auto", md: "3", lg: "5" }}
+          bottom={{ base: "auto", md: "9", lg: "9" }}
           zIndex={2}
-          bg="bg.surface/88"
-          backdropFilter="blur(24px) saturate(1.4)"
-          borderWidth="1px"
+          bg={{ base: "bg.surface", md: "bg.surface/88" }}
+          backdropFilter={{ base: "none", md: "blur(24px) saturate(1.4)" }}
+          borderWidth={{ base: "0", md: "1px" }}
+          borderTopWidth="1px"
           borderColor="border.default"
-          borderRadius="2xl"
+          borderRadius={{ base: "none", md: "2xl" }}
           p="4"
           css={{
-            WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+            "@media (min-width: 768px)": {
+              WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+            },
             "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
               backdropFilter: "none",
               WebkitBackdropFilter: "none",

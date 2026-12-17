@@ -355,13 +355,14 @@ export const AdminHubScreen: React.FC = () => {
 
               <Box pt="6" w="full">
                 {mod.secondaryHref ? (
-                  <HStack gap="2" wrap="wrap" w="full">
+                  <HStack gap="2" flexWrap="wrap" w="full">
                     <Button
                       asChild
                       variant="primary"
                       size="sm"
                       minH="11"
-                      flex="1"
+                      w={{ base: "full", sm: "auto" }}
+                      flex={{ base: "1 1 100%", sm: "1" }}
                     >
                       <Link href={mod.href}>
                         <Plus size={14} style={{ flexShrink: 0, marginRight: 6 }} />
@@ -373,7 +374,8 @@ export const AdminHubScreen: React.FC = () => {
                       variant="outline"
                       size="sm"
                       minH="11"
-                      flex="1"
+                      w={{ base: "full", sm: "auto" }}
+                      flex={{ base: "1 1 100%", sm: "1" }}
                     >
                       <Link href={mod.secondaryHref}>
                         <span>{mod.secondaryCtaLabel ?? "Ver todos"}</span>

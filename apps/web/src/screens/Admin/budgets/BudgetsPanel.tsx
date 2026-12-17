@@ -85,6 +85,8 @@ export const BudgetsPanel: React.FC = () => {
       <VStack align="stretch" gap="3">
         <InputGroup startElement={<Icon as={Search} boxSize="4" color="text.muted" />} w="full" maxW={{ md: "28rem" }}>
           <Input
+            id="budget-search"
+            name="budgetSearch"
             variant="field"
             ps="10"
             type="search"
@@ -97,25 +99,23 @@ export const BudgetsPanel: React.FC = () => {
           />
         </InputGroup>
 
-        <Box overflowX="auto" mx="-1" px="1" pb="1">
-          <HStack gap="1.5" wrap="nowrap" role="group" aria-label="Filtrar por estado">
-            {FILTERS.map((f) => (
-              <Button
-                key={f}
-                size="sm"
-                minH="11"
-                flexShrink={0}
-                justifyContent="center"
-                px="3"
-                variant="pill"
-                aria-pressed={status === f}
-                onClick={() => setStatus(f)}
-              >
-                {filterLabel(f)} ({counts[f]})
-              </Button>
-            ))}
-          </HStack>
-        </Box>
+        <HStack gap="1.5" flexWrap="wrap" role="group" aria-label="Filtrar por estado">
+          {FILTERS.map((f) => (
+            <Button
+              key={f}
+              size="sm"
+              minH="11"
+              flexShrink={0}
+              justifyContent="center"
+              px="3"
+              variant="pill"
+              aria-pressed={status === f}
+              onClick={() => setStatus(f)}
+            >
+              {filterLabel(f)} ({counts[f]})
+            </Button>
+          ))}
+        </HStack>
         <Text fontSize="sm" color="text.muted" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "presupuesto" : "presupuestos"}
           {filtered.length !== budgets.length ? ` de ${budgets.length}` : ""} · del más reciente al más antiguo

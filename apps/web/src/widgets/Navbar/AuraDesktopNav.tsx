@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import { HStack } from "@chakra-ui/react";
 import RouterLink from "next/link";
-import { Box, StackSeparator } from "@chakra-ui/react";
+import { Box, HStack, StackSeparator } from "@chakra-ui/react";
 import NAV_ITEMS, { type NavItem } from "@/shared/config/nav-items";
 
 import { useNavbarActiveSection, type NavbarSection } from "./hooks/useNavbarActiveSection";
@@ -68,11 +67,11 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
               fontWeight="500"
               fontSize="sm"
               letterSpacing="nav"
-              color={isActive ? "brand.marino" : "text.muted"}
+              color={isActive ? "text.heading" : "text.muted"}
               borderBottomWidth="2px"
               borderBottomColor={isActive ? "accent.coral" : "transparent"}
               transition="color 0.2s ease, border-color 0.2s ease"
-              _hover={{ color: "brand.marino" }}
+              _hover={{ color: "text.heading" }}
               _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "4px", borderRadius: "sm" }}
               _motionReduce={{ transition: "none" }}
             >

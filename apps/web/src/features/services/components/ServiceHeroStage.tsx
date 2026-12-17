@@ -617,6 +617,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                     h="full"
                     objectFit="cover"
                     sizes="104px"
+                    loading={idx < 10 ? "eager" : "lazy"}
+                    decoding="async"
                   />
                 </chakra.button>
               );

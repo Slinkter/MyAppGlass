@@ -232,6 +232,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
       <Box>
         <Text as="span" fontWeight="600">{etiqueta}:</Text>
         <Campo
+          id={`budget-condicion-${campo}`}
+          name={`condicion_${campo}`}
           display="block"
           minH="11"
           aria-label={etiqueta}
@@ -266,6 +268,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         <ClientCardFrame
           cliente={
             <Campo
+              id="budget-cliente-nombre"
+              name="clienteNombre"
               aria-label="Nombre o razón social (opcional)"
               placeholder="Cliente (opcional)"
               value={cliente.fullName}
@@ -278,6 +282,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
           }
           dniRuc={
             <Campo
+              id="budget-cliente-dni-ruc"
+              name="clienteDniRuc"
               aria-label="DNI / RUC (opcional)"
               placeholder="Opcional"
               value={cliente.dniRuc}
@@ -287,6 +293,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
           }
           direccion={
             <Campo
+              id="budget-cliente-direccion"
+              name="clienteDireccion"
               aria-label="Dirección (opcional)"
               placeholder="Opcional"
               value={cliente.address}
@@ -296,6 +304,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
           }
           telefono={
             <Campo
+              id="budget-cliente-telefono"
+              name="clienteTelefono"
               aria-label="Teléfono (opcional)"
               placeholder="Opcional"
               inputMode="tel"
@@ -335,6 +345,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                   </Text>
                   <NativeSelectRoot variant="field">
                     <NativeSelectField
+                      id={`budget-item-${i}-categoria`}
+                      name={`items[${i}].categoria`}
                       aria-label={`Categoría del ítem ${i + 1}`}
                       minH="11"
                       fontSize="md"
@@ -370,6 +382,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                 <Box pl={{ base: "0", md: "2.5rem" }} pr={{ base: "0", md: "2.75rem" }}>
                   <Texto
                     ref={autoResize}
+                    id={`budget-item-${i}-descripcion`}
+                    name={`items[${i}].descripcion`}
                     aria-label={`Descripción del ítem ${i + 1}`}
                     rows={1}
                     css={{ fieldSizing: "content" }}
@@ -402,6 +416,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                     </Text>
                     <NativeSelectRoot variant="field">
                       <NativeSelectField
+                        id={`budget-item-${i}-unidad`}
+                        name={`items[${i}].unidad`}
                         aria-label={`Unidad del ítem ${i + 1}`}
                         minH="12"
                         fontSize="md"
@@ -424,6 +440,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                       Cantidad
                     </Text>
                     <Campo
+                      id={`budget-item-${i}-cantidad`}
+                      name={`items[${i}].cantidad`}
                       aria-label={`Cantidad del ítem ${i + 1}`}
                       minH="12"
                       inputMode="decimal"
@@ -439,6 +457,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                       Precio c/ IGV (S/)
                     </Text>
                     <Campo
+                      id={`budget-item-${i}-precio`}
+                      name={`items[${i}].precioUnitario`}
                       aria-label={`Precio con IGV del ítem ${i + 1}`}
                       minH="12"
                       inputMode="decimal"
@@ -500,6 +520,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                           <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Apertura</Text>
                           <NativeSelectRoot variant="field">
                             <NativeSelectField
+                              id={`budget-item-${i}-vano-apertura`}
+                              name={`items[${i}].vano.apertura`}
                               aria-label="Apertura"
                               minH="11"
                               fontSize="md"
@@ -518,6 +540,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                         <Box>
                           <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Ancho (m)</Text>
                           <Campo
+                            id={`budget-item-${i}-vano-ancho`}
+                            name={`items[${i}].vano.anchoM`}
                             aria-label="Ancho en metros"
                             inputMode="decimal"
                             bg="sheet.paper"
@@ -529,6 +553,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                         <Box>
                           <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Alto (m)</Text>
                           <Campo
+                            id={`budget-item-${i}-vano-alto`}
+                            name={`items[${i}].vano.altoM`}
                             aria-label="Alto en metros"
                             inputMode="decimal"
                             bg="sheet.paper"
@@ -584,6 +610,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
         <SheetSection title="NOTAS">
           <Texto
             ref={autoResize}
+            id="budget-notas"
+            name="notas"
             aria-label="Notas para el cliente"
             rows={1}
             css={{ fieldSizing: "content" }}

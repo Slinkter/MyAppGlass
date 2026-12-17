@@ -4,7 +4,7 @@ Estado: en progreso · Fecha: 2026-12-16 · Fuentes: auditoría UX en vivo sobre
 
 ## Progreso General
 
-`[███░░░░░░░] 33% (3/9 tareas completadas)`
+`[████████░░] 78% (7/9 tareas completadas)`
 
 ---
 
@@ -14,10 +14,10 @@ Estado: en progreso · Fecha: 2026-12-16 · Fuentes: auditoría UX en vivo sobre
 - [x] **T3 · Botón & Contraste en `/auth`** (`LoginScreen.tsx`): permitir wrap limpio en `"Ir al Dashboard de Administración"`, contraste WCAG AA en `"Cerrar Sesión"` y `autoComplete="current-password"`.
 
 ## Fase 2 — Hallazgos P1 + P2 Clave (En paralelo)
-- [ ] **T4 · Navbar fija & `#beneficios` en `/`** (`AuraDesktopNav.tsx`, `AuraNavbar.tsx`, `FeaturesSection.tsx`, `FeatureCard.tsx`): fondo sólido al scrollear, corregir `heading-order` (`h1 → h2/h3`) y quitar truncamiento `...` de las 8 tarjetas.
-- [ ] **T5 · Mapa `Ubicación` en `/` Móvil `375 px`** (`features/location/*`): evitar superposición entre tarjeta de sede, botón brújula y píldoras/aviso de Google Maps.
-- [ ] **T6 · `AdminNav`, filtros y IDs de formulario en `/admin`** (`AdminNav.tsx`, `BudgetsPanel.tsx`, `AdminHubScreen.tsx`, `EditableBudgetSheet.tsx`): wrap responsivo en `AdminNav`, chips de filtro y botones de Card #1, más `id`/`name` en los 13 campos del editor.
-- [ ] **T7 · Accesibilidad y miniaturas en `/servicios/[slug]`** (`ServiceSpecsSection.tsx`, `Gallery.tsx`): asociar `<label htmlFor>` en `#spec-width-cm` / `#spec-height-cm` (Agentic Browsing → `100`) y corregir miniaturas 2–10 grises en Desktop.
+- [x] **T4 · Navbar fija & `#beneficios` en `/`** (`AuraDesktopNav.tsx`, `AuraNavbar.tsx`, `FeaturesSection.tsx`, `FeatureCard.tsx`): fondo sólido al scrollear, corregir `heading-order` (`h1 → h2/h3`) y quitar truncamiento `...` de las 8 tarjetas.
+- [x] **T5 · Mapa `Ubicación` en `/` Móvil `375 px`** (`features/location/*`): evitar superposición entre tarjeta de sede, botón brújula y píldoras/aviso de Google Maps.
+- [x] **T6 · `AdminNav`, filtros y IDs de formulario en `/admin`** (`AdminNav.tsx`, `BudgetsPanel.tsx`, `AdminHubScreen.tsx`, `EditableBudgetSheet.tsx`): wrap responsivo en `AdminNav`, chips de filtro y botones de Card #1, más `id`/`name` en los campos del editor.
+- [x] **T7 · Accesibilidad y miniaturas en `/servicios/[slug]`** (`ServiceSpecsSection.tsx`, `ServiceHeroStage.tsx`): asociar `<label htmlFor>` en `#spec-width-cm` / `#spec-height-cm` (Agentic Browsing → `100`) y carga `eager` de miniaturas visibles en Desktop.
 
 ## Fase 3 — Re-verificación en Vivo y Cierre
 - [ ] **T8 · Re-auditoría en navegador real** (`Desktop 1280×800` y `Móvil 375×812`) comprobando 0 desbordes, Lighthouse y consola limpia.

@@ -45,19 +45,26 @@ const AuraNavbar = React.memo(() => {
 
   return (
     <>
-      {/* DESKTOP NAVBAR (Aura Floating Island - Oculto en /servicios para experiencia inmersiva) */}
+      {/* DESKTOP NAVBAR (Barra superior limpia; adquiere superficie sólida y borde al hacer scroll) */}
       {!isServicesPage && (
         <Box
           as="header"
           position="sticky"
-          top="6"
+          top="0"
           zIndex="sticky"
           display={{ base: "none", md: "flex" }}
           justifyContent="center"
+          alignItems="center"
           w="full"
+          py="2"
+          bg={isScrolled ? "bg.surface" : "transparent"}
+          borderBottomWidth="1px"
+          borderColor={isScrolled ? "border.subtle" : "transparent"}
+          boxShadow={isScrolled ? "navDesktop" : "none"}
           pointerEvents="auto"
           opacity={1}
-          transition="box-shadow 0.3s ease"
+          transition="background-color 0.2s ease, border-color 0.2s ease"
+          _motionReduce={{ transition: "none" }}
         >
           <Box pointerEvents="auto">
             <AuraDesktopNav isScrolled={isScrolled} variant="studio" />

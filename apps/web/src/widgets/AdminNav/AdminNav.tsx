@@ -48,18 +48,13 @@ export const AdminNav: React.FC = () => {
       border="1px solid"
       borderColor="border.default"
     >
-      <HStack justify="space-between" wrap="wrap" gap="3">
+      <HStack justify="space-between" align="start" flexWrap="wrap" gap="3">
         <HStack
           gap="1.5"
-          wrap="nowrap"
+          flexWrap="wrap"
           flex="1"
-          minW="0"
+          minW={{ base: "full", md: "md" }}
           maxW="100%"
-          overflowX="auto"
-          css={{
-            "&::-webkit-scrollbar": { display: "none" },
-            scrollbarWidth: "none",
-          }}
         >
           {/* Botón Volver al Sitio Web */}
           <Box
@@ -71,7 +66,7 @@ export const AdminNav: React.FC = () => {
             whiteSpace="nowrap"
             minH="11"
             minW="11"
-            px="3"
+            px={{ base: "2.5", md: "3" }}
             py="2"
             borderRadius="xl"
             fontSize="xs"
@@ -106,12 +101,12 @@ export const AdminNav: React.FC = () => {
                 asChild
                 display="inline-flex"
                 alignItems="center"
-                gap="2"
+                gap="1.5"
                 flexShrink={0}
                 whiteSpace="nowrap"
                 minH="11"
                 minW="11"
-                px="3.5"
+                px={{ base: "2.5", md: "3" }}
                 py="2"
                 borderRadius="xl"
                 fontSize="xs"
