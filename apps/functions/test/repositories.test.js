@@ -30,8 +30,14 @@ function crearFakeBucket(bucketName) {
 describe("statusRepository", () => {
   test("findById busca en contact_submissions y luego en libro_de_reclamaciones", async () => {
     const db = crearFakeDb()
-      .sembrar("contact_submissions", "GYA-CON-2026-AAA111", { nombreCompleto: "Luis Pérez", status: "RECIBIDO" })
-      .sembrar("libro_de_reclamaciones", "GYA-REC-2026-BBB222", { nombreCompleto: "Ana Díaz", status: "EN_PROCESO" });
+      .sembrar("contact_submissions", "GYA-CON-2026-AAA111", {
+        nombreCompleto: "Luis Pérez",
+        status: "RECIBIDO",
+      })
+      .sembrar("libro_de_reclamaciones", "GYA-REC-2026-BBB222", {
+        nombreCompleto: "Ana Díaz",
+        status: "EN_PROCESO",
+      });
 
     const repo = createStatusRepository(db);
 
@@ -53,8 +59,10 @@ describe("statusRepository", () => {
   });
 
   test("findByCandidates evalúa candidatos en orden y devuelve el primero existente", async () => {
-    const db = crearFakeDb()
-      .sembrar("contact_submissions", "GYA-CON-2026-ABC123", { nombreCompleto: "María Soto", status: "RECIBIDO" });
+    const db = crearFakeDb().sembrar("contact_submissions", "GYA-CON-2026-ABC123", {
+      nombreCompleto: "María Soto",
+      status: "RECIBIDO",
+    });
 
     const repo = createStatusRepository(db);
     const encontrado = await repo.findByCandidates(["gya-con-2026-abc123", "GYA-CON-2026-ABC123"]);
@@ -114,7 +122,7 @@ describe("presupuestoRepository", () => {
         await txRepo.nextCorrelativo();
         throw new Error("fallo simulado");
       }),
-      { message: "fallo simulado" }
+      { message: "fallo simulado" },
     );
     assert.equal(db.almacen.get("contadores/presupuestos-formales").seq, 2);
   });
@@ -125,7 +133,7 @@ describe("presupuestoRepository", () => {
 
     await assert.rejects(
       repo.runInTransaction((txRepo) => txRepo.nextCorrelativo()),
-      (err) => err instanceof DomainError && err.code === ERROR_CODES.INTERNAL
+      (err) => err instanceof DomainError && err.code === ERROR_CODES.INTERNAL,
     );
     assert.equal(db.almacen.has("contadores/presupuestos-formales"), false);
   });
@@ -157,7 +165,9 @@ describe("solicitudRepository", () => {
     };
 
     const repo = createSolicitudRepository(db);
-    const conCode = await repo.createContacto((id) => ({ id, name: "Carlos" }), { randomInt: () => 0 });
+    const conCode = await repo.createContacto((id) => ({ id, name: "Carlos" }), {
+      randomInt: () => 0,
+    });
     const recCode = await repo.createReclamo({ nombreCompleto: "Elena" }, { randomInt: () => 1 });
 
     assert.match(conCode, /^GYA-CON-\d{4}-[A-Z2-9]{6}$/);
@@ -165,8 +175,14 @@ describe("solicitudRepository", () => {
     assert.equal(almacen.get(`contact_submissions/${conCode}`).name, "Carlos");
     assert.equal(almacen.get(`libro_de_reclamaciones/${recCode}`).id, recCode);
 
-    await repo.updateContactoNotifications(conCode, { admin: { status: "SENT" }, client: { status: "SENT" } });
-    await repo.updateReclamoNotifications(recCode, { admin: { status: "SENT" }, client: { status: "FAILED" } });
+    await repo.updateContactoNotifications(conCode, {
+      admin: { status: "SENT" },
+      client: { status: "SENT" },
+    });
+    await repo.updateReclamoNotifications(recCode, {
+      admin: { status: "SENT" },
+      client: { status: "FAILED" },
+    });
     assert.equal(updates.length, 2);
     assert.equal(updates[0].ruta, `contact_submissions/${conCode}`);
     assert.equal(updates[1].ruta, `libro_de_reclamaciones/${recCode}`);
@@ -189,13 +205,19 @@ describe("storageAdapter", () => {
     assert.equal(res.token, "token-fijo-123");
     assert.equal(
       res.downloadUrl,
-      "https://firebasestorage.googleapis.com/v0/b/gya-app-4c8a9.firebasestorage.app/o/presupuestos%2FPRES-0001%2FPRES-0001-v1.pdf?alt=media&token=token-fijo-123"
+      "https://firebasestorage.googleapis.com/v0/b/gya-app-4c8a9.firebasestorage.app/o/presupuestos%2FPRES-0001%2FPRES-0001-v1.pdf?alt=media&token=token-fijo-123",
     );
     assert.equal(bucket.guardados.length, 1);
     assert.equal(bucket.guardados[0].opciones.contentType, "application/pdf");
     assert.equal(bucket.guardados[0].opciones.resumable, false);
-    assert.equal(bucket.guardados[0].opciones.metadata.contentDisposition, "inline; filename=\"PRES-0001.pdf\"");
-    assert.equal(bucket.guardados[0].opciones.metadata.metadata.firebaseStorageDownloadTokens, "token-fijo-123");
+    assert.equal(
+      bucket.guardados[0].opciones.metadata.contentDisposition,
+      'inline; filename="PRES-0001.pdf"',
+    );
+    assert.equal(
+      bucket.guardados[0].opciones.metadata.metadata.firebaseStorageDownloadTokens,
+      "token-fijo-123",
+    );
   });
 
   test("buildDownloadUrl retorna null si falta bucketName", () => {
@@ -212,7 +234,11 @@ describe("DI directa en servicios con factories", () => {
           return {
             id: "GYA-CON-2026-AAAAAA",
             source: "contacto",
-            data: { nombreCompleto: "Pedro Ramos", status: "ATENDIDO", createdAtIso: "2026-12-01T00:00:00.000Z" },
+            data: {
+              nombreCompleto: "Pedro Ramos",
+              status: "ATENDIDO",
+              createdAtIso: "2026-12-01T00:00:00.000Z",
+            },
           };
         },
       },
@@ -225,19 +251,30 @@ describe("DI directa en servicios con factories", () => {
   });
 
   test("createPresupuestoPdfService y createPresupuestoService aceptan repos/adapters inyectados", async () => {
-    const db = crearFakeDb()
-      .sembrar("clientes", "cli-1", { fullName: "Cliente DI", dniRuc: "20123456789", isActive: true });
+    const db = crearFakeDb().sembrar("clientes", "cli-1", {
+      fullName: "Cliente DI",
+      dniRuc: "20123456789",
+      isActive: true,
+    });
     const presupuestoRepo = createPresupuestoRepository(db);
     const presupuestoService = createPresupuestoService({ presupuestoRepo });
 
     const creado = await presupuestoService.guardarPresupuesto(
       {
         clienteId: "cli-1",
-        items: [{ descripcion: "Servicio DI", tipo: "servicio", unidad: "servicio", cantidad: 1, precioUnitario: 118 }],
+        items: [
+          {
+            descripcion: "Servicio DI",
+            tipo: "servicio",
+            unidad: "servicio",
+            cantidad: 1,
+            precioUnitario: 118,
+          },
+        ],
         validezDias: 1,
       },
       { uid: "admin-di" },
-      new Date("2026-12-16T10:00:00.000Z")
+      new Date("2026-12-16T10:00:00.000Z"),
     );
     assert.equal(creado.numero, "PRES-0001");
 
@@ -249,7 +286,11 @@ describe("DI directa en servicios con factories", () => {
       renderPdf: async () => Buffer.from("%PDF-di"),
     });
 
-    const pdf = await generarPdf({ numero: "PRES-0001" }, { uid: "admin-di" }, new Date("2026-12-16T11:00:00.000Z"));
+    const pdf = await generarPdf(
+      { numero: "PRES-0001" },
+      { uid: "admin-di" },
+      new Date("2026-12-16T11:00:00.000Z"),
+    );
     assert.deepEqual(pdf, { path: "presupuestos/PRES-0001/PRES-0001-v1.pdf", version: 1 });
   });
 });

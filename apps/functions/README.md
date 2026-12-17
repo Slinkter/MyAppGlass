@@ -5,7 +5,7 @@
 
 ## 1. Propósito
 
-Backend serverless de GLASS & ALUMINUM COMPANY S.A.C. sobre Firebase Functions v2 (Node.js 22, CommonJS). Atiende tres funciones HTTP del sitio público:
+Backend serverless de GLASS & ALUMINUM COMPANY S.A.C. sobre Firebase Functions v2 (Node.js 22, TypeScript). Atiende tres funciones HTTP del sitio público:
 
 - **`submitReclamo`**: Libro de Reclamaciones (Indecopi, D.S. N° 011-2011-PCM, Ley N° 29571 y Ley N° 31435).
 - **`submitContacto`**: formulario de contacto y cotizaciones.
@@ -17,13 +17,13 @@ Cada envío válido se guarda en Firestore, se notifica por correo con Resend (a
 
 ```mermaid
 flowchart TD
-  INDEX["index.js<br/>admin.initializeApp + exports"] --> HTTP
+  INDEX["index.ts → bundle lib/index.js<br/>admin.initializeApp + exports"] --> HTTP
   HTTP["http/<br/>submitReclamo, submitContacto, checkStatus"] --> GUARDS
   GUARDS["guards/withGuards<br/>método, IP, rate limit"] --> SVC
   HTTP -. checkStatus lee Firestore .-> FS
   SVC["services/<br/>reclamoService, contactoService"] --> ANTI["guards/antiBot"]
   SVC --> CAP["guards/captcha<br/>matemático + reCAPTCHA"]
-  SVC --> SCH["schemas/ (Zod)"]
+  SVC --> SCH["@gya/shared/schemas (Zod)"]
   SVC --> ADP["adapters/<br/>mailer, idGenerator, sanitize"]
   SVC --> TPL["templates/ (HTML de correos)"]
   ADP --> FS[("Firestore")]
@@ -33,29 +33,31 @@ flowchart TD
 
 | Ruta | Responsabilidad |
 |---|---|
-| `index.js` | Inicializa `firebase-admin` y exporta las tres funciones. |
-| `src/http/` | Un archivo por función HTTP. Define `onRequest` (timeout, memoria, `maxInstances`, secretos, CORS) y envuelve el handler con `withGuards`. |
-| `src/guards/withGuards.js` | Envoltorio común: responde 405 si el método no está permitido, obtiene la IP, aplica el rate limit y decide la política ante fallo de Firestore (`failOpen`). |
-| `src/guards/clientIp.js` | Obtiene la IP del cliente desde `X-Forwarded-For` (ver sección 4). |
-| `src/guards/rateLimit.js` | Rate limit atómico en Firestore (transacción), por función e IP. |
-| `src/guards/antiBot.js` | Predicados anti-bot: honeypot, envío demasiado rápido (`_ts`) y texto basura. |
-| `src/guards/captcha.js` | Reto matemático firmado (`validateMathCaptcha`) y verificación de reCAPTCHA v3 (`verifyRecaptcha`). |
-| `src/schemas/` | Esquemas Zod `reclamo.js` y `contacto.js`: validación del lado del servidor. |
-| `src/services/` | Lógica de negocio: `reclamoService.js` (`sendEmailLogic`) y `contactoService.js` (`sendContactEmailLogic`). |
-| `src/adapters/mailer.js` | Cliente de Resend y `sendNotifications` (envío en paralelo con `Promise.allSettled`). |
-| `src/adapters/idGenerator.js` | Códigos de seguimiento `GYA-REC-...` / `GYA-CON-...` con `createWithUniqueCode`. |
-| `src/adapters/sanitize.js` | `stripHtml`, listas blancas de campos (`buildSafeReclamoPayload`, `buildSafeContactPayload`) y `sanitizeHtml`. |
-| `src/templates/` | HTML de los correos (administrador y cliente) para cada flujo. `emailLayout.js` es el layout compartido (tablas, estilos en línea, logo por URL pública `https://gyacompany.com/logovcr.png`, pie con datos de la empresa); `reclamoEmails.js` y `contactoEmails.js` solo arman el cuerpo. Los datos del usuario siempre pasan por `sanitizeHtml`. |
-| `src/config/cors.js` | Orígenes permitidos: en producción solo dominios de la empresa y Firebase Hosting; `localhost` y `127.0.0.1` fuera de producción. |
-| `src/config/limits.js` | Ventana del rate limit, máximos por función, `TRUSTED_PROXY_HOPS` y horas de TTL. |
-| `emailSender.js`, `mathCaptchaValidator.js` | Shims de compatibilidad: solo re-exportan código de `src/`. |
-| `test/` | Pruebas con `node:test`. `helpers.js` inyecta dobles de Resend y de `fetch` (reCAPTCHA) y `fakeDb.js` simula Firestore. |
-| `.eslintrc.js` | Configuración de ESLint 8 (`eslint:recommended` y `google`). |
+| `index.ts` | Inicializa `firebase-admin` y exporta las funciones; `esbuild` lo empaqueta en `lib/index.js` (entry `main`). |
+| `src/http/` | `.ts` por función HTTP. Define `onRequest` (timeout, memoria, `maxInstances`, secretos, CORS) y envuelve el handler con `withGuards`. |
+| `src/guards/withGuards.ts` | Envoltorio común: responde 405 si el método no está permitido, obtiene la IP, aplica el rate limit y decide la política ante fallo de Firestore (`failOpen`). |
+| `src/guards/clientIp.ts` | Obtiene la IP del cliente desde `X-Forwarded-For` (ver sección 4). |
+| `src/guards/rateLimit.ts` | Rate limit atómico en Firestore (transacción), por función e IP. |
+| `src/guards/antiBot.ts` | Predicados anti-bot: honeypot, envío demasiado rápido (`_ts`) y texto basura. |
+| `src/guards/captcha.ts` | Reto matemático firmado (`validateMathCaptcha`) y verificación de reCAPTCHA v3 (`verifyRecaptcha`). |
+| `packages/shared/src/schemas/` | Esquemas Zod compartidos (incluye `reclamo-backend-schema.ts` y `contacto-backend-schema.ts`): validación y contrato OpenAPI. |
+| `src/services/` | Lógica de negocio: `reclamoService.ts` (`sendEmailLogic`), `contactoService.ts` (`sendContactEmailLogic`), presupuestos, estado y roles. |
+| `src/repositories/` | Acceso a Firestore con transacciones reutilizables. |
+| `src/adapters/mailer.ts` | Cliente de Resend y `sendNotifications` (envío en paralelo con `Promise.allSettled`). |
+| `src/adapters/idGenerator.ts` | Códigos de seguimiento `GYA-REC-...` / `GYA-CON-...` con `createWithUniqueCode`. |
+| `src/adapters/sanitize.ts` | `stripHtml`, listas blancas de campos (`buildSafeReclamoPayload`, `buildSafeContactPayload`) y `sanitizeHtml`. |
+| `src/templates/` | HTML de los correos (administrador y cliente) y PDF A4. `emailLayout.ts` es el layout compartido (tablas, estilos en línea, logo por URL pública `https://gyacompany.com/logovcr.png`, pie con datos de la empresa); `reclamoEmails.ts` y `contactoEmails.ts` solo arman el cuerpo. Los datos del usuario siempre pasan por `sanitizeHtml`. |
+| `src/config/cors.ts` | Orígenes permitidos: en producción solo dominios de la empresa y Firebase Hosting; `localhost` y `127.0.0.1` fuera de producción. |
+| `src/config/limits.ts` | Ventana del rate limit, máximos por función, `TRUSTED_PROXY_HOPS` y horas de TTL. |
+| `emailSender.ts`, `mathCaptchaValidator.ts` | Shims de compatibilidad: solo re-exportan código de `src/`. |
+| `test/` | Pruebas con `node:test` + `tsx`. `helpers.js` inyecta dobles de Resend y de `fetch` (reCAPTCHA) y `fakeDb.js` simula Firestore. |
+| `oxlint.config.ts` | Configuración de Oxlint para `apps/functions`; el formato lo aplica Oxfmt. |
 
 Notas de organización:
 
-- `functions/` usa **npm** (tiene `package-lock.json`), no pnpm.
-- `functions/.gitignore` ignora `node_modules/` y `*.local`; el `.env` local queda ignorado por la regla `.env` del `.gitignore` raíz.
+- `functions/` es parte del workspace **pnpm** (sin `package-lock.json`).
+- El build (`pnpm --filter @gya/functions build`) empaqueta `@gya/shared` dentro de `lib/index.js`; `lib/` está ignorado por git y `firebase.json` lo reconstruye en `predeploy`.
+- `functions/.gitignore` ignora `node_modules/`, `lib/` y `*.local`; el `.env` local queda ignorado por la regla `.env` del `.gitignore` raíz.
 
 ## 3. Funciones expuestas
 
@@ -69,21 +71,21 @@ Común a las tres: `memory: 256MiB`, `maxInstances: 10`, CORS con `ALLOWED_ORIGI
 
 ### Callables del panel /admin
 
-Definidas en `src/callable/presupuestos.js`. No usan `withGuards`: son `onCall` y exigen el custom claim `role: 'admin'` con `src/guards/requireAdmin.js`. No declaran secretos.
+Definidas en `src/callable/presupuestos.ts`. No usan `withGuards`: son `onCall` y exigen el custom claim `role: 'admin'` con `src/guards/requireAdmin.ts`. No declaran secretos.
 
 | Función | Qué hace | Escribe en |
 |---|---|---|
 | `guardarPresupuesto` | Crea o edita un borrador; calcula subtotal, IGV y total y reserva el correlativo `PRES-0001` en una transacción | `presupuestos`, `contadores/presupuestos-formales` |
 | `cambiarEstadoPresupuesto` | borrador → enviado → aprobado \| rechazado; fija la fecha de vencimiento al enviar | `presupuestos` |
 | `cambiarEtapaPresupuesto` | Etapa del servicio (visita técnica, presupuesto, instalación, entregado); instalación y entrega exigen el presupuesto aprobado, y uno rechazado no avanza | `presupuestos` |
-| `generarPresupuestoPdf` | Arma la hoja A4 (`src/templates/presupuestoPdf.js`, `pdfkit`) y la archiva | Storage `presupuestos/{numero}/`, `presupuestos` |
+| `generarPresupuestoPdf` | Arma la hoja A4 (`src/templates/presupuestoPdf.ts`, `pdfkit`) y la archiva | Storage `presupuestos/{numero}/`, `presupuestos` |
 | `setAdminRole` | Asigna o retira el claim de admin a un correo | Auth, `users` |
 
-La lógica vive en `src/services/presupuestoService.js` y `adminRoleService.js` (probadas con `test/fakeDb.js`). Los schemas y el cálculo de totales vienen de `src/shared/`, que se genera desde `packages/shared` con `pnpm run shared:sync` (no editar a mano).
+La lógica vive en `src/services/presupuestoService.ts` y `adminRoleService.ts` (probadas con `test/fakeDb.js`). Los schemas y el cálculo de totales se importan de `@gya/shared` (`packages/shared/src/`), que el build empaqueta en `lib/index.js`.
 
 ## 4. Flujo paso a paso de un reclamo (`submitReclamo`)
 
-Orden real del código (`src/http/submitReclamo.js` → `src/services/reclamoService.js`):
+Orden real del código (`src/http/submitReclamo.ts` → `src/services/reclamoService.ts`):
 
 1. **Método** (`withGuards`): si no es POST, responde **405**.
 2. **IP del cliente** (`clientIp.js`): se toma la entrada de `X-Forwarded-For` que añade la infraestructura (Cloud Run / Google Front End), es decir la entrada en la posición `length - TRUSTED_PROXY_HOPS` con `TRUSTED_PROXY_HOPS = 1`. Si no hay cabecera válida se usa la IP del socket; si tampoco, `"unknown"`. **DESPLEGADO el 2026-10-29** y de confirmación empírica (sección 11).
@@ -155,19 +157,18 @@ Las reglas incluyen un cierre por defecto que deniega todo lo no listado. Las re
 
 ## 8. Calidad: pruebas, lint y auditoría
 
-Ejecutar desde `apps/functions/` (o `pnpm run test:functions` desde la raíz):
+Ejecutar desde la raíz:
 
 ```bash
-cd apps/functions
-npm test          # node --test test/*.test.js
-npm run lint      # ESLint 8 con .eslintrc.js
-npm audit --omit=dev
+pnpm run test:functions   # build esbuild + node --import tsx --test test/*.test.js
+pnpm --filter @gya/functions run lint   # Oxlint
+pnpm --filter @gya/functions run build  # bundle lib/index.js
 ```
 
-- **Pruebas**: 147 pruebas, todas en verde el 2026-11-02. Usan `node:test` con dobles de Resend, Firestore y reCAPTCHA (`fetch`); no necesitan emulador. `test/openapi.test.js` falla si `docs/08-seguridad-y-backend/api/openapi.json` está desactualizado respecto de los schemas de `src/schemas/` (regenerar con `pnpm run contract:generate` desde la raíz).
-- **Contrato de la API**: el schema Zod de `src/schemas/` es la fuente de `docs/08-seguridad-y-backend/api/openapi.json`. Si cambias un campo, sigue `docs/08-seguridad-y-backend/api/README.md` (también hay que agregarlo a la lista blanca `buildSafeReclamoPayload` si se persiste).
+- **Pruebas**: 206 pruebas en verde con `node:test` + `tsx` y dobles de Resend, Firestore y reCAPTCHA (`fetch`); no necesitan emulador. `test/openapi.test.js` falla si `docs/08-seguridad-y-backend/api/openapi.json` está desactualizado respecto de los schemas compartidos (regenerar con `pnpm run contract:generate` desde la raíz).
+- **Contrato de la API**: los schemas Zod de `packages/shared/src/schemas/` (`reclamo-backend-schema.ts` y `contacto-backend-schema.ts`) son la fuente de `docs/08-seguridad-y-backend/api/openapi.json`. Si cambias un campo, corre `pnpm run contract:generate` y sigue `docs/08-seguridad-y-backend/api/README.md` (también hay que agregarlo a la lista blanca `buildSafeReclamoPayload` si se persiste).
 - **Prueba de punta a punta sin producción**: con `firebase emulators:start --only firestore` se puede ejecutar `sendEmailLogic` real contra el Firestore del emulador, con Resend y reCAPTCHA simulados. Un envío real por Resend manda correos de verdad.
-- **Lint**: 0 errores y 1 advertencia de `max-len` en `src/services/reclamoService.js` (línea 70).
+- **Lint**: Oxlint (`oxlint.config.ts`) sobre `apps/functions`; sin errores (puede reportar advertencias `no-explicit-any`).
 - **Auditoría de producción**: 11 vulnerabilidades (1 alta, 10 moderadas). La alta es `body-parser`, transitiva vía `@google-cloud/functions-framework`, que es dependencia directa. Según el análisis previo del equipo, corregirlas exige subir `@google-cloud/functions-framework` a 4.0.1 (Express 5) o `firebase-admin` a 14, cambios que rompen compatibilidad y no se han aplicado.
 - **Emulador local**: `npm run serve` (requiere Java JDK). Las URL del frontend se apuntan al emulador según [GUIA-DESARROLLO.md](../../docs/03-arquitectura/GUIA-DESARROLLO.md).
 - **Postman**: las colecciones de `tests/postman/` están alineadas con el contrato actual (commit `61af7db`). Ver tests/postman/README.md.
@@ -182,13 +183,15 @@ npm audit --omit=dev
 
 ### Procedimiento
 
-Desde la raíz del repositorio, con validación previa en `functions/`:
+Desde la raíz del repositorio, con validación previa:
 
 ```bash
-cd apps/functions && npm test && npm run lint && cd ../..
+pnpm run test:functions && pnpm --filter @gya/functions run lint
 # Apartar el .env local antes (ver "Advertencias") y restaurarlo después
 firebase deploy --only functions:submitReclamo,functions:submitContacto,functions:checkStatus --non-interactive
 ```
+
+El `predeploy` de `firebase.json` reconstruye `apps/functions/lib/index.js` antes de subir las funciones.
 
 Tras el despliegue:
 
@@ -215,7 +218,7 @@ Reutilizar los bloques existentes en lugar de copiar lógica:
 Pasos:
 
 1. **Límite**: añadir la entrada en `RATE_LIMITS` de `src/config/limits.js`.
-2. **Esquema**: `src/schemas/presupuesto.js` con Zod.
+2. **Esquema**: schema Zod en `packages/shared/src/schemas/`.
 3. **Servicio**: `src/services/presupuestoService.js` con el orden de los flujos existentes: anti-bot, captcha matemático, reCAPTCHA, Zod, persistir y después notificar, registrando el resultado en `notifications`.
 4. **Persistencia**: `createWithUniqueCode` con la colección elegida. El prefijo nuevo (por ejemplo `PRE`) debe añadirse también al JSDoc de `generateCode` en `src/adapters/idGenerator.js`. El nombre de la colección y del prefijo son decisiones pendientes.
 5. **Handler**: `src/http/submitPresupuesto.js` con `onRequest` y `withGuards`, igual que `submitContacto.js`. Declarar solo los secretos que use.
@@ -246,7 +249,7 @@ Pasos:
 | 1 | Desplegar los cambios de la rama | **Hecho el 2026-10-29** | Capas, persistir primero, código propio y rate limit por función. |
 | 2 | Política TTL de `rate_limits` sobre `expireAt` | Pendiente (consola) | Sin la política, los documentos de rate limit no caducan solos. |
 | 3 | `TRUSTED_PROXY_HOPS = 1` | Parcialmente confirmado | Confirmado: un `X-Forwarded-For` forjado no evade el límite (la 9.ª petición da 429). Falta confirmar en el log que la IP registrada es la IP pública real y no una IP compartida de Google. Riesgo si fuera compartida: todos los usuarios comparten un cupo de 8 envíos cada 15 minutos. |
-| 4 | Captcha matemático: sal pública y firma de 32 bits | Fuera de alcance, documentado | La sal `GYA_MATH_SECURE_SALT_2026` está en `src/shared/utils/mathCaptcha.ts` y como valor por defecto en `src/guards/captcha.js`. El token es reutilizable durante 15 minutos. |
+| 4 | Captcha matemático: sal pública y firma de 32 bits | Fuera de alcance, documentado | La sal `GYA_MATH_SECURE_SALT_2026` está en `src/shared/utils/mathCaptcha.ts` de la web y como valor por defecto en `src/guards/captcha.ts`. El token es reutilizable durante 15 minutos. |
 | 5 | Secreto de reCAPTCHA en la URL de `siteverify` | Fuera de alcance, documentado | Google también admite enviarlo en el cuerpo del POST. |
 | 6 | Conflicto de los secretos en `apps/functions/.env` | Pendiente del responsable | El archivo repite `RESEND_API_KEY`, `ADMIN_EMAIL` y `RECAPTCHA_SECRET_KEY`, ya en Secret Manager, y rompe el despliegue. Renombrarlo a `.env.local` (solo emuladores) o eliminarlo. |
 | 7 | Fallo al actualizar `notifications` | Abierto | El documento queda en `PENDING` sin reintento; solo se registra en el log. |

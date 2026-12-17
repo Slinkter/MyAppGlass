@@ -13,14 +13,14 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 | --------------------------- | ----------------------------------------------------------------------------- |
 | `pnpm run dev`              | Next.js en `0.0.0.0:3000` (`@gya/web`)                                        |
 | `pnpm run build`            | Export estático → `apps/web/out/` (`next build --webpack`)                     |
-| `pnpm run typecheck`        | `pnpm -r --if-present` (web: `tsc --noEmit -p tsconfig.build.json`)            |
-| `pnpm run lint`             | Oxlint **solo de `apps/web/src/`** (`apps/web/oxlint.config.ts`)              |
+| `pnpm run typecheck`        | `pnpm -r --if-present` (web y functions)                                      |
+| `pnpm run lint`             | Oxlint de `apps/web/src/` y `apps/functions`                                  |
 | `pnpm run test` / `test:run`| Vitest watch / una pasada (jsdom, specs en `apps/web/tests`)                   |
-| `pnpm run test:functions`   | `node --test` de `apps/functions/test`                                         |
-| `pnpm run contract:generate`| Regenera `docs/08-seguridad-y-backend/api/openapi.json` desde los schemas Zod de functions            |
-| `pnpm run shared:sync`      | Copia a `apps/functions/src/shared/` los módulos de `@gya/shared` que usan las functions |
+| `pnpm run test:functions`   | Bundle (`esbuild`) + `node --import tsx --test` de `apps/functions/test`      |
+| `pnpm run contract:generate`| Regenera `docs/08-seguridad-y-backend/api/openapi.json` desde los schemas Zod compartidos |
+| `pnpm run fmt:check`        | Comprueba formato Oxfmt en todo el repo                                       |
 | `pnpm run deploy:hosting`   | `build` + `firebase deploy --only hosting`                                     |
-| `pnpm run deploy:functions` | `firebase deploy --only functions`                                             |
+| `pnpm run deploy:functions` | `test:functions` + `firebase deploy --only functions`                         |
 
 **Gotchas que cuestan tiempo:**
 
@@ -28,8 +28,9 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 - **También en un clon limpio, `build` va antes de `typecheck`.** `next-env.d.ts` está en `.gitignore` pero
   figura en el `include` de `tsconfig.json`; sin él `tsc` falla con los tipos de `*.svg`. CI hace
   exactamente `build` → `typecheck` por esto.
-- **`pnpm run lint` no cubre `apps/functions`.** Ahí el lint es ESLint 8 con `eslint-config-google`
-  y `ESLINT_USE_FLAT_CONFIG=false`; no hay script raíz que lo ejecute.
+- **`apps/functions` es TypeScript + Oxlint/Oxfmt.** Build con `esbuild` a `lib/index.js`
+  (`pnpm --filter @gya/functions build`); `main` apunta a `lib/index.js`. `@gya/shared` se importa
+  directamente y queda empaquetado en el bundle: no hay `shared:sync` ni copia en `src/shared/`.
 - **No correr `test:run` salvo que el usuario lo pida.** La validación habitual es
   `typecheck && lint && build` (ahorra tokens; CI ya corre los tests).
 - **E2E:** requiere `pnpm run build` previo; Playwright sirve `apps/web/out` en el puerto **3100**.
@@ -38,11 +39,10 @@ Monorepo pnpm (`apps/*`, `packages/*`). No usar npm/yarn en la raíz.
 - **Contrato:** `apps/functions/test/openapi.test.js` falla si `docs/08-seguridad-y-backend/api/openapi.json` no coincide con
   los schemas. Si tocas un schema, corre `pnpm run contract:generate` y actualiza
   `packages/shared/src/schemas/`.
-- **Copia de `@gya/shared` en functions:** `apps/functions/src/shared/*.js` se genera con
-  `pnpm run shared:sync` y no se edita a mano. Si cambias `presupuesto-schema.ts`,
-  `cliente-crm-schema.ts`, `lib/presupuesto-totales.ts` o `company-data.ts`, vuelve a correrlo:
-  `apps/functions/test/sharedSync.test.js` falla si quedó desactualizada. Esos archivos no usan
-  separadores numéricos (`1_000`): el lint de functions no los parsea.
+- **Schemas de backend en `packages/shared`:** `reclamo-backend-schema.ts` y
+  `contacto-backend-schema.ts` son la fuente del contrato para functions; si los cambias, corre
+  `pnpm run contract:generate`. Los tests de functions cargan los `.ts` con `tsx` y el bundle de
+  producción compila `@gya/shared` desde el mismo paquete.
 - **Reglas Firestore:** `node tests/rules/firestore.rules.test.mjs` necesita el emulador en `:8081`.
 - **Emuladores:** `firebase emulators:start --only auth,firestore,storage --project gya-app-4c8a9`
   y, en otra terminal, `NEXT_PUBLIC_USE_EMULATORS=true pnpm run dev`.
@@ -61,7 +61,7 @@ pnpm run deploy:hosting   # solo si el usuario lo pide
 pnpm --filter @gya/web exec vitest run tests/unit/window-rules.test.ts
 pnpm --filter @gya/web exec vitest run -t "nombre del caso"
 pnpm --filter @gya/web exec playwright test tests/e2e/navegacion.spec.ts
-cd apps/functions && node --test test/<archivo>.test.js
+pnpm --filter @gya/functions exec node --import tsx --test test/<archivo>.test.js
 ```
 
 ---
@@ -71,7 +71,7 @@ cd apps/functions && node --test test/<archivo>.test.js
 ```
 apps/web/          @gya/web — Next.js 16, export estático
   src/   app > screens > widgets > features > entities > shared
-apps/functions/    @gya/functions — Firebase Functions v2, Node.js 22 (CommonJS)
+apps/functions/    @gya/functions — Firebase Functions v2, Node.js 22, TypeScript (bundle esbuild)
 packages/shared/   @gya/shared — companyData, SITE_URL, schemas del contrato
 ```
 
@@ -182,10 +182,10 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
 ## 5. Backend (Firebase Functions) — tocar solo si se pide
 
 - Tres endpoints HTTP: `submitReclamo`, `submitContacto` y `checkStatus`; cada uno pasa por
-  `src/guards/withGuards.js` (método, IP, rate limit) más anti-bot y captcha. Correo con Resend.
-- Cuatro callables del panel (`src/callable/presupuestos.js`): `guardarPresupuesto`,
-  `cambiarEstadoPresupuesto`, `generarPresupuestoPdf` y `setAdminRole`. Todas empiezan con
-  `requireAdmin` (`src/guards/requireAdmin.js`): exigen el custom claim `role: 'admin'`.
+  `src/guards/withGuards.ts` (método, IP, rate limit) más anti-bot y captcha. Correo con Resend.
+- Cinco callables del panel (`src/callable/presupuestos.ts`): `guardarPresupuesto`,
+  `cambiarEstadoPresupuesto`, `cambiarEtapaPresupuesto`, `generarPresupuestoPdf` y `setAdminRole`.
+  Todas empiezan con `requireAdmin` (`src/guards/requireAdmin.ts`): exigen el custom claim `role: 'admin'`.
   Los totales y el correlativo `PRES-0001` se calculan ahí, nunca en el cliente.
 - **Admin = solo custom claim `role: 'admin'`** (reglas, functions y `AuthContext`).
   `users/{uid}.role` es informativo. El primer admin se asigna con `scripts/set-admin-claim.mjs`.

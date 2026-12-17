@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "types": ["node"],
+    "paths": {
+      "@gya/shared": ["../../packages/shared/src/index.ts"],
+      "@gya/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["index.ts", "emailSender.ts", "mathCaptchaValidator.ts", "src/**/*.ts"]
+}

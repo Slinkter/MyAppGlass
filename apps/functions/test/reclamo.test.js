@@ -56,7 +56,10 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("honeypot website_hp => GHOST_BLOCKED", async () => {
-    const r = await sendEmailLogic(h.reclamoValido({ website_hp: "http://spam.example" }), ctx.admin);
+    const r = await sendEmailLogic(
+      h.reclamoValido({ website_hp: "http://spam.example" }),
+      ctx.admin,
+    );
     assert.equal(r.id, "GHOST_BLOCKED");
     assert.equal(resendCtl.llamadas.length, 0);
     assert.equal(ctx.admin.escrituras.length, 0);
@@ -70,7 +73,10 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("texto basura tipo DESjGMdhHribOHrqXR en el nombre => GHOST_BLOCKED", async () => {
-    const r = await sendEmailLogic(h.reclamoValido({ nombreCompleto: "DESjGMdhHribOHrqXR" }), ctx.admin);
+    const r = await sendEmailLogic(
+      h.reclamoValido({ nombreCompleto: "DESjGMdhHribOHrqXR" }),
+      ctx.admin,
+    );
     assert.equal(r.id, "GHOST_BLOCKED");
     assert.equal(resendCtl.llamadas.length, 0);
     assert.equal(ctx.admin.escrituras.length, 0);
@@ -86,7 +92,9 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("sin aceptar la declaración jurada => invalid-argument y no guarda ni envía", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ aceptaTerminos: false }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ aceptaTerminos: false }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.match(err.message, /aceptaTerminos/);
     assert.equal(resendCtl.llamadas.length, 0);
@@ -94,20 +102,31 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("sin autorizar la notificación por correo => invalid-argument", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ autorizaEmail: undefined }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ autorizaEmail: undefined }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.match(err.message, /autorizaEmail/);
   });
 
   test("persiste nombrePadreMadre y los consentimientos, y el tutor aparece en ambos correos", async () => {
-    const r = await sendEmailLogic(h.reclamoValido({ nombrePadreMadre: "Rosa Pérez Díaz" }), ctx.admin);
+    const r = await sendEmailLogic(
+      h.reclamoValido({ nombrePadreMadre: "Rosa Pérez Díaz" }),
+      ctx.admin,
+    );
     const doc = ctx.admin.documento(COLECCION, r.id);
     assert.equal(doc.nombrePadreMadre, "Rosa Pérez Díaz");
     assert.equal(doc.aceptaTerminos, true);
     assert.equal(doc.autorizaEmail, true);
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
-    assert.ok(correoAdmin.html.includes("Rosa Pérez Díaz"), "el correo a la empresa debe incluir al tutor");
-    assert.ok(correoCliente.html.includes("Rosa Pérez Díaz"), "el correo al cliente debe incluir al tutor");
+    assert.ok(
+      correoAdmin.html.includes("Rosa Pérez Díaz"),
+      "el correo a la empresa debe incluir al tutor",
+    );
+    assert.ok(
+      correoCliente.html.includes("Rosa Pérez Díaz"),
+      "el correo al cliente debe incluir al tutor",
+    );
   });
 
   test("sin tutor no se muestra la fila 'Padre, madre o tutor'", async () => {
@@ -116,13 +135,17 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("captcha matemático ausente => invalid-argument", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ mathToken: undefined }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ mathToken: undefined }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.equal(err.message, "Token de seguridad matemática ausente.");
   });
 
   test("captcha matemático con respuesta incorrecta => invalid-argument", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ mathAnswer: 999 }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ mathAnswer: 999 }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.equal(err.message, "La respuesta a la pregunta matemática es incorrecta.");
   });
@@ -144,7 +167,9 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("reCAPTCHA: token ausente => permission-denied", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ recaptchaToken: undefined }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ recaptchaToken: undefined }), ctx.admin),
+    );
     assert.equal(err.code, "permission-denied");
     assert.equal(ctx.fetch.llamadas.length, 0);
   });
@@ -179,14 +204,19 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("DNI con 7 dígitos => invalid-argument", async () => {
-    const err = await h.capturarError(sendEmailLogic(h.reclamoValido({ numeroDocumento: "1234567" }), ctx.admin));
+    const err = await h.capturarError(
+      sendEmailLogic(h.reclamoValido({ numeroDocumento: "1234567" }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.equal(err.message, "El DNI debe contener exactamente 8 dígitos numéricos.");
     assert.equal(resendCtl.llamadas.length, 0);
   });
 
   test("RUC válido de 11 dígitos con prefijo 20 => ok", async () => {
-    const r = await sendEmailLogic(h.reclamoValido({ tipoDocumento: "RUC", numeroDocumento: "20606432870" }), ctx.admin);
+    const r = await sendEmailLogic(
+      h.reclamoValido({ tipoDocumento: "RUC", numeroDocumento: "20606432870" }),
+      ctx.admin,
+    );
     assert.match(r.id, PATRON_CODIGO.REC);
     assert.equal(resendCtl.llamadas.length, 2);
     assert.equal(ctx.admin.escrituras.length, 1);
@@ -197,8 +227,14 @@ describe("sendEmailLogic (reclamo)", () => {
     await sendEmailLogic(h.reclamoValido({ nombreCompleto: nombre }), ctx.admin);
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
     const escapado = "Tom &amp; Jerry&#039;s &quot;Taller&quot;";
-    assert.ok(correoAdmin.html.includes(escapado), "el HTML del admin debe contener el nombre escapado");
-    assert.ok(correoCliente.html.includes(escapado), "el HTML del cliente debe contener el nombre escapado");
+    assert.ok(
+      correoAdmin.html.includes(escapado),
+      "el HTML del admin debe contener el nombre escapado",
+    );
+    assert.ok(
+      correoCliente.html.includes(escapado),
+      "el HTML del cliente debe contener el nombre escapado",
+    );
     assert.ok(!correoAdmin.html.includes("Tom & Jerry"), "no debe quedar el & crudo en el HTML");
   });
 
@@ -207,15 +243,26 @@ describe("sendEmailLogic (reclamo)", () => {
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
     assert.ok(correoAdmin.html.includes(r.id), "el correo al admin debe contener el código real");
     assert.ok(!correoAdmin.html.includes("TEMP_ID"));
-    assert.ok(correoCliente.html.includes(r.id), "el correo al cliente debe contener el código real");
+    assert.ok(
+      correoCliente.html.includes(r.id),
+      "el correo al cliente debe contener el código real",
+    );
     assert.ok(!correoCliente.html.includes("TEMP_ID"));
-    assert.ok(correoAdmin.subject.endsWith(` - ${r.id}`), "el asunto del admin termina en el código");
+    assert.ok(
+      correoAdmin.subject.endsWith(` - ${r.id}`),
+      "el asunto del admin termina en el código",
+    );
     assert.ok(correoCliente.subject.includes(r.id), "el asunto del cliente incluye el código");
   });
 
   test("persiste en Firestore antes de enviar correos", async () => {
     await sendEmailLogic(h.reclamoValido(), ctx.admin);
-    assert.deepEqual(ctx.eventos, [EVENTO_CREATE, "resend.send:admin", "resend.send:cliente", EVENTO_UPDATE]);
+    assert.deepEqual(ctx.eventos, [
+      EVENTO_CREATE,
+      "resend.send:admin",
+      "resend.send:cliente",
+      EVENTO_UPDATE,
+    ]);
   });
 
   test("el documento guardado tiene id, status RECIBIDO y notifications con SENT y resendId, y no tiene resendId de nivel superior", async () => {
@@ -234,7 +281,10 @@ describe("sendEmailLogic (reclamo)", () => {
     const err = await h.capturarError(sendEmailLogic(h.reclamoValido(), ctx.admin));
     assert.equal(err.code, "internal");
     assert.match(err.message, /^Error al procesar el reclamo: /);
-    assert.ok(!err.message.includes("Firestore no disponible"), "no debe filtrar el detalle interno al cliente");
+    assert.ok(
+      !err.message.includes("Firestore no disponible"),
+      "no debe filtrar el detalle interno al cliente",
+    );
     assert.equal(resendCtl.llamadas.length, 0, "no debe enviarse ningún correo");
     assert.deepEqual(ctx.eventos, [EVENTO_CREATE]);
     assert.equal(ctx.admin.escrituras.length, 0);
@@ -251,7 +301,10 @@ describe("sendEmailLogic (reclamo)", () => {
   test("sigue rechazando < > { }", async () => {
     for (const caracter of ["<", ">", "{", "}"]) {
       const err = await h.capturarError(
-        sendEmailLogic(h.reclamoValido({ detalle: `Compré la ventana ${caracter} y llegó rota.` }), ctx.admin)
+        sendEmailLogic(
+          h.reclamoValido({ detalle: `Compré la ventana ${caracter} y llegó rota.` }),
+          ctx.admin,
+        ),
       );
       assert.equal(err.code, "invalid-argument", `debe rechazar ${caracter}`);
       assert.match(err.message, /detalle: Caracteres no permitidos/);
@@ -293,15 +346,24 @@ describe("sendEmailLogic (reclamo)", () => {
   });
 
   test("el asunto no contiene saltos de línea aunque el nombre los traiga", async () => {
-    const r = await sendEmailLogic(h.reclamoValido({ nombreCompleto: "Tom &\nJerry\r\nPérez" }), ctx.admin);
+    const r = await sendEmailLogic(
+      h.reclamoValido({ nombreCompleto: "Tom &\nJerry\r\nPérez" }),
+      ctx.admin,
+    );
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
-    assert.equal(correoAdmin.subject, `HOJA DE RECLAMACIÓN - RECLAMO - Tom & Jerry Pérez - ${r.id}`);
+    assert.equal(
+      correoAdmin.subject,
+      `HOJA DE RECLAMACIÓN - RECLAMO - Tom & Jerry Pérez - ${r.id}`,
+    );
     assert.doesNotMatch(correoAdmin.subject, /[\r\n]/);
     assert.doesNotMatch(correoCliente.subject, /[\r\n]/);
   });
 
   test("el asunto conserva el nombre sin escapar HTML (el escape es solo para el cuerpo)", async () => {
     const r = await sendEmailLogic(h.reclamoValido({ nombreCompleto: "Tom & Jerry" }), ctx.admin);
-    assert.equal(resendCtl.llamadas[0].subject, `HOJA DE RECLAMACIÓN - RECLAMO - Tom & Jerry - ${r.id}`);
+    assert.equal(
+      resendCtl.llamadas[0].subject,
+      `HOJA DE RECLAMACIÓN - RECLAMO - Tom & Jerry - ${r.id}`,
+    );
   });
 });

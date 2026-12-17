@@ -56,16 +56,16 @@ Utilizamos el patrón de componentes compuestos para elementos complejos como la
 
 ## ⚙️ Backend (`apps/functions/`)
 
-Las funciones de Firebase v2 (Node.js 22, CommonJS) exponen **3 endpoints HTTP públicos** y **5 callables del panel `/admin`**:
+Las funciones de Firebase v2 (Node.js 22, TypeScript con bundle `esbuild` a `lib/index.js`) exponen **3 endpoints HTTP públicos** y **5 callables del panel `/admin`**:
 
-- **HTTP públicos** (pasan por `guards/withGuards.js`, anti-bot y captcha):
+- **HTTP públicos** (pasan por `guards/withGuards.ts`, anti-bot y captcha):
   - `submitReclamo`: Libro de Reclamaciones.
   - `submitContacto`: formulario de contacto y cotizaciones.
   - `checkStatus`: consulta pública del estado de una solicitud por código de seguimiento.
-- **Callables de `/admin`** (`src/callable/presupuestos.js`, protegidas con `guards/requireAdmin.js` — custom claim `role: 'admin'`):
+- **Callables de `/admin`** (`src/callable/presupuestos.ts`, protegidas con `guards/requireAdmin.ts` — custom claim `role: 'admin'`):
   - `guardarPresupuesto`, `cambiarEstadoPresupuesto`, `cambiarEtapaPresupuesto`, `generarPresupuestoPdf` y `setAdminRole`.
 
-El código está organizado en `http/`, `callable/`, `guards/`, `services/`, `adapters/`, `schemas/`, `templates/`, `config/` y `shared/` (copia sincronizada desde `packages/shared` con `pnpm run shared:sync`). Mientras `apps/functions` permanezca en CommonJS usa ESLint 8; la evolución por fases hacia `handler → service → repository / adapter` y TypeScript está definida en el [ADR 0012](../04-adr/0012-monorepo-pnpm-y-capas-backend.md). El detalle operativo se encuentra en [apps/functions/README.md](../../apps/functions/README.md).
+El código está organizado en `http/`, `callable/`, `guards/`, `services/`, `repositories/`, `adapters/`, `domain/`, `templates/`, `config/` y `src/assets/`; los schemas Zod y utilidades compartidas viven en `packages/shared` y se importan como `@gya/shared` dentro del bundle (sin `shared:sync`). El lint usa Oxlint y el formato Oxfmt ([ADR 0012](../04-adr/0012-monorepo-pnpm-y-capas-backend.md)). El detalle operativo se encuentra en [apps/functions/README.md](../../apps/functions/README.md).
 
 ## 🧭 Monorepo (pnpm workspace)
 
@@ -75,14 +75,14 @@ El repositorio es un workspace pnpm (`pnpm-workspace.yaml`: `apps/*` y `packages
 MyAppGlass/
 ├── apps/
 │   ├── web/          @gya/web        Next.js 16, export estático → apps/web/out/ (Oxlint + TS 7)
-│   └── functions/    @gya/functions  Firebase Functions v2 (Node.js 22, CommonJS, ESLint 8)
+│   └── functions/    @gya/functions  Firebase Functions v2 (Node.js 22, TypeScript, Oxlint + bundle esbuild)
 ├── packages/
 │   └── shared/       @gya/shared     companyData, SITE_URL, schemas Zod y utilidades compartidas
 ├── docs/             Documentación, ADRs, planes y material no-producto
-├── scripts/          Mantenimiento (contrato OpenAPI, shared:sync, auditorías, migración)
+├── scripts/          Mantenimiento (contrato OpenAPI, auditorías, migración)
 ├── tests/            Pruebas transversales (reglas de Firestore)
 ├── gcp/              Configuración de observabilidad, presupuesto y BigQuery
-├── .oxfmtrc.json     Configuración de Oxfmt (raíz, web y shared)
+├── .oxfmtrc.json     Configuración de Oxfmt (raíz, web, functions y shared)
 ├── firebase.json     hosting.public = apps/web/out; functions.source = apps/functions
 ├── firestore.rules   reglas de acceso en Firestore
 └── storage.rules     lectura pública; subida y borrado solo administradores

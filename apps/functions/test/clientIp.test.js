@@ -35,7 +35,10 @@ describe("getClientIp: X-Forwarded-For", () => {
 
   test("entradas inválidas intercaladas se descartan antes de elegir", () => {
     // Válidas: 1.1.1.1, 2.2.2.2, 3.3.3.3. Se elige la última válida: 3.3.3.3.
-    assert.equal(getClientIp(req("1.1.1.1, basura, 2.2.2.2, , 999.1.1.1, 3.3.3.3, otra")), "3.3.3.3");
+    assert.equal(
+      getClientIp(req("1.1.1.1, basura, 2.2.2.2, , 999.1.1.1, 3.3.3.3, otra")),
+      "3.3.3.3",
+    );
   });
 
   test("solo entradas inválidas en la cabecera: usa el socket", () => {
@@ -72,15 +75,15 @@ describe("getClientIp: fallback al socket", () => {
     assert.equal(getClientIp(req(undefined, "2001:db8::9")), "2001:db8::9");
   });
 
-  test("socket con valor inválido devuelve \"unknown\"", () => {
+  test('socket con valor inválido devuelve "unknown"', () => {
     assert.equal(getClientIp(req(undefined, "no-es-ip")), "unknown");
   });
 
-  test("sin cabecera ni socket devuelve \"unknown\"", () => {
+  test('sin cabecera ni socket devuelve "unknown"', () => {
     assert.equal(getClientIp(req(undefined, undefined)), "unknown");
   });
 
-  test("request sin headers ni socket devuelve \"unknown\"", () => {
+  test('request sin headers ni socket devuelve "unknown"', () => {
     assert.equal(getClientIp({}), "unknown");
     assert.equal(getClientIp(undefined), "unknown");
   });

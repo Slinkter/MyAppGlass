@@ -60,9 +60,18 @@ describe("checkRateLimitFirestore: buckets", () => {
   test("buckets separados por función (misma IP, distinto name)", async () => {
     const ip = "203.0.113.20";
     const o = { max: 1 };
-    assert.equal(await checkRateLimitFirestore(db, ip, opts(0, { ...o, name: "submitReclamo" })), true);
-    assert.equal(await checkRateLimitFirestore(db, ip, opts(1, { ...o, name: "submitReclamo" })), false);
-    assert.equal(await checkRateLimitFirestore(db, ip, opts(2, { ...o, name: "checkStatus" })), true);
+    assert.equal(
+      await checkRateLimitFirestore(db, ip, opts(0, { ...o, name: "submitReclamo" })),
+      true,
+    );
+    assert.equal(
+      await checkRateLimitFirestore(db, ip, opts(1, { ...o, name: "submitReclamo" })),
+      false,
+    );
+    assert.equal(
+      await checkRateLimitFirestore(db, ip, opts(2, { ...o, name: "checkStatus" })),
+      true,
+    );
   });
 
   test("buckets separados por IP (mismo name)", async () => {
@@ -83,7 +92,10 @@ describe("checkRateLimitFirestore: documento escrito", () => {
     assert.equal(doc.ip, "203.0.113.40");
     assert.deepEqual(doc.timestamps, [ahora]);
     assert.notEqual(doc.updatedAt, undefined);
-    assert.ok(doc.expireAt instanceof Timestamp, "expireAt debe ser un Timestamp de firebase-admin");
+    assert.ok(
+      doc.expireAt instanceof Timestamp,
+      "expireAt debe ser un Timestamp de firebase-admin",
+    );
     assert.equal(doc.expireAt.toMillis(), ahora + 24 * HORA_MS);
   });
 
@@ -92,16 +104,26 @@ describe("checkRateLimitFirestore: documento escrito", () => {
     const ip = "203.0.113.41";
     for (let i = 0; i < 10; i++) {
       const t = i * 400;
-      assert.equal(await checkRateLimitFirestore(db, ip, opts(t)), true, `petición ${i} debe permitirse`);
+      assert.equal(
+        await checkRateLimitFirestore(db, ip, opts(t)),
+        true,
+        `petición ${i} debe permitirse`,
+      );
       assert.ok(db.almacen.get("rate_limits/checkStatus_203_0_113_41").timestamps.length <= 3);
     }
-    assert.deepEqual(db.almacen.get("rate_limits/checkStatus_203_0_113_41").timestamps, [2800, 3200, 3600]);
+    assert.deepEqual(
+      db.almacen.get("rate_limits/checkStatus_203_0_113_41").timestamps,
+      [2800, 3200, 3600],
+    );
   });
 
   test("IPv6: el id usa el prefijo /64, no contiene ':' ni '.' y conserva la IP completa", async () => {
     await checkRateLimitFirestore(db, "2001:db8::1", opts(0));
     assert.ok(db.almacen.has("rate_limits/checkStatus_v6_2001_0db8_0000_0000"));
-    assert.equal(db.almacen.get("rate_limits/checkStatus_v6_2001_0db8_0000_0000").ip, "2001:db8::1");
+    assert.equal(
+      db.almacen.get("rate_limits/checkStatus_v6_2001_0db8_0000_0000").ip,
+      "2001:db8::1",
+    );
     const ids = [...db.almacen.keys()].map((k) => k.split("/")[1]);
     assert.ok(ids.length > 0);
     for (const id of ids) assert.ok(!/[:.]/.test(id), `id inválido: ${id}`);
@@ -109,7 +131,7 @@ describe("checkRateLimitFirestore: documento escrito", () => {
 });
 
 describe("checkRateLimitFirestore: casos especiales y fallos", () => {
-  test("IP \"unknown\" se permite y no toca Firestore", async () => {
+  test('IP "unknown" se permite y no toca Firestore', async () => {
     assert.equal(await checkRateLimitFirestore(db, "unknown", opts(0)), true);
     assert.equal(db.estado.transacciones, 0);
     assert.equal(db.escrituras.length, 0);
@@ -124,12 +146,18 @@ describe("checkRateLimitFirestore: casos especiales y fallos", () => {
 
   test("si la transacción falla, el error se propaga", async () => {
     const dbCaido = crearFakeDb({ fallaTransaccion: true });
-    await assert.rejects(checkRateLimitFirestore(dbCaido, "203.0.113.50", opts(0)), /Firestore no disponible/);
+    await assert.rejects(
+      checkRateLimitFirestore(dbCaido, "203.0.113.50", opts(0)),
+      /Firestore no disponible/,
+    );
   });
 
   test("si la lectura falla dentro de la transacción, el error se propaga", async () => {
     const dbCaido = crearFakeDb({ fallaLectura: true });
-    await assert.rejects(checkRateLimitFirestore(dbCaido, "203.0.113.51", opts(0)), /Firestore no disponible/);
+    await assert.rejects(
+      checkRateLimitFirestore(dbCaido, "203.0.113.51", opts(0)),
+      /Firestore no disponible/,
+    );
   });
 });
 
@@ -144,7 +172,10 @@ describe("rateLimitKey", () => {
   });
 
   test("forma comprimida y expandida comparten clave", () => {
-    assert.equal(rateLimitKey("2001:0db8:0000:0000:0000:0000:0000:0001"), rateLimitKey("2001:db8::1"));
+    assert.equal(
+      rateLimitKey("2001:0db8:0000:0000:0000:0000:0000:0001"),
+      rateLimitKey("2001:db8::1"),
+    );
   });
 
   test("mismo /64 comparte clave; /64 distintos no", () => {
@@ -170,7 +201,17 @@ describe("rateLimitKey", () => {
   });
 
   test("la clave solo contiene [0-9a-z_] (incluso con entradas raras)", () => {
-    const entradas = ["203.0.113.10", "::1", "2001:db8::1", "FE80::1%eth0", "::ffff:1.2.3.4", "1:2:3:4:5:6:7:8", "basura/../x", "1::2::3", "::ffff:999.1.1.1"];
+    const entradas = [
+      "203.0.113.10",
+      "::1",
+      "2001:db8::1",
+      "FE80::1%eth0",
+      "::ffff:1.2.3.4",
+      "1:2:3:4:5:6:7:8",
+      "basura/../x",
+      "1::2::3",
+      "::ffff:999.1.1.1",
+    ];
     for (const ip of entradas) assert.match(rateLimitKey(ip), /^[0-9a-z_]+$/, ip);
   });
 

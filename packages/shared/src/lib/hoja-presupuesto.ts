@@ -3,7 +3,7 @@
  * @description Reglas de la hoja del presupuesto del cliente que comparten la web y el PDF de las
  * functions: condiciones escritas en la hoja (viajan dentro de `notas`), anticipo, términos y
  * condiciones, medios de pago y paginación del anexo de croquis.
- * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
+ * Lo importa la web y el bundle de functions (`@gya/shared/lib/hoja-presupuesto`).
  */
 
 /** Plazo, garantía, forma de pago, comprobante y % de anticipo, escritos a mano en la hoja. */

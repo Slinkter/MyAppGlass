@@ -5,7 +5,11 @@
 const { describe, test, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
 const { crearFakeDb } = require("./fakeDb");
-const { guardarPresupuesto, cambiarEstadoPresupuesto, cambiarEtapaPresupuesto } = require("../src/services/presupuestoService");
+const {
+  guardarPresupuesto,
+  cambiarEstadoPresupuesto,
+  cambiarEtapaPresupuesto,
+} = require("../src/services/presupuestoService");
 const { requireAdmin } = require("../src/guards/requireAdmin");
 
 const ACTOR = { uid: "admin-1" };
@@ -14,8 +18,20 @@ const AHORA = new Date("2026-11-16T15:00:00.000Z");
 const entrada = (extra = {}) => ({
   clienteId: "cli-1",
   items: [
-    { productoId: "prod-vidrio", descripcion: "Vidrio templado 8 mm", unidad: "m2", cantidad: 2.5, precioUnitario: 120 },
-    { descripcion: "Instalación en obra", tipo: "servicio", unidad: "servicio", cantidad: 1, precioUnitario: 80.5 },
+    {
+      productoId: "prod-vidrio",
+      descripcion: "Vidrio templado 8 mm",
+      unidad: "m2",
+      cantidad: 2.5,
+      precioUnitario: 120,
+    },
+    {
+      descripcion: "Instalación en obra",
+      tipo: "servicio",
+      unidad: "servicio",
+      cantidad: 1,
+      precioUnitario: 80.5,
+    },
   ],
   validezDias: 15,
   ...extra,
@@ -32,13 +48,24 @@ beforeEach(() => {
     address: "Av. Prueba 123",
     district: "La Molina",
   });
-  db.sembrar("productos", "prod-vidrio", { sku: "VID-008", name: "Vidrio templado 8 mm", category: "vidrio", isActive: true });
+  db.sembrar("productos", "prod-vidrio", {
+    sku: "VID-008",
+    name: "Vidrio templado 8 mm",
+    category: "vidrio",
+    isActive: true,
+  });
 });
 
 describe("guardarPresupuesto", () => {
   test("crea PRES-0001 en borrador con totales calculados en el servidor", async () => {
     const r = await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
-    assert.deepEqual(r, { numero: "PRES-0001", estado: "borrador", subtotal: 322.46, igv: 58.04, total: 380.5 });
+    assert.deepEqual(r, {
+      numero: "PRES-0001",
+      estado: "borrador",
+      subtotal: 322.46,
+      igv: 58.04,
+      total: 380.5,
+    });
 
     const doc = db.almacen.get("presupuestos/PRES-0001");
     assert.equal(doc.numero, "PRES-0001");
@@ -46,7 +73,10 @@ describe("guardarPresupuesto", () => {
     assert.equal(doc.moneda, "PEN");
     assert.equal(doc.igvRate, 0.18);
     assert.equal(doc.creadoPor, "admin-1");
-    assert.deepEqual(doc.items.map((i) => i.importe), [300, 80.5]);
+    assert.deepEqual(
+      doc.items.map((i) => i.importe),
+      [300, 80.5],
+    );
     assert.equal(doc.items[0].sku, "VID-008");
     assert.equal(doc.items[0].tipo, "producto");
     assert.equal(doc.items[1].tipo, "servicio");
@@ -84,9 +114,15 @@ describe("guardarPresupuesto", () => {
         validezDias: 1,
       },
       ACTOR,
-      AHORA
+      AHORA,
     );
-    assert.deepEqual(r1, { numero: "PRES-0001", estado: "borrador", subtotal: 4.24, igv: 0.76, total: 5 });
+    assert.deepEqual(r1, {
+      numero: "PRES-0001",
+      estado: "borrador",
+      subtotal: 4.24,
+      igv: 0.76,
+      total: 5,
+    });
     const doc1 = db.almacen.get("presupuestos/PRES-0001");
     assert.equal(doc1.clienteId, "");
     assert.deepEqual(doc1.cliente, {
@@ -119,14 +155,16 @@ describe("guardarPresupuesto", () => {
         validezDias: 1,
       },
       ACTOR,
-      AHORA
+      AHORA,
     );
     assert.equal(r2.numero, "PRES-0002");
     assert.equal(db.almacen.get("presupuestos/PRES-0002").cliente.fullName, "");
   });
 
   test("altas simultáneas reciben correlativos distintos y consecutivos", async () => {
-    const resultados = await Promise.all([1, 2, 3, 4, 5].map(() => guardarPresupuesto(db, entrada(), ACTOR, AHORA)));
+    const resultados = await Promise.all(
+      [1, 2, 3, 4, 5].map(() => guardarPresupuesto(db, entrada(), ACTOR, AHORA)),
+    );
     const numeros = resultados.map((r) => r.numero).sort();
     assert.deepEqual(numeros, ["PRES-0001", "PRES-0002", "PRES-0003", "PRES-0004", "PRES-0005"]);
     assert.equal(db.almacen.get("contadores/presupuestos-formales").seq, 5);
@@ -134,7 +172,12 @@ describe("guardarPresupuesto", () => {
 
   test("edita un borrador sin consumir correlativo", async () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
-    const r = await guardarPresupuesto(db, entrada({ numero: "PRES-0001", items: [entrada().items[1]] }), ACTOR, AHORA);
+    const r = await guardarPresupuesto(
+      db,
+      entrada({ numero: "PRES-0001", items: [entrada().items[1]] }),
+      ACTOR,
+      AHORA,
+    );
     assert.equal(r.numero, "PRES-0001");
     assert.equal(r.total, 80.5);
     assert.equal(db.almacen.get("contadores/presupuestos-formales").seq, 1);
@@ -144,13 +187,20 @@ describe("guardarPresupuesto", () => {
   test("no edita un presupuesto enviado", async () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
-    await assert.rejects(guardarPresupuesto(db, entrada({ numero: "PRES-0001" }), ACTOR, AHORA), { code: "failed-precondition" });
+    await assert.rejects(guardarPresupuesto(db, entrada({ numero: "PRES-0001" }), ACTOR, AHORA), {
+      code: "failed-precondition",
+    });
   });
 
   test("rechaza cliente inexistente o desactivado y no consume correlativo", async () => {
-    await assert.rejects(guardarPresupuesto(db, entrada({ clienteId: "no-existe" }), ACTOR, AHORA), { code: "not-found" });
+    await assert.rejects(
+      guardarPresupuesto(db, entrada({ clienteId: "no-existe" }), ACTOR, AHORA),
+      { code: "not-found" },
+    );
     db.sembrar("clientes", "cli-2", { fullName: "Inactivo", dniRuc: "12345678", isActive: false });
-    await assert.rejects(guardarPresupuesto(db, entrada({ clienteId: "cli-2" }), ACTOR, AHORA), { code: "failed-precondition" });
+    await assert.rejects(guardarPresupuesto(db, entrada({ clienteId: "cli-2" }), ACTOR, AHORA), {
+      code: "failed-precondition",
+    });
     assert.equal(db.almacen.has("contadores/presupuestos-formales"), false);
   });
 
@@ -159,21 +209,31 @@ describe("guardarPresupuesto", () => {
     conFantasma.items[0].productoId = "prod-borrado";
     await assert.rejects(guardarPresupuesto(db, conFantasma, ACTOR, AHORA), { code: "not-found" });
     db.sembrar("productos", "prod-vidrio", { sku: "VID-008", category: "vidrio", isActive: false });
-    await assert.rejects(guardarPresupuesto(db, entrada(), ACTOR, AHORA), { code: "failed-precondition" });
+    await assert.rejects(guardarPresupuesto(db, entrada(), ACTOR, AHORA), {
+      code: "failed-precondition",
+    });
   });
 
   test("valida la entrada: sin ítems, cantidad 0, validez fuera de rango, unidad desconocida, total 0", async () => {
     const invalido = { code: "invalid-argument" };
     await assert.rejects(guardarPresupuesto(db, entrada({ items: [] }), ACTOR, AHORA), invalido);
-    await assert.rejects(guardarPresupuesto(db, entrada({ validezDias: 0 }), ACTOR, AHORA), invalido);
-    await assert.rejects(guardarPresupuesto(db, entrada({ validezDias: 91 }), ACTOR, AHORA), invalido);
+    await assert.rejects(
+      guardarPresupuesto(db, entrada({ validezDias: 0 }), ACTOR, AHORA),
+      invalido,
+    );
+    await assert.rejects(
+      guardarPresupuesto(db, entrada({ validezDias: 91 }), ACTOR, AHORA),
+      invalido,
+    );
     const cantidadCero = entrada();
     cantidadCero.items[0].cantidad = 0;
     await assert.rejects(guardarPresupuesto(db, cantidadCero, ACTOR, AHORA), invalido);
     const unidadRara = entrada();
     unidadRara.items[0].unidad = "litros";
     await assert.rejects(guardarPresupuesto(db, unidadRara, ACTOR, AHORA), invalido);
-    const gratis = entrada({ items: [{ descripcion: "Visita", unidad: "servicio", cantidad: 1, precioUnitario: 0 }] });
+    const gratis = entrada({
+      items: [{ descripcion: "Visita", unidad: "servicio", cantidad: 1, precioUnitario: 0 }],
+    });
     await assert.rejects(guardarPresupuesto(db, gratis, ACTOR, AHORA), invalido);
   });
 });
@@ -184,7 +244,12 @@ describe("cambiarEstadoPresupuesto", () => {
   });
 
   test("borrador → enviado fija la fecha de envío y el vencimiento", async () => {
-    const r = await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
+    const r = await cambiarEstadoPresupuesto(
+      db,
+      { numero: "PRES-0001", estado: "enviado" },
+      ACTOR,
+      AHORA,
+    );
     assert.equal(r.estado, "enviado");
     assert.equal(r.venceEl, "2026-12-01T15:00:00.000Z");
     const doc = db.almacen.get("presupuestos/PRES-0001");
@@ -194,24 +259,47 @@ describe("cambiarEstadoPresupuesto", () => {
 
   test("enviado → aprobado registra la fecha de resolución", async () => {
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
-    const r = await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA);
+    const r = await cambiarEstadoPresupuesto(
+      db,
+      { numero: "PRES-0001", estado: "aprobado" },
+      ACTOR,
+      AHORA,
+    );
     assert.equal(r.estado, "aprobado");
     assert.ok(db.almacen.get("presupuestos/PRES-0001").resueltoEl);
   });
 
   test("rechaza transiciones no permitidas", async () => {
     const no = { code: "failed-precondition" };
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA), no);
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA),
+      no,
+    );
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "rechazado" }, ACTOR, AHORA);
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA), no);
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA), no);
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA),
+      no,
+    );
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA),
+      no,
+    );
   });
 
   test("número inexistente o mal formado", async () => {
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "PRES-0099", estado: "enviado" }, ACTOR, AHORA), { code: "not-found" });
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "GYA-2026-0001", estado: "enviado" }, ACTOR, AHORA), { code: "invalid-argument" });
-    await assert.rejects(cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "borrador" }, ACTOR, AHORA), { code: "invalid-argument" });
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "PRES-0099", estado: "enviado" }, ACTOR, AHORA),
+      { code: "not-found" },
+    );
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "GYA-2026-0001", estado: "enviado" }, ACTOR, AHORA),
+      { code: "invalid-argument" },
+    );
+    await assert.rejects(
+      cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "borrador" }, ACTOR, AHORA),
+      { code: "invalid-argument" },
+    );
   });
 });
 
@@ -221,13 +309,22 @@ describe("requireAdmin", () => {
   });
 
   test("sesión sin claim role=admin → permission-denied", () => {
-    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { email: "a@b.com" } } }), { code: "permission-denied" });
-    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { role: "cliente" } } }), { code: "permission-denied" });
-    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { admin: true } } }), { code: "permission-denied" });
+    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { email: "a@b.com" } } }), {
+      code: "permission-denied",
+    });
+    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { role: "cliente" } } }), {
+      code: "permission-denied",
+    });
+    assert.throws(() => requireAdmin({ auth: { uid: "u1", token: { admin: true } } }), {
+      code: "permission-denied",
+    });
   });
 
   test("claim role=admin → devuelve el actor", () => {
-    assert.deepEqual(requireAdmin({ auth: { uid: "u1", token: { role: "admin", email: "a@b.com" } } }), { uid: "u1", email: "a@b.com" });
+    assert.deepEqual(
+      requireAdmin({ auth: { uid: "u1", token: { role: "admin", email: "a@b.com" } } }),
+      { uid: "u1", email: "a@b.com" },
+    );
   });
 });
 
@@ -238,15 +335,24 @@ describe("cambiarEtapaPresupuesto (ADR 0010)", () => {
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "aprobado" }, ACTOR, AHORA);
   };
 
-  test("el presupuesto nace en la etapa \"presupuesto\"", async () => {
+  test('el presupuesto nace en la etapa "presupuesto"', async () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
     assert.equal(db.almacen.get("presupuestos/PRES-0001").etapa, "presupuesto");
   });
 
   test("con el presupuesto aprobado avanza a instalación y entregado y guarda quién y cuándo", async () => {
     await aprobar();
-    const r = await cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "instalacion" }, { uid: "admin-2" }, AHORA);
-    assert.deepEqual(r, { numero: "PRES-0001", etapa: "instalacion", etapaEl: AHORA.toISOString() });
+    const r = await cambiarEtapaPresupuesto(
+      db,
+      { numero: "PRES-0001", etapa: "instalacion" },
+      { uid: "admin-2" },
+      AHORA,
+    );
+    assert.deepEqual(r, {
+      numero: "PRES-0001",
+      etapa: "instalacion",
+      etapaEl: AHORA.toISOString(),
+    });
     await cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "entregado" }, ACTOR, AHORA);
     const doc = db.almacen.get("presupuestos/PRES-0001");
     assert.equal(doc.etapa, "entregado");
@@ -255,18 +361,30 @@ describe("cambiarEtapaPresupuesto (ADR 0010)", () => {
 
   test("la instalación exige el presupuesto aprobado", async () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
-    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "instalacion" }, ACTOR, AHORA), { code: "failed-precondition" });
+    await assert.rejects(
+      cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "instalacion" }, ACTOR, AHORA),
+      { code: "failed-precondition" },
+    );
   });
 
   test("un presupuesto rechazado no avanza de etapa", async () => {
     await guardarPresupuesto(db, entrada(), ACTOR, AHORA);
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "enviado" }, ACTOR, AHORA);
     await cambiarEstadoPresupuesto(db, { numero: "PRES-0001", estado: "rechazado" }, ACTOR, AHORA);
-    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "visita_tecnica" }, ACTOR, AHORA), { code: "failed-precondition" });
+    await assert.rejects(
+      cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "visita_tecnica" }, ACTOR, AHORA),
+      { code: "failed-precondition" },
+    );
   });
 
   test("rechaza una etapa inventada y un presupuesto que no existe", async () => {
-    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "volando" }, ACTOR, AHORA), { code: "invalid-argument" });
-    await assert.rejects(cambiarEtapaPresupuesto(db, { numero: "PRES-0099", etapa: "presupuesto" }, ACTOR, AHORA), { code: "not-found" });
+    await assert.rejects(
+      cambiarEtapaPresupuesto(db, { numero: "PRES-0001", etapa: "volando" }, ACTOR, AHORA),
+      { code: "invalid-argument" },
+    );
+    await assert.rejects(
+      cambiarEtapaPresupuesto(db, { numero: "PRES-0099", etapa: "presupuesto" }, ACTOR, AHORA),
+      { code: "not-found" },
+    );
   });
 });

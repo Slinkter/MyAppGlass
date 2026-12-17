@@ -6,7 +6,7 @@ const zlib = require("node:zlib");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { renderPresupuestoPdf } = require("../src/templates/presupuestoPdf");
-const { GARANTIA_FIJA, joinNotas } = require("../src/shared/hoja-presupuesto");
+const { GARANTIA_FIJA, joinNotas } = require("../../../packages/shared/src/lib/hoja-presupuesto");
 
 const base = (items) => ({
   numero: "PRES-0001",
@@ -55,14 +55,33 @@ test("con muchas líneas pasa a más páginas sin fallar", async () => {
 });
 
 test("un borrador sin fechas ni notas también se genera", async () => {
-  const p = { ...base([item(1)]), estado: "borrador", enviadoEl: null, venceEl: null, notas: "", createdAt: new Date() };
+  const p = {
+    ...base([item(1)]),
+    estado: "borrador",
+    enviadoEl: null,
+    venceEl: null,
+    notas: "",
+    createdAt: new Date(),
+  };
   const pdf = await renderPresupuestoPdf(p);
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });
 
 test("todas las aperturas se dibujan sin fallar", async () => {
-  const aperturas = ["fija", "corrediza2", "corrediza3", "corrediza4", "fijo_corrediza", "proyectante", "batiente", "ducha"];
-  const items = aperturas.map((apertura) => ({ ...item(1), vano: { anchoM: 1.5, altoM: 1.2, apertura } }));
+  const aperturas = [
+    "fija",
+    "corrediza2",
+    "corrediza3",
+    "corrediza4",
+    "fijo_corrediza",
+    "proyectante",
+    "batiente",
+    "ducha",
+  ];
+  const items = aperturas.map((apertura) => ({
+    ...item(1),
+    vano: { anchoM: 1.5, altoM: 1.2, apertura },
+  }));
   const pdf = await renderPresupuestoPdf(base(items));
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });
@@ -79,9 +98,16 @@ test("dibuja el vano de las ventanas configuradas y sigue siendo un PDF válido"
 });
 
 test("el anexo reparte los croquis de 9 en 9 sin perder ninguno", async () => {
-  const conVano = (n) => Array.from({ length: n }, (_, i) => ({ ...item(i + 1), vano: { anchoM: 1.5, altoM: 1.2, apertura: "corrediza2" } }));
+  const conVano = (n) =>
+    Array.from({ length: n }, (_, i) => ({
+      ...item(i + 1),
+      vano: { anchoM: 1.5, altoM: 1.2, apertura: "corrediza2" },
+    }));
   const sinAnexo = paginas(await renderPresupuestoPdf(base([item(1), item(2)])));
-  assert.ok(paginas(await renderPresupuestoPdf(base(conVano(2)))) > sinAnexo, "con planos hay hoja de anexo");
+  assert.ok(
+    paginas(await renderPresupuestoPdf(base(conVano(2)))) > sinAnexo,
+    "con planos hay hoja de anexo",
+  );
   // Cada línea con plano ocupa más alto en la hoja 1; con 13 vanos hay al menos la segunda hoja de anexo más que con 9.
   const nueve = paginas(await renderPresupuestoPdf(base(conVano(9))));
   const trece = paginas(await renderPresupuestoPdf(base(conVano(13))));
@@ -89,8 +115,15 @@ test("el anexo reparte los croquis de 9 en 9 sin perder ninguno", async () => {
 });
 
 test("una línea sin dibujo (baranda) no genera hoja de anexo", async () => {
-  const baranda = { ...item(1), descripcion: "Baranda de vidrio templado, 10 mm", vano: { anchoM: 3, altoM: 1, apertura: "fija" } };
-  assert.equal(paginas(await renderPresupuestoPdf(base([baranda]))), paginas(await renderPresupuestoPdf(base([item(1)]))));
+  const baranda = {
+    ...item(1),
+    descripcion: "Baranda de vidrio templado, 10 mm",
+    vano: { anchoM: 3, altoM: 1, apertura: "fija" },
+  };
+  assert.equal(
+    paginas(await renderPresupuestoPdf(base([baranda]))),
+    paginas(await renderPresupuestoPdf(base([item(1)]))),
+  );
 });
 
 function flujosPagina(pdf) {
@@ -108,7 +141,8 @@ function flujosPagina(pdf) {
 
 test("cliente vacío, garantía fija 3 meses y términos largos sin solapar firmas ni página vacía", async () => {
   const notasLargas = joinNotas("", {
-    plazo: "Entre 10 y 15 días hábiles desde la confirmación del adelanto y verificación de medidas finales en obra con acceso libre.",
+    plazo:
+      "Entre 10 y 15 días hábiles desde la confirmación del adelanto y verificación de medidas finales en obra con acceso libre.",
     garantia: GARANTIA_FIJA,
     pago: "50% de adelanto mediante transferencia BBVA o QR (Yape/Plin) al aprobar y 50% contraentrega al culminar la instalación.",
     comprobante: "Factura",
@@ -116,15 +150,17 @@ test("cliente vacío, garantía fija 3 meses y términos largos sin solapar firm
   });
 
   const simple = {
-    ...base([{
-      categoria: "otros",
-      descripcion: "01 seguro de ventana color negro",
-      tipo: "producto",
-      unidad: "unidad",
-      cantidad: 1,
-      precioUnitario: 5,
-      importe: 5,
-    }]),
+    ...base([
+      {
+        categoria: "otros",
+        descripcion: "01 seguro de ventana color negro",
+        tipo: "producto",
+        unidad: "unidad",
+        cantidad: 1,
+        precioUnitario: 5,
+        importe: 5,
+      },
+    ]),
     cliente: {},
     subtotal: 4.24,
     igv: 0.76,
@@ -148,7 +184,9 @@ test("cliente vacío, garantía fija 3 meses y términos largos sin solapar firm
 
   const flujos = flujosPagina(pdfLargo);
   assert.equal(flujos.length, 2);
-  flujos.forEach((f) => assert.ok(f.length > 2000, "cada página tiene contenido real sin hoja vacía al final"));
+  flujos.forEach((f) =>
+    assert.ok(f.length > 2000, "cada página tiene contenido real sin hoja vacía al final"),
+  );
 });
 
 test("hojaAnexo mide subtítulo largo sin solapar croquis ni agregar página extra", async () => {
@@ -161,7 +199,8 @@ test("hojaAnexo mide subtítulo largo sin solapar croquis ni agregar página ext
     ...base(conVanos),
     cliente: {
       ...base(conVanos).cliente,
-      fullName: "Inmobiliaria y Constructora Los Portales del Sur S.A.C. Proyecto Residencial Etapa II",
+      fullName:
+        "Inmobiliaria y Constructora Los Portales del Sur S.A.C. Proyecto Residencial Etapa II",
     },
   };
   const pdfCorto = await renderPresupuestoPdf(pCorto);

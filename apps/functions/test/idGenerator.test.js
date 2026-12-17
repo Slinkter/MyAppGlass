@@ -5,7 +5,12 @@
 const { describe, test, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
 const h = require("./helpers");
-const { generateCode, createWithUniqueCode, ALPHABET, MAX_ATTEMPTS } = require("../src/adapters/idGenerator");
+const {
+  generateCode,
+  createWithUniqueCode,
+  ALPHABET,
+  MAX_ATTEMPTS,
+} = require("../src/adapters/idGenerator");
 const { PATRON_CODIGO } = h;
 
 const COLECCION = "libro_de_reclamaciones";
@@ -50,7 +55,8 @@ describe("idGenerator: generateCode", () => {
     for (let i = 0; i < 300; i++) {
       const sufijo = generateCode("REC", { now: MEDIODIA_LIMA }).split("-")[3];
       assert.equal(sufijo.length, 6);
-      for (const caracter of sufijo) assert.ok(ALPHABET.includes(caracter), `carácter fuera de alfabeto: ${caracter}`);
+      for (const caracter of sufijo)
+        assert.ok(ALPHABET.includes(caracter), `carácter fuera de alfabeto: ${caracter}`);
     }
   });
 
@@ -70,14 +76,24 @@ describe("idGenerator: generateCode", () => {
   test("año de Lima: 31-dic-2026 23:30 en Lima es 2026 aunque en UTC ya sea 2027", () => {
     const ahora = new Date("2026-12-31T23:30:00-05:00");
     assert.equal(ahora.getUTCFullYear(), 2027, "control: en UTC ya es 2027");
-    assert.ok(generateCode("REC", { now: ahora, randomInt: aleatorioFijo(0) }).startsWith("GYA-REC-2026-"));
+    assert.ok(
+      generateCode("REC", { now: ahora, randomInt: aleatorioFijo(0) }).startsWith("GYA-REC-2026-"),
+    );
   });
 
   test("año de Lima: límite exacto 01-ene-2027 00:00 en Lima ya es 2027", () => {
     const antesDelCorte = new Date("2027-01-01T04:59:59Z"); // Lima: 31-dic-2026 23:59:59
     const enElCorte = new Date("2027-01-01T05:00:00Z"); // Lima: 01-ene-2027 00:00:00
-    assert.ok(generateCode("CON", { now: antesDelCorte, randomInt: aleatorioFijo(0) }).startsWith("GYA-CON-2026-"));
-    assert.ok(generateCode("CON", { now: enElCorte, randomInt: aleatorioFijo(0) }).startsWith("GYA-CON-2027-"));
+    assert.ok(
+      generateCode("CON", { now: antesDelCorte, randomInt: aleatorioFijo(0) }).startsWith(
+        "GYA-CON-2026-",
+      ),
+    );
+    assert.ok(
+      generateCode("CON", { now: enElCorte, randomInt: aleatorioFijo(0) }).startsWith(
+        "GYA-CON-2027-",
+      ),
+    );
   });
 });
 
@@ -99,7 +115,11 @@ describe("idGenerator: createWithUniqueCode", () => {
       randomInt,
     });
     assert.equal(codigo, "GYA-REC-2026-BBBBBB");
-    assert.equal(ctx.eventos.filter((e) => e === EVENTO_CREATE).length, 2, "dos intentos de create");
+    assert.equal(
+      ctx.eventos.filter((e) => e === EVENTO_CREATE).length,
+      2,
+      "dos intentos de create",
+    );
     assert.equal(ctx.admin.documento(COLECCION, codigo).id, codigo);
   });
 
@@ -114,7 +134,7 @@ describe("idGenerator: createWithUniqueCode", () => {
         buildData: (id) => ({ id }),
         now: MEDIODIA_LIMA,
         randomInt: aleatorioFijo(0), // siempre AAAAAA: colisiona en todos los intentos
-      })
+      }),
     );
     assert.equal(err.code, "internal");
     assert.match(err.message, /No se pudo generar un código de seguimiento único/);
@@ -131,7 +151,7 @@ describe("idGenerator: createWithUniqueCode", () => {
         buildData: (id) => ({ id }),
         now: MEDIODIA_LIMA,
         randomInt: aleatorioFijo(0),
-      })
+      }),
     );
     assert.equal(err.message, "Firestore no disponible (doble de prueba)");
     assert.equal(ctx.eventos.filter((e) => e === EVENTO_CREATE).length, 1, "no reintenta");

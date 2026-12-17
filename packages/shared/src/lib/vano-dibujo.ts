@@ -5,7 +5,7 @@
  * hojas corredizas y líneas discontinuas de abatimiento/proyección.
  * Devuelve primitivas (rectángulos, líneas y textos; la `y` del texto es la línea base) en las
  * unidades del llamador: la hoja web las pinta en SVG (mm) y la function del PDF en pdfkit (pt).
- * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
+ * Lo importa la web y el bundle de functions (`@gya/shared/lib/vano-dibujo`).
  */
 
 export interface VanoDibujoInput {

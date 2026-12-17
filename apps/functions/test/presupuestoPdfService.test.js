@@ -28,8 +28,13 @@ describe("presupuestoPdfService", () => {
     const db = crearFakeDb();
     const bucket = crearFakeBucket();
     await assert.rejects(
-      generarPresupuestoPdf({ db, bucket, renderPdf: async () => Buffer.from("%PDF-") }, { numero: "MAL" }, ACTOR, AHORA),
-      { code: "invalid-argument" }
+      generarPresupuestoPdf(
+        { db, bucket, renderPdf: async () => Buffer.from("%PDF-") },
+        { numero: "MAL" },
+        ACTOR,
+        AHORA,
+      ),
+      { code: "invalid-argument" },
     );
   });
 
@@ -37,8 +42,13 @@ describe("presupuestoPdfService", () => {
     const db = crearFakeDb();
     const bucket = crearFakeBucket();
     await assert.rejects(
-      generarPresupuestoPdf({ db, bucket, renderPdf: async () => Buffer.from("%PDF-") }, { numero: "PRES-0099" }, ACTOR, AHORA),
-      (err) => err instanceof DomainError && err.code === ERROR_CODES.NOT_FOUND
+      generarPresupuestoPdf(
+        { db, bucket, renderPdf: async () => Buffer.from("%PDF-") },
+        { numero: "PRES-0099" },
+        ACTOR,
+        AHORA,
+      ),
+      (err) => err instanceof DomainError && err.code === ERROR_CODES.NOT_FOUND,
     );
   });
 
@@ -55,7 +65,7 @@ describe("presupuestoPdfService", () => {
       { db, bucket, renderPdf: async () => bufferFalso },
       { numero: "PRES-0001" },
       ACTOR,
-      AHORA
+      AHORA,
     );
 
     assert.deepEqual(res, { path: "presupuestos/PRES-0001/PRES-0001-v3.pdf", version: 3 });
@@ -63,7 +73,10 @@ describe("presupuestoPdfService", () => {
     assert.equal(bucket.guardados[0].path, "presupuestos/PRES-0001/PRES-0001-v3.pdf");
     assert.equal(bucket.guardados[0].contenido, bufferFalso);
     assert.equal(bucket.guardados[0].opciones.contentType, "application/pdf");
-    assert.equal(bucket.guardados[0].opciones.metadata.contentDisposition, "inline; filename=\"PRES-0001.pdf\"");
+    assert.equal(
+      bucket.guardados[0].opciones.metadata.contentDisposition,
+      'inline; filename="PRES-0001.pdf"',
+    );
     assert.ok(bucket.guardados[0].opciones.metadata.metadata.firebaseStorageDownloadTokens);
 
     const doc = db.almacen.get("presupuestos/PRES-0001");
@@ -87,7 +100,7 @@ describe("presupuestoPdfService", () => {
       { db, bucket, renderPdf: async () => Buffer.from("%PDF-") },
       { numero: "PRES-0002" },
       ACTOR,
-      AHORA
+      AHORA,
     );
 
     assert.deepEqual(res, { path: "presupuestos/PRES-0002/PRES-0002-v1.pdf", version: 1 });

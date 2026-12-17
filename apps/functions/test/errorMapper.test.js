@@ -59,15 +59,23 @@ describe("http/errorMapper", () => {
   });
 
   test("respeta statusOverrides para preservar contratos específicos", () => {
-    const res = mapHttpError(new HttpsError("failed-precondition", "Configuración de servidor incompleta."), {
-      statusOverrides: { "failed-precondition": 500 },
-    });
+    const res = mapHttpError(
+      new HttpsError("failed-precondition", "Configuración de servidor incompleta."),
+      {
+        statusOverrides: { "failed-precondition": 500 },
+      },
+    );
     assert.equal(res.status, 500);
-    assert.deepEqual(res.body, { success: false, message: "Configuración de servidor incompleta." });
+    assert.deepEqual(res.body, {
+      success: false,
+      message: "Configuración de servidor incompleta.",
+    });
   });
 
   test("oculta errores inesperados bajo internalMessage", () => {
-    const res = mapHttpError(new Error("DB password leaked"), { internalMessage: "Fallo genérico." });
+    const res = mapHttpError(new Error("DB password leaked"), {
+      internalMessage: "Fallo genérico.",
+    });
     assert.equal(res.status, 500);
     assert.deepEqual(res.body, { success: false, message: "Fallo genérico." });
   });
@@ -101,7 +109,10 @@ describe("callable/errorMapper", () => {
   test("mapCallableError oculta errores inesperados y llama a logger.error", () => {
     const logs = [];
     const fakeLogger = { error: (...args) => logs.push(args) };
-    const mapped = mapCallableError(new Error("Crash interno"), { nombre: "testFn", logger: fakeLogger });
+    const mapped = mapCallableError(new Error("Crash interno"), {
+      nombre: "testFn",
+      logger: fakeLogger,
+    });
     assert.ok(mapped instanceof HttpsError);
     assert.equal(mapped.code, "internal");
     assert.equal(mapped.message, "No se pudo completar la operación. Inténtelo nuevamente.");
@@ -112,7 +123,10 @@ describe("callable/errorMapper", () => {
   test("mapCallableError no registra DomainError ni HttpsError controlados", () => {
     const logs = [];
     const fakeLogger = { error: (...args) => logs.push(args) };
-    const mapped = mapCallableError(new DomainError(ERROR_CODES.NOT_FOUND, "No existe"), { nombre: "testFn", logger: fakeLogger });
+    const mapped = mapCallableError(new DomainError(ERROR_CODES.NOT_FOUND, "No existe"), {
+      nombre: "testFn",
+      logger: fakeLogger,
+    });
     assert.equal(mapped.code, "not-found");
     assert.equal(logs.length, 0);
   });
@@ -132,7 +146,9 @@ describe("statusService", () => {
 
     await assert.rejects(consultarEstadoSolicitud(db, ""), { code: ERROR_CODES.VALIDATION });
     await assert.rejects(consultarEstadoSolicitud(db, "a/b"), { code: ERROR_CODES.NOT_FOUND });
-    await assert.rejects(consultarEstadoSolicitud(db, "GYA-CON-2026-000000"), { code: ERROR_CODES.NOT_FOUND });
+    await assert.rejects(consultarEstadoSolicitud(db, "GYA-CON-2026-000000"), {
+      code: ERROR_CODES.NOT_FOUND,
+    });
 
     const ok = await consultarEstadoSolicitud(db, "gya-con-2026-111111");
     assert.equal(ok.id, "GYA-CON-2026-111111");

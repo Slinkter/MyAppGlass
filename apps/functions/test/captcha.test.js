@@ -55,12 +55,24 @@ describe("verifyRecaptcha: forma de la llamada", () => {
 describe("verifyRecaptcha: validación (sin cambios)", () => {
   test("score bajo, success false y acción distinta => permission-denied", async () => {
     for (const [resp, msg] of [
-      [{ success: true, score: 0.3, action: "a" }, "Validación de seguridad no superada (puntuación insuficiente)."],
-      [{ success: false, score: 0.9, action: "a" }, "Validación de seguridad no superada (puntuación insuficiente)."],
-      [{ success: true, score: 0.9, action: "otra" }, "Acción de seguridad no válida para este formulario."],
+      [
+        { success: true, score: 0.3, action: "a" },
+        "Validación de seguridad no superada (puntuación insuficiente).",
+      ],
+      [
+        { success: false, score: 0.9, action: "a" },
+        "Validación de seguridad no superada (puntuación insuficiente).",
+      ],
+      [
+        { success: true, score: 0.9, action: "otra" },
+        "Acción de seguridad no válida para este formulario.",
+      ],
     ]) {
       fetchEspia(resp);
-      await assert.rejects(verifyRecaptcha("tok", "a"), (e) => e.code === "permission-denied" && e.message === msg);
+      await assert.rejects(
+        verifyRecaptcha("tok", "a"),
+        (e) => e.code === "permission-denied" && e.message === msg,
+      );
     }
   });
 
@@ -71,7 +83,9 @@ describe("verifyRecaptcha: validación (sin cambios)", () => {
       fetchEspia(err);
       await assert.rejects(
         verifyRecaptcha("tok", "a"),
-        (e) => e.code === "permission-denied" && e.message === "No se pudo validar el token de seguridad."
+        (e) =>
+          e.code === "permission-denied" &&
+          e.message === "No se pudo validar el token de seguridad.",
       );
     }
   });

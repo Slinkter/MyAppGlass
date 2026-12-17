@@ -12,7 +12,11 @@ const { computeSignature } = require("../src/guards/captcha");
 const admin = instalarFirebaseAdminFalso();
 let submitReclamo;
 let submitContacto;
-const MODULOS = ["../src/http/submitReclamo", "../src/http/submitContacto", "../src/guards/withGuards"];
+const MODULOS = [
+  "../src/http/submitReclamo",
+  "../src/http/submitContacto",
+  "../src/guards/withGuards",
+];
 
 before(() => {
   for (const m of MODULOS) delete require.cache[require.resolve(m)];
@@ -43,7 +47,7 @@ afterEach(() => {
 function crearReq(body) {
   return {
     method: "POST",
-    headers: { "origin": "https://gyacompany.com", "x-forwarded-for": "1.1.1.1, 203.0.113.50" },
+    headers: { origin: "https://gyacompany.com", "x-forwarded-for": "1.1.1.1, 203.0.113.50" },
     socket: { remoteAddress: "10.0.0.1" },
     query: {},
     body,
@@ -101,7 +105,10 @@ async function invocar(handler, body) {
     });
   let timer;
   const plazo = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`sin respuesta (${res.error ? res.error.message : "timeout"})`)), 2000);
+    timer = setTimeout(
+      () => reject(new Error(`sin respuesta (${res.error ? res.error.message : "timeout"})`)),
+      2000,
+    );
   });
   try {
     await Promise.race([res.terminado, plazo]);
@@ -113,7 +120,9 @@ async function invocar(handler, body) {
 
 function mathToken() {
   const ts = Date.now();
-  const token = Buffer.from(JSON.stringify({ a: 7, op: "+", b: 5, ts, sig: computeSignature(7, "+", 5, ts) })).toString("base64");
+  const token = Buffer.from(
+    JSON.stringify({ a: 7, op: "+", b: 5, ts, sig: computeSignature(7, "+", 5, ts) }),
+  ).toString("base64");
   return { mathAnswer: 12, mathToken: token };
 }
 
@@ -169,14 +178,19 @@ for (const [nombre, obtener, payload] of casos) {
       delete process.env.ADMIN_EMAIL;
       const res = await invocar(obtener(), payload());
       assert.equal(res.statusCode, 500);
-      assert.deepEqual(res.cuerpo, { success: false, message: "Configuración de servidor incompleta." });
+      assert.deepEqual(res.cuerpo, {
+        success: false,
+        message: "Configuración de servidor incompleta.",
+      });
     });
 
     test("HttpsError invalid-argument responde 400 con su mensaje", async () => {
       process.env.RESEND_API_KEY = "re_CLAVE_FALSA_SOLO_PARA_TESTS";
       process.env.ADMIN_EMAIL = "admin-falso@example.com";
       process.env.RECAPTCHA_SECRET_KEY = "SECRETO_RECAPTCHA_FALSO_SOLO_TESTS";
-      global.fetch = async () => ({ json: async () => ({ success: true, score: 0.9, action: "x" }) });
+      global.fetch = async () => ({
+        json: async () => ({ success: true, score: 0.9, action: "x" }),
+      });
       const res = await invocar(obtener(), { ...payload(), mathAnswer: 999 });
       assert.equal(res.statusCode, 400);
       assert.equal(res.cuerpo.success, false);
@@ -190,10 +204,15 @@ describe("submitContacto: permission-denied", () => {
     process.env.RESEND_API_KEY = "re_CLAVE_FALSA_SOLO_PARA_TESTS";
     process.env.ADMIN_EMAIL = "admin-falso@example.com";
     process.env.RECAPTCHA_SECRET_KEY = "SECRETO_RECAPTCHA_FALSO_SOLO_TESTS";
-    global.fetch = async () => ({ json: async () => ({ success: true, score: 0.1, action: "contact_submit" }) });
+    global.fetch = async () => ({
+      json: async () => ({ success: true, score: 0.1, action: "contact_submit" }),
+    });
     const res = await invocar(submitContacto, crearContactoPayload());
     assert.equal(res.statusCode, 403);
-    assert.deepEqual(res.cuerpo, { success: false, message: "Validación de seguridad no superada (puntuación insuficiente)." });
+    assert.deepEqual(res.cuerpo, {
+      success: false,
+      message: "Validación de seguridad no superada (puntuación insuficiente).",
+    });
   });
 
   test("error de red hacia Google responde 403 con el mensaje genérico de captcha", async () => {
@@ -205,6 +224,9 @@ describe("submitContacto: permission-denied", () => {
     };
     const res = await invocar(submitContacto, crearContactoPayload());
     assert.equal(res.statusCode, 403);
-    assert.deepEqual(res.cuerpo, { success: false, message: "No se pudo validar el token de seguridad." });
+    assert.deepEqual(res.cuerpo, {
+      success: false,
+      message: "No se pudo validar el token de seguridad.",
+    });
   });
 });

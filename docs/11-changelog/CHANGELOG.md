@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-16] - `apps/functions` migrado a TypeScript (ADR 0012, Fase 2)
+
+### Changed
+- `apps/functions` pasa de CommonJS + ESLint 8 a TypeScript 7 con `tsconfig.json`, Oxlint (`oxlint.config.ts`) y Oxfmt. El build usa `esbuild` para empaquetar `index.ts` y `@gya/shared` en `lib/index.js` (`main`); `firebase.json` reconstruye en `predeploy`.
+- `@gya/shared` se importa directamente desde functions; se retiran `pnpm run shared:sync`, `scripts/sync-shared-to-functions.mjs`, `apps/functions/src/shared/` y `apps/functions/test/sharedSync.test.js`.
+- Los schemas Zod del backend pasan a `packages/shared/src/schemas/reclamo-backend-schema.ts` y `contacto-backend-schema.ts`; `scripts/generate-openapi.cjs` los lee con `tsx` y `contract:generate` no depende del build de functions.
+- Pruebas de functions con `node:test` + `tsx` (206 en verde); `openapi.test.js` normaliza CRLF al comparar el contrato.
+
+### Removed
+- `apps/functions/.eslintrc.js`, dependencias `eslint`/`eslint-config-google` y `pnpm run shared:sync`.
+
 ## [2026-12-16] - Diseño de Figma para la hoja del presupuesto (rama feat/editor-hoja-a4)
 
 ### Changed (ajustes del dueño sobre el Figma)

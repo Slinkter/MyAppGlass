@@ -26,3 +26,7 @@ Con el crecimiento del panel `/admin` (presupuestos, clientes, inventario, pedid
 - Se conserva el bajo costo operativo de Firebase Hosting + Cloud Functions v2 sin sobreingeniería (sin IoC containers ni Clean Architecture ceremonial).
 - Cada fase se ejecuta de forma incremental con commits preventivos sin romper producción ni contratos existentes (`openapi.json`, `test:functions`).
 - Retirar `shared:sync` en Fase 2 unificará TypeScript, Oxlint y Oxfmt en todo el monorepo.
+
+## Estado de implementación (2026-12-16)
+
+Fase 2 completada: `apps/functions` usa TypeScript 7 con `tsconfig.json`, se empaqueta con `esbuild` en `lib/index.js` (`main` y `predeploy` en `firebase.json`), importa `@gya/shared` directamente sin `shared:sync` ni copia local, y pasa a Oxlint/Oxfmt. Los schemas de backend (`reclamo-backend-schema.ts`, `contacto-backend-schema.ts`) viven en `packages/shared/src/schemas/`; las pruebas siguen con `node:test` vía `tsx`.
