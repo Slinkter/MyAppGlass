@@ -1,43 +1,27 @@
-# ==============================================================================
-# 1. Dependencias y Gestores de Paquetes (pnpm monorepo)
-# ==============================================================================
+# Dependencias
 node_modules/
-.pnpm-store/
-.npm/
 
-# ==============================================================================
-# 2. Salidas de Build y Cachés (Next.js 16, Turbopack, TypeScript, Vitest)
-# ==============================================================================
+# Build y cachés
 .next/
 out/
 dist/
 build/
-.turbo/
+apps/functions/lib/
 .cache/
 .vitest/
 *.tsbuildinfo
 next-env.d.ts
 stats.html
 
-# ==============================================================================
-# 3. Firebase, Emuladores y Cloud Functions
-# ==============================================================================
+# Firebase
 .firebase/
-.firebaserc.local
-.runtimeconfig.json
-apps/functions/lib/
 firebase-export-*/
+.runtimeconfig.json
 
-# ==============================================================================
-# 4. Variables de Entorno, Secretos y Certificados (Zero-Trust)
-# ==============================================================================
+# Secretos y certificados
 .env
 .env.*
-apps/functions/.env
-apps/functions/.env.*
 *.local
-!.env.example
-!apps/functions/.env.example
 !*.example
 *service-account*.json
 *firebase-adminsdk*.json
@@ -49,79 +33,58 @@ credentials*.json
 *.p12
 *.jks
 
-# ==============================================================================
-# 5. Herramientas de IA, MCP e IDEs (Artefactos Locales)
-# ==============================================================================
-.claude/settings.local.json
+# IDE y agentes
 .claude/*.local.*
 .cursor/
 .windsurf/
 .idea/
-.playwright-mcp/
-playwright/.auth/
-.agents/mcp_config.local.json
-/skills-lock.json
-.gemini/*
-!.gemini/settings.json
-!.gemini/skills/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 !.vscode/mcp.json
+.gemini/*
+!.gemini/settings.json
+!.gemini/skills/
+.agents/mcp_config.local.json
+/skills-lock.json
 *.swp
 *.swo
 *~
 
-# ==============================================================================
-# 6. Logs, Caché de Lint y Artefactos de Pruebas / E2E
-# ==============================================================================
+# Logs y pruebas
 *.log
 *.log.*
 logs/
-.eslintcache
 coverage/
-.nyc_output/
 test-results/
 playwright-report/
-.playwright/
 blob-report/
+playwright/.auth/
+.playwright/
+.playwright-mcp/
 
-# ==============================================================================
-# 7. Sistema Operativo, Python (Skills), Exportaciones y Temporales
-# ==============================================================================
+# Sistema, Python y temporales
 .DS_Store
 ._*
-.Spotlight-V100
-.Trashes
-.AppleDouble
-.LSOverride
 Thumbs.db
-ehthumbs.db
 [Dd]esktop.ini
 $RECYCLE.BIN/
 __pycache__/
 *.py[cod]
-*.xlsx
-*.xls
-otros/
 *.tmp
 *.temp
 *.bak
-tmp/corpus/
+tmp/
+backups/
 
-# Auditorías: se versionan los .md, se ignoran los binarios
+# Datos y binarios que no van en git
+*.xlsx
+*.xls
+*.whl
+*.tar.gz
+docs/photos/
+docs/photos-optimized/
+docs/presupuestos_generados/
 .audits/**
 !.audits/**/
 !.audits/**/*.md
-
-# ==============================================================================
-# 8. Activos Multimedia Pesados (Alojados en Firebase Storage, no en Git)
-# ==============================================================================
-docs/photos/
-docs/photos-optimized/
-backups/
-
-# Artefactos sueltos y salidas de E2E
-*.whl
-*.tar.gz
-docs/presupuestos_generados/

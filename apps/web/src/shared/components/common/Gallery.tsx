@@ -81,20 +81,41 @@ const GalleryRoot: React.FC<{
 }> = ({ images, children, onActiveImageChange }) => {
     const gallery = useGallery(images);
 
+    const notifyActiveImageChange = (index: number) => {
+        const safeIndex = images?.length ? (index >= images.length ? 0 : index) : 0;
+        const image = images?.[safeIndex];
+        if (image) onActiveImageChange?.(image, safeIndex);
+    };
+
     const value = useMemo(
         () => ({
             ...gallery,
             images,
+            setSelectedIndex: (index: number) => {
+                gallery.setSelectedIndex(index);
+                notifyActiveImageChange(index);
+            },
+            handlePrevious: (e?: React.MouseEvent | React.KeyboardEvent | React.TouchEvent) => {
+                gallery.handlePrevious(e);
+                const count = images?.length ?? 0;
+                if (count > 0) {
+                    notifyActiveImageChange(gallery.selectedIndex === 0 ? count - 1 : gallery.selectedIndex - 1);
+                }
+            },
+            handleNext: (e?: React.MouseEvent | React.KeyboardEvent | React.TouchEvent) => {
+                gallery.handleNext(e);
+                const count = images?.length ?? 0;
+                if (count > 0) {
+                    notifyActiveImageChange(gallery.selectedIndex === count - 1 ? 0 : gallery.selectedIndex + 1);
+                }
+            },
         }),
-        [gallery, images],
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [gallery, images, onActiveImageChange],
     );
 
-    // Notify parent about active image change & preload adjacent images
+    // Preload adjacent images when the active slide changes
     useEffect(() => {
-        if (gallery.currentImage && onActiveImageChange) {
-            onActiveImageChange(gallery.currentImage, gallery.selectedIndex);
-        }
-
         if (!images || gallery.imageCount === 0) return;
 
         const preloadImage = (src: string) => {
@@ -115,7 +136,7 @@ const GalleryRoot: React.FC<{
                 preloadImage(images[idx].src);
             }
         });
-    }, [gallery.selectedIndex, gallery.currentImage, gallery.imageCount, images, onActiveImageChange]);
+    }, [gallery.selectedIndex, gallery.currentImage, gallery.imageCount, images]);
 
     if (!images || gallery.imageCount === 0 || !gallery.currentImage)
         return null;

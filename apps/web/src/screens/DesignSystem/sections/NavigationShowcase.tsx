@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { DemoLinks, ShowcaseCard, ShowcasePanel, ShowcaseStack } from "../components";
 import AuraDesktopNav from "@/widgets/Navbar/AuraDesktopNav";
+import { NavbarVariants } from "./NavbarVariants";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { FloatingWhatsAppButton, ThemeToggleButton } from "@/widgets/FloatingActions";
 import { Button } from "@/shared/ui/button";
@@ -26,7 +27,7 @@ export const NavigationShowcase: React.FC = () => {
       {/* 1. Barra pública de escritorio (componente real, una sola variante) */}
       <ShowcaseCard
         title="AuraDesktopNav — Barra pública en cápsula"
-        description="Componente real del sitio: píldora de vidrio con pastilla negra en el ítem activo y texto en oración. Solo existe una variante (la antigua barra clásica ya no existe). En 360 px la barra real no se muestra; aquí cabe porque el componente se ajusta al ancho."
+        description="Componente real del sitio: cápsula de vidrio con una píldora marino que se desliza hasta la sección activa. Solo existe una variante (la antigua barra clásica ya no existe). En 360 px la barra real no se muestra; aquí cabe porque el componente se ajusta al ancho."
         badge="Web Pública"
       >
         <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card" bg="bg.tint" borderColor="border.warm" minW="0">
@@ -36,27 +37,23 @@ export const NavigationShowcase: React.FC = () => {
         </ShowcasePanel>
       </ShowcaseCard>
 
+      <NavbarVariants />
+
       {/* 2. AdminNav del Dashboard */}
       <ShowcaseCard
         title="AdminNav — Barra de Navegación del Dashboard Backoffice"
-        description="Componente real de administración (widgets/AdminNav/AdminNav.tsx) con selector de módulos e iconos Lucide nativos."
+        description="Componente real de administración (widgets/AdminNav/AdminNav.tsx): volver al panel o al sitio web. Los módulos se eligen en las tarjetas de /admin."
         badge="Backoffice Admin"
       >
         <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card" minW="0">
           <Box
             maxW="100%"
-            mb="-8"
-            css={{
-              // Garantizar contraste WCAG >= 4.5:1 en claro y oscuro para el badge ADMIN GYA
-              "& span:has(svg.lucide-shield-check)": {
-                color: "status.infoText !important",
-              },
-            }}
+            mb="-4"
           >
             <AdminNav />
           </Box>
           <Text fontSize="xs" color="text.muted" textAlign="center" mt="2">
-            Barra fija con acceso a Servicios, Proyectos, Inventario, Clientes y Ventas.
+            Fuera de /admin muestra «Panel» y «Sitio web».
           </Text>
         </ShowcasePanel>
       </ShowcaseCard>
@@ -155,6 +152,10 @@ export const NavigationShowcase: React.FC = () => {
         >
           <ShowcasePanel p={{ base: "4", md: "6" }} borderRadius="card">
             <VStack gap="4" align="stretch">
+              {/* Destinos de la miga de ejemplo (anclas dentro de esta demostración) */}
+              <Box id="showcase-nav-inicio" />
+              <Box id="showcase-nav-servicios" />
+              <Box id="showcase-nav-ventanas" />
               <Box as="nav" aria-label="Miga de pan del servicio">
                 <Box
                   as="ol"
@@ -168,7 +169,7 @@ export const NavigationShowcase: React.FC = () => {
                 >
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#inicio">
+                      <a href="#showcase-nav-inicio">
                         <Home size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
                         <span>Inicio</span>
                       </a>
@@ -181,7 +182,7 @@ export const NavigationShowcase: React.FC = () => {
 
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#servicios">Servicios</a>
+                      <a href="#showcase-nav-servicios">Servicios</a>
                     </Button>
                   </Box>
 
@@ -191,7 +192,7 @@ export const NavigationShowcase: React.FC = () => {
 
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#ventanas">Ventanas Antirruido</a>
+                      <a href="#showcase-nav-ventanas">Ventanas Antirruido</a>
                     </Button>
                   </Box>
 
@@ -314,8 +315,8 @@ export const NavigationShowcase: React.FC = () => {
 
       {/* 5. FloatingActions (WhatsApp & ThemeToggle Homologados) */}
       <ShowcaseCard
-        title="FloatingActions — Acciones Flotantes Homologadas"
-        description="Componentes globales (widgets/FloatingActions/) con dimensiones simétricas (escala 14 en móvil y 16 en escritorio con icono homologado)."
+        title="FloatingActions — WhatsApp y modo oscuro"
+        description="Componentes globales (widgets/FloatingActions/): un solo botón de WhatsApp abajo a la derecha y el interruptor de tema arriba."
         badge="Global Widgets"
       >
         <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card">
@@ -327,7 +328,7 @@ export const NavigationShowcase: React.FC = () => {
                   FloatingWhatsApp
                 </Text>
                 <Text fontSize="xs" color="text.muted">
-                  Escala 16 en escritorio · Icono centrado
+                  Con texto, solo en escritorio
                 </Text>
               </VStack>
             </VStack>
@@ -339,7 +340,7 @@ export const NavigationShowcase: React.FC = () => {
                   ThemeToggle
                 </Text>
                 <Text fontSize="xs" color="text.muted">
-                  Escala 16 en escritorio · Icono centrado
+                  Interruptor de modo oscuro
                 </Text>
               </VStack>
             </VStack>

@@ -133,7 +133,7 @@ const BLOG_POSTS: BlogPost[] = [
     slug: "techos-de-policarbonato-y-vidrio-terrazas",
     title: "Techos de Policarbonato y Vidrio para Terrazas en Lima",
     description: "Compara techos de policarbonato y vidrio templado. Elige la mejor cobertura para proteger tu terraza de la lluvia y el sol.",
-    excerpt: "Disfruta de tu terraza todo el año instalando techos de policarbonato o vidrio que garanticen paso de luz y protección total.",
+    excerpt: "Disfrute de su terraza todo el año instalando techos de policarbonato o vidrio que garanticen paso de luz y protección total.",
     date: "2026-06-15",
     author: "GYA Company",
     image: "/images/services-general-init04.webp",

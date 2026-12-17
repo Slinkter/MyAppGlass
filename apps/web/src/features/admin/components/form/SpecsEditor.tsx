@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
-import { Box, Button, HStack, IconButton, Input, SimpleGrid, Text, VStack } from "@chakra-ui/react";
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import React, { useState } from "react";
+import { Box, Button, HStack, Input, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { Plus } from "lucide-react";
 import type { ServiceSpec } from "@/shared/api/firebase/types";
+import { createItemKey } from "./itemKey";
+import { RowActionButtons } from "./RowActionButtons";
 
 export interface SpecsEditorProps {
   specs: ServiceSpec[];
@@ -25,7 +27,11 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
   onChange,
   addButtonLabel = "Agregar especificación",
 }) => {
+  // Claves estables por fila: el índice cambia al reordenar/eliminar y rompe el foco.
+  const [rowKeys, setRowKeys] = useState<string[]>(() => specs.map(() => createItemKey("spec")));
+
   const handleAdd = () => {
+    setRowKeys((prev) => [...prev, createItemKey("spec")]);
     onChange([...specs, { grupo: "", label: "", value: "" }]);
   };
 
@@ -34,7 +40,19 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
   };
 
   const handleRemove = (index: number) => {
+    setRowKeys((prev) => prev.filter((_, i) => i !== index));
     onChange(specs.filter((_, i) => i !== index));
+  };
+
+  const handleMove = (from: number, to: number) => {
+    if (to < 0 || to >= specs.length) return;
+    setRowKeys((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+    onChange(moveSpec(specs, from, to));
   };
 
   return (
@@ -55,7 +73,7 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
         <VStack align="stretch" gap="2.5">
           {specs.map((spec, idx) => (
             <Box
-              key={idx}
+              key={rowKeys[idx]}
               p="3"
               borderRadius="xl"
               border="1px solid"
@@ -89,46 +107,14 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
                   <Text fontSize="xs" color="text.muted">
                     Especificación #{idx + 1}
                   </Text>
-                  <HStack gap="1">
-                    <IconButton
-                      type="button"
-                      aria-label={`Subir especificación ${idx + 1}`}
-                      size="sm"
-                      minW="11"
-                      minH="11"
-                      variant="outline"
-                      borderColor="border.subtle"
-                      onClick={() => onChange(moveSpec(specs, idx, idx - 1))}
-                      disabled={idx === 0}
-                    >
-                      <ArrowUp size={14} style={{ flexShrink: 0 }} />
-                    </IconButton>
-                    <IconButton
-                      type="button"
-                      aria-label={`Bajar especificación ${idx + 1}`}
-                      size="sm"
-                      minW="11"
-                      minH="11"
-                      variant="outline"
-                      borderColor="border.subtle"
-                      onClick={() => onChange(moveSpec(specs, idx, idx + 1))}
-                      disabled={idx === specs.length - 1}
-                    >
-                      <ArrowDown size={14} style={{ flexShrink: 0 }} />
-                    </IconButton>
-                    <IconButton
-                      type="button"
-                      aria-label={`Eliminar especificación ${idx + 1}`}
-                      size="sm"
-                      minW="11"
-                      minH="11"
-                      variant="ghost"
-                      color="status.dangerText"
-                      onClick={() => handleRemove(idx)}
-                    >
-                      <Trash2 size={14} style={{ flexShrink: 0 }} />
-                    </IconButton>
-                  </HStack>
+                  <RowActionButtons
+                    itemLabel="especificación"
+                    index={idx}
+                    total={specs.length}
+                    onMoveUp={() => handleMove(idx, idx - 1)}
+                    onMoveDown={() => handleMove(idx, idx + 1)}
+                    onRemove={() => handleRemove(idx)}
+                  />
                 </HStack>
               </VStack>
             </Box>

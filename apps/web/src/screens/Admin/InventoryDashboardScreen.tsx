@@ -8,7 +8,7 @@ import { productService } from "@/entities/product/api/productService";
 import { Product } from "@/shared/schemas/ecommerce-schemas";
 import { exportInventoryToExcel } from "@/shared/utils/excel-export";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
-import { MetricsSummary } from "./inventory/MetricsSummary";
+import { adminPageProps } from "@/features/admin/lib/adminLayout";
 import { SearchFilters } from "./inventory/SearchFilters";
 import { ProductTable } from "./inventory/ProductTable";
 import { ReplenishStockModal } from "@/features/admin/components/inventory/ReplenishStockModal";
@@ -43,6 +43,9 @@ export const InventoryDashboardScreen: React.FC = () => {
       return matchesSearch && matchesCat;
     });
   }, [products, searchQuery, selectedCategory]);
+
+  // Valorización a precio de venta: una sola cifra en el encabezado; el resto ya está en la tabla.
+  const valorizacion = useMemo(() => products.reduce((s, p) => s + (p.stock || 0) * p.unitPrice, 0), [products]);
 
   const openCreateModal = (productToEdit?: Product) => {
     if (productToEdit) {
@@ -164,64 +167,70 @@ export const InventoryDashboardScreen: React.FC = () => {
     if (!window.confirm(`¿Está seguro de eliminar "${name}" del catálogo?`)) return;
     try {
       await productService.deleteProduct(id);
+      setIsCreateModalOpen(false);
     } catch (err: unknown) {
       alert("Error al eliminar producto: " + (err instanceof Error ? err.message : String(err)));
     }
   };
 
-  return (
-    <Box maxW="84rem" mx="auto" py={{ base: "5", md: "8" }} px={{ base: "4", md: "6" }}>
-      <AdminNav />
+  // Acciones secundarias del modal de edición (ver CreateProductModal).
+  const toggleSelected = () => {
+    if (!selectedProduct) return;
+    setIsCreateModalOpen(false);
+    void handleToggleActive(selectedProduct);
+  };
+  const deleteSelected = () => {
+    if (!selectedProduct?.id) return;
+    void handleDeleteProduct(selectedProduct.id, selectedProduct.name);
+  };
 
-      {/* Encabezado Principal */}
-      <HStack justify="space-between" align="center" wrap="wrap" gap="4" mb="8">
-        <VStack align="start" gap="1">
-          <Heading size="2xl" color="text.heading" letterSpacing="-0.02em">
-Productos y servicios
-          </Heading>
-          <Text color="text.muted" fontSize="sm">
-            Vidrios, perfiles, accesorios y servicios que se cotizan. Un ítem desactivado no aparece al armar un presupuesto.
-          </Text>
+  return (
+    <Box bg="bg.page" minH="100dvh">
+      <AdminNav />
+      <Box {...adminPageProps}>
+        <VStack align="stretch" gap="6">
+          {/* Encabezado igual al de Presupuestos: una acción principal (Nuevo ítem); Excel va en contorno */}
+          <HStack justify="space-between" align="start" wrap="wrap" gap="4">
+            <VStack align="start" gap="1">
+              <Heading as="h1" size="2xl" color="text.heading">
+                Productos y servicios
+              </Heading>
+              <Text color="text.muted" fontSize="sm">
+                Vidrios, perfiles, accesorios y servicios que se cotizan. Un ítem desactivado no aparece al armar un presupuesto.
+              </Text>
+              <Text color="text.muted" fontSize="sm">
+                {products.length} {products.length === 1 ? "ítem" : "ítems"} · valorización S/{" "}
+                {valorizacion.toLocaleString("es-PE", { minimumFractionDigits: 0, maximumFractionDigits: 0 })} a precio de venta
+              </Text>
+            </VStack>
+
+            <HStack gap="3" wrap="wrap">
+              <Button variant="outline" minH="11" onClick={() => exportInventoryToExcel(products)}>
+                <FileSpreadsheet size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                Exportar Excel
+              </Button>
+              <Button variant="primary" minH="11" onClick={() => openCreateModal()}>
+                <Plus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                Nuevo ítem
+              </Button>
+            </HStack>
+          </HStack>
+
+          <SearchFilters
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            selectedCategory={selectedCategory}
+            onCategoryChange={setSelectedCategory}
+          />
+
+          <ProductTable
+            products={filteredProducts}
+            loading={loading}
+            onEdit={openCreateModal}
+            onReplenish={openReplenishModal}
+          />
         </VStack>
 
-        <HStack gap="3">
-          <Button
-            variant="outline"
-            onClick={() => exportInventoryToExcel(products)}
-            size="md"
-            borderRadius="xl"
-          >
-            <FileSpreadsheet size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-            Exportar Excel
-          </Button>
-          <Button
-            onClick={() => openCreateModal()}
-            size="md"
-            borderRadius="xl"
-          >
-            <Plus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-            Nuevo ítem
-          </Button>
-        </HStack>
-      </HStack>
-
-      <MetricsSummary products={products} />
-
-      <SearchFilters
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-      />
-
-      <ProductTable
-        products={filteredProducts}
-        loading={loading}
-        onEdit={openCreateModal}
-        onReplenish={openReplenishModal}
-        onDelete={handleDeleteProduct}
-        onToggleActive={handleToggleActive}
-      />
 
       {isReplenishModalOpen && selectedProduct && (
         <ReplenishStockModal
@@ -244,8 +253,12 @@ Productos y servicios
           onClose={() => setIsCreateModalOpen(false)}
           actionLoading={actionLoading}
           statusMessage={statusMessage}
+          isActive={selectedProduct?.isActive !== false}
+          onToggleActive={toggleSelected}
+          onDelete={deleteSelected}
         />
       )}
+      </Box>
     </Box>
   );
 };

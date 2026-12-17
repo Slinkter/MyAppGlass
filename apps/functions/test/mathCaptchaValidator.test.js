@@ -32,7 +32,12 @@ describe("validateMathCaptcha", () => {
   });
 
   test("firma inválida", () => {
-    const { mathAnswer, mathToken } = tokenMatematico({ a: 7, op: "+", b: 5, sigOverride: "deadbeef" });
+    const { mathAnswer, mathToken } = tokenMatematico({
+      a: 7,
+      op: "+",
+      b: 5,
+      sigOverride: "deadbeef",
+    });
     const r = validateMathCaptcha(mathAnswer, mathToken);
     assert.equal(r.valid, false);
     assert.equal(r.message, "Firma de seguridad matemática no válida.");

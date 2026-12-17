@@ -20,6 +20,8 @@ const config = defineConfig({
     ":where(:root, :host)": {
       "--chakra-colors-surface-card": "var(--chakra-colors-surface\\.card)",
       "--chakra-colors-border-default": "var(--chakra-colors-border\\.default)",
+      // Sin este alias el foco queda del color del texto (blanco sobre blanco en el botón primario).
+      "--chakra-colors-ring-primary": "var(--chakra-colors-ring\\.primary)",
     },
     "html, body": {
       margin: 0,

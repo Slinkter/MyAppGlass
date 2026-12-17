@@ -13,6 +13,7 @@ import { Box, VStack, HStack, Heading, Icon, Text } from "@chakra-ui/react";
 import { Plus } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
+import { adminPageProps } from "@/features/admin/lib/adminLayout";
 import { BudgetsPanel } from "./budgets/BudgetsPanel";
 import { WebRequestsPanel } from "./budgets/WebRequestsPanel";
 
@@ -31,11 +32,11 @@ export const AdminPresupuestosScreen: React.FC = () => {
   const current = VIEWS.find((v) => v.id === view) ?? VIEWS[0];
 
   return (
-    <Box bg="bg.page" minH="100dvh" pb="12">
+    <Box bg="bg.page" minH="100dvh">
       <AdminNav />
-      <Box maxW="pageWide" mx="auto" px={{ base: "4", md: "8" }} pt="8">
+      <Box {...adminPageProps}>
         <VStack align="stretch" gap="6">
-          <HStack justify="space-between" align="center" flexWrap="wrap" gap="4">
+          <HStack justify="space-between" align="start" flexWrap="wrap" gap="4">
             <VStack align="start" gap="1">
               <Heading as="h1" size="2xl" color="text.heading">
                 Presupuestos
@@ -53,22 +54,22 @@ export const AdminPresupuestosScreen: React.FC = () => {
           </HStack>
 
           {VIEWS.length > 1 && (
-          <HStack gap="2" wrap="wrap" role="tablist" aria-label="Tipo de presupuesto">
-            {VIEWS.map((v) => (
-              <Button
-                key={v.id}
-                role="tab"
-                aria-selected={view === v.id}
-                variant={view === v.id ? "primary" : "outline"}
-                size="sm"
-                minH="11"
-                borderRadius="xl"
-                onClick={() => setView(v.id)}
-              >
-                {v.label}
-              </Button>
-            ))}
-          </HStack>
+            <HStack gap="2" wrap="wrap" role="tablist" aria-label="Tipo de presupuesto">
+              {VIEWS.map((v) => (
+                <Button
+                  key={v.id}
+                  role="tab"
+                  aria-selected={view === v.id}
+                  variant={view === v.id ? "primary" : "outline"}
+                  size="sm"
+                  minH="11"
+                  borderRadius="xl"
+                  onClick={() => setView(v.id)}
+                >
+                  {v.label}
+                </Button>
+              ))}
+            </HStack>
           )}
 
           <Box role="tabpanel" aria-label={current.label}>

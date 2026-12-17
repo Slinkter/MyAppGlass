@@ -13,7 +13,7 @@
  * - Gutters de 24 px, tipografía mínima `xs`, iconos 16/20 y separadores por CSS.
  */
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Box } from "@chakra-ui/react";
 import { DUR_CSS, DUR_MS, EASE_PANEL } from "@/shared/constants/motion";
@@ -47,6 +47,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   const overlayRef = useRef<HTMLDivElement>(null);
   const [isVisibleInDom, setIsVisibleInDom] = useState(isOpen);
   const closedByNavigationRef = useRef(false);
+  const onCloseEvent = useEffectEvent(onClose);
 
   // Resetear la bandera cuando el menú se abre
   useEffect(() => {
@@ -79,14 +80,16 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   // Bloqueo de scroll en document.body (solo cuando no es contained)
   useLockBodyScroll(isOpen && !contained);
 
-  // Cierre automático al cambiar de ruta
+  // Cierre automático solo al cambiar de ruta (no al abrir: el efecto también depende de isOpen)
+  const lastPathnameRef = useRef(pathname);
   useEffect(() => {
+    if (lastPathnameRef.current === pathname) return;
+    lastPathnameRef.current = pathname;
     if (isOpen) {
       closedByNavigationRef.current = true;
-      onClose();
+      onCloseEvent();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, isOpen]);
 
   // Cierre automático si el viewport pasa a escritorio (>= 1024px)
   useEffect(() => {
@@ -95,13 +98,13 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     const mediaQuery = window.matchMedia("(min-width: 1024px)");
     const handleMediaChange = (e: MediaQueryListEvent) => {
       if (e.matches && isOpen) {
-        onClose();
+        onCloseEvent();
       }
     };
 
     mediaQuery.addEventListener("change", handleMediaChange);
     return () => mediaQuery.removeEventListener("change", handleMediaChange);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // Soporte para botón "Atrás" de Android / navegador móvil (solo fuera de modo contained)
   useEffect(() => {
@@ -115,7 +118,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
 
     const handlePopState = () => {
       poppedByBackButton.current = true;
-      onClose();
+      onCloseEvent();
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -130,7 +133,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
         window.history.back();
       }
     };
-  }, [isOpen, contained, onClose]);
+  }, [isOpen, contained]);
 
   // Al abrir el menú se añadió una entrada al historial (arriba). Si el menú se cerró navegando a otra
   // página, esa entrada queda atrás con `mobileMenuOpen`. Al volver a ella con "Atrás" la saltamos para

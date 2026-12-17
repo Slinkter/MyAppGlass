@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Build
+lib/
+
 # Environment Variables & Local Secrets
 .env
 .env.*

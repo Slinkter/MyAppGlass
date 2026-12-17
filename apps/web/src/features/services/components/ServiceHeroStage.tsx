@@ -129,19 +129,15 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   const hasDedicatedRender = !hasOwnPhotos && Boolean(dedicatedRender);
   const canExpandPhoto = hasOwnPhotos || hasDedicatedRender;
 
-  const [viewMode, setViewMode] = React.useState<"photo" | "svg">(
-    canExpandPhoto ? "photo" : "svg",
-  );
+  const viewMode: "photo" | "svg" = canExpandPhoto ? "photo" : "svg";
   const [photoIndex, setPhotoIndex] = React.useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = React.useState(false);
   const [finishId, setFinishId] = React.useState<AluminumFinishId>("negro");
   const [tintId, setTintId] = React.useState<GlassTintId>("incoloro");
 
-  // Sincroniza modo inicial y reinicia índice cuando cambia la serie seleccionada
-  React.useEffect(() => {
-    setPhotoIndex(0);
-    setViewMode(hasOwnPhotos || hasDedicatedRender ? "photo" : "svg");
-  }, [systemLabel, hasOwnPhotos, hasDedicatedRender]);
+  // El estado visual se reinicia al cambiar de serie: ServicePageLayout monta el
+  // componente con `key={activeSystemLabel}`, así que no hace falta un efecto que
+  // sincronice props.
 
   const activePhoto = hasOwnPhotos
     ? images[Math.min(photoIndex, images.length - 1)]
@@ -586,7 +582,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
               const isSelected = idx === photoIndex;
               return (
                 <chakra.button
-                  key={`${img.id}-${idx}`}
+                  key={img.id || img.src}
                   type="button"
                   minW={{ base: "24", md: "full" }}
                   w={{ base: "24", md: "full" }}
@@ -617,6 +613,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                     h="full"
                     objectFit="cover"
                     sizes="104px"
+                    loading={idx < 10 ? "eager" : "lazy"}
+                    decoding="async"
                   />
                 </chakra.button>
               );

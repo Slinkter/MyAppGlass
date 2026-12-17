@@ -157,6 +157,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
           </VStack>
 
           {/* Acción: solo cambia el relleno en hover, sin giros */}
+          {actionIcon && (
           <Box
             w="11"
             h="11"
@@ -173,6 +174,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
           >
             <Box as={actionIcon} boxSize={5} style={{ flexShrink: 0 }} />
           </Box>
+          )}
         </HStack>
       </Box>
     );

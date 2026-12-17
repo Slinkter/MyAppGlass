@@ -8,7 +8,7 @@
  * memoria del modo demo); lo que se ve mientras se edita es una vista previa.
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Box, HStack, Heading, Spinner, Text, VStack } from "@chakra-ui/react";
@@ -51,13 +51,14 @@ const detailHref = (numero: string) => `/admin/presupuestos/ver?numero=${encodeU
 export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, initialClienteId = "" }) => {
   const router = useRouter();
 
-  const [clienteId, setClienteId] = useState("");
-  const [cliente, setCliente] = useState<ClienteDraft>(emptyCliente());
-  const [lines, setLines] = useState<BudgetLineDraft[]>(() => (numero ? [] : [{ ...newEmptyLine("producto"), cantidad: "" }]));
+  const clienteIdRef = useRef("");
+  const savingRef = useRef(false);
+  const [cliente, setCliente] = useState<ClienteDraft>(() => emptyCliente());
+  const [lines, setLines] = useState<BudgetLineDraft[]>(() => (numero ? [] : [newEmptyLine("producto")]));
   /** Regla de negocio: el presupuesto vale 24 horas (1 día); no se escribe en la hoja. */
   const validezDias = String(VALIDEZ_DIAS_DEFECTO);
   const [notas, setNotas] = useState("");
-  const [condiciones, setCondiciones] = useState<Condiciones>(emptyCondiciones());
+  const [condiciones, setCondiciones] = useState<Condiciones>(() => emptyCondiciones());
 
   const [loadingBudget, setLoadingBudget] = useState(Boolean(numero));
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -73,7 +74,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
         const c = data.find((x) => x.userId === initialClienteId);
         if (!c || rellenado) return;
         rellenado = true;
-        setClienteId(c.userId);
+        clienteIdRef.current = c.userId;
         setCliente({ fullName: c.fullName ?? "", dniRuc: c.dniRuc ?? "", contactName: c.contactName ?? "", phone: c.phone ?? "", email: c.email ?? "", address: c.address ?? "", district: c.district ?? "" });
       },
       (error) => logger.warn("No se pudo cargar el cliente", error)
@@ -95,7 +96,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           return;
         } else {
           const separadas = splitNotas(budget.notas);
-          setClienteId(budget.clienteId ?? "");
+          clienteIdRef.current = budget.clienteId ?? "";
           setCliente({ ...emptyCliente(), ...budget.cliente });
           setLines(budgetToLines(budget));
           setNotas(separadas.notas);
@@ -118,7 +119,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
 
   const handleSave = async () => {
     setFormError(null);
-    const input = toSaveInput({ numero, clienteId, cliente, lines, validezDias, notas: joinNotas(notas, condiciones) });
+    const input = toSaveInput({ numero, clienteId: clienteIdRef.current, cliente, lines, validezDias, notas: joinNotas(notas, condiciones) });
     const parsed = guardarPresupuestoInputSchema.safeParse(input);
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
@@ -140,19 +141,24 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
       return;
     }
 
+    // Evita doble envío con doble clic mientras el router navega tras guardar con éxito.
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     try {
-      const saved = await saveBudget(input);
-      router.push(detailHref(saved.numero));
+      const result = await saveBudget(input);
+      router.push(detailHref(result.numero));
     } catch (error: unknown) {
       logger.warn("No se pudo guardar el presupuesto", error);
       setFormError(budgetErrorMessage(error));
+      savingRef.current = false;
+    } finally {
       setSaving(false);
     }
   };
 
   return (
-    <Box maxW="64rem" mx="auto" py={{ base: "5", md: "8" }} px={{ base: "2", md: "6" }}>
+    <Box maxW="64rem" mx="auto" py={{ base: "4", md: "8" }} px={{ base: "0", md: "2" }}>
       <AdminNav />
 
       <VStack align="start" gap="1" mb="6">
@@ -195,7 +201,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           onSave={handleSave}
           saving={saving}
           error={formError}
-          saveLabel={numero ? "Guardar cambios" : "Guardar borrador"}
+          saveLabel={numero ? "Guardar cambios" : "Guardar presupuesto"}
         />
       )}
     </Box>

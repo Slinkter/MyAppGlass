@@ -24,27 +24,27 @@ const HomeView: React.FC<HomeViewProps> = React.memo(({ initialServices, initial
             <LandingPageSection />
 
             {/* 2. Beneficios (8 tarjetas) */}
-            <Box id="beneficios" as="section" scrollMarginTop={{ base: "0", md: "5rem" }}>
+            <Box id="beneficios" as="section">
                 <FeaturesSection />
             </Box>
 
             {/* 3. Servicios */}
-            <Box id="servicios" as="section" scrollMarginTop={{ base: "0", md: "5rem" }}>
+            <Box id="servicios" as="section">
                 <ServiceList initialData={initialServices} headingAs="h2" motion="default" pageSize={13} />
             </Box>
 
             {/* 4. Proyectos (portafolio de obras) */}
-            <Box id="proyectos" as="section" scrollMarginTop={{ base: "0", md: "5rem" }}>
+            <Box id="proyectos" as="section">
                 <ProjectsList initialData={initialProjects} headingAs="h2" motion="cine" />
             </Box>
 
             {/* 5. Clientes */}
-            <Box id="clientes" as="section" scrollMarginTop={{ base: "0", md: "5rem" }}>
+            <Box id="clientes" as="section">
                 <ClientsSection />
             </Box>
 
             {/* 6. Ubicación */}
-            <Box id="ubicacion" as="section" scrollMarginTop={{ base: "0", md: "5rem" }}>
+            <Box id="ubicacion" as="section">
                 <StoreSection initialProjects={initialProjects} />
             </Box>
         </VStack>

@@ -27,7 +27,7 @@ const ClientsSection: React.FC = React.memo(() => {
             title="NUESTROS CLIENTES"
             subtitle="Confianza sólida en cada estructura"
             seoTitle="Nuestros Clientes - GYA Company"
-            seoDescription="Descubre por qué somos los líderes en vidriería y aluminio."
+            seoDescription="Conozca por qué somos los líderes en vidriería y aluminio."
             seoCanonicalUrl={`${SITE_URL}/clientes`}
             containerProps={{ mt: 0, pt: 0 }}
         >

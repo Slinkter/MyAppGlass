@@ -32,7 +32,7 @@ const itemStyle = ({ active }: PillSharedProps) =>
     bg: active ? "bg.surface" : "transparent",
     borderWidth: "1px",
     borderStyle: "solid",
-    borderColor: active ? "primary.500" : "transparent",
+    borderColor: active ? "brand.primary" : "transparent",
     borderRadius: "xl",
     boxShadow: active ? "sm" : "none",
     transition: "border-color 0.2s ease, background-color 0.2s ease",
@@ -53,7 +53,9 @@ const StorePill = React.memo(({ active, onSelectStore }: StorePillProps) => (
     aria-pressed={active}
     aria-current={active ? "true" : undefined}
     aria-label="Sede Principal en La Molina"
-    w={{ base: "178px", md: "192px" }}
+    w="auto"
+    minW={{ base: "178px", md: "192px" }}
+    maxW={{ base: "240px", md: "260px" }}
     {...itemStyle({ active })}
   >
     <Flex
@@ -73,10 +75,10 @@ const StorePill = React.memo(({ active, onSelectStore }: StorePillProps) => (
       <Store size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
     </Flex>
     <Box minW={0} flex="1">
-      <Text fontSize="xs" fontWeight="700" color="text.heading" truncate>
+      <Text fontSize="xs" fontWeight="700" color="text.heading" whiteSpace="nowrap">
         Sede Principal
       </Text>
-      <Text fontSize="xs" color="text.muted" truncate>
+      <Text fontSize="xs" color="text.muted" whiteSpace="nowrap">
         La Molina
       </Text>
     </Box>
@@ -98,7 +100,9 @@ const ProjectCard = React.memo(({ project, active, onSelect }: CardProps) => (
     aria-pressed={active}
     aria-current={active ? "true" : undefined}
     aria-label={`${project.name}, ${project.address}${project.year ? `, ${project.year}` : ""}`}
-    w={{ base: "205px", md: "225px" }}
+    w="auto"
+    minW={{ base: "205px", md: "225px" }}
+    maxW={{ base: "280px", md: "340px" }}
     {...itemStyle({ active })}
   >
     <Box
@@ -132,9 +136,10 @@ export interface ProjectCarouselProps {
 }
 
 /**
- * Contenedor único de Liquid Glass (`GlassEffectContainer`, `liquid-glass.md › Restraint`)
- * elevado sobre el borde inferior (`bottom: 6`) para dejar visibles el logo y los enlaces legales
- * del mapa (`maps.md › Best practices`).
+ * Contenedor único de Liquid Glass (`GlassEffectContainer`, `liquid-glass.md › Restraint`):
+ * - En móvil (`base`) vive en flujo normal bajo el mapa para evitar roces con el pie legal de Google Maps.
+ * - En tablet y escritorio (`md+`) flota elevado sobre el borde inferior (`bottom: 9`, 36 px)
+ *   dejando visibles el logo y los enlaces legales del mapa (`maps.md › Best practices`).
  */
 export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, selectedId, onSelect }) => {
   const listRef = useRef<HTMLDivElement>(null);
@@ -165,20 +170,23 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, sele
 
   return (
     <Box
-      position="absolute"
-      left={{ base: "3", lg: "5" }}
-      right={{ base: "3", lg: "5" }}
-      bottom={{ base: "6", lg: "7" }}
+      position={{ base: "relative", md: "absolute" }}
+      left={{ base: "auto", md: "3", lg: "5" }}
+      right={{ base: "auto", md: "3", lg: "5" }}
+      bottom={{ base: "auto", md: "9", lg: "9" }}
       zIndex={2}
-      bg="bg.surface/88"
-      backdropFilter="blur(24px) saturate(1.4)"
-      borderWidth="1px"
+      bg={{ base: "bg.surface", md: "bg.surface/88" }}
+      backdropFilter={{ base: "none", md: "blur(24px) saturate(1.4)" }}
+      borderWidth={{ base: "0", md: "1px" }}
+      borderTopWidth="1px"
       borderColor="border.default"
-      borderRadius="2xl"
-      boxShadow="lg"
-      p="1.5"
+      borderRadius={{ base: "none", md: "2xl" }}
+      boxShadow={{ base: "none", md: "lg" }}
+      p={{ base: "2", md: "1.5" }}
       css={{
-        WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+        "@media (min-width: 768px)": {
+          WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+        },
         "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
           backdropFilter: "none",
           WebkitBackdropFilter: "none",

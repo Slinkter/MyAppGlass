@@ -37,7 +37,7 @@ const RECAPTCHA_OK = { success: true, score: 0.9, action: "reclamation_submit" }
 // ─── Silenciar solo las líneas JSON del logger de firebase-functions ─────────
 // El logger escribe con console "no parcheada", por lo que se filtra en el stream.
 function filtrarLogs(escribirOriginal) {
-  return function(chunk, ...resto) {
+  return function (chunk, ...resto) {
     if (typeof chunk === "string" && /^\{.*"severity":"[A-Z]+".*\}\n?$/.test(chunk)) return true;
     return escribirOriginal(chunk, ...resto);
   };
@@ -158,7 +158,8 @@ function crearAdminFalso() {
                 // Falla si el id ya existe (code 6 = ALREADY_EXISTS, como Firestore real).
                 create: async (datos) => {
                   eventos.push(`firestore.create:${nombre}`);
-                  if (admin.falla) throw errorFirestore("Firestore no disponible (doble de prueba)");
+                  if (admin.falla)
+                    throw errorFirestore("Firestore no disponible (doble de prueba)");
                   if (coleccion(nombre).has(id)) {
                     throw errorFirestore(`${id}: ALREADY_EXISTS (doble de prueba)`, 6);
                   }
@@ -168,14 +169,16 @@ function crearAdminFalso() {
 
                 set: async (datos) => {
                   eventos.push(`firestore.set:${nombre}`);
-                  if (admin.falla) throw errorFirestore("Firestore no disponible (doble de prueba)");
+                  if (admin.falla)
+                    throw errorFirestore("Firestore no disponible (doble de prueba)");
                   coleccion(nombre).set(id, clonar(datos));
                   escrituras.push({ coleccion: nombre, id, datos });
                 },
 
                 get: async () => {
                   eventos.push(`firestore.get:${nombre}`);
-                  if (admin.falla) throw errorFirestore("Firestore no disponible (doble de prueba)");
+                  if (admin.falla)
+                    throw errorFirestore("Firestore no disponible (doble de prueba)");
                   const datos = coleccion(nombre).get(id);
                   return {
                     exists: datos !== undefined,
@@ -186,9 +189,11 @@ function crearAdminFalso() {
                 // Acepta rutas con punto ("notifications.admin") y las fusiona en el documento.
                 update: async (campos) => {
                   eventos.push(`firestore.update:${nombre}`);
-                  if (admin.fallaUpdate) throw errorFirestore("Firestore update no disponible (doble de prueba)");
+                  if (admin.fallaUpdate)
+                    throw errorFirestore("Firestore update no disponible (doble de prueba)");
                   const datos = coleccion(nombre).get(id);
-                  if (datos === undefined) throw errorFirestore(`${id}: NOT_FOUND (doble de prueba)`, 5);
+                  if (datos === undefined)
+                    throw errorFirestore(`${id}: NOT_FOUND (doble de prueba)`, 5);
                   for (const [ruta, valor] of Object.entries(campos)) {
                     fijarRuta(datos, ruta, clonar(valor));
                   }

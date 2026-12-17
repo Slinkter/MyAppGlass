@@ -55,13 +55,18 @@ describe("sendContactEmailLogic (contacto)", () => {
   });
 
   test("honeypot website_hp => GHOST_BLOCKED", async () => {
-    const r = await sendContactEmailLogic(h.contactoValido({ website_hp: "http://spam.example" }), ctx.admin);
+    const r = await sendContactEmailLogic(
+      h.contactoValido({ website_hp: "http://spam.example" }),
+      ctx.admin,
+    );
     assert.equal(r.id, "GHOST_BLOCKED");
     assert.equal(resendCtl.llamadas.length, 0);
   });
 
   test("captcha matemático inválido (respuesta incorrecta) => invalid-argument", async () => {
-    const err = await h.capturarError(sendContactEmailLogic(h.contactoValido({ mathAnswer: 0 }), ctx.admin));
+    const err = await h.capturarError(
+      sendContactEmailLogic(h.contactoValido({ mathAnswer: 0 }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.equal(err.message, "La respuesta a la pregunta matemática es incorrecta.");
     assert.equal(ctx.fetch.llamadas.length, 0);
@@ -83,7 +88,9 @@ describe("sendContactEmailLogic (contacto)", () => {
   });
 
   test("payload inválido (nombre de 1 carácter) => invalid-argument", async () => {
-    const err = await h.capturarError(sendContactEmailLogic(h.contactoValido({ name: "M" }), ctx.admin));
+    const err = await h.capturarError(
+      sendContactEmailLogic(h.contactoValido({ name: "M" }), ctx.admin),
+    );
     assert.equal(err.code, "invalid-argument");
     assert.match(err.message, /^Datos inválidos: name: /);
     assert.equal(resendCtl.llamadas.length, 0);
@@ -94,14 +101,22 @@ describe("sendContactEmailLogic (contacto)", () => {
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
     assert.ok(correoAdmin.html.includes(r.id), "el correo al admin debe contener el código real");
     assert.ok(!correoAdmin.html.includes("TEMP_ID"));
-    assert.ok(correoCliente.html.includes(r.id), "el correo al cliente debe contener el código real");
+    assert.ok(
+      correoCliente.html.includes(r.id),
+      "el correo al cliente debe contener el código real",
+    );
     assert.ok(!correoCliente.html.includes("TEMP_ID"));
     assert.ok(correoCliente.subject.includes(r.id), "el asunto del cliente incluye el código");
   });
 
   test("persiste en Firestore antes de enviar correos", async () => {
     await sendContactEmailLogic(h.contactoValido(), ctx.admin);
-    assert.deepEqual(ctx.eventos, [EVENTO_CREATE, "resend.send:admin", "resend.send:cliente", EVENTO_UPDATE]);
+    assert.deepEqual(ctx.eventos, [
+      EVENTO_CREATE,
+      "resend.send:admin",
+      "resend.send:cliente",
+      EVENTO_UPDATE,
+    ]);
   });
 
   test("el documento guardado tiene id, status RECIBIDO y notifications con SENT y resendId, y no tiene resendId de nivel superior", async () => {
@@ -119,7 +134,10 @@ describe("sendContactEmailLogic (contacto)", () => {
     ctx.admin.falla = true;
     const err = await h.capturarError(sendContactEmailLogic(h.contactoValido(), ctx.admin));
     assert.equal(err.code, "internal");
-    assert.ok(!err.message.includes("Firestore no disponible"), "no debe filtrar el detalle interno al cliente");
+    assert.ok(
+      !err.message.includes("Firestore no disponible"),
+      "no debe filtrar el detalle interno al cliente",
+    );
     assert.equal(resendCtl.llamadas.length, 0, "no debe enviarse ningún correo");
     assert.deepEqual(ctx.eventos, [EVENTO_CREATE]);
     assert.equal(ctx.admin.escrituras.length, 0);
@@ -154,7 +172,10 @@ describe("sendContactEmailLogic (contacto)", () => {
   });
 
   test("el asunto no contiene saltos de línea aunque el nombre los traiga", async () => {
-    const r = await sendContactEmailLogic(h.contactoValido({ name: "María\r\nSoto\nLópez" }), ctx.admin);
+    const r = await sendContactEmailLogic(
+      h.contactoValido({ name: "María\r\nSoto\nLópez" }),
+      ctx.admin,
+    );
     const [correoAdmin, correoCliente] = resendCtl.llamadas;
     assert.equal(correoAdmin.subject, "NUEVA CONSULTA - María Soto López");
     assert.doesNotMatch(correoAdmin.subject, /[\r\n]/);
@@ -172,7 +193,10 @@ describe("sendContactEmailLogic (contacto)", () => {
   test("sigue rechazando < > { } en el mensaje", async () => {
     for (const caracter of ["<", ">", "{", "}"]) {
       const err = await h.capturarError(
-        sendContactEmailLogic(h.contactoValido({ message: `Quisiera cotizar ${caracter} ventanas.` }), ctx.admin)
+        sendContactEmailLogic(
+          h.contactoValido({ message: `Quisiera cotizar ${caracter} ventanas.` }),
+          ctx.admin,
+        ),
       );
       assert.equal(err.code, "invalid-argument", `debe rechazar ${caracter}`);
       assert.match(err.message, /^Datos inválidos: message: Caracteres no permitidos/);

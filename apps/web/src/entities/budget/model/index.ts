@@ -26,6 +26,12 @@ export {
   calcularTotales,
 } from "@/shared/schemas/presupuesto-schema";
 
+export {
+  PRESUPUESTO_CATEGORIAS,
+  PRESUPUESTO_CATEGORIA_LABELS,
+} from "@gya/shared/schemas/presupuesto-schema";
+export type { PresupuestoCategoria } from "@gya/shared/schemas/presupuesto-schema";
+
 export type {
   Presupuesto,
   PresupuestoItem,

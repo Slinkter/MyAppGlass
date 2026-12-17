@@ -49,7 +49,7 @@ jobs:
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=critical
 
-      - name: Run ESLint
+      - name: Run Oxlint
         run: pnpm run lint
 
       - name: Run Automated Tests

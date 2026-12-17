@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { Service } from "@/shared/api/firebase/types";
 import { getServiceHref } from "@/entities/service/lib/getServiceHref";
+import { AdminTableHead } from "./form/AdminTableHead";
 
 export interface ServiceAdminTableProps {
   services: Service[];
@@ -136,31 +137,17 @@ export const ServiceAdminTable: React.FC<ServiceAdminTableProps> = ({
       ) : (
         <Box overflowX="auto">
           <Box as="table" w="full" minW="640px" textAlign="left" style={{ borderCollapse: "collapse" }}>
-            <Box as="thead" bg="bg.subtle" borderBottom="1px solid" borderColor="border.default">
-              <Box as="tr">
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Orden
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Servicio
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Slug / URL
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Características
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Galería
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Estado
-                </Box>
-                <Box as="th" p="4" textAlign="right" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Acciones
-                </Box>
-              </Box>
-            </Box>
+            <AdminTableHead
+              columns={[
+                { label: "Orden" },
+                { label: "Servicio" },
+                { label: "Slug / URL" },
+                { label: "Características" },
+                { label: "Galería" },
+                { label: "Estado" },
+                { label: "Acciones", align: "right" },
+              ]}
+            />
 
             <Box as="tbody">
               {services.map((item) => (

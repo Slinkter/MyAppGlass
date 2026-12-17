@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 export type NavbarSection = "inicio" | "servicios" | "proyectos" | "ubicacion" | "contacto" | "auth" | "";
@@ -13,6 +13,14 @@ export type NavbarSection = "inicio" | "servicios" | "proyectos" | "ubicacion" |
 export function useNavbarActiveSection() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<NavbarSection>("");
+  // Tras un clic, el scroll-spy calla hasta que termine el scroll: así la píldora no rebota.
+  const lockRef = useRef<number | undefined>(undefined);
+  const holdSpy = useCallback((ms: number) => {
+    window.clearTimeout(lockRef.current);
+    lockRef.current = window.setTimeout(() => {
+      lockRef.current = undefined;
+    }, ms);
+  }, []);
 
   useEffect(() => {
     // Fuera de la home (p. ej. en /auth, /blog, /servicios/..., etc.)
@@ -46,6 +54,10 @@ export function useNavbarActiveSection() {
     ];
 
     const handleScroll = () => {
+      if (lockRef.current !== undefined) {
+        holdSpy(150);
+        return;
+      }
       // Si el usuario vuelve a la parte superior de la página
       if (window.scrollY < 200) {
         setActiveSection("inicio");
@@ -56,6 +68,7 @@ export function useNavbarActiveSection() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (lockRef.current !== undefined) return;
         if (window.scrollY < 200) {
           setActiveSection("inicio");
           return;
@@ -100,11 +113,12 @@ export function useNavbarActiveSection() {
       });
       observer.disconnect();
     };
-  }, [pathname]);
+  }, [pathname, holdSpy]);
 
   const selectSection = useCallback((section: NavbarSection) => {
+    holdSpy(500);
     setActiveSection(section);
-  }, []);
+  }, [holdSpy]);
 
   return { activeSection, selectSection };
 }

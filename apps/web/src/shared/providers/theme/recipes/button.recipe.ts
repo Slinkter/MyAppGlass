@@ -57,8 +57,7 @@ export const buttonRecipe = defineRecipe({
     transition: `background-color ${DUR_CSS.fast} ${EASE_SOFT}, transform ${DUR_CSS.fast} ${EASE_SOFT}`,
     _active: { transform: "scale(0.98)" },
     _focusVisible: {
-      outline: "2px solid",
-      outlineColor: "ring.primary",
+      outline: "2px solid var(--chakra-colors-ring-primary)",
       outlineOffset: "2px",
     },
     _disabled: {

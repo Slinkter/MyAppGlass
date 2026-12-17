@@ -16,7 +16,7 @@
 | `generarPresupuestoPdf` | `generarPdfInputSchema` | `{ path, version }` |
 | `setAdminRole` | `setAdminRoleInputSchema` | `{ uid, role }` |
 
-Todas exigen sesión con el custom claim `role: 'admin'`. Errores: `unauthenticated`, `permission-denied`, `invalid-argument`, `not-found` y `failed-precondition`, con un mensaje listo para mostrar. Las functions leen una copia generada del contrato (`apps/functions/src/shared/`): tras cambiar un schema, corra `pnpm run shared:sync`.
+Todas exigen sesión con el custom claim `role: 'admin'`. Errores: `unauthenticated`, `permission-denied`, `invalid-argument`, `not-found` y `failed-precondition`, con un mensaje listo para mostrar. Las functions importan el contrato directamente de `packages/shared/src/schemas/` (empaquetado en `lib/index.js`); tras cambiar un schema, corra `pnpm run contract:generate`.
 
 ## Cómo consumirlo (frontend)
 

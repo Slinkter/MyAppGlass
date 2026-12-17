@@ -150,12 +150,12 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
 
                 <Grid templateColumns="repeat(2, 1fr)" gap="3" w="full">
                   <Field
+                    ids={{ control: "spec-width-cm" }}
                     label="Ancho (cm)"
                     invalid={widthInvalid}
                     errorText={widthInvalid ? "40–400 cm" : undefined}
                   >
                     <Input
-                      id="spec-width-cm"
                       inputMode="numeric"
                       minH="12"
                       borderRadius="md"
@@ -183,12 +183,12 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                   </Field>
 
                   <Field
+                    ids={{ control: "spec-height-cm" }}
                     label="Altura (cm)"
                     invalid={heightInvalid}
                     errorText={heightInvalid ? "40–300 cm" : undefined}
                   >
                     <Input
-                      id="spec-height-cm"
                       inputMode="numeric"
                       minH="12"
                       borderRadius="md"
@@ -411,7 +411,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                         <chakra.tbody>
                           {items.map((spec, idx) => (
                             <chakra.tr
-                              key={`${spec.label}-${idx}`}
+                              key={`${spec.label}-${spec.value}`}
                               borderBottomWidth={idx < items.length - 1 ? "1px" : "0"}
                               borderColor="border.subtle"
                             >
@@ -447,7 +447,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                     <VStack display={{ base: "flex", md: "none" }} align="stretch" gap="0" w="full">
                       {items.map((spec, idx) => (
                         <VStack
-                          key={`${spec.label}-${idx}`}
+                          key={`${spec.label}-${spec.value}`}
                           align="stretch"
                           gap="0.5"
                           px="4"

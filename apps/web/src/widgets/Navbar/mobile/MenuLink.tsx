@@ -16,6 +16,7 @@ import React from "react";
 import RouterLink from "next/link";
 import { Box, HStack, Text } from "@chakra-ui/react";
 import { ChevronDown } from "lucide-react";
+import { scrollHome } from "../hooks/scrollHome";
 import { DUR_CSS, DUR_MS, EASE_SOFT, EASE_TEXT } from "@/shared/constants/motion";
 
 export interface MenuLinkProps {
@@ -199,6 +200,8 @@ export const MenuLink: React.FC<MenuLinkProps> = ({
                 onClick={(e) => {
                   if (contained) {
                     e.preventDefault();
+                  } else if (href === "/") {
+                    scrollHome(e, 350);
                   }
                   onClick?.();
                 }}

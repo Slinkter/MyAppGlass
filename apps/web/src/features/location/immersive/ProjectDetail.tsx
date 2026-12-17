@@ -42,9 +42,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
       {...placeCardAnchor}
       {...liquidGlassRegular}
       overflow="hidden"
-      p={{ base: "2.5", md: "0" }}
+      p={{ base: "3", md: "0" }}
     >
-      {/* Vista compacta en móvil (base): Place Card conciso con 8px de separación entre botones */}
+      {/* Vista compacta en móvil (base): flujo normal arriba del mapa sin colisión con controles */}
       <HStack gap="2.5" align="center" display={{ base: "flex", md: "none" }} minW={0}>
         <Box
           position="relative"
@@ -58,10 +58,10 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
           <Cover key={activePhoto} src={activePhoto} alt={`Portada de ${project.name}`} />
         </Box>
         <Box minW={0} flex="1">
-          <Heading as="h3" fontSize="xs" color="text.heading" fontWeight="700" lineClamp={1}>
+          <Heading as="h3" fontSize="sm" color="text.heading" fontWeight="700" lineClamp={1}>
             {project.residencial || project.name}
           </Heading>
-          <Text fontSize="xs" color="text.muted" truncate mt="0.5">
+          <Text fontSize="xs" color="text.muted" lineClamp={2} mt="0.5">
             {[project.address, `${project.distanceKm.toLocaleString("es-PE")} km`].filter(Boolean).join(" · ")}
           </Text>
         </Box>

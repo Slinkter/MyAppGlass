@@ -82,11 +82,12 @@ export const AlbumGalleryUploader: React.FC<AlbumGalleryUploaderProps> = ({
 
       // Secuencial a propósito: si una subida falla, no se lanzan las siguientes
       // (evita archivos huérfanos en Storage) y el contador refleja el progreso real.
-      for (let i = 0; i < fileArray.length; i++) {
-        const file = fileArray[i];
-        setUploadCount({ current: i + 1, total: fileArray.length });
+      const uploadSequentially = async (index: number): Promise<void> => {
+        if (index >= fileArray.length) return;
+        const file = fileArray[index];
+        setUploadCount({ current: index + 1, total: fileArray.length });
 
-        const fileName = `gallery_${Date.now()}_${i}_${file.name}`;
+        const fileName = `gallery_${Date.now()}_${index}_${file.name}`;
         const res = await uploadFile({
           entity,
           entityId: targetEntityId,
@@ -96,12 +97,14 @@ export const AlbumGalleryUploader: React.FC<AlbumGalleryUploaderProps> = ({
         });
 
         uploadedItems.push({
-          id: `photo_${Date.now()}_${i}`,
+          id: `photo_${Date.now()}_${index}`,
           url: res.url,
           caption: "",
           alt: "",
         });
-      }
+        await uploadSequentially(index + 1);
+      };
+      await uploadSequentially(0);
 
       onChange([...items, ...uploadedItems]);
     } catch (err: unknown) {

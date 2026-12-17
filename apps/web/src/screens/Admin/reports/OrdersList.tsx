@@ -14,6 +14,17 @@ interface OrdersListProps {
   onPrint: (order: Order) => void;
 }
 
+const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat("es-PE");
+
+function formatOrderDate(createdAt: Order["createdAt"]): string {
+  if (!createdAt) return "Hoy";
+  const date =
+    typeof createdAt === "object" && "toDate" in createdAt
+      ? (createdAt as { toDate: () => Date }).toDate()
+      : new Date(createdAt as string | number);
+  return ORDER_DATE_FORMATTER.format(date);
+}
+
 export const OrdersList: React.FC<OrdersListProps> = ({ orders, loading, expandedOrderId, onToggleExpand, onPrint }) => {
   return (
     <Box
@@ -40,11 +51,7 @@ export const OrdersList: React.FC<OrdersListProps> = ({ orders, loading, expande
         <VStack align="stretch" gap="0">
           {orders.map((ord) => {
             const isExpanded = expandedOrderId === (ord.id || ord.orderNumber);
-            const orderDate = ord.createdAt
-              ? typeof ord.createdAt === "object" && "toDate" in ord.createdAt
-                ? (ord.createdAt as { toDate: () => Date }).toDate().toLocaleDateString("es-PE")
-                : new Date(ord.createdAt as string | number).toLocaleDateString("es-PE")
-              : "Hoy";
+            const orderDate = formatOrderDate(ord.createdAt);
 
             return (
               <Box

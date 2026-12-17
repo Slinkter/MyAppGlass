@@ -15,20 +15,34 @@ async function t(name, expectOk, fn) {
 }
 await env.clearFirestore();
 const anon = env.unauthenticatedContext().firestore();
-const budget = (n, over = {}) => ({ number: n, userId: "anon", fullName: "Juan", phone: "999", params: {}, total: 100, status: "PENDIENTE", createdAt: serverTimestamp(), ...over });
+const adminPreAuth = env.authenticatedContext("adminClaim", { email: "acueva@gyacompany.com", role: "admin" }).firestore();
+const cliPreAuth = env.authenticatedContext("cliPre", { email: "cliente@gmail.com" }).firestore();
+const budget = (n, over = {}) => ({ number: n, userId: "adminClaim", fullName: "Juan", phone: "999", params: {}, total: 100, status: "PENDIENTE", createdAt: serverTimestamp(), ...over });
 
-await t("presupuesto anon PENDIENTE create", true, () => setDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0001`), budget(`GYA-${year}-0001`)));
-await t("presupuesto anon status APROBADO create", false, () => setDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0002`), budget(`GYA-${year}-0002`, { status: "APROBADO" })));
+// Prototipo /presupuesto restringido a isAdmin(): anónimos y clientes no pueden crear/leer/editar/borrar
+await t("presupuesto anon PENDIENTE create", false, () => setDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0001`), budget(`GYA-${year}-0001`, { userId: "anon" })));
+await t("presupuesto cliente PENDIENTE create", false, () => setDoc(doc(cliPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`), budget(`GYA-${year}-0001`, { userId: "cliPre" })));
+await t("presupuesto admin PENDIENTE create", true, () => setDoc(doc(adminPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`), budget(`GYA-${year}-0001`)));
+await t("presupuesto admin status APROBADO create", false, () => setDoc(doc(adminPreAuth, "presupuestos_solicitados", `GYA-${year}-0002`), budget(`GYA-${year}-0002`, { status: "APROBADO" })));
+await t("presupuesto admin read", true, () => getDoc(doc(adminPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`)));
+await t("presupuesto admin update", true, () => updateDoc(doc(adminPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`), { total: 200 }));
 await t("presupuesto anon read", false, () => getDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0001`)));
+await t("presupuesto cliente read", false, () => getDoc(doc(cliPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`)));
 await t("presupuesto anon update", false, () => updateDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0001`), { total: 1 }));
 await t("presupuesto anon delete", false, () => deleteDoc(doc(anon, "presupuestos_solicitados", `GYA-${year}-0001`)));
+await t("presupuesto admin delete", true, () => deleteDoc(doc(adminPreAuth, "presupuestos_solicitados", `GYA-${year}-0001`)));
 
 const cid = `presupuesto-${year}`;
-await t("contador create seq 2", false, () => setDoc(doc(anon, "contadores", cid), { seq: 2 }));
-await t("contador create seq 1", true, () => setDoc(doc(anon, "contadores", cid), { seq: 1 }));
-await t("contador update 1->4", false, () => setDoc(doc(anon, "contadores", cid), { seq: 4 }));
-await t("contador update 1->2", true, () => setDoc(doc(anon, "contadores", cid), { seq: 2 }));
-await t("contador read anon", false, () => getDoc(doc(anon, "contadores", cid)));
+await t("contador anon create seq 1", false, () => setDoc(doc(anon, "contadores", cid), { seq: 1 }));
+await t("contador cliente create seq 1", false, () => setDoc(doc(cliPreAuth, "contadores", cid), { seq: 1 }));
+await t("contador admin create seq 2", false, () => setDoc(doc(adminPreAuth, "contadores", cid), { seq: 2 }));
+await t("contador admin create seq 1", true, () => setDoc(doc(adminPreAuth, "contadores", cid), { seq: 1 }));
+await t("contador admin read", true, () => getDoc(doc(adminPreAuth, "contadores", cid)));
+await t("contador anon read", false, () => getDoc(doc(anon, "contadores", cid)));
+await t("contador cliente read", false, () => getDoc(doc(cliPreAuth, "contadores", cid)));
+await t("contador admin update 1->4", false, () => setDoc(doc(adminPreAuth, "contadores", cid), { seq: 4 }));
+await t("contador admin update 1->2", true, () => setDoc(doc(adminPreAuth, "contadores", cid), { seq: 2 }));
+await t("contador anon update 2->3", false, () => setDoc(doc(anon, "contadores", cid), { seq: 3 }));
 
 const u = env.authenticatedContext("u1", { email: "a@b.com" }).firestore();
 await t("users create own cliente", true, () => setDoc(doc(u, "users", "u1"), { uid: "u1", email: "a@b.com", role: "cliente", createdAt: serverTimestamp() }));

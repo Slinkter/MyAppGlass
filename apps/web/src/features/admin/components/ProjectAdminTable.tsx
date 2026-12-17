@@ -15,6 +15,7 @@ import {
   Calendar,
 } from "lucide-react";
 import type { Project } from "@/shared/api/firebase/types";
+import { AdminTableHead } from "./form/AdminTableHead";
 
 export interface ProjectAdminTableProps {
   projects: Project[];
@@ -116,31 +117,17 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
       ) : (
         <Box overflowX="auto">
           <Box as="table" w="full" minW="640px" textAlign="left" style={{ borderCollapse: "collapse" }}>
-            <Box as="thead" bg="bg.subtle" borderBottom="1px solid" borderColor="border.default">
-              <Box as="tr">
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Proyecto / Obra
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Cliente & Ubicación
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Servicio Vinculado
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Álbum Fotográfico
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Año / Conclusión
-                </Box>
-                <Box as="th" p="4" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Estado
-                </Box>
-                <Box as="th" p="4" textAlign="right" fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
-                  Acciones
-                </Box>
-              </Box>
-            </Box>
+            <AdminTableHead
+              columns={[
+                { label: "Proyecto / Obra" },
+                { label: "Cliente & Ubicación" },
+                { label: "Servicio Vinculado" },
+                { label: "Álbum Fotográfico" },
+                { label: "Año / Conclusión" },
+                { label: "Estado" },
+                { label: "Acciones", align: "right" },
+              ]}
+            />
 
             <Box as="tbody">
               {projects.map((proj) => (

@@ -1,64 +1,50 @@
 "use client";
 
 import React from "react";
-import { Box, ClientOnly, Skeleton } from "@chakra-ui/react";
-import { Button } from "@/shared/ui/button";
-import { ColorModeIcon } from "@/shared/ui/color-mode";
+import { Box, ClientOnly, Skeleton, Switch } from "@chakra-ui/react";
+import { Moon } from "lucide-react";
 import { useColorMode } from "@/shared/ui/color-mode-hooks";
 
 export const ThemeToggleButton: React.FC = () => {
-  const { toggleColorMode } = useColorMode();
+  const { colorMode, toggleColorMode } = useColorMode();
 
   return (
-    <ClientOnly
-      fallback={
-        <Skeleton
-          w={{ base: "14", md: "16" }}
-          h={{ base: "14", md: "16" }}
-          borderRadius="full"
-        />
-      }
-    >
-      <Button
-        onClick={toggleColorMode}
-        variant="ghost"
-        bg="surface.card"
-        color="text.heading"
+    <ClientOnly fallback={<Skeleton w="24" h="11" borderRadius="full" />}>
+      <Switch.Root
+        checked={colorMode === "dark"}
+        onCheckedChange={toggleColorMode}
+        minH="11"
+        px="3"
+        gap="2"
         borderRadius="full"
         borderWidth="1px"
         borderColor="border.default"
-        w={{ base: "14", md: "16" }}
-        h={{ base: "14", md: "16" }}
-        minW="0"
-        p="0"
-        boxShadow="md"
-        _hover={{ bg: "bg.subtle" }}
-        aria-label="Cambiar tema de color"
-        transition="background-color 0.2s ease, box-shadow 0.2s ease"
-        _motionReduce={{ transition: "none" }}
+        bg="surface.card"
+        color="text.heading"
+        cursor="pointer"
       >
-        <ColorModeIcon size={32} />
-      </Button>
+        <Switch.HiddenInput aria-label="Modo oscuro" />
+        <Moon size={16} aria-hidden="true" />
+        <Switch.Control />
+      </Switch.Root>
     </ClientOnly>
   );
 };
 
 /**
  * @component ThemeToggle
- * @description Botón flotante de cambio de tema (Claro / Oscuro) homologado en dimensiones
- * (`w`/`h` 14 en base, 16 en md y `size={32}` en el icono) con `FloatingWhatsApp`.
+ * @description Interruptor de modo oscuro arriba a la derecha. Solo escritorio:
+ * en móvil el tema vive dentro del menú.
  */
-export const ThemeToggle: React.FC = () => {
-  return (
-    <Box
-      position="fixed"
-      right="4"
-      zIndex="sticky"
-      // En móvil el tema vive dentro del menú; el botón flotante es solo de escritorio.
-      display={{ base: "none", md: "flex" }}
-      css={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + var(--chakra-spacing-4))", "body[data-scroll-locked] &": { display: "none" } }}
-    >
-      <ThemeToggleButton />
-    </Box>
-  );
-};
+export const ThemeToggle: React.FC = () => (
+  <Box
+    position="fixed"
+    top="4"
+    right="4"
+    zIndex="sticky"
+    display={{ base: "none", md: "flex" }}
+    css={{ "body[data-scroll-locked] &": { display: "none" } }}
+  >
+    <ThemeToggleButton />
+  </Box>
+);

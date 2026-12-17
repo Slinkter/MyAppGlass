@@ -81,7 +81,9 @@ export function TrackingSection({
         </Text>
         
         <HStack w="full" as="form" onSubmit={handleTrackingSubmit}>
-          <Input 
+          <Input
+            id="tracking-code-input"
+            name="trackingCode"
             variant="outline" 
             placeholder="Ej. resend-id-... o código oficial" 
             aria-label="Código de seguimiento"

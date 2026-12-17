@@ -5,7 +5,7 @@
  * hojas corredizas y líneas discontinuas de abatimiento/proyección.
  * Devuelve primitivas (rectángulos, líneas y textos; la `y` del texto es la línea base) en las
  * unidades del llamador: la hoja web las pinta en SVG (mm) y la function del PDF en pdfkit (pt).
- * No usa separadores numéricos ni imports relativos: se copia a functions con `pnpm run shared:sync`.
+ * Lo importa la web y el bundle de functions (`@gya/shared/lib/vano-dibujo`).
  */
 
 export interface VanoDibujoInput {
@@ -51,10 +51,11 @@ export function vanoEsquema<T extends VanoDibujoInput>(vano: T): T {
   return { ...vano, anchoM, altoM };
 }
 
-/** Quita del texto las medidas tipo "1,20 × 2,10 m" (el cliente no debe verlas). */
+/** Quita del texto las medidas tipo "1,20 × 2,10 m", "1.80 x 1.20" o "ancho 1.80" (el cliente no debe verlas). */
 export function sinMedidas(texto: string): string {
   return String(texto)
-    .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\s*[x×X]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)\b/g, "")
+    .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\s*[x×X]\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\b/g, "")
+    .replace(/\s*\b(?:ancho|alto|largo)\s*(?:de\s*)?:?\s*\d+(?:[.,]\d+)?\s*(?:cm|mm|m)?\b/gi, "")
     .replace(/\s{2,}/g, " ")
     .replace(/\s+,/g, ",")
     .trim();

@@ -64,12 +64,15 @@ export function SupplierProductPicker({
 
   const filtrados = useMemo(() => {
     const termino = normalizar(busqueda);
+    const patron = termino
+      ? new RegExp(termino.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      : null;
     return products.filter((p) => {
       if (proveedor && p.proveedor !== proveedor) return false;
       if (categoria === SIN_CATEGORIA && p.categoria) return false;
       if (categoria && categoria !== SIN_CATEGORIA && p.categoria !== categoria) return false;
-      if (!termino) return true;
-      return normalizar(p.cod).includes(termino) || normalizar(p.descripcion).includes(termino);
+      if (!patron) return true;
+      return patron.test(normalizar(p.cod)) || patron.test(normalizar(p.descripcion));
     });
   }, [products, busqueda, proveedor, categoria]);
 

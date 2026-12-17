@@ -18,22 +18,20 @@ const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, descripti
   <Card.Root
     w="full"
     h="full"
-    minH="20"
     bg="bg.surface"
     borderWidth="1px"
     borderColor="border.default"
     borderRadius="card"
     boxShadow="none"
-    overflow="hidden"
   >
     <Card.Body
       p={{ base: "4", md: "5" }}
       display="flex"
-      flexDirection="row"
-      alignItems="center"
+      flexDirection={{ base: "row", lg: "column" }}
+      alignItems="flex-start"
       justifyContent="flex-start"
       textAlign="left"
-      gap="4"
+      gap={{ base: "3.5", lg: "3" }}
       w="full"
       h="full"
     >
@@ -66,18 +64,18 @@ const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, descripti
         </Flex>
       )}
 
-      <VStack gap="1" align="flex-start" justify="center" flex="1" minW="0">
+      <VStack gap="1.5" align="flex-start" justify="flex-start" flex="1" w="full" minW="0">
         <Heading
           as="h3"
           fontFamily="heading"
           fontSize={{ base: "md", md: "lg" }}
           fontWeight="700"
+          lineHeight="1.25"
           color="text.heading"
-          lineClamp={1}
         >
           {heading}
         </Heading>
-        <Text fontSize="sm" color="text.muted" lineHeight="1.4" lineClamp={3}>
+        <Text fontSize="sm" color="text.muted" lineHeight="1.5">
           {description}
         </Text>
       </VStack>

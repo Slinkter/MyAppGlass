@@ -91,6 +91,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
           <ServiceHeader title={pageTitle} />
 
           <ServiceHeroStage
+            key={activeSystemLabel}
             serviceSlug={serviceSlug}
             serviceTitle={pageTitle}
             systemLabel={activeSystemLabel}
@@ -143,8 +144,8 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                         gap="2"
                         w="full"
                       >
-                        {activeSystemSheet.usos.map((uso, idx) => (
-                          <HStack key={`${uso}-${idx}`} gap="2" align="flex-start">
+                        {activeSystemSheet.usos.map((uso) => (
+                          <HStack key={uso} gap="2" align="flex-start">
                             <Box
                               as={CheckCircle2}
                               color="text.heading"
@@ -177,9 +178,9 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                         gap="2.5"
                         w="full"
                       >
-                        {activeSystemSheet.specs.map((item, idx) => (
+                        {activeSystemSheet.specs.map((item) => (
                           <Box
-                            key={`${item.label}-${idx}`}
+                            key={`${item.label}-${item.value}`}
                             p="3.5"
                             borderRadius="lg"
                             borderWidth="1px"

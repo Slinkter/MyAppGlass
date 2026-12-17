@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import {
   Box,
   HStack,
@@ -77,51 +77,25 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
 }) => {
   const isEditing = Boolean(post);
 
-  const [title, setTitle] = useState("");
-  const { slug, syncFromTitle, setManualSlug, resetSlug } = useAutoSlug();
-  const [description, setDescription] = useState("");
-  const [excerpt, setExcerpt] = useState("");
-  const [date, setDate] = useState(getTodayIsoDate);
-  const [author, setAuthor] = useState("GYA Company");
-  const [image, setImage] = useState("");
-  const [tagsText, setTagsText] = useState("");
-  const [content, setContent] = useState("");
-  const [published, setPublished] = useState(true);
+  // Estado inicial derivado de las props: el modal se remonta con `key` en cada apertura
+  // (ver BlogAdminScreen), así que no hace falta un useEffect que sincronice cambios.
+  const [title, setTitle] = useState(post?.title ?? "");
+  const { slug, syncFromTitle, setManualSlug } = useAutoSlug(post?.slug ?? "", !post);
+  const [description, setDescription] = useState(post?.description ?? "");
+  const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
+  const [date, setDate] = useState(() => post?.date || getTodayIsoDate());
+  const [author, setAuthor] = useState(post?.author || "GYA Company");
+  const [image, setImage] = useState(post?.image ?? "");
+  const [tagsText, setTagsText] = useState(() => (post?.tags ?? []).join(", "));
+  const [content, setContent] = useState(post?.content ?? "");
+  const [published, setPublished] = useState(post?.published ?? true);
   const [contentMode, setContentMode] = useState<"edit" | "preview">("edit");
   const [formError, setFormError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    if (post) {
-      setTitle(post.title || "");
-      resetSlug(post.slug || "", false);
-      setDescription(post.description || "");
-      setExcerpt(post.excerpt || "");
-      setDate(post.date || getTodayIsoDate());
-      setAuthor(post.author || "GYA Company");
-      setImage(post.image || "");
-      setTagsText((post.tags || []).join(", "));
-      setContent(post.content || "");
-      setPublished(post.published ?? true);
-    } else {
-      setTitle("");
-      resetSlug("", true);
-      setDescription("");
-      setExcerpt("");
-      setDate(getTodayIsoDate());
-      setAuthor("GYA Company");
-      setImage("");
-      setTagsText("");
-      setContent("");
-      setPublished(true);
-    }
-    setContentMode("edit");
-    setFormError(null);
-  }, [post, isOpen, resetSlug]);
-
   const parsedTags = useMemo(() => parseTagsInput(tagsText), [tagsText]);
-  const sanitizedPreviewHtml = useMemo(() => sanitizeBlogHtml(content), [content]);
+  // La vista previa se sanitiza en el handler (no durante el render): sanitizeBlogHtml usa
+  // DOMParser/`typeof window` y en SSR devolvería un HTML distinto al del cliente.
+  const [previewHtml, setPreviewHtml] = useState("");
 
   const descriptionLength = description.trim().length;
   const descriptionStatus =
@@ -385,7 +359,10 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
                 size="sm"
                 minH="11"
                 variant={contentMode === "preview" ? "primary" : "outline"}
-                onClick={() => setContentMode("preview")}
+                onClick={() => {
+                  setPreviewHtml(sanitizeBlogHtml(content));
+                  setContentMode("preview");
+                }}
                 aria-selected={contentMode === "preview"}
                 role="tab"
               >
@@ -397,7 +374,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
 
           {contentMode === "edit" ? (
             <Field
-              helperText="Se permiten etiquetas seguras (h2, h3, p, ul, ol, li, blockquote, a, img, strong, em, code, table). Al guardar se eliminan <script>, <iframe>, atributos on*= y javascript:."
+              helperText="Se permiten etiquetas seguras (h2, h3, p, ul, ol, li, blockquote, a, img, strong, em, code, table). Al guardar se elimina cualquier etiqueta, atributo o enlace no permitido."
             >
               <Textarea
                 placeholder="<h2>Subtítulo</h2>&#10;<p>Contenido del artículo...</p>"
@@ -419,7 +396,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
               maxH="96"
               overflowY="auto"
             >
-              {sanitizedPreviewHtml ? (
+              {previewHtml ? (
                 <Box
                   color="text.body"
                   fontSize="md"
@@ -465,7 +442,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
                       color: "var(--chakra-colors-text-heading)",
                     },
                   }}
-                  dangerouslySetInnerHTML={{ __html: sanitizedPreviewHtml }}
+                  dangerouslySetInnerHTML={{ __html: previewHtml }}
                 />
               ) : (
                 <Text fontSize="sm" color="text.muted">

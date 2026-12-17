@@ -11,19 +11,25 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-12-16, rama `feat/editor-hoja-a4`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+Última revisión: 2026-12-17, rama `chore/migrate-ts7-oxlint-oxfmt`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
-### Bloque en curso: editor A4 de presupuestos y planos 2D (rama `feat/editor-hoja-a4`)
+### Estado de la rama actual
 
-Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), lámina paginada a 6 planos por página, PDF sin hoja en blanco final y auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`). Abierto:
+`chore/migrate-ts7-oxlint-oxfmt` se fusiona a `main` (autorizado por el dueño el 2026-12-17): migración a TS 7 / Next 16.5 / Oxlint / Oxfmt, `apps/functions` migrado a TypeScript (ADR 0012 Fase 2), Olas 1 y 2 de arquitectura, rediseño de home y panel, modo oscuro en negro neutro, React Doctor 92 y cierre UX/UI. Las ramas `feat/editor-hoja-a4`, `refactor/ai-first-docs-design-system` y `feat/dashboard-proveedores` ya no existen (salvo la última en local).
 
-- **Integrar `feat/editor-hoja-a4` en `main`** cuando el dueño lo autorice.
-- **Commit pendiente del PDF de functions:** `presupuestoPdf.js`, `vanoDibujo.js`, `qr-bbva.png` y su test están en stage; los docs (ADR 0009, auditoría A4, `HANDOFF-IA.md`, `demo.md`) sin añadir. Antes de commit: `typecheck && lint && build` y `test:functions`.
+- **Contradicción a resolver con el dueño:** el changelog registra modo oscuro en negro neutro (`#121212`/`#1E1E1E`) y navbar de escritorio retirado (`SHOW_DESKTOP_NAV`), mientras `AGENTS.md` §3 presenta el negro como retirado del color de marca y la barra de 4 enlaces (P14) como aprobada.
+- **Specs nuevos (borrador para revisar):** `docs/06-presupuestos/especificaciones/` — `crm-admin-servicios-proyectos.md`, `cotizador-cliente.md` y `presupuestos-formales.md`, con historias de usuario (HU), reglas de negocio (RN) y criterios de aceptación (AC).
+- **Hecho:** fusión de `chore/migrate-ts7-oxlint-oxfmt` a `main` autorizada por el dueño el 2026-12-17.
+
+### Bloque en curso: editor A4 de presupuestos y planos 2D
+
+Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), anexo de croquis de 9 tarjetas por hoja, PDF sin hoja en blanco final, auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`) y PDF de functions rehecho con el diseño de Figma. El editor ya está en `main`. Abierto:
+
 - **Formato de moneda en tarjeta superior del detalle (`UX-P06`):** hoy muestra `S/ 12 555,20` frente a `S/ 12,555.20` en la hoja A4; unificar con `sheetSoles` (baja prioridad).
 - **Nota interna separada de "Notas para el cliente"** (baja prioridad).
 - **Confirmar con el dueño** (diseño de Figma, `docs/06-presupuestos/diseno-hoja-figma.md`): dirección de la empresa ("Av. Los Fresnos 1250" o "Mz H Lt 16"), cuentas BBVA y QR que se imprimen, y si copiar los hex exactos de Figma. Falta numerar "Hoja N de M" cuando la hoja 1 crece más de un A4 en la web.
 
-### Bloque en curso: reforma AI-First (rama `refactor/ai-first-docs-design-system`)
+### Bloque en curso: marca, contratos, design system y documentación
 
 Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Abierto:
 
@@ -37,13 +43,14 @@ Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline`
 - **Carpetas de otras herramientas** (`.agents/`, `.gemini/`, `.opencode/`, `.impeccable/`): se dejaron donde están; no se migraron skills a `.claude/`. Decidir si se conservan.
 - **Términos y condiciones, garantías, políticas:** solo con datos confirmados por el dueño.
 
-### Bloque en curso: CRM y presupuestos formales (ya en `main`, commit `16762a9a`)
+### Bloque en curso: CRM y presupuestos formales (ya en `main`)
 
-Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` escrito; las tarjetas "Cotizador de Presupuestos" y "Presupuestos formales" ya están en `AdminHubScreen`. Falta:
+Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` escrito; las tarjetas "Cotizador de Presupuestos" y "Presupuestos formales" ya están en `AdminHubScreen`. Spec actualizado en `docs/06-presupuestos/especificaciones/presupuestos-formales.md`. Falta:
 
-- **Probar en el emulador** (falta `firebase-tools` y Java). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
+- **Probar en el emulador:** la CLI de Firebase ya está instalada (`firebase.ps1`); falta **Java** (`C:\Program Files\Java` no existe). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
 - **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos).
-- **Condiciones del PDF:** `presupuestoPdf.js` ya incluye anticipo/finiquito, términos, QR y cuentas (diseño de Figma, 2026-12-16), pero el rediseño sigue sin commit. Falta que el dueño confirme cuentas, QR y dirección.
+- **Condiciones del PDF:** el rediseño ya está en la rama actual (functions en TypeScript, `presupuestos-formales` PDF con anticipo/finiquito, términos, QR y cuentas). Falta que el dueño confirme cuentas, QR, dirección y plazo (A4).
+- **IGV en `productos` (A1):** el código actual asume IGV incluido por línea; el plan original decía sin IGV. Decisión pendiente del dueño (bloqueante).
 - **`costPrice` en `productos`** (lectura pública): mover a colección solo admin. Bloqueado por el dueño (A5).
 - **Decisiones D1 a D7 del plan:** IGV en precios de `productos`, recargo 5 % por tarjeta, anular o vencer presupuestos (A1 a A3).
 - **Desplegar, solo con autorización, en este orden:** functions → claims en producción (`--apply --prod`) → hosting → `firestore.rules` y `storage.rules`.
@@ -51,7 +58,7 @@ Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` es
 
 ### Bloque en curso: catálogo de 13 servicios y blog en Firestore
 
-Fases 0 a 4 completadas. La regla de `blogPosts` ya está en `firestore.rules` y los scripts `apply-service-catalog.mjs` y `migrate-blog-to-firestore.mjs` están escritos. Pendiente antes de publicar:
+Fases 0 a 4 completadas. La regla de `blogPosts` ya está en `firestore.rules` y los scripts `apply-service-catalog.mjs` y `migrate-blog-to-firestore.mjs` están escritos. Spec de CRM admin en `docs/06-presupuestos/especificaciones/crm-admin-servicios-proyectos.md`. Pendiente antes de publicar:
 
 - Responder los `[POR CONFIRMAR]` que quedan en `docs/09-seo-y-contenido/contenido/servicios/REVISION.md` (2) y los costos y el flete de espejos (B1, B2).
 - Ejecutar ambos scripts con `--apply --prod` cuando el dueño autorice (B4) y hacer rebuild para que entren al `sitemap.xml`.

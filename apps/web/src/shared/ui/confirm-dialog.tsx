@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Box, HStack, Text } from "@chakra-ui/react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import {
   DialogRoot,
@@ -12,7 +13,6 @@ import {
   DialogTitle,
   DialogCloseTrigger,
 } from "@/shared/ui/dialog";
-import { AlertTriangle } from "lucide-react";
 
 export interface ConfirmDialogProps {
   isOpen: boolean;
@@ -23,6 +23,8 @@ export interface ConfirmDialogProps {
   confirmLabel?: string;
   cancelLabel?: string;
   loading?: boolean;
+  isDestructive?: boolean;
+  confirmColor?: "primary" | "danger";
 }
 
 export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
@@ -34,7 +36,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   confirmLabel = "Confirmar",
   cancelLabel = "Cancelar",
   loading = false,
+  isDestructive,
+  confirmColor,
 }) => {
+  const destructive = isDestructive ?? confirmColor === "danger";
+
   return (
     <DialogRoot
       open={isOpen}
@@ -42,18 +48,27 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       placement="center"
       scrollBehavior="inside"
     >
-      <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", sm: "480px" }} borderRadius="2xl" p="0" overflow="hidden">
+      <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", sm: "480px" }} borderRadius="modal" p="0" overflow="hidden">
         <DialogHeader p={{ base: "4", md: "5" }} borderBottom="1px solid" borderColor="border.subtle" bg="bg.subtle">
           <HStack justify="space-between" align="center">
             <HStack gap="2.5">
-              <Box p="2" borderRadius="lg" bg="status.dangerSoft" color="status.dangerText">
-                <AlertTriangle size={20} style={{ flexShrink: 0 }} />
+              <Box
+                p="2"
+                borderRadius="md"
+                bg={destructive ? "status.dangerSoft" : "bg.tint"}
+                color={destructive ? "status.dangerText" : "brand.primary"}
+              >
+                {destructive ? (
+                  <AlertTriangle size={20} style={{ flexShrink: 0 }} />
+                ) : (
+                  <CheckCircle2 size={20} style={{ flexShrink: 0 }} />
+                )}
               </Box>
               <DialogTitle fontSize="md" fontWeight="bold" color="text.heading">
                 {title}
               </DialogTitle>
             </HStack>
-            <DialogCloseTrigger />
+            <DialogCloseTrigger minH="11" minW="11" />
           </HStack>
         </DialogHeader>
 
@@ -64,19 +79,32 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </DialogBody>
 
         <DialogFooter p={{ base: "4", md: "5" }} borderTop="1px solid" borderColor="border.subtle" bg="bg.subtle" gap="3">
-          <Button variant="outline" size="sm" onClick={onClose} disabled={loading}>
+          <Button variant="outline" size="sm" minH="11" onClick={onClose} disabled={loading}>
             {cancelLabel}
           </Button>
-          <Button
-            size="sm"
-            onClick={onConfirm}
-            loading={loading}
-            bg="status.danger"
-            color="white"
-            _hover={{ bg: "status.dangerHover" }}
-          >
-            {confirmLabel}
-          </Button>
+          {destructive ? (
+            <Button
+              size="sm"
+              minH="11"
+              onClick={onConfirm}
+              loading={loading}
+              bg="status.dangerText"
+              color="white"
+              _hover={{ opacity: 0.9 }}
+            >
+              {confirmLabel}
+            </Button>
+          ) : (
+            <Button
+              variant="primary"
+              size="sm"
+              minH="11"
+              onClick={onConfirm}
+              loading={loading}
+            >
+              {confirmLabel}
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </DialogRoot>

@@ -12,18 +12,34 @@ import { Box } from "@chakra-ui/react";
 import { BudgetSheetPages } from "./sheet/BudgetSheetPage1";
 import type { BudgetSheetData } from "../lib/sheetLayout";
 
-/** Impresión: solo las hojas, a tamaño A4, sin página en blanco extra al final. */
+/** Impresión: solo las hojas, a tamaño A4, sin altura fantasma ni página en blanco extra al final. */
 const PRINT_CSS = `
 @media print {
-  @page { size: A4; margin: 0; }
-  body * { visibility: hidden !important; }
-  .budget-sheet-print, .budget-sheet-print * { visibility: visible !important; }
-  .budget-sheet-print { position: absolute; left: 0; top: 0; width: 210mm; }
-  .budget-sheet-page { width: 210mm !important; max-width: none !important; min-height: 297mm !important; box-shadow: none !important; margin: 0 !important; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* Los puntos de quiebre de Chakra solo valen en pantalla: al imprimir se fuerza el diseño ancho. */
+  body:has(.budget-sheet-print) *:not(:has(.budget-sheet-print)):not(.budget-sheet-print):not(.budget-sheet-print *) {
+    display: none !important;
+  }
+  body:has(.budget-sheet-print) *:has(.budget-sheet-print) {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .budget-sheet-print { width: 210mm !important; margin: 0 !important; padding: 0 !important; }
+  .budget-sheet-page { width: 210mm !important; max-width: none !important; min-height: 296.5mm !important; box-shadow: none !important; margin: 0 !important; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Los puntos de quiebre de Chakra solo valen en pantalla: al imprimir se fuerza el diseño ancho y la escala A4 compacta. */
   .budget-sheet-page { padding: 2.5rem 2.75rem !important; }
+  .sheet-print-xs { font-size: 0.625rem !important; line-height: 0.875rem !important; }
+  .sheet-print-sm { font-size: 0.6875rem !important; line-height: 0.9375rem !important; }
   .sheet-annex-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  .sheet-qr { flex-wrap: nowrap !important; }
+  /* El bloque de pago conserva la fila de pantalla (QR, texto y transferencia) también al imprimir. */
+  .sheet-qr { flex-direction: row !important; flex-wrap: nowrap !important; }
+  .sheet-qr-code { width: 6.5rem !important; height: 6.5rem !important; flex: 0 0 6.5rem !important; }
+  .sheet-qr-info { flex: 1 1 auto !important; min-width: 0 !important; }
+  .sheet-qr-transfer { width: auto !important; flex: 0 0 auto !important; }
   .sheet-client-grid { grid-template-columns: 1fr 11.875rem !important; }
   .sheet-terms-cols { flex-direction: row !important; }
   .sheet-qr-divider { display: block !important; }
@@ -37,7 +53,7 @@ interface BudgetSheetProps {
 }
 
 export const BudgetSheet: React.FC<BudgetSheetProps> = ({ data }) => (
-  <Box className="budget-sheet-print" role="group" aria-label="Hojas A4 del presupuesto">
+  <Box className="budget-sheet-print budget-sheet-root" role="group" aria-label="Hojas A4 del presupuesto">
     <style>{PRINT_CSS}</style>
     <BudgetSheetPages data={data} />
   </Box>

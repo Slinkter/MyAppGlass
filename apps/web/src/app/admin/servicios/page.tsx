@@ -197,6 +197,7 @@ export default function AdminServiciosPage() {
       />
 
       <ServiceFormModal
+        key={modalOpen ? (selectedService?.id ?? "new") : "closed"}
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         service={selectedService}

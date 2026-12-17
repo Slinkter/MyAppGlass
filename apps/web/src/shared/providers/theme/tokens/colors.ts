@@ -5,6 +5,12 @@
 
 export const colors = {
   /* Escalas de marca v2. 800 = color oficial. */
+  /* Modo oscuro: negro neutro (dueño, 2026-12-16). */
+  noche: {
+    900: { value: "#121212" },
+    800: { value: "#1E1E1E" },
+    700: { value: "#2A2A2A" },
+  },
   marino: {
     50: { value: "#EEF2F8" },
     100: { value: "#D9E0EE" },

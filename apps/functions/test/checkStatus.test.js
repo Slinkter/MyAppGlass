@@ -28,8 +28,14 @@ beforeEach(() => {
       createdAtIso: "2026-01-05T10:00:00.000Z",
     })
     .sembrar("libro_de_reclamaciones", "GYA-REC-2026-ZZZZ22", { name: "Ana", status: "EN_PROCESO" })
-    .sembrar("contact_submissions", "gya-antiguo-1", { nombreCompleto: "Al Bo", status: "RECIBIDO" })
-    .sembrar("contact_submissions", "re-falso-0000000001", { nombreCompleto: "Carla Ruiz", status: "RECIBIDO" });
+    .sembrar("contact_submissions", "gya-antiguo-1", {
+      nombreCompleto: "Al Bo",
+      status: "RECIBIDO",
+    })
+    .sembrar("contact_submissions", "re-falso-0000000001", {
+      nombreCompleto: "Carla Ruiz",
+      status: "RECIBIDO",
+    });
   admin.fijarDb(db);
 });
 
@@ -177,7 +183,7 @@ describe("checkStatus: consulta encontrada", () => {
     assert.equal(res.cuerpo.data.maskedName, "A* B*");
   });
 
-  test("documento sin nombre responde \"Usuario Registrado\" y estado por defecto", async () => {
+  test('documento sin nombre responde "Usuario Registrado" y estado por defecto', async () => {
     db.sembrar("contact_submissions", "GYA-CON-2026-NONAME", {});
     const res = await invocar(crearReq({ query: { id: "GYA-CON-2026-NONAME" } }), crearRes());
     assert.equal(res.statusCode, 200);
@@ -193,7 +199,10 @@ describe("checkStatus: consulta encontrada", () => {
   });
 
   test("POST con id en el body funciona", async () => {
-    const res = await invocar(crearReq({ method: "POST", query: {}, body: { id: "GYA-CON-2026-ABCDEF" } }), crearRes());
+    const res = await invocar(
+      crearReq({ method: "POST", query: {}, body: { id: "GYA-CON-2026-ABCDEF" } }),
+      crearRes(),
+    );
     assert.equal(res.statusCode, 200);
     assert.equal(res.cuerpo.data.id, "GYA-CON-2026-ABCDEF");
   });
@@ -217,19 +226,28 @@ describe("checkStatus: no encontrado y métodos", () => {
   test("id inexistente responde 404", async () => {
     const res = await invocar(crearReq({ query: { id: "GYA-CON-2026-NOEXISTE" } }), crearRes());
     assert.equal(res.statusCode, 404);
-    assert.deepEqual(res.cuerpo, { success: false, message: "No se encontró ninguna solicitud con ese código." });
+    assert.deepEqual(res.cuerpo, {
+      success: false,
+      message: "No se encontró ninguna solicitud con ese código.",
+    });
   });
 
   test("id con barra o demasiado largo responde 404 sin consultar Firestore", async () => {
     for (const id of ["GYA/CON/2026", "a/b", "X".repeat(201)]) {
       const res = await invocar(crearReq({ query: { id } }), crearRes());
       assert.equal(res.statusCode, 404, `id inválido: ${id.slice(0, 20)}`);
-      assert.deepEqual(res.cuerpo, { success: false, message: "No se encontró ninguna solicitud con ese código." });
+      assert.deepEqual(res.cuerpo, {
+        success: false,
+        message: "No se encontró ninguna solicitud con ese código.",
+      });
     }
   });
 
   test("método PUT responde 405", async () => {
-    const res = await invocar(crearReq({ method: "PUT", query: { id: "GYA-CON-2026-ABCDEF" } }), crearRes());
+    const res = await invocar(
+      crearReq({ method: "PUT", query: { id: "GYA-CON-2026-ABCDEF" } }),
+      crearRes(),
+    );
     assert.equal(res.statusCode, 405);
     assert.equal(res.enviado, "Método no permitido.");
   });
@@ -247,13 +265,19 @@ describe("checkStatus: errores", () => {
 
 describe("checkStatus: CORS", () => {
   test("origen permitido recibe Access-Control-Allow-Origin", async () => {
-    const res = await invocar(crearReq({ query: { id: "GYA-CON-2026-ABCDEF" }, origin: "https://gyacompany.com" }), crearRes());
+    const res = await invocar(
+      crearReq({ query: { id: "GYA-CON-2026-ABCDEF" }, origin: "https://gyacompany.com" }),
+      crearRes(),
+    );
     assert.equal(res.statusCode, 200);
     assert.equal(res.getHeader("Access-Control-Allow-Origin"), "https://gyacompany.com");
   });
 
   test("origen no permitido no recibe la cabecera CORS", async () => {
-    const res = await invocar(crearReq({ query: { id: "GYA-CON-2026-ABCDEF" }, origin: "https://evil.example" }), crearRes());
+    const res = await invocar(
+      crearReq({ query: { id: "GYA-CON-2026-ABCDEF" }, origin: "https://evil.example" }),
+      crearRes(),
+    );
     assert.equal(res.statusCode, 200);
     assert.equal(res.getHeader("Access-Control-Allow-Origin"), undefined);
   });

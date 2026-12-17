@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
-import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/company-data";
 import { TOUCH_MIN } from "@/shared/constants/layout";
@@ -13,8 +13,6 @@ import {
 import { useIsStoreOpen } from "@/entities/store/lib/useIsStoreOpen";
 import { liquidGlassRegular, placeCardAnchor } from "./floatingPanelStyles";
 
-const WHATSAPP_URL = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(companyData.whatsappMessage)}`;
-
 export interface StorePanelProps {
   address: string;
   projectCount: number;
@@ -24,7 +22,7 @@ export interface StorePanelProps {
 
 /**
  * Place Card de la Sede Principal (`maps.md › Place cards`, `liquid-glass.md › Color on glass`).
- * - Una sola acción prominente con relleno (`Cómo llegar`, `variant="aura"`) y secundaria monocromática (`variant="outline"`).
+ * - Una sola acción prominente con relleno (`Cómo llegar`).
  * - Estado de apertura comunicado con texto + indicador visual (`accessibility.md › Vision`: nunca solo por color).
  */
 export const StorePanel: React.FC<StorePanelProps> = React.memo(
@@ -38,10 +36,10 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
         aria-label="Sede principal de GYA"
         {...placeCardAnchor}
         {...liquidGlassRegular}
-        p={{ base: "2.5", md: "5" }}
+        p={{ base: "3", md: "5" }}
       >
-        {/* Vista compacta en móvil (base): Place Card conciso con separación de 8px entre controles */}
-        <HStack gap="2.5" align="center" display={{ base: "flex", md: "none" }} minW={0}>
+        {/* Vista compacta en móvil (base): flujo normal arriba del mapa, ancho completo sin colisiones ni recortes */}
+        <VStack align="stretch" gap="2.5" display={{ base: "flex", md: "none" }} minW={0}>
           <Box
             as="button"
             onClick={onSelectStore}
@@ -51,16 +49,17 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
             alignItems="center"
             gap="2.5"
             minW={0}
-            flex="1"
+            w="full"
             minH={TOUCH_MIN}
             px="1"
+            py="1"
             textAlign="left"
             borderRadius="xl"
             cursor="pointer"
-            _focusVisible={{ outline: "2px solid", outlineColor: "primary.500", outlineOffset: "2px" }}
+            _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
           >
             <Box minW={0} flex="1">
-              <HStack gap="1.5" align="center">
+              <HStack gap="1.5" align="center" minW={0}>
                 <Box
                   w="2"
                   h="2"
@@ -68,75 +67,50 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
                   bg={isOpen === null ? "text.muted" : isOpen ? "status.success" : "status.danger"}
                   flexShrink={0}
                 />
-                <Text fontSize="xs" fontWeight="700" color="text.heading" truncate>
+                <Text fontSize="sm" fontWeight="700" color="text.heading" lineHeight="1.3">
                   Sede La Molina · {statusLabel}
                 </Text>
               </HStack>
-              <Text fontSize="xs" color="text.muted" truncate mt="0.5">
-                {address}
-              </Text>
+              <HStack gap="1.5" mt="0.5" color="text.muted" align="start" minW={0}>
+                <MapPin size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: "2px" }} />
+                <Text fontSize="xs" color="text.muted" lineHeight="1.4">
+                  {address}
+                </Text>
+              </HStack>
             </Box>
           </Box>
 
-          <HStack gap="2" flexShrink={0}>
+          <HStack gap="2" w="full">
             <Button
               asChild
               variant="primary"
+              size="sm"
+              flex="1"
               minW={TOUCH_MIN}
               minH={TOUCH_MIN}
               h={TOUCH_MIN}
-              w={TOUCH_MIN}
-              p="0"
               borderRadius="xl"
             >
               <a
                 href={STORE_DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Cómo llegar a la sede"
+                aria-label="Cómo llegar a la sede en Google Maps"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
                   width: "100%",
                   height: "100%",
-                  minWidth: "44px",
                   minHeight: "44px",
                 }}
               >
-                <Navigation size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              minW={TOUCH_MIN}
-              minH={TOUCH_MIN}
-              h={TOUCH_MIN}
-              w={TOUCH_MIN}
-              p="0"
-              borderRadius="xl"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escribir por WhatsApp"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  height: "100%",
-                  minWidth: "44px",
-                  minHeight: "44px",
-                }}
-              >
-                <MessageCircle size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+                <Navigation size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
+                Cómo llegar
               </a>
             </Button>
           </HStack>
-        </HStack>
+        </VStack>
 
         {/* Vista Place Card completa en tablet y escritorio (md+) */}
         <VStack align="stretch" gap="4" display={{ base: "none", md: "flex" }}>
@@ -172,7 +146,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
             textAlign="left"
             cursor="pointer"
             borderRadius="lg"
-            _focusVisible={{ outline: "2px solid", outlineColor: "primary.500", outlineOffset: "2px" }}
+            _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
           >
             <Heading
               as="h3"
@@ -225,34 +199,6 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               >
                 <Navigation size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Cómo llegar
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              flex="1"
-              minH={TOUCH_MIN}
-              minW={TOUCH_MIN}
-              h={TOUCH_MIN}
-              borderRadius="xl"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escribir por WhatsApp"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  height: "100%",
-                  minHeight: "44px",
-                }}
-              >
-                <MessageCircle size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
-                WhatsApp
               </a>
             </Button>
           </HStack>

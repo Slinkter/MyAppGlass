@@ -30,7 +30,7 @@ export const BudgetSheetPage1: React.FC<{ data: BudgetSheetData }> = ({ data }) 
     <SheetPaper label="Hoja 1 del presupuesto">
       <SheetHeader numero={m.numero} fecha={m.fecha} />
       {data.estado === "borrador" && (
-        <Text fontSize={rem(10)} fontWeight="700" color="sheet.soft" textAlign="right">
+        <Text className="sheet-print-xs" fontSize={rem(12)} fontWeight="700" color="sheet.soft" textAlign="right">
           Borrador interno · No válido como presupuesto definitivo
         </Text>
       )}
@@ -57,7 +57,7 @@ export const BudgetSheetPages: React.FC<{ data: BudgetSheetData }> = ({ data }) 
       <BudgetSheetPage1 data={data} />
       {m.croquis.map((tarjetas, i) => (
         <SheetAnnexPage
-          key={i}
+          key={tarjetas.map((t) => t.codigo).join("|")}
           numero={m.numero}
           fecha={m.fecha}
           cliente={m.clienteNombre}

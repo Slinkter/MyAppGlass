@@ -56,7 +56,7 @@ export const ETAPA_PRESUPUESTO_LABELS: Record<EtapaPresupuesto, string> = {
   visita_tecnica: "Visita técnica",
   presupuesto: "Presupuesto",
   instalacion: "Fecha de instalación",
-  entregado: "Producto instalado",
+  entregado: "Entregado",
 };
 
 /** Etapa con la que nace un presupuesto: la visita técnica ya ocurrió y se está cotizando. */
@@ -75,6 +75,44 @@ const numeroSchema = z.string().regex(NUMERO_PRESUPUESTO_REGEX, "Número de pres
 /** Regla de negocio: el presupuesto vale 24 horas (1 día). */
 export const VALIDEZ_DIAS_DEFECTO = 1;
 export const MAX_ITEMS_PRESUPUESTO = 100;
+
+/** 13 categorías oficiales de servicio + "otros" para ítems libres o accesorios. */
+export const PRESUPUESTO_CATEGORIAS = [
+  "ventana",
+  "mampara",
+  "ducha",
+  "pvidrio",
+  "pserie",
+  "parapeto",
+  "baranda",
+  "balcones",
+  "techo",
+  "celosias",
+  "espejos",
+  "frenos-hidraulicos",
+  "mantenimiento",
+  "otros",
+] as const;
+
+export const categoriaPresupuestoSchema = z.enum(PRESUPUESTO_CATEGORIAS);
+export type PresupuestoCategoria = z.infer<typeof categoriaPresupuestoSchema>;
+
+export const PRESUPUESTO_CATEGORIA_LABELS: Record<PresupuestoCategoria, string> = {
+  ventana: "Ventanas",
+  mampara: "Mamparas",
+  ducha: "Puertas de ducha",
+  pvidrio: "Puertas de vidrio",
+  pserie: "Puertas de aluminio",
+  parapeto: "Parapetos",
+  baranda: "Barandas",
+  balcones: "Balcones",
+  techo: "Techos",
+  celosias: "Celosías",
+  espejos: "Espejos",
+  "frenos-hidraulicos": "Frenos hidráulicos",
+  mantenimiento: "Mantenimiento",
+  otros: "Otros",
+};
 
 /** Tipos de apertura de un vano. Definen el dibujo 2D de la hoja A4. */
 export const aperturaSchema = z.enum([
@@ -109,6 +147,8 @@ export const vanoSchema = z.object({
   anchoM: z.number().positive().max(20),
   altoM: z.number().positive().max(20),
   apertura: aperturaSchema,
+  /** Nombre del sistema de catálogo elegido para el plano constructivo (p. ej. "Sistema Nova"). */
+  sistema: z.string().trim().max(80).optional(),
   perfil: perfilColorSchema.optional(),
   vidrio: vidrioColorSchema.optional(),
 });
@@ -117,6 +157,7 @@ export type Vano = z.infer<typeof vanoSchema>;
 /** Línea tal como la envía el panel. */
 export const presupuestoItemInputSchema = z.object({
   productoId: z.string().min(1).max(128).optional(),
+  categoria: categoriaPresupuestoSchema.optional(),
   /** Solo para líneas escritas a mano; si hay `productoId`, manda la categoría del catálogo. */
   tipo: z.enum(["producto", "servicio"]).optional(),
   descripcion: z.string().trim().min(2, "Describa el ítem").max(300, "Máximo 300 caracteres"),
@@ -222,8 +263,8 @@ export type PresupuestoItem = z.infer<typeof presupuestoItemSchema>;
 
 /** Copia de los datos del cliente tomada al guardar el presupuesto. */
 export const presupuestoClienteSchema = z.object({
-  fullName: z.string(),
-  dniRuc: z.string(),
+  fullName: z.string().optional().default(""),
+  dniRuc: z.string().optional().default(""),
   contactName: z.string().optional().default(""),
   phone: z.string().optional().default(""),
   email: z.string().optional().default(""),
@@ -231,6 +272,16 @@ export const presupuestoClienteSchema = z.object({
   district: z.string().optional().default(""),
 });
 export type PresupuestoCliente = z.infer<typeof presupuestoClienteSchema>;
+
+const EMPTY_CLIENTE: PresupuestoCliente = {
+  fullName: "",
+  dniRuc: "",
+  contactName: "",
+  phone: "",
+  email: "",
+  address: "",
+  district: "",
+};
 
 /** Documento `presupuestos/{numero}` tal como lo lee el panel. Las fechas son Timestamp de Firestore. */
 export const presupuestoSchema = z.object({
@@ -240,7 +291,7 @@ export const presupuestoSchema = z.object({
   etapa: etapaPresupuestoSchema.optional(),
   etapaEl: z.any().nullable().optional(),
   clienteId: z.string().optional().default(""),
-  cliente: presupuestoClienteSchema,
+  cliente: presupuestoClienteSchema.optional().default(EMPTY_CLIENTE),
   items: z.array(presupuestoItemSchema),
   subtotal: z.number(),
   igv: z.number(),

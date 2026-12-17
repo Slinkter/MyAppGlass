@@ -53,14 +53,18 @@ function crearRes() {
 }
 
 const MENSAJE_429 = "Demasiadas solicitudes desde esta dirección. Por favor, inténtelo más tarde.";
-const MENSAJE_503 = "Servicio temporalmente no disponible. Por favor, inténtelo nuevamente en unos minutos.";
+const MENSAJE_503 =
+  "Servicio temporalmente no disponible. Por favor, inténtelo nuevamente en unos minutos.";
 
 describe("withGuards: método HTTP", () => {
   test("método no permitido responde 405 y no llama al handler", async () => {
     const llamadas = [];
-    const guard = withGuards({ name: "t405", methods: ["GET", "POST"], limit: 5 }, async (q, r, ctx) => {
-      llamadas.push(ctx);
-    });
+    const guard = withGuards(
+      { name: "t405", methods: ["GET", "POST"], limit: 5 },
+      async (q, r, ctx) => {
+        llamadas.push(ctx);
+      },
+    );
     const res = crearRes();
     await guard(crearReq({ method: "PUT" }), res);
     assert.equal(res.statusCode, 405);
@@ -71,9 +75,12 @@ describe("withGuards: método HTTP", () => {
 
   test("método permitido llama al handler", async () => {
     const llamadas = [];
-    const guard = withGuards({ name: "tOk", methods: ["GET", "POST"], limit: 5 }, async (q, r, ctx) => {
-      llamadas.push(ctx);
-    });
+    const guard = withGuards(
+      { name: "tOk", methods: ["GET", "POST"], limit: 5 },
+      async (q, r, ctx) => {
+        llamadas.push(ctx);
+      },
+    );
     await guard(crearReq({ method: "POST" }), crearRes());
     assert.equal(llamadas.length, 1);
   });
@@ -110,8 +117,16 @@ describe("withGuards: rate limit", () => {
 
   test("IP desconocida no se limita y no toca Firestore", async () => {
     const llamadas = [];
-    const guard = withGuards({ name: "tUnk", methods: ["GET"], limit: 1 }, async () => llamadas.push(true));
-    const req = { method: "GET", headers: {}, socket: { remoteAddress: "no-es-ip" }, query: {}, body: {} };
+    const guard = withGuards({ name: "tUnk", methods: ["GET"], limit: 1 }, async () =>
+      llamadas.push(true),
+    );
+    const req = {
+      method: "GET",
+      headers: {},
+      socket: { remoteAddress: "no-es-ip" },
+      query: {},
+      body: {},
+    };
     await guard(req, crearRes());
     await guard(req, crearRes());
     assert.equal(llamadas.length, 2);
@@ -124,7 +139,10 @@ describe("withGuards: fallo de Firestore", () => {
     db = crearFakeDb({ fallaTransaccion: true });
     admin.fijarDb(db);
     const llamadas = [];
-    const guard = withGuards({ name: "t503", methods: ["GET"], limit: 5, failOpen: false }, async () => llamadas.push(true));
+    const guard = withGuards(
+      { name: "t503", methods: ["GET"], limit: 5, failOpen: false },
+      async () => llamadas.push(true),
+    );
     const res = crearRes();
     await guard(crearReq(), res);
     assert.equal(res.statusCode, 503);
@@ -136,10 +154,13 @@ describe("withGuards: fallo de Firestore", () => {
     db = crearFakeDb({ fallaTransaccion: true });
     admin.fijarDb(db);
     const llamadas = [];
-    const guard = withGuards({ name: "tOpen", methods: ["GET"], limit: 5, failOpen: true }, async (q, r) => {
-      llamadas.push(true);
-      r.status(200).json({ ok: true });
-    });
+    const guard = withGuards(
+      { name: "tOpen", methods: ["GET"], limit: 5, failOpen: true },
+      async (q, r) => {
+        llamadas.push(true);
+        r.status(200).json({ ok: true });
+      },
+    );
     const res = crearRes();
     await guard(crearReq(), res);
     assert.equal(llamadas.length, 1);

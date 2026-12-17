@@ -6,6 +6,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Field } from "@/shared/ui/field";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { SpecsEditor } from "./SpecsEditor";
+import { createItemKey } from "./itemKey";
 import type { ServiceSystemSheet } from "@/shared/api/firebase/types";
 
 export interface SystemSheetsEditorProps {
@@ -47,15 +48,19 @@ const SystemSheetCard: React.FC<SystemSheetCardProps> = ({
   onRemove,
 }) => {
   const [newUso, setNewUso] = useState("");
+  // Clave estable por uso para que el foco no salte al eliminar uno intermedio.
+  const [usoKeys, setUsoKeys] = useState<string[]>(() => sheet.usos.map(() => createItemKey("uso")));
 
   const handleAddUso = () => {
     const trimmed = newUso.trim();
     if (!trimmed) return;
+    setUsoKeys((prev) => [...prev, createItemKey("uso")]);
     onUpdate({ ...sheet, usos: [...sheet.usos, trimmed] });
     setNewUso("");
   };
 
   const handleRemoveUso = (usoIdx: number) => {
+    setUsoKeys((prev) => prev.filter((_, i) => i !== usoIdx));
     onUpdate({ ...sheet, usos: sheet.usos.filter((_, i) => i !== usoIdx) });
   };
 
@@ -171,7 +176,7 @@ const SystemSheetCard: React.FC<SystemSheetCardProps> = ({
             <HStack wrap="wrap" gap="2">
               {sheet.usos.map((uso, usoIdx) => (
                 <Badge
-                  key={`${uso}-${usoIdx}`}
+                  key={usoKeys[usoIdx]}
                   size="md"
                   variant="info"
                   px="2.5"
@@ -221,12 +226,17 @@ export const SystemSheetsEditor: React.FC<SystemSheetsEditorProps> = ({
   availableSystems = [],
 }) => {
   const datalistId = useId();
+  // Claves estables por ficha para el listado editable.
+  const [sheetKeys, setSheetKeys] = useState<string[]>(() =>
+    systemSheets.map(() => createItemKey("sheet")),
+  );
   const existingNames = new Set(systemSheets.map((s) => s.nombre.trim().toLowerCase()));
   const unaddedSuggestions = availableSystems.filter(
     (name) => name.trim() && !existingNames.has(name.trim().toLowerCase())
   );
 
   const handleAddSheet = (prefillName = "") => {
+    setSheetKeys((prev) => [...prev, createItemKey("sheet")]);
     onChange([
       ...systemSheets,
       { nombre: prefillName, resumen: "", specs: [], usos: [] },
@@ -238,7 +248,19 @@ export const SystemSheetsEditor: React.FC<SystemSheetsEditorProps> = ({
   };
 
   const handleRemove = (index: number) => {
+    setSheetKeys((prev) => prev.filter((_, i) => i !== index));
     onChange(systemSheets.filter((_, i) => i !== index));
+  };
+
+  const handleMove = (from: number, to: number) => {
+    if (to < 0 || to >= systemSheets.length) return;
+    setSheetKeys((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+    onChange(moveSheet(systemSheets, from, to));
   };
 
   return (
@@ -287,13 +309,13 @@ export const SystemSheetsEditor: React.FC<SystemSheetsEditorProps> = ({
         <VStack align="stretch" gap="3">
           {systemSheets.map((sheet, idx) => (
             <SystemSheetCard
-              key={idx}
+              key={sheetKeys[idx]}
               sheet={sheet}
               index={idx}
               total={systemSheets.length}
               datalistId={datalistId}
               onUpdate={(next) => handleUpdate(idx, next)}
-              onMove={(to) => onChange(moveSheet(systemSheets, idx, to))}
+              onMove={(to) => handleMove(idx, to)}
               onRemove={() => handleRemove(idx)}
             />
           ))}

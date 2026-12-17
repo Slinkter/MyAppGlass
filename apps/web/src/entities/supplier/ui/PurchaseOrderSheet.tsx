@@ -50,15 +50,17 @@ const Td = chakra("td", {
   },
 });
 
+const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat("es-PE", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "America/Lima",
+});
+
 /** Fecha del pedido en es-PE y zona de Lima; si falta, la de hoy. */
 function formatOrderDate(order: PurchaseOrder): string {
   const date = order.createdAt ? new Date(order.createdAt.seconds * 1000) : new Date();
-  return new Intl.DateTimeFormat("es-PE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "America/Lima",
-  }).format(date);
+  return ORDER_DATE_FORMATTER.format(date);
 }
 
 /** Importe en soles, o "S/ --" cuando el precio no está confirmado. */
@@ -146,7 +148,7 @@ export const PurchaseOrderSheet: React.FC<PurchaseOrderSheetProps> = ({ order })
               </thead>
               <tbody>
                 {group.lineas.map((line, idx) => (
-                  <tr key={`${line.productId}-${idx}`}>
+                  <tr key={`${line.productId}-${line.descripcion}-${line.cantidad}`}>
                     <Td>{String(idx + 1).padStart(2, "0")}</Td>
                     <Td>
                       <SupplierProductImage path={line.imagenPath} alt={line.descripcion} size="10" />

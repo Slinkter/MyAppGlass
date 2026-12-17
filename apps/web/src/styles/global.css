@@ -195,9 +195,21 @@ body.light-mode {
     size: A4 portrait;
     margin: 10mm;
   }
+  @page budget-sheet {
+    size: A4 portrait;
+    margin: 0;
+  }
   body, html {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+  html:has(.budget-sheet-print),
+  body:has(.budget-sheet-print) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page: budget-sheet;
   }
   .no-print, header, footer, nav, .floating-actions, .chakra-portal {
     display: none !important;
