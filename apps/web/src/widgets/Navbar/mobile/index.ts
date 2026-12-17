@@ -18,7 +18,8 @@ export type { MenuOverlayProps } from "./MenuOverlay";
 export { MenuLink } from "./MenuLink";
 export type { MenuLinkProps } from "./MenuLink";
 
-export { ServicesAccordion, OFFICIAL_SERVICE_SLUGS } from "./ServicesAccordion";
+export { ServicesAccordion } from "./ServicesAccordion";
+export { OFFICIAL_SERVICE_SLUGS } from "./official-services";
 export type { ServicesAccordionProps, ServiceItemDef } from "./ServicesAccordion";
 
 export { useLockBodyScroll } from "./hooks/useLockBodyScroll";

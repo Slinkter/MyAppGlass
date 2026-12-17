@@ -411,6 +411,7 @@ export const BlogAdminScreen: React.FC = () => {
       </Box>
 
       <BlogPostFormModal
+        key={modalOpen ? (selectedPost?.id ?? "new") : "closed"}
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         post={selectedPost}

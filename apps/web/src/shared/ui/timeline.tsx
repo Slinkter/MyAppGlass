@@ -4,21 +4,54 @@
 import * as React from "react";
 import { createSlotRecipeContext } from "@chakra-ui/react";
 
-type Part = React.ComponentType<React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<never>; emphasis?: "plain" | "hielo"; tone?: "neutral" | "active" | "success" | "warning" | "danger" }>;
+type Tone = "neutral" | "active" | "success" | "warning" | "danger";
+type BaseProps = React.HTMLAttributes<HTMLElement> & {
+  ref?: React.Ref<HTMLElement>;
+  emphasis?: "plain" | "hielo";
+  tone?: Tone;
+};
+type PartProps = React.HTMLAttributes<HTMLElement> & {
+  emphasis?: "plain" | "hielo";
+  tone?: Tone;
+};
+type PartBase = React.ComponentType<BaseProps>;
+
 const { withProvider, withContext } = createSlotRecipeContext({ key: "timeline" });
 
-/** Línea de tiempo: <TimelineRoot><TimelineItem tone="success">…</TimelineItem></TimelineRoot>. */
-export const TimelineRoot = withProvider("ol", "root") as Part;
+const RootBase = withProvider("ol", "root") as PartBase;
 const ItemBase = withContext("li", "item") as React.ElementType;
-export const TimelineDot = withContext("span", "dot") as Part;
-export const TimelineConnector = withContext("span", "connector") as Part;
-export const TimelineContent = withContext("div", "content") as Part;
-export const TimelineTitle = withContext("span", "title") as Part;
-export const TimelineMeta = withContext("span", "meta") as Part;
-export const TimelineNote = withContext("span", "note") as Part;
+const DotBase = withContext("span", "dot") as React.ElementType;
+const ConnectorBase = withContext("span", "connector") as React.ElementType;
+const ContentBase = withContext("div", "content") as React.ElementType;
+const TitleBase = withContext("span", "title") as PartBase;
+const MetaBase = withContext("span", "meta") as PartBase;
+const NoteBase = withContext("span", "note") as PartBase;
+
+/** Línea de tiempo: <TimelineRoot><TimelineItem tone="success">…</TimelineItem></TimelineRoot>. */
+export const TimelineRoot = React.forwardRef<HTMLElement, PartProps>(function TimelineRoot(props, ref) {
+  return <RootBase ref={ref} {...props} />;
+});
+
+const TimelineDot = (props: React.HTMLAttributes<HTMLElement>) => <DotBase {...props} />;
+const TimelineConnector = (props: React.HTMLAttributes<HTMLElement>) => <ConnectorBase {...props} />;
+const TimelineContent = ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <ContentBase {...props}>{children}</ContentBase>
+);
+
+export const TimelineTitle = React.forwardRef<HTMLElement, PartProps>(function TimelineTitle(props, ref) {
+  return <TitleBase ref={ref} {...props} />;
+});
+
+export const TimelineMeta = React.forwardRef<HTMLElement, PartProps>(function TimelineMeta(props, ref) {
+  return <MetaBase ref={ref} {...props} />;
+});
+
+export const TimelineNote = React.forwardRef<HTMLElement, PartProps>(function TimelineNote(props, ref) {
+  return <NoteBase ref={ref} {...props} />;
+});
 
 export interface TimelineItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
-  tone?: "neutral" | "active" | "success" | "warning" | "danger";
+  tone?: Tone;
 }
 
 /** Un paso de la línea de tiempo: punto, conector y contenido. */

@@ -37,8 +37,7 @@ export async function generateStaticParams() {
  * Avoids duplicate slug resolution and post lookups per request.
  */
 async function resolvePostData(params: Promise<{ slug: string }>) {
-  const { slug } = await params;
-  const posts = await getBuildOrSeedPosts();
+  const [{ slug }, posts] = await Promise.all([params, getBuildOrSeedPosts()]);
   const post = findPostBySlug(posts, slug);
   return { slug, post };
 }

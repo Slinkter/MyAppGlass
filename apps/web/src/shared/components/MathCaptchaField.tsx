@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import { Box, Flex, HStack, VStack, Text, Input, IconButton, chakra } from "@chakra-ui/react";
 import { RotateCcw, ShieldCheck, AlertCircle } from "lucide-react";
 import { generateMathChallenge, MathChallenge } from "@/shared/utils/mathCaptcha";
@@ -20,7 +20,7 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
   id = "math-captcha-input",
   name = "mathCaptchaAnswer",
 }) => {
-  const [challenge, setChallenge] = useState<MathChallenge | null>(null);
+  const [challenge, setChallenge] = useState<MathChallenge | null>(() => generateMathChallenge());
   const [isRotating, setIsRotating] = useState(false);
 
   const refreshChallenge = useCallback(() => {
@@ -30,14 +30,6 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
     onChange("", newChallenge.token);
     setTimeout(() => setIsRotating(false), 300);
   }, [onChange]);
-
-  // Generar reto inicial al montar el componente
-  useEffect(() => {
-    const initial = generateMathChallenge();
-    setChallenge(initial);
-    onChange("", initial.token);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!challenge) return;

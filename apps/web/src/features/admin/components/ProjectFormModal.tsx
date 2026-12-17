@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Box, Button, HStack, Input, SimpleGrid, Text, Textarea, VStack } from "@chakra-ui/react";
 import { Field } from "@/shared/ui/field";
 import { Sparkles } from "lucide-react";
@@ -28,65 +28,41 @@ export interface ProjectFormModalProps {
   loading?: boolean;
 }
 
+const EMPTY_SERVICES: Service[] = [];
+
 export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
   isOpen,
   onClose,
   project,
-  servicesList = [],
+  servicesList = EMPTY_SERVICES,
   onSubmit,
   loading = false,
 }) => {
   const isEditing = Boolean(project);
 
-  // Estados del formulario
-  const [title, setTitle] = useState("");
-  const { slug, syncFromTitle, setManualSlug, resetSlug } = useAutoSlug();
-  const [client, setClient] = useState("");
-  const [location, setLocation] = useState("");
-  const [serviceId, setServiceId] = useState("");
-  const [description, setDescription] = useState("");
-  const [completedAt, setCompletedAt] = useState("");
-  const [published, setPublished] = useState(true);
-  const [coverImage, setCoverImage] = useState("");
-  const [galleryItems, setGalleryItems] = useState<GalleryPhotoItem[]>([]);
+  // Estado inicial derivado de las props: el modal se remonta con `key` en cada apertura
+  // (ver app/admin/proyectos/page.tsx), así que no hace falta un useEffect que sincronice.
+  const [title, setTitle] = useState(project?.title ?? "");
+  const { slug, syncFromTitle, setManualSlug } = useAutoSlug(project?.slug ?? "", !project);
+  const [client, setClient] = useState(project?.client ?? "");
+  const [location, setLocation] = useState(project ? (project.location ?? "") : "Lima, Perú");
+  const [serviceId, setServiceId] = useState(
+    project ? (project.serviceId || servicesList[0]?.id || "general") : (servicesList[0]?.id ?? "general"),
+  );
+  const [description, setDescription] = useState(project?.description ?? "");
+  const [completedAt, setCompletedAt] = useState(() =>
+    project ? (project.completedAt ?? "") : new Date().getFullYear().toString(),
+  );
+  const [published, setPublished] = useState(project?.published ?? true);
+  const [coverImage, setCoverImage] = useState(project?.coverImage ?? "");
+  const [galleryItems, setGalleryItems] = useState<GalleryPhotoItem[]>(() =>
+    (project?.gallery || []).map((g) => ({
+      id: g.id,
+      url: g.url,
+      caption: g.caption || "",
+    })),
+  );
   const [formError, setFormError] = useState<string | null>(null);
-
-  // Inicialización al abrir o cambiar de proyecto
-  useEffect(() => {
-    if (!isOpen) return;
-
-    if (project) {
-      setTitle(project.title || "");
-      setClient(project.client || "");
-      setLocation(project.location || "");
-      setServiceId(project.serviceId || (servicesList[0]?.id ?? "general"));
-      setDescription(project.description || "");
-      setCompletedAt(project.completedAt || "");
-      setPublished(project.published ?? true);
-      setCoverImage(project.coverImage || "");
-      setGalleryItems(
-        (project.gallery || []).map((g) => ({
-          id: g.id,
-          url: g.url,
-          caption: g.caption || "",
-        }))
-      );
-      resetSlug(project.slug || "", false);
-    } else {
-      // Modo creación
-      setTitle("");
-      setClient("");
-      setLocation("Lima, Perú");
-      setServiceId(servicesList[0]?.id ?? "general");
-      setDescription("");
-      setCompletedAt(new Date().getFullYear().toString());
-      setPublished(true);
-      setCoverImage("");
-      setGalleryItems([]);
-      resetSlug("", true);
-    }
-    setFormError(null);
-  }, [project, isOpen, servicesList, resetSlug]);
 
   const handleTitleChange = (val: string) => {
     setTitle(val);

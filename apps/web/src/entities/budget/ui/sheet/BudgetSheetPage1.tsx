@@ -57,7 +57,7 @@ export const BudgetSheetPages: React.FC<{ data: BudgetSheetData }> = ({ data }) 
       <BudgetSheetPage1 data={data} />
       {m.croquis.map((tarjetas, i) => (
         <SheetAnnexPage
-          key={i}
+          key={tarjetas.map((t) => t.codigo).join("|")}
           numero={m.numero}
           fecha={m.fecha}
           cliente={m.clienteNombre}

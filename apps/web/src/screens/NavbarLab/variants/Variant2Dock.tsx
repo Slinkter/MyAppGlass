@@ -146,10 +146,7 @@ export const Variant2Dock: React.FC = () => {
                 <a
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setActiveIndex(index);
-                  }}
+                  onClick={() => setActiveIndex(index)}
                   style={{ textDecoration: "none" }}
                 >
                   <Icon size={20} aria-hidden="true" style={{ flexShrink: 0 }} />

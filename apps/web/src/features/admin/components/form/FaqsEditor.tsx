@@ -1,10 +1,12 @@
 "use client";
 
-import React from "react";
-import { Box, Button, HStack, IconButton, Input, Text, Textarea, VStack } from "@chakra-ui/react";
+import React, { useState } from "react";
+import { Box, Button, HStack, Input, Text, Textarea, VStack } from "@chakra-ui/react";
 import { Field } from "@/shared/ui/field";
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { ServiceFaq } from "@/shared/api/firebase/types";
+import { createItemKey } from "./itemKey";
+import { RowActionButtons } from "./RowActionButtons";
 
 export interface FaqsEditorProps {
   faqs: ServiceFaq[];
@@ -27,7 +29,11 @@ function moveFaq(list: ServiceFaq[], from: number, to: number): ServiceFaq[] {
 
 /** Editor de preguntas frecuentes ({ question, answer }) con contador de palabras. */
 export const FaqsEditor: React.FC<FaqsEditorProps> = ({ faqs, onChange }) => {
+  // Claves estables por fila: el índice cambia al reordenar/eliminar y rompe el foco.
+  const [rowKeys, setRowKeys] = useState<string[]>(() => faqs.map(() => createItemKey("faq")));
+
   const handleAdd = () => {
+    setRowKeys((prev) => [...prev, createItemKey("faq")]);
     onChange([...faqs, { question: "", answer: "" }]);
   };
 
@@ -36,7 +42,19 @@ export const FaqsEditor: React.FC<FaqsEditorProps> = ({ faqs, onChange }) => {
   };
 
   const handleRemove = (index: number) => {
+    setRowKeys((prev) => prev.filter((_, i) => i !== index));
     onChange(faqs.filter((_, i) => i !== index));
+  };
+
+  const handleMove = (from: number, to: number) => {
+    if (to < 0 || to >= faqs.length) return;
+    setRowKeys((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+    onChange(moveFaq(faqs, from, to));
   };
 
   return (
@@ -59,7 +77,7 @@ export const FaqsEditor: React.FC<FaqsEditorProps> = ({ faqs, onChange }) => {
             const words = countWords(faq.answer);
             return (
               <Box
-                key={idx}
+                key={rowKeys[idx]}
                 p="3"
                 borderRadius="xl"
                 border="1px solid"
@@ -72,46 +90,14 @@ export const FaqsEditor: React.FC<FaqsEditorProps> = ({ faqs, onChange }) => {
                     <Text fontSize="xs" fontWeight="semibold" color="text.heading">
                       Pregunta #{idx + 1}
                     </Text>
-                    <HStack gap="1">
-                      <IconButton
-                        type="button"
-                        aria-label={`Subir pregunta ${idx + 1}`}
-                        size="sm"
-                        minW="11"
-                        minH="11"
-                        variant="outline"
-                        borderColor="border.subtle"
-                        onClick={() => onChange(moveFaq(faqs, idx, idx - 1))}
-                        disabled={idx === 0}
-                      >
-                        <ArrowUp size={14} style={{ flexShrink: 0 }} />
-                      </IconButton>
-                      <IconButton
-                        type="button"
-                        aria-label={`Bajar pregunta ${idx + 1}`}
-                        size="sm"
-                        minW="11"
-                        minH="11"
-                        variant="outline"
-                        borderColor="border.subtle"
-                        onClick={() => onChange(moveFaq(faqs, idx, idx + 1))}
-                        disabled={idx === faqs.length - 1}
-                      >
-                        <ArrowDown size={14} style={{ flexShrink: 0 }} />
-                      </IconButton>
-                      <IconButton
-                        type="button"
-                        aria-label={`Eliminar pregunta ${idx + 1}`}
-                        size="sm"
-                        minW="11"
-                        minH="11"
-                        variant="ghost"
-                        color="status.dangerText"
-                        onClick={() => handleRemove(idx)}
-                      >
-                        <Trash2 size={14} style={{ flexShrink: 0 }} />
-                      </IconButton>
-                    </HStack>
+                    <RowActionButtons
+                      itemLabel="pregunta"
+                      index={idx}
+                      total={faqs.length}
+                      onMoveUp={() => handleMove(idx, idx - 1)}
+                      onMoveDown={() => handleMove(idx, idx + 1)}
+                      onRemove={() => handleRemove(idx)}
+                    />
                   </HStack>
 
                   <Field label="Pregunta">

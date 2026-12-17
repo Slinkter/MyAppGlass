@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useEffect, useEffectEvent, useCallback } from "react";
 import {
   Box,
   Heading,
@@ -67,16 +67,19 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
     setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
   }, [items.length]);
 
+  const onPrevKey = useEffectEvent(handlePrev);
+  const onNextKey = useEffectEvent(handleNext);
+
   useEffect(() => {
     if (selectedIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedIndex(null);
-      else if (e.key === "ArrowLeft") handlePrev();
-      else if (e.key === "ArrowRight") handleNext();
+      else if (e.key === "ArrowLeft") onPrevKey();
+      else if (e.key === "ArrowRight") onNextKey();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedIndex, handlePrev, handleNext]);
+  }, [selectedIndex]);
 
   if (items.length === 0) return null;
 

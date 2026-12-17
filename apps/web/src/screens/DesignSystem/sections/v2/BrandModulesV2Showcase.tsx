@@ -567,8 +567,8 @@ export const BrandModulesV2Showcase: React.FC = () => {
                       Detalles de Ensamble e Instalación
                     </SubsectionLabel>
                     <VStack align="stretch" gap="1.5">
-                      {activeSystem.features.map((feat, idx) => (
-                        <HStack key={idx} align="start" gap="2">
+                      {activeSystem.features.map((feat) => (
+                        <HStack key={feat} align="start" gap="2">
                           <Box as="span" color="accent.ink" display="inline-flex" mt="0.5">
                             <Check size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
                           </Box>

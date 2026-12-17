@@ -131,18 +131,25 @@ export const StatusV2Section: React.FC = () => (
         </Text>
 
         <SimpleGrid columns={3} gap={0} border="1px solid" borderColor={ARCH_BORDER.concreteHairline}>
-          <Box p={3} borderRight="1px solid" borderColor={ARCH_BORDER.concreteHairline}>
-            <Text fontFamily="mono" fontSize="xs" color={ARCH_TEXT.onConcreteMuted}>EQUIPO</Text>
-            <Text fontFamily="mono" fontSize="sm" fontWeight="700" fontVariantNumeric="tabular-nums">04 personas</Text>
-          </Box>
-          <Box p={3} borderRight="1px solid" borderColor={ARCH_BORDER.concreteHairline}>
-            <Text fontFamily="mono" fontSize="xs" color={ARCH_TEXT.onConcreteMuted}>GARANTÍA</Text>
-            <Text fontFamily="mono" fontSize="sm" fontWeight="700" fontVariantNumeric="tabular-nums">03 meses</Text>
-          </Box>
-          <Box p={3}>
-            <Text fontFamily="mono" fontSize="xs" color={ARCH_TEXT.onConcreteMuted}>HORARIO</Text>
-            <Text fontFamily="mono" fontSize="sm" fontWeight="700" fontVariantNumeric="tabular-nums">08:00–18:00</Text>
-          </Box>
+          {[
+            { label: "EQUIPO", value: "04 personas" },
+            { label: "GARANTÍA", value: "03 meses" },
+            { label: "HORARIO", value: "08:00–18:00" },
+          ].map((stat, idx) => (
+            <Box
+              key={stat.label}
+              p={3}
+              borderRight={idx < 2 ? "1px solid" : undefined}
+              borderColor={ARCH_BORDER.concreteHairline}
+            >
+              <Text fontFamily="mono" fontSize="xs" color={ARCH_TEXT.onConcreteMuted}>
+                {stat.label}
+              </Text>
+              <Text fontFamily="mono" fontSize="sm" fontWeight="700" fontVariantNumeric="tabular-nums">
+                {stat.value}
+              </Text>
+            </Box>
+          ))}
         </SimpleGrid>
       </Box>
     </SimpleGrid>

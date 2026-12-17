@@ -161,6 +161,7 @@ export default function AdminProyectosPage() {
       />
 
       <ProjectFormModal
+        key={modalOpen ? (selectedProject?.id ?? "new") : "closed"}
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         project={selectedProject}

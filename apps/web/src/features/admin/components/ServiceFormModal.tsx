@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Accordion, Box, Button, HStack, Input, SimpleGrid, Text, Textarea, VStack } from "@chakra-ui/react";
 import { Field } from "@/shared/ui/field";
 import { Sparkles } from "lucide-react";
@@ -40,62 +40,28 @@ export const ServiceFormModal: React.FC<ServiceFormModalProps> = ({
 }) => {
   const isEditing = Boolean(service);
 
-  // Estados del formulario
-  const [title, setTitle] = useState("");
-  const { slug, syncFromTitle, setManualSlug, resetSlug } = useAutoSlug();
-  const [shortDescription, setShortDescription] = useState("");
-  const [fullDescription, setFullDescription] = useState("");
-  const [order, setOrder] = useState<number>(0);
-  const [published, setPublished] = useState(true);
-  const [coverImage, setCoverImage] = useState("");
-  const [features, setFeatures] = useState<string[]>([]);
-  const [specs, setSpecs] = useState<ServiceSpec[]>([]);
-  const [systemSheets, setSystemSheets] = useState<ServiceSystemSheet[]>([]);
-  const [faqs, setFaqs] = useState<ServiceFaq[]>([]);
-  const [galleryItems, setGalleryItems] = useState<GalleryPhotoItem[]>([]);
+  // Estado inicial derivado de las props: el modal se remonta con `key` en cada apertura
+  // (ver app/admin/servicios/page.tsx), así que no hace falta un useEffect que sincronice.
+  const [title, setTitle] = useState(service?.title ?? "");
+  const { slug, syncFromTitle, setManualSlug } = useAutoSlug(service?.slug ?? "", !service);
+  const [shortDescription, setShortDescription] = useState(service?.shortDescription ?? "");
+  const [fullDescription, setFullDescription] = useState(service?.fullDescription ?? "");
+  const [order, setOrder] = useState<number>(service?.order ?? 0);
+  const [published, setPublished] = useState(service?.published ?? true);
+  const [coverImage, setCoverImage] = useState(service?.coverImage ?? "");
+  const [features, setFeatures] = useState<string[]>(() => service?.features ?? []);
+  const [specs, setSpecs] = useState<ServiceSpec[]>(() => service?.specs ?? []);
+  const [systemSheets, setSystemSheets] = useState<ServiceSystemSheet[]>(() => service?.systemSheets ?? []);
+  const [faqs, setFaqs] = useState<ServiceFaq[]>(() => service?.faqs ?? []);
+  const [galleryItems, setGalleryItems] = useState<GalleryPhotoItem[]>(() =>
+    (service?.gallery || []).map((g) => ({
+      id: g.id,
+      url: g.url,
+      alt: g.alt || "",
+      system: g.system,
+    })),
+  );
   const [formError, setFormError] = useState<string | null>(null);
-
-  // Inicialización al abrir o cambiar de servicio
-  useEffect(() => {
-    if (!isOpen) return;
-
-    if (service) {
-      setTitle(service.title || "");
-      setShortDescription(service.shortDescription || "");
-      setFullDescription(service.fullDescription || "");
-      setOrder(service.order ?? 0);
-      setPublished(service.published ?? true);
-      setCoverImage(service.coverImage || "");
-      setFeatures(service.features || []);
-      setSpecs(service.specs || []);
-      setSystemSheets(service.systemSheets || []);
-      setFaqs(service.faqs || []);
-      setGalleryItems(
-        (service.gallery || []).map((g) => ({
-          id: g.id,
-          url: g.url,
-          alt: g.alt || "",
-          system: g.system,
-        }))
-      );
-      resetSlug(service.slug || "", false);
-    } else {
-      // Modo creación
-      setTitle("");
-      setShortDescription("");
-      setFullDescription("");
-      setOrder(0);
-      setPublished(true);
-      setCoverImage("");
-      setFeatures([]);
-      setSpecs([]);
-      setSystemSheets([]);
-      setFaqs([]);
-      setGalleryItems([]);
-      resetSlug("", true);
-    }
-    setFormError(null);
-  }, [service, isOpen, resetSlug]);
 
   const handleTitleChange = (val: string) => {
     setTitle(val);

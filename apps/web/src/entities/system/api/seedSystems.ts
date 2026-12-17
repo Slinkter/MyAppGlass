@@ -21,12 +21,9 @@ export const SEED_SYSTEMS: CatalogSystem[] = [
 
 /** Crea los sistemas que falten. Nunca sobrescribe ni republica uno existente. */
 export async function seedSystems(): Promise<{ created: number; skipped: number }> {
-  let created = 0;
-  let skipped = 0;
-  for (const { id, ...data } of SEED_SYSTEMS) {
-    const wasCreated = await createIfMissing(id, { ...data, estado: "borrador" });
-    if (wasCreated) created++;
-    else skipped++;
-  }
-  return { created, skipped };
+  const results = await Promise.all(
+    SEED_SYSTEMS.map(({ id, ...data }) => createIfMissing(id, { ...data, estado: "borrador" })),
+  );
+  const created = results.filter(Boolean).length;
+  return { created, skipped: results.length - created };
 }

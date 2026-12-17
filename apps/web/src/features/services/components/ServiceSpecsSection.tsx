@@ -411,7 +411,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                         <chakra.tbody>
                           {items.map((spec, idx) => (
                             <chakra.tr
-                              key={`${spec.label}-${idx}`}
+                              key={`${spec.label}-${spec.value}`}
                               borderBottomWidth={idx < items.length - 1 ? "1px" : "0"}
                               borderColor="border.subtle"
                             >
@@ -447,7 +447,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                     <VStack display={{ base: "flex", md: "none" }} align="stretch" gap="0" w="full">
                       {items.map((spec, idx) => (
                         <VStack
-                          key={`${spec.label}-${idx}`}
+                          key={`${spec.label}-${spec.value}`}
                           align="stretch"
                           gap="0.5"
                           px="4"

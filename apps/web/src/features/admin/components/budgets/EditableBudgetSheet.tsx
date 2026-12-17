@@ -635,7 +635,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
 
       {croquis.map((tarjetas, k) => (
         <SheetAnnexPage
-          key={k}
+          key={tarjetas.map((t) => t.codigo).join("|")}
           numero={numero ?? "Se asigna al guardar"}
           fecha={hoy}
           cliente={cliente.fullName.trim() || "—"}

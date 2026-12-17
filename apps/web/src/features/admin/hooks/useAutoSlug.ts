@@ -12,9 +12,9 @@ export const slugify = (value: string): string =>
 /**
  * Gestiona un slug que se autogenera desde el título hasta que el usuario lo edita manualmente.
  */
-export const useAutoSlug = () => {
-  const [slug, setSlug] = useState("");
-  const [autoSlug, setAutoSlug] = useState(true);
+export const useAutoSlug = (initialSlug = "", initialAuto = true) => {
+  const [slug, setSlug] = useState(initialSlug);
+  const [autoSlug, setAutoSlug] = useState(initialAuto);
 
   /** Llamar cuando cambia el título: regenera el slug solo si sigue en modo automático. */
   const syncFromTitle = useCallback(

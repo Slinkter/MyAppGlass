@@ -313,32 +313,31 @@ export async function seedApprovedNewServices(): Promise<{
   created: string[];
   existing: string[];
 }> {
-  const created: string[] = [];
-  const existing: string[] = [];
+  const results = await Promise.all(
+    APPROVED_NEW_SERVICES.map(async (service): Promise<{ id: string; created: boolean }> => {
+      try {
+        const docRef = doc(db, "services", service.id);
+        const snapshot = await getDoc(docRef);
 
-  for (const service of APPROVED_NEW_SERVICES) {
-    try {
-      const docRef = doc(db, "services", service.id);
-      const snapshot = await getDoc(docRef);
+        if (snapshot.exists()) return { id: service.id, created: false };
 
-      if (snapshot.exists()) {
-        existing.push(service.id);
-      } else {
         await setDoc(docRef, {
           ...service,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-        created.push(service.id);
         logger.info(`Servicio nuevo dado de alta en Firestore: ${service.id}`);
+        return { id: service.id, created: true };
+      } catch (err) {
+        logger.error(`Error al dar de alta servicio ${service.id} en Firestore`, err, {
+          serviceId: service.id,
+        });
+        throw err;
       }
-    } catch (err) {
-      logger.error(`Error al dar de alta servicio ${service.id} en Firestore`, err, {
-        serviceId: service.id,
-      });
-      throw err;
-    }
-  }
+    }),
+  );
 
+  const created = results.filter((r) => r.created).map((r) => r.id);
+  const existing = results.filter((r) => !r.created).map((r) => r.id);
   return { created, existing };
 }

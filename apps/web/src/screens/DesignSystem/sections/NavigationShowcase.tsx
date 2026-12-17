@@ -155,6 +155,10 @@ export const NavigationShowcase: React.FC = () => {
         >
           <ShowcasePanel p={{ base: "4", md: "6" }} borderRadius="card">
             <VStack gap="4" align="stretch">
+              {/* Destinos de la miga de ejemplo (anclas dentro de esta demostración) */}
+              <Box id="showcase-nav-inicio" />
+              <Box id="showcase-nav-servicios" />
+              <Box id="showcase-nav-ventanas" />
               <Box as="nav" aria-label="Miga de pan del servicio">
                 <Box
                   as="ol"
@@ -168,7 +172,7 @@ export const NavigationShowcase: React.FC = () => {
                 >
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#inicio">
+                      <a href="#showcase-nav-inicio">
                         <Home size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
                         <span>Inicio</span>
                       </a>
@@ -181,7 +185,7 @@ export const NavigationShowcase: React.FC = () => {
 
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#servicios">Servicios</a>
+                      <a href="#showcase-nav-servicios">Servicios</a>
                     </Button>
                   </Box>
 
@@ -191,7 +195,7 @@ export const NavigationShowcase: React.FC = () => {
 
                   <Box as="li" display="inline-flex" alignItems="center">
                     <Button asChild variant="ghost" size="sm" minH="11" px="2">
-                      <a href="#ventanas">Ventanas Antirruido</a>
+                      <a href="#showcase-nav-ventanas">Ventanas Antirruido</a>
                     </Button>
                   </Box>
 
