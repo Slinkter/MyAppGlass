@@ -13,6 +13,20 @@
 
 Última revisión: 2026-12-16, rama `feat/editor-hoja-a4`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
+### Bloque en curso: migración de `apps/functions` a TypeScript (ADR 0012, Fase 2)
+
+Rama `chore/migrate-ts7-oxlint-oxfmt`, línea base `4eb0f47b`. Checklist:
+
+- [ ] Ejecutar línea base: `pnpm run typecheck`, `pnpm run lint`, `pnpm run build`, `pnpm run test:functions` y `pnpm run fmt:check`.
+- [ ] Añadir TypeScript 7 y `tsconfig.json` en `apps/functions/`; compilar a `lib/` y ajustar `main`/`firebase.json`.
+- [ ] Migrar `index.js`, `src/**/*.js` y shims (`emailSender.js`, `mathCaptchaValidator.js`) a `.ts` sin cambiar el contrato ni los exports de Functions.
+- [ ] Empaquetar `@gya/shared` en el build de functions y retirar `pnpm run shared:sync` y `apps/functions/src/shared/`.
+- [ ] Consolidar los schemas Zod en `packages/shared/src/schemas/` y regenerar `docs/08-seguridad-y-backend/api/openapi.json` si cambia el contrato.
+- [ ] Retirar ESLint 8 y `.eslintrc.js`; aplicar Oxlint/Oxfmt a `apps/functions`.
+- [ ] Migrar/actualizar `apps/functions/test/` (`node --test`) y `sharedSync.test.js`.
+- [ ] Actualizar ADR 0012, `ARQUITECTURA.md`, `apps/functions/README.md`, `AGENTS.md` y este documento.
+- [ ] Cierre: `typecheck && lint && build`, `test:functions`, `fmt:check` y `contract:generate` si aplica; sin deploy.
+
 ### Bloque en curso: editor A4 de presupuestos y planos 2D (rama `feat/editor-hoja-a4`)
 
 Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), lámina paginada a 6 planos por página, PDF sin hoja en blanco final y auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`). Abierto:
