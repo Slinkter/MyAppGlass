@@ -8,7 +8,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Box, HStack, Icon, Input, InputGroup, SimpleGrid, Spinner, Text, VStack } from "@chakra-ui/react";
-import { FileText, Plus, Search } from "lucide-react";
+import { FileText, Search } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { BudgetStats } from "./BudgetStats";
 import { logger } from "@/shared/utils/logger";
@@ -147,16 +147,9 @@ export const BudgetsPanel: React.FC = () => {
             {budgets.length === 0 ? "Aún no hay presupuestos" : "Ningún presupuesto coincide"}
           </Text>
           <Text fontSize="sm" color="text.muted">
-            {budgets.length === 0 ? "Cree el primero para empezar." : "Pruebe con otro número, cliente o estado."}
+            {budgets.length === 0 ? "Use «Nuevo presupuesto», arriba, para crear el primero." : "Pruebe con otro número, cliente o estado."}
           </Text>
-          {budgets.length === 0 ? (
-            <Button asChild variant="primary" minH="11" mt="2">
-              <Link href="/admin/presupuestos/editor">
-                <Icon as={Plus} boxSize="4" mr="1.5" />
-                Nuevo presupuesto
-              </Link>
-            </Button>
-          ) : (
+          {budgets.length > 0 && (
             <Button variant="outline" minH="11" mt="2" onClick={clearFilters}>
               Limpiar filtros
             </Button>

@@ -147,6 +147,8 @@ export const vanoSchema = z.object({
   anchoM: z.number().positive().max(20),
   altoM: z.number().positive().max(20),
   apertura: aperturaSchema,
+  /** Nombre del sistema de catálogo elegido para el plano constructivo (p. ej. "Sistema Nova"). */
+  sistema: z.string().trim().max(80).optional(),
   perfil: perfilColorSchema.optional(),
   vidrio: vidrioColorSchema.optional(),
 });

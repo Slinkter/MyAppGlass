@@ -26,6 +26,7 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { IS_DEMO } from "@/shared/config/demo";
+import { adminCardProps, adminPageProps } from "@/features/admin/lib/adminLayout";
 import {
   BudgetSheet,
   BudgetStatusBadge,
@@ -75,13 +76,7 @@ const CONFIRM_COPY: Record<NextStatus, { title: string; description: string; con
   },
 };
 
-const cardProps = {
-  p: { base: "4", md: "6" },
-  borderRadius: "card",
-  bg: "bg.surface",
-  border: "1px solid",
-  borderColor: "border.default",
-} as const;
+const cardProps = adminCardProps;
 
 export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }) => {
   const [budget, setBudget] = useState<Presupuesto | null>(null);
@@ -208,7 +203,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
   const currentStageIndex = ETAPAS_PRESUPUESTO.indexOf(currentStage);
 
   return (
-    <Box maxW="84rem" mx="auto" py={{ base: "4", md: "8" }} px={{ base: "0", md: "2" }}>
+    <Box {...adminPageProps}>
       <AdminNav />
 
       <Button asChild variant="ghost" size="sm" minH="11" px="0" mb="2">
@@ -230,44 +225,28 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
         </Box>
       ) : (
         <>
-          {/* Barra rápida móvil: acceso inmediato a WhatsApp y PDF sin scrollear */}
-          <VStack
-            display={{ base: "flex", lg: "none" }}
-            align="stretch"
-            gap="2"
-            mb="4"
-            p="3"
-            borderRadius="card"
-            bg="bg.surface"
-            border="1px solid"
-            borderColor="border.default"
-            data-noprint
-            className="no-print"
-          >
-            <Button variant="whatsapp" minH="12" w="full" onClick={handleCopyWhatsapp}>
-              <Copy size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-              Copiar para WhatsApp
-            </Button>
-            <HStack gap="2" wrap="wrap" w="full">
-              <Button variant="outline" minH="11" flex="1" onClick={() => window.print()}>
-                <Printer size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-                Imprimir / Guardar PDF
+          {/* Encabezado igual al de la lista: número, estado y vigencia; la edición va a la derecha */}
+          <HStack justify="space-between" align="start" flexWrap="wrap" gap="4" mb="6">
+            <VStack align="start" gap="2">
+              <Heading as="h1" size="2xl" color="text.heading" letterSpacing="-0.02em" whiteSpace="nowrap">
+                {budget.numero}
+              </Heading>
+              <HStack gap="3" wrap="wrap">
+                <BudgetStatusBadge estado={budget.estado} expired={expired} />
+                <Text fontSize="sm" color="text.muted">
+                  Validez: {formatVigencia(budget.validezDias)}
+                </Text>
+              </HStack>
+            </VStack>
+            {budget.estado === "borrador" && (
+              <Button asChild variant="outline" minH="11" flexShrink={0}>
+                <Link href={`/admin/presupuestos/editor?numero=${encodeURIComponent(budget.numero)}`}>
+                  <Pencil size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+                  Editar borrador
+                </Link>
               </Button>
-              {!IS_DEMO && budget.pdf && (
-                <Button
-                  variant="outline"
-                  minH="11"
-                  flex="1"
-                  loading={busy === "download"}
-                  disabled={busy !== null}
-                  onClick={handleDownloadPdf}
-                >
-                  <Download size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-                  Abrir PDF
-                </Button>
-              )}
-            </HStack>
-          </VStack>
+            )}
+          </HStack>
 
           {/* ≥1024 px: hojas a la izquierda (794 px) y una sola card sticky de 340 px a la derecha; debajo, la card va arriba */}
           <Box
@@ -288,58 +267,10 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
               className="no-print"
             >
               <VStack align="stretch" gap="4">
-                {/* 1. Número, estado y editar */}
-                <HStack justify="space-between" align="start" gap="3" wrap="wrap">
-                  <VStack align="start" gap="2">
-                    <Heading as="h1" size="lg" color="text.heading" letterSpacing="-0.02em" whiteSpace="nowrap">
-                      {budget.numero}
-                    </Heading>
-                    <BudgetStatusBadge estado={budget.estado} expired={expired} />
-                  </VStack>
-                  {budget.estado === "borrador" && (
-                    <Button asChild variant="outline" size="sm" minH="11" flexShrink={0}>
-                      <Link href={`/admin/presupuestos/editor?numero=${encodeURIComponent(budget.numero)}`}>
-                        <Pencil size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-                        Editar borrador
-                      </Link>
-                    </Button>
-                  )}
-                </HStack>
-
-                {/* 2. Subtotal, IGV y total */}
+                {/* 1. Subtotal, IGV y total */}
                 <BudgetTotals subtotal={budget.subtotal} igv={budget.igv} total={budget.total} igvRate={budget.igvRate} />
 
-                {/* 3. Fechas */}
-                <VStack align="stretch" gap="1" fontSize="sm" color="text.muted">
-                  <HStack justify="space-between">
-                    <Text>Creado</Text>
-                    <Text color="text.heading">{formatBudgetDate(budget.createdAt)}</Text>
-                  </HStack>
-                  <HStack justify="space-between">
-                    <Text>Validez</Text>
-                    <Text color="text.heading">{formatVigencia(budget.validezDias)}</Text>
-                  </HStack>
-                  {budget.enviadoEl && (
-                    <HStack justify="space-between">
-                      <Text>Enviado</Text>
-                      <Text color="text.heading">{formatBudgetDate(budget.enviadoEl)}</Text>
-                    </HStack>
-                  )}
-                  {budget.venceEl && (
-                    <HStack justify="space-between">
-                      <Text>Vence</Text>
-                      <Text color="text.heading">{formatBudgetDate(budget.venceEl)}</Text>
-                    </HStack>
-                  )}
-                  {budget.resueltoEl && (
-                    <HStack justify="space-between">
-                      <Text>{budget.estado === "aprobado" ? "Aprobado" : "Rechazado"}</Text>
-                      <Text color="text.heading">{formatBudgetDate(budget.resueltoEl)}</Text>
-                    </HStack>
-                  )}
-                </VStack>
-
-                {/* 4. Historial */}
+                {/* 2. Historial: ya trae las fechas de creación, envío y resolución */}
                 <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
                   <Text fontSize="xs" fontWeight="bold" color="text.muted" textTransform="uppercase" letterSpacing="wider">
                     Historial
@@ -366,13 +297,12 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                         <Button
                           key={et}
                           type="button"
-                          variant={isCurrent ? "primary" : "outline"}
-                          size="sm"
+                          variant="pill"
                           minH="11"
                           w="full"
                           px="3"
-                          borderRadius="xl"
                           justifyContent="space-between"
+                          aria-pressed={isCurrent}
                           aria-current={isCurrent ? "step" : undefined}
                           disabled={busy !== null || !allowed}
                           onClick={() => {
@@ -399,10 +329,7 @@ export const BudgetDetailScreen: React.FC<BudgetDetailScreenProps> = ({ numero }
                             {isCurrent ? (
                               "Actual"
                             ) : requiresApproved ? (
-                              <HStack as="span" gap="1" display="inline-flex" alignItems="center">
-                                <Lock size={12} aria-hidden />
-                                <span>Requiere aprobado</span>
-                              </HStack>
+                              <Lock size={12} aria-label="Requiere aprobado" />
                             ) : isCompleted ? (
                               "Completado"
                             ) : null}

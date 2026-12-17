@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Box,
-  HStack,
-  Input,
-  Button,
-} from "@chakra-ui/react";
+import { HStack, Icon, Input, InputGroup, Button, VStack } from "@chakra-ui/react";
 import { Search } from "lucide-react";
 
 interface SearchFiltersProps {
@@ -16,6 +11,7 @@ interface SearchFiltersProps {
 
 const categories = ["todos", "vidrio", "aluminio", "accesorio", "consumible", "servicio"];
 
+/** Buscador y categorías con el mismo patrón que los filtros de Presupuestos (campo y píldoras, sin tarjeta). */
 export const SearchFilters: React.FC<SearchFiltersProps> = ({
   searchQuery,
   onSearchChange,
@@ -23,49 +19,41 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
   onCategoryChange,
 }) => {
   return (
-    <Box
-      p="4"
-      borderRadius="2xl"
-      bg="surface.card"
-      border="1px solid"
-      borderColor="border.default"
-      backdropFilter="blur(16px)"
-      mb="6"
-    >
-      <HStack wrap="wrap" justify="space-between" gap="4">
-        <HStack flex="1" minW="64" gap="2">
-          <Box color="text.muted" pl="2">
-            <Search size={18} style={{ flexShrink: 0 }} />
-          </Box>
-          <Input
-            placeholder="Buscar por SKU, nombre del producto o especificación..."
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            variant="subtle"
-            size="md"
-            borderRadius="xl"
-          />
-        </HStack>
+    <VStack align="stretch" gap="3">
+      <InputGroup startElement={<Icon as={Search} boxSize="4" color="text.muted" />} w="full" maxW={{ md: "28rem" }}>
+        <Input
+          id="inventory-search"
+          name="inventorySearch"
+          variant="field"
+          ps="10"
+          type="search"
+          inputMode="search"
+          aria-label="Buscar en el inventario"
+          placeholder="SKU, nombre o especificación"
+          minH="12"
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
+      </InputGroup>
 
-        <HStack gap="1.5" wrap="wrap">
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
-            return (
-              <Button
-                key={cat}
-                size="xs"
-                borderRadius="lg"
-                variant={isSelected ? "primary" : "ghost"}
-                onClick={() => onCategoryChange(cat)}
-                textTransform="capitalize"
-                fontWeight={isSelected ? "bold" : "medium"}
-              >
-                {cat}
-              </Button>
-            );
-          })}
-        </HStack>
+      <HStack gap="1.5" wrap="wrap" role="group" aria-label="Filtrar por categoría">
+        {categories.map((cat) => (
+          <Button
+            key={cat}
+            size="sm"
+            minH="11"
+            px="3"
+            flexShrink={0}
+            justifyContent="center"
+            variant="pill"
+            textTransform="capitalize"
+            aria-pressed={selectedCategory === cat}
+            onClick={() => onCategoryChange(cat)}
+          >
+            {cat}
+          </Button>
+        ))}
       </HStack>
-    </Box>
+    </VStack>
   );
 };

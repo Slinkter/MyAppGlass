@@ -48,7 +48,8 @@ export const Reveal: React.FC<RevealProps> = ({ index = 0, motion = "default", c
       {...rest}
       style={{
         opacity: hidden ? 0 : 1,
-        transform: hidden ? `translateY(${offset}px)` : "none",
+        // En cascada (index > 0) solo aparece: desplazar desalinea la fila.
+        transform: hidden && index === 0 ? `translateY(${offset}px)` : "none",
         transition: `opacity ${dur}ms ${ease} ${delay}ms, transform ${dur}ms ${ease} ${delay}ms`,
       }}
     >

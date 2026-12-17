@@ -7,7 +7,7 @@ import { Box } from "@chakra-ui/react";
 import { AuraNavbar as Navbar } from "@/widgets/Navbar";
 import { Footer } from "@/widgets/Footer";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
-import { FloatingWhatsAppWrapper as FloatingWhatsApp, ThemeToggle } from "@/widgets/FloatingActions";
+import { FloatingWhatsAppWrapper as FloatingWhatsApp, ThemeToggle, BackToTop } from "@/widgets/FloatingActions";
 import SkipLink from "@/shared/components/navigation/SkipLink";
 import { HideOnRoutes } from "@/shared/components/HideOnRoutes";
 import { RootShell } from "./RootShell";
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
     viewportFit: "cover",
     themeColor: [
         { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-        { media: "(prefers-color-scheme: dark)", color: "#07153A" },
+        { media: "(prefers-color-scheme: dark)", color: "#121212" },
     ],
 };
 
@@ -144,6 +144,7 @@ export default function RootLayout({
                         <HideOnRoutes prefixes={CHROME_HIDDEN_PREFIXES}>
                             <FloatingWhatsApp />
                             <ThemeToggle />
+                            <BackToTop />
                         </HideOnRoutes>
                     </Box>
                 </Providers>

@@ -223,9 +223,9 @@ const Footer = () => {
                         </FooterSection>
 
                         <FooterSection
-                            title="Servicios y Sitelinks"
+                            title="Servicios"
                             asNav
-                            navAriaLabel="Servicios y sitelinks estratégicos"
+                            navAriaLabel="Servicios destacados"
                         >
                             {SITELINKS_ITEMS.map((item) => (
                                 <FooterRow key={item.href} to={item.href}>

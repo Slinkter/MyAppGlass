@@ -222,10 +222,10 @@ export const SheetPayQr: React.FC = () => {
   const { qr, billeteras, transferencia } = SHEET_PAYMENT;
   return (
     <HStack className="sheet-qr" align="center" gap="4" border="1px solid" borderColor="sheet.line" borderRadius="lg" px="4" py="3" wrap={{ base: "wrap", md: "nowrap" }} css={{ breakInside: "avoid" }}>
-      <Box bg="sheet.paper" w={{ base: rem(88), sm: rem(104) }} h={{ base: rem(88), sm: rem(104) }} maxW="full" flexShrink={0} overflow="hidden">
+      <Box className="sheet-qr-code" bg="sheet.paper" w={{ base: rem(88), sm: rem(104) }} h={{ base: rem(88), sm: rem(104) }} maxW="full" flexShrink={0} overflow="hidden">
         <chakra.img src={qr.src} alt={qr.alt} w="full" h="full" maxW="full" maxH="full" objectFit="contain" display="block" />
       </Box>
-      <VStack flex="1" align="start" gap="2" minW="0">
+      <VStack className="sheet-qr-info" flex="1" align="start" gap="2" minW="0">
         <PayTitle>PAGA POR QR</PayTitle>
         <Text className="sheet-print-sm" fontSize={rem(12)} lineHeight={rem(17)}>
           Escanee el QR con Yape, Plin o la app de su banco e ingrese el monto.
@@ -239,7 +239,7 @@ export const SheetPayQr: React.FC = () => {
         </HStack>
       </VStack>
       <Box className="sheet-qr-divider" alignSelf="stretch" w="1px" bg="sheet.line" display={{ base: "none", md: "block" }} />
-      <VStack align="start" gap="1.5" minW="0" w={{ base: "full", md: "auto" }}>
+      <VStack className="sheet-qr-transfer" align="start" gap="1.5" minW="0" w={{ base: "full", md: "auto" }}>
         <PayTitle>TRANSFERENCIA</PayTitle>
         <chakra.img src={transferencia.logo} alt={transferencia.banco} w={rem(64)} h={rem(19.18)} />
         <VStack className="sheet-print-xs" align="start" gap="1px" fontSize={rem(12)} fontWeight="500">

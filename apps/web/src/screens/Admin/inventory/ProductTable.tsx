@@ -8,12 +8,7 @@ import {
   Button,
   Spinner,
 } from "@chakra-ui/react";
-import {
-  PlusCircle,
-  Edit2,
-  Trash2,
-  Power,
-} from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import { Product } from "@/shared/schemas/ecommerce-schemas";
 import { UNIDAD_LABELS } from "@/shared/schemas/presupuesto-schema";
 
@@ -22,27 +17,22 @@ interface ProductTableProps {
   loading: boolean;
   onEdit: (product: Product) => void;
   onReplenish: (product: Product) => void;
-  onDelete: (id: string, name: string) => void;
-  onToggleActive: (product: Product) => void;
 }
 
+/** Cada fila tiene dos acciones: sumar stock y editar. Activar y eliminar están dentro del modal de edición. */
 export const ProductTable: React.FC<ProductTableProps> = ({
   products,
   loading,
   onEdit,
   onReplenish,
-  onDelete,
-  onToggleActive,
 }) => {
   return (
     <Box
-      borderRadius="2xl"
-      bg="surface.card"
+      borderRadius="card"
+      bg="bg.surface"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(20px)"
       overflow="hidden"
-      boxShadow="var(--chakra-shadows-admin-table)"
     >
       {loading ? (
         <Box p="16" textAlign="center">
@@ -145,7 +135,6 @@ export const ProductTable: React.FC<ProductTableProps> = ({
                           h="2"
                           borderRadius="full"
                           bg={isCritical ? "var(--chakra-colors-status-danger)" : isLow ? "var(--chakra-colors-status-warning)" : "var(--chakra-colors-status-success)"}
-                          boxShadow={`0 0 8px ${isCritical ? "var(--chakra-colors-status-danger)" : isLow ? "var(--chakra-colors-status-warning)" : "var(--chakra-colors-status-success)"}`}
                         />
                         <Text fontWeight="bold" fontSize="sm" color="text.heading">
                           {p.stock}
@@ -180,56 +169,26 @@ export const ProductTable: React.FC<ProductTableProps> = ({
                     </Box>
 
                     <Box as="td" p="4" textAlign="right">
-                      <HStack justify="end" gap="1.5">
+                      <HStack justify="end" gap="1">
                         <Button
-                          size="2xs"
+                          size="sm"
+                          minH="11"
                           variant="outline"
-                          borderRadius="md"
                           onClick={() => onReplenish(p)}
-                          title="Entrada rápida de stock"
+                          aria-label={`Sumar stock de ${p.name}`}
                         >
-                          <PlusCircle size={13} style={{ flexShrink: 0, marginRight: 4 }} />
-                          + Stock
+                          <PlusCircle size={14} style={{ flexShrink: 0, marginRight: 4 }} />
+                          Sumar stock
                         </Button>
                         <Button
-                          size="2xs"
+                          size="sm"
+                          minH="11"
                           variant="ghost"
-                          borderRadius="md"
                           onClick={() => onEdit(p)}
-                          title="Editar producto"
-                          minW={{ base: "11", md: "auto" }}
-                          minH={{ base: "11", md: "auto" }}
+                          aria-label={`Editar ${p.name}`}
                         >
-                          <Edit2 size={13} style={{ flexShrink: 0 }} />
+                          Editar
                         </Button>
-                        {p.id && (
-                          <Button
-                            size="2xs"
-                            variant="ghost"
-                            borderRadius="md"
-                            onClick={() => onToggleActive(p)}
-                            title={p.isActive === false ? "Activar" : "Desactivar"}
-                            aria-label={p.isActive === false ? `Activar ${p.name}` : `Desactivar ${p.name}`}
-                            minW={{ base: "11", md: "auto" }}
-                            minH={{ base: "11", md: "auto" }}
-                          >
-                            <Power size={13} style={{ flexShrink: 0 }} />
-                          </Button>
-                        )}
-                        {p.id && (
-                          <Button
-                            size="2xs"
-                            variant="ghost"
-                            color="status.danger"
-                            borderRadius="md"
-                            onClick={() => onDelete(p.id!, p.name)}
-                            title="Eliminar producto"
-                            minW={{ base: "11", md: "auto" }}
-                            minH={{ base: "11", md: "auto" }}
-                          >
-                            <Trash2 size={13} style={{ flexShrink: 0 }} />
-                          </Button>
-                        )}
                       </HStack>
                     </Box>
                   </Box>

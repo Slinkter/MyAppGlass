@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import RouterLink from "next/link";
-import { Box, HStack, StackSeparator } from "@chakra-ui/react";
+import { Box, HStack } from "@chakra-ui/react";
 import NAV_ITEMS, { type NavItem } from "@/shared/config/nav-items";
 
+import { scrollHome } from "./hooks/scrollHome";
 import { useNavbarActiveSection, type NavbarSection } from "./hooks/useNavbarActiveSection";
 
 export interface AuraDesktopNavProps {
@@ -27,21 +28,51 @@ const getItemSectionKey = (item: NavItem): NavbarSection => {
 
 /**
  * @component AuraDesktopNav
- * @description Navegación de escritorio minimalista: texto plano, todos los ítems con el mismo peso
- * y subrayado marino en la sección activa (scroll-spy). Sin píldora ni fondo.
+ * @description Navegación de escritorio: una píldora marino se desliza hasta la sección activa (scroll-spy).
  */
 const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
   const { activeSection: liveSection, selectSection } = useNavbarActiveSection();
   const activeSection = previewActive ?? liveSection;
 
+  const navRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => {
+      const el = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [activeSection]);
+
   return (
     <HStack
+      ref={navRef}
+      position="relative"
       as="nav"
       aria-label="Navegación principal"
-      gap="6"
+      gap="1"
       justify="center"
-      separator={<StackSeparator borderColor="border.strong" h="4" alignSelf="center" />}
     >
+      {pill && (
+        <Box
+          aria-hidden="true"
+          position="absolute"
+          left="0"
+          top="0"
+          h="full"
+          borderRadius="full"
+          bg="text.heading"
+          style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}
+          transition="transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1)"
+          _motionReduce={{ transition: "none" }}
+        />
+      )}
       {DESKTOP_ITEMS.map((item) => {
         const itemKey = getItemSectionKey(item);
         const isActive = itemKey !== "" && activeSection === itemKey;
@@ -52,7 +83,8 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             transitionTypes={["nav-forward"]}
-            onClick={() => {
+            onClick={(e) => {
+              if (item.href === "/") scrollHome(e);
               if (itemKey) selectSection(itemKey);
             }}
             style={{ textDecoration: "none" }}
@@ -60,19 +92,17 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
             <Box
               as="span"
               display="inline-flex"
+              position="relative"
+              justifyContent="center"
               alignItems="center"
               minH="11"
-              px="1"
-              fontFamily="body"
-              fontWeight="500"
+              px="5"
+              fontWeight="600"
               fontSize="sm"
               letterSpacing="nav"
-              color={isActive ? "text.heading" : "text.muted"}
-              borderBottomWidth="2px"
-              borderBottomColor={isActive ? "accent.coral" : "transparent"}
-              transition="color 0.2s ease, border-color 0.2s ease"
-              _hover={{ color: "text.heading" }}
-              _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "4px", borderRadius: "sm" }}
+              color={isActive ? "bg.surface" : "text.heading"}
+              transition="color 0.35s ease"
+              _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px", borderRadius: "full" }}
               _motionReduce={{ transition: "none" }}
             >
               {item.label}

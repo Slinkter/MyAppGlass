@@ -6,13 +6,13 @@
 export const semanticTokens = {
   colors: {
     /* Fondo blanco decidido por el dueño (2026-11-09); el papel cálido se retiró. */
-    "bg.page": { value: { _light: "white", _dark: "{colors.marino.900}" } },
-    "bg.section": { value: { _light: "white", _dark: "{colors.marino.800}" } },
-    "bg.surface": { value: { _light: "white", _dark: "{colors.marino.800}" } },
+    "bg.page": { value: { _light: "white", _dark: "{colors.noche.900}" } },
+    "bg.section": { value: { _light: "white", _dark: "{colors.noche.800}" } },
+    "bg.surface": { value: { _light: "white", _dark: "{colors.noche.800}" } },
     "bg.subtle": { value: { _light: "{colors.hielo.100}", _dark: "rgba(255,255,255,0.06)" } },
     /* Bloque destacado: azul hielo. */
     "bg.tint": { value: { _light: "{colors.hielo.200}", _dark: "rgba(255,255,255,0.08)" } },
-    "bg.hielo": { value: { _light: "{colors.hielo.200}", _dark: "{colors.marino.700}" } },
+    "bg.hielo": { value: { _light: "{colors.hielo.200}", _dark: "{colors.noche.700}" } },
     "bg.inverse": { value: { _light: "{colors.marino.800}", _dark: "{colors.hielo.200}" } },
     "fg.onInverse": { value: { _light: "white", _dark: "{colors.marino.800}" } },
     /* Coral: acento unico. En texto, usar solo tamano grande o accent.coralText. */

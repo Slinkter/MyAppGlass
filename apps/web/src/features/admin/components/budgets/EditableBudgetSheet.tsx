@@ -515,8 +515,8 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                       <Text fontSize="xs" color="brand.grisTexto" mb="2.5">
                         Ancho y alto en metros. Las cotas solo se ven aquí; el dibujo sale en el Anexo, sin medidas.
                       </Text>
-                      <SimpleGrid columns={{ base: 1, sm: 3 }} gap="2.5" alignItems="end">
-                        <Box>
+                      <SimpleGrid columns={{ base: 2, sm: 3 }} gap="2.5" alignItems="end">
+                        <Box gridColumn={{ base: "1 / -1", sm: "auto" }}>
                           <Text fontSize="xs" fontWeight="600" color="brand.marino" mb="1">Apertura</Text>
                           <NativeSelectRoot variant="field">
                             <NativeSelectField
@@ -567,7 +567,7 @@ export const EditableBudgetSheet: React.FC<EditableBudgetSheetProps> = ({
                       {l.vano && (
                         <HStack mt="3" justify="space-between" align="center" wrap="wrap" gap="3">
                           {vanoCotas ? (
-                            <Box maxW="12rem" w="full" bg="sheet.paper" borderRadius="md" border="1px solid" borderColor="brand.line" p="1">
+                            <Box maxW="24rem" w="full" bg="sheet.paper" borderRadius="md" border="1px solid" borderColor="brand.line" p="1">
                               <SheetVanoDrawing vano={vanoCotas} conMedidas label={`Dibujo 2D con cotas del ítem ${i + 1}`} />
                             </Box>
                           ) : (

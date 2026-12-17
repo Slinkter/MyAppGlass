@@ -80,8 +80,11 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   // Bloqueo de scroll en document.body (solo cuando no es contained)
   useLockBodyScroll(isOpen && !contained);
 
-  // Cierre automático al cambiar de ruta
+  // Cierre automático solo al cambiar de ruta (no al abrir: el efecto también depende de isOpen)
+  const lastPathnameRef = useRef(pathname);
   useEffect(() => {
+    if (lastPathnameRef.current === pathname) return;
+    lastPathnameRef.current = pathname;
     if (isOpen) {
       closedByNavigationRef.current = true;
       onCloseEvent();

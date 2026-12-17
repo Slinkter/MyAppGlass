@@ -39,18 +39,17 @@ const ItemGridItem: React.FC<ItemGridItemProps> = ({ children, index, delay }) =
             w="full"
             h="full"
             opacity={hidden ? 0 : 1}
-            transform={hidden ? (cine ? "translateY(36px) scale(0.97)" : "translateY(20px)") : "translateY(0) scale(1)"}
             transition={
                 instant
                     ? "none"
                     : cine
                       ? {
-                            base: `opacity 450ms ${EASE_CINE} ${staggerMs}ms, transform 450ms ${EASE_CINE} ${staggerMs}ms`,
-                            md: `opacity 600ms ${EASE_CINE} ${staggerMs}ms, transform 600ms ${EASE_CINE} ${staggerMs}ms`,
+                            base: `opacity 450ms ${EASE_CINE} ${staggerMs}ms`,
+                            md: `opacity 600ms ${EASE_CINE} ${staggerMs}ms`,
                         }
-                      : `opacity 0.55s ${EASE_REVEAL} ${staggerMs}ms, transform 0.55s ${EASE_REVEAL} ${staggerMs}ms`
+                      : `opacity 0.55s ${EASE_REVEAL} ${staggerMs}ms`
             }
-            _motionReduce={{ transition: "none", transform: "none", opacity: 1 }}
+            _motionReduce={{ transition: "none", opacity: 1 }}
         >
             {children}
         </Box>
@@ -99,7 +98,7 @@ const ItemGridLayout: React.FC<ItemGridLayoutProps> & {
     return (
         <Container
             maxW="pageWide"
-            px={{ base: 4, sm: 6, md: 8 }}
+            px={{ base: 0, sm: 6, md: 8 }}
             pt={{ base: "6", md: "10" }}
             pb={{ base: "12", md: "16" }}
             {...containerProps}

@@ -35,7 +35,11 @@ const PRINT_CSS = `
   .sheet-print-xs { font-size: 0.625rem !important; line-height: 0.875rem !important; }
   .sheet-print-sm { font-size: 0.6875rem !important; line-height: 0.9375rem !important; }
   .sheet-annex-grid { grid-template-columns: repeat(3, 1fr) !important; }
-  .sheet-qr { flex-wrap: nowrap !important; }
+  /* El bloque de pago conserva la fila de pantalla (QR, texto y transferencia) también al imprimir. */
+  .sheet-qr { flex-direction: row !important; flex-wrap: nowrap !important; }
+  .sheet-qr-code { width: 6.5rem !important; height: 6.5rem !important; flex: 0 0 6.5rem !important; }
+  .sheet-qr-info { flex: 1 1 auto !important; min-width: 0 !important; }
+  .sheet-qr-transfer { width: auto !important; flex: 0 0 auto !important; }
   .sheet-client-grid { grid-template-columns: 1fr 11.875rem !important; }
   .sheet-terms-cols { flex-direction: row !important; }
   .sheet-qr-divider { display: block !important; }

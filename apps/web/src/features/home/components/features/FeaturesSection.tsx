@@ -34,7 +34,7 @@ const FeaturesSection: React.FC = React.memo(() => {
       <ItemGridLayout
         motion="cine"
         seoTitle="Nuestros Beneficios - GYA Company"
-        seoDescription="Descubre por qué somos los líderes en vidriería y aluminio. Calidad, garantía y puntualidad."
+        seoDescription="Conozca por qué somos los líderes en vidriería y aluminio. Calidad, garantía y puntualidad."
         seoCanonicalUrl={`${SITE_URL}/beneficios`}
         columns={{ base: 1, sm: 2, lg: 4 }}
         gap={{ base: "4", md: "5" }}

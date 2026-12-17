@@ -26,6 +26,10 @@ interface CreateProductModalProps {
   onClose: () => void;
   actionLoading: boolean;
   statusMessage: InventoryStatusMessage;
+  /** Solo al editar: las acciones secundarias viven aquí y no en cada fila de la tabla. */
+  isActive?: boolean;
+  onToggleActive?: () => void;
+  onDelete?: () => void;
 }
 
 export const CreateProductModal: React.FC<CreateProductModalProps> = ({
@@ -36,6 +40,9 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
   onClose,
   actionLoading,
   statusMessage,
+  isActive = true,
+  onToggleActive,
+  onDelete,
 }) => {
   return (
     <AdminDialog eyebrow="Inventario" title={isEditing ? "Editar producto" : "Nuevo producto en catálogo"} maxW="xl" onClose={onClose} onSubmit={onSubmit}>
@@ -198,6 +205,21 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             >
               {statusMessage.text}
             </Box>
+          )}
+
+          {isEditing && (onToggleActive || onDelete) && (
+            <HStack gap="1" wrap="wrap" pt="3" borderTop="1px solid" borderColor="border.default">
+              {onToggleActive && (
+                <Button variant="ghost" size="sm" minH="11" type="button" onClick={onToggleActive}>
+                  {isActive ? "Desactivar" : "Activar"}
+                </Button>
+              )}
+              {onDelete && (
+                <Button variant="ghost" size="sm" minH="11" type="button" color="status.danger" onClick={onDelete}>
+                  Eliminar
+                </Button>
+              )}
+            </HStack>
           )}
 
           <HStack justify="end" gap="2" pt="3" wrap="wrap">

@@ -3,163 +3,34 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HStack, Box, Text, Badge } from "@chakra-ui/react";
-import {
-  LayoutDashboard,
-  Package,
-  ShoppingCart,
-  BarChart3,
-  Users,
-  ShieldCheck,
-  Globe,
-  Layers,
-  Building2,
-  Boxes,
-  Truck,
-  FileText,
-  BookOpen,
-} from "lucide-react";
-import { useAuth } from "@/features/auth/context/AuthContext";
+import { HStack } from "@chakra-ui/react";
+import { ArrowLeft, Globe } from "lucide-react";
+import { Button } from "@/shared/ui/button";
 
+/** Los módulos se eligen en las tarjetas de /admin; aquí solo se vuelve al panel o al sitio. */
 export const AdminNav: React.FC = () => {
   const pathname = usePathname();
-  const { user } = useAuth();
-
-  const navItems = [
-    { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-    { label: "Presupuestos", href: "/admin/presupuestos", icon: FileText },
-    { label: "Servicios", href: "/admin/servicios", icon: Layers },
-    { label: "Proyectos", href: "/admin/proyectos", icon: Building2 },
-    { label: "Sistemas", href: "/admin/sistemas", icon: Boxes },
-    { label: "Blog", href: "/admin/blog", icon: BookOpen },
-    { label: "Inventario", href: "/admin/inventario", icon: Package },
-    { label: "Pedidos", href: "/admin/pedidos", icon: Truck },
-    { label: "Ventas", href: "/admin/ventas", icon: ShoppingCart },
-    { label: "Reportes", href: "/admin/reportes", icon: BarChart3 },
-    { label: "Clientes", href: "/admin/clientes", icon: Users },
-  ];
 
   return (
-    <Box
-      mb="8"
-      p="2.5"
-      borderRadius="card"
-      bg="surface.card"
-      border="1px solid"
-      borderColor="border.default"
-    >
-      <HStack justify="space-between" align="start" flexWrap="wrap" gap="3">
-        <HStack
-          gap="1.5"
-          flexWrap="wrap"
-          flex="1"
-          minW={{ base: "full", md: "md" }}
-          maxW="100%"
-        >
-          {/* Botón Volver al Sitio Web */}
-          <Box
-            asChild
-            display="inline-flex"
-            alignItems="center"
-            gap="1.5"
-            flexShrink={0}
-            whiteSpace="nowrap"
-            minH="11"
-            minW="11"
-            px={{ base: "2.5", md: "3" }}
-            py="2"
-            borderRadius="xl"
-            fontSize="xs"
-            fontWeight="500"
-            color="text.muted"
-            border="1px solid"
-            borderColor="border.default"
-            bg="bg.subtle"
-            transition="background-color 0.2s ease, border-color 0.2s ease"
-            _motionReduce={{ transition: "none" }}
-            _hover={{
-              color: "text.heading",
-              bg: "surface.card",
-              borderColor: "border.strong",
-            }}
-          >
-            <Link href="/" title="Volver al Sitio Web">
-              <Globe size={14} style={{ flexShrink: 0 }} />
-              <span>Sitio Web</span>
+    <HStack asChild justify="space-between" gap="3" mb="4">
+      <nav aria-label="Administración">
+        {pathname === "/admin" ? (
+          <span />
+        ) : (
+          <Button asChild variant="outline" size="sm" minH="11">
+            <Link href="/admin">
+              <ArrowLeft size={16} aria-hidden />
+              Panel
             </Link>
-          </Box>
-
-          {navItems.map((item) => {
-            const IconComponent = item.icon;
-            const isActive =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
-            return (
-              <Box
-                key={item.href}
-                asChild
-                display="inline-flex"
-                alignItems="center"
-                gap="1.5"
-                flexShrink={0}
-                whiteSpace="nowrap"
-                minH="11"
-                minW="11"
-                px={{ base: "2.5", md: "3" }}
-                py="2"
-                borderRadius="xl"
-                fontSize="xs"
-                fontWeight={isActive ? "700" : "500"}
-                letterSpacing="0.02em"
-                bg={isActive ? "text.heading" : "transparent"}
-                color={isActive ? "bg.page" : "text.muted"}
-                border="1px solid"
-                borderColor={isActive ? "text.heading" : "transparent"}
-                transition="background-color 0.2s ease, color 0.2s ease"
-                _motionReduce={{ transition: "none" }}
-                _hover={{
-                  color: isActive ? "bg.page" : "text.heading",
-                  bg: isActive ? "text.heading" : "bg.subtle",
-                }}
-              >
-                <Link href={item.href} aria-current={isActive ? "page" : undefined}>
-                  <IconComponent
-                    size={15}
-                    strokeWidth={isActive ? 2.2 : 1.8}
-                    style={{ flexShrink: 0 }}
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              </Box>
-            );
-          })}
-        </HStack>
-
-        <HStack gap="3" pr="2">
-          <Badge
-            variant="ink"
-            px="2.5"
-            py="1"
-            borderRadius="full"
-            fontSize="xs"
-            fontWeight="bold"
-            letterSpacing="wider"
-            bg="bg.tint"
-            color="brand.primary"
-            border="1px solid"
-            borderColor="border.default"
-          >
-            <ShieldCheck size={12} style={{ display: "inline", marginRight: 4 }} />
-            ADMIN GYA
-          </Badge>
-          {user?.email && (
-            <Text fontSize="xs" color="text.muted" fontFamily="mono" display={{ base: "none", md: "block" }}>
-              {user.email}
-            </Text>
-          )}
-        </HStack>
-      </HStack>
-    </Box>
+          </Button>
+        )}
+        <Button asChild variant="ghost" size="sm" minH="11">
+          <Link href="/">
+            <Globe size={16} aria-hidden />
+            Sitio web
+          </Link>
+        </Button>
+      </nav>
+    </HStack>
   );
 };

@@ -143,6 +143,8 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
 
 **Medidas en el presupuesto (decidido por el dueño el 2026-12-15):** lo que ve el cliente (hoja web, PDF, texto de WhatsApp) **no lleva medidas de los vanos**: un cliente que rechaza el precio podría cotizar con otra empresa usando esas medidas. La hoja 1 es solo texto de lo vendido o instalado; los dibujos van en una hoja aparte, sin cotas y con proporción nominal por apertura (`vanoEsquema`, `sinMedidas` en `packages/shared/src/lib/vano-dibujo.ts`). Las medidas se guardan y solo se ven al crear o reabrir el borrador en `/admin/presupuestos/editor`. No las reintroduzcas en ninguna salida para el cliente.
 
+**Garantía (decidido por el dueño el 2026-12-16):** **3 meses** en todo trabajo instalado, en la web, en el presupuesto y en los textos. No ofrezca otro plazo, aunque un presupuesto antiguo diga 6 o 12.
+
 **Vigencia y firma del presupuesto (decidido por el dueño el 2026-12-16, ADR 0010):** el presupuesto tiene **24 horas de vigencia** (`validezDias = 1`; no se escribe en cada presupuesto) y la hoja del cliente y el PDF llevan el **nombre de la empresa**, nunca el del dueño ni su cargo. El avance del servicio (visita técnica, instalación, entrega) va en la base de datos, no impreso en la hoja.
 
 **Simulador:** el vigente es `/simulador-ai` (100% local, sin IA ni APIs externas). El visor 3D anterior

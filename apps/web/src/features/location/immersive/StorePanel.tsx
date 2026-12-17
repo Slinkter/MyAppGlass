@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
-import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/company-data";
 import { TOUCH_MIN } from "@/shared/constants/layout";
@@ -13,8 +13,6 @@ import {
 import { useIsStoreOpen } from "@/entities/store/lib/useIsStoreOpen";
 import { liquidGlassRegular, placeCardAnchor } from "./floatingPanelStyles";
 
-const WHATSAPP_URL = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(companyData.whatsappMessage)}`;
-
 export interface StorePanelProps {
   address: string;
   projectCount: number;
@@ -24,7 +22,7 @@ export interface StorePanelProps {
 
 /**
  * Place Card de la Sede Principal (`maps.md › Place cards`, `liquid-glass.md › Color on glass`).
- * - Una sola acción prominente con relleno (`Cómo llegar`, `variant="aura"`) y secundaria monocromática (`variant="outline"`).
+ * - Una sola acción prominente con relleno (`Cómo llegar`).
  * - Estado de apertura comunicado con texto + indicador visual (`accessibility.md › Vision`: nunca solo por color).
  */
 export const StorePanel: React.FC<StorePanelProps> = React.memo(
@@ -109,34 +107,6 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               >
                 <Navigation size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Cómo llegar
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              flex="1"
-              minW={TOUCH_MIN}
-              minH={TOUCH_MIN}
-              h={TOUCH_MIN}
-              borderRadius="xl"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escribir por WhatsApp"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  height: "100%",
-                  minHeight: "44px",
-                }}
-              >
-                <MessageCircle size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
-                WhatsApp
               </a>
             </Button>
           </HStack>
@@ -229,34 +199,6 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               >
                 <Navigation size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
                 Cómo llegar
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              flex="1"
-              minH={TOUCH_MIN}
-              minW={TOUCH_MIN}
-              h={TOUCH_MIN}
-              borderRadius="xl"
-            >
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Escribir por WhatsApp"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  height: "100%",
-                  minHeight: "44px",
-                }}
-              >
-                <MessageCircle size={15} aria-hidden="true" style={{ flexShrink: 0 }} />
-                WhatsApp
               </a>
             </Button>
           </HStack>

@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-16] - Propuestas de navbar y garantía
+
+### Added
+- Navbar de escritorio retirado del sitio a pedido del dueño (`SHOW_DESKTOP_NAV` en `AuraNavbar.tsx`); el código se conserva.
+- Auditoría UX de la home: hero visible en 1366×768, enlace de WhatsApp en el hero, foco visible en botones, botón «Volver arriba» en escritorio, trato de usted, footer «Servicios», tarjetas sin acción vacía, animación más corta.
+- Modo oscuro en negro neutro (`#121212` y `#1E1E1E`) en lugar de azul marino.
+- Un solo botón flotante «Escribir por WhatsApp» abajo a la derecha; tema como interruptor arriba a la derecha; sin botón de WhatsApp en el mapa.
+- Home: botones «Servicios» y «Proyectos» bajo el texto del hero.
+- `/design-system`: diez variantes de barra de escritorio.
+- AGENTS.md §3: garantía de 3 meses.
+
+## [2026-12-16] - Navbar de vidrio, regreso suave a Inicio y texto del hero
+
+### Changed
+- Navbar de escritorio: cápsula de vidrio flotante, sin separadores; sólida con transparencia reducida o contraste alto.
+- «Inicio» en la home vuelve arriba con desplazamiento suave (escritorio y menú móvil).
+- Hero: nuevo texto de presentación.
+- Las tarjetas en cuadrícula aparecen sin desplazarse, para que las filas no se vean escalonadas.
+
+## [2026-12-16] - Croquis legible en el editor de presupuestos
+
+### Fixed
+- `/admin/presupuestos/editor`: el dibujo 2D con cotas pasa de 12 rem a 24 rem de ancho máximo para que las medidas se lean.
+- En teléfono, Ancho y Alto del dibujo comparten fila.
+
+### Changed (menú de admin)
+- El navbar de admin deja de listar los módulos: queda «Panel» y «Sitio web». `/admin` es una cuadrícula de 10 tarjetas y un solo botón «Nuevo presupuesto»; salen la portada, las métricas, las descripciones y los botones repetidos.
+- Detalle del presupuesto: «Fecha de instalación» ya no se corta; las etapas bloqueadas muestran solo el candado (la nota de abajo explica el requisito).
+
 ## [2026-12-16] - `apps/functions` migrado a TypeScript (ADR 0012, Fase 2)
 
 ### Changed

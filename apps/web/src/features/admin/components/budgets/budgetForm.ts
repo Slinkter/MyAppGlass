@@ -34,6 +34,7 @@ export interface VanoDraft {
   anchoM: string;
   altoM: string;
   apertura: Apertura;
+  sistema?: string;
   perfil?: Vano["perfil"];
   vidrio?: Vano["vidrio"];
 }
@@ -44,7 +45,14 @@ export function vanoFromDraft(v: VanoDraft | undefined): Vano | undefined {
   const anchoM = parseDecimal(v.anchoM);
   const altoM = parseDecimal(v.altoM);
   if (!(anchoM > 0 && anchoM <= 20 && altoM > 0 && altoM <= 20)) return undefined;
-  return { anchoM, altoM, apertura: v.apertura, ...(v.perfil ? { perfil: v.perfil } : {}), ...(v.vidrio ? { vidrio: v.vidrio } : {}) };
+  return {
+    anchoM,
+    altoM,
+    apertura: v.apertura,
+    ...(v.sistema?.trim() ? { sistema: v.sistema.trim() } : {}),
+    ...(v.perfil ? { perfil: v.perfil } : {}),
+    ...(v.vidrio ? { vidrio: v.vidrio } : {}),
+  };
 }
 
 let lineCounter = 0;
@@ -90,7 +98,7 @@ export function budgetToLines(budget: Presupuesto): BudgetLineDraft[] {
     unidad: item.unidad,
     cantidad: String(item.cantidad),
     precioUnitario: String(item.precioUnitario),
-    ...(item.vano ? { vano: { anchoM: String(item.vano.anchoM), altoM: String(item.vano.altoM), apertura: item.vano.apertura, perfil: item.vano.perfil, vidrio: item.vano.vidrio } } : {}),
+    ...(item.vano ? { vano: { anchoM: String(item.vano.anchoM), altoM: String(item.vano.altoM), apertura: item.vano.apertura, ...(item.vano.sistema ? { sistema: item.vano.sistema } : {}), perfil: item.vano.perfil, vidrio: item.vano.vidrio } } : {}),
   }));
 }
 

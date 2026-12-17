@@ -34,7 +34,7 @@ const SERVICES = ["Ventanas", "Mamparas", "Duchas", "Barandas", "Parapetos", "Ba
 const waHref = (text: string) => `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(text)}`;
 const TEL_HREF = `tel:+${companyData.whatsappNumber}`;
 const HERO_TEXT =
-  "Suministro, ensamblaje en taller e instalación de ventanas antirruido, mamparas y carpintería de aluminio en Lima.";
+  "Somos una empresa especializada en la instalación de cristales templados y sistemas de aluminio para departamentos, oficinas y casas. Estamos en La Molina.";
 
 const PRINCIPLES = [
   { title: "Área táctil de 48 px", text: "Material pide 48 × 48 dp y la marca fija 44 px como mínimo. En móvil, acciones y casillas miden 48 px." },
