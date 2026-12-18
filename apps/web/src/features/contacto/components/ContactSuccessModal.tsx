@@ -1,10 +1,9 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   Text,
   VStack,
   HStack,
-  Spinner,
 } from "@chakra-ui/react";
 import {
   DialogRoot,
@@ -25,37 +24,14 @@ interface ContactSuccessModalProps {
 
 /**
  * @component ContactSuccessModal
- * @description Modal de éxito para confirmación del envío del formulario de contacto con redirección.
+ * @description Modal de éxito para confirmación del envío del formulario de contacto.
+ * Permanece abierto hasta que la persona lo cierra manualmente.
  */
 export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
   isOpen,
   onClose,
   trackingId,
 }) => {
-  const [countdown, setCountdown] = useState(10);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    setCountdown(10);
-    const interval = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen && countdown <= 0) {
-      onClose();
-    }
-  }, [isOpen, countdown, onClose]);
-
   return (
     <DialogRoot
       open={isOpen}
@@ -78,8 +54,8 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
             <HStack
               w="12"
               h="12"
-              bg="green.500/10"
-              color="green.500"
+              bg="status.successSoft"
+              color="status.successText"
               borderRadius="full"
               justify="center"
               align="center"
@@ -96,7 +72,7 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
         <DialogBody>
           <VStack gap={4} align="center" textAlign="center">
             <Text fontSize="sm" color="text.body">
-              Hemos registrado tu solicitud de cotización correctamente.
+              Hemos registrado su solicitud de cotización correctamente.
             </Text>
             <VStack gap={1} bg="bg.subtle" p={3} borderRadius="xl" border="1px solid" borderColor="border.default" w="full">
               <Text fontSize="xs" color="text.muted" fontWeight="700" letterSpacing="widest" textTransform="uppercase">
@@ -107,21 +83,14 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
               </Text>
             </VStack>
             <Text fontSize="xs" color="text.muted">
-              Puedes usar este código para consultar el estado de tu cotización en cualquier momento.
+              Puede usar este código para consultar el estado de su cotización en cualquier momento.
             </Text>
-            
-            <HStack gap={2} pt={2} color="text.accent">
-              <Spinner size="xs" color="currentColor" />
-              <Text fontSize="xs" fontWeight="700">
-                Redireccionando al inicio en {countdown} segundos...
-              </Text>
-            </HStack>
           </VStack>
         </DialogBody>
 
         <DialogFooter>
           <Button variant="primary" borderRadius="full" w="full" onClick={onClose} fontWeight="700">
-            Volver al Inicio Ahora
+            Volver al Inicio
           </Button>
         </DialogFooter>
       </DialogContent>

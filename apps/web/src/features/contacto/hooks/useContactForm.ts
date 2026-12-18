@@ -50,22 +50,25 @@ export const useContactForm = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [formLoadTime] = useState<number>(() => Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Se incrementa solo en un intento de envío fallido; el formulario lo usa para enfocar el resumen.
+  const [validationAttempt, setValidationAttempt] = useState(0);
 
   const [trackingId, setTrackingId] = useState("");
   const [isTracking, setIsTracking] = useState(false);
   const [trackingResult, setTrackingResult] = useState<TrackingResult | null>(null);
+  const [trackingError, setTrackingError] = useState<string | null>(null);
 
   const validateField = (fieldName: keyof FormErrors, value: string | boolean): string | undefined => {
     if (fieldName === "mathAnswer") {
-      if (!String(value).trim()) return "Debes responder a la pregunta de seguridad";
+      if (!String(value).trim()) return "Debe responder la pregunta de seguridad";
       if (!validateMathChallengeLocally(String(value), formData.mathToken)) {
-        return "Respuesta incorrecta. Por favor verifica tu cálculo.";
+        return "Respuesta incorrecta. Por favor, verifique su cálculo.";
       }
       return undefined;
     }
 
     if (fieldName === "acceptedTerms") {
-      return !value ? "Debes aceptar las políticas de privacidad" : undefined;
+      return !value ? "Debe aceptar las políticas de privacidad" : undefined;
     }
 
     const fieldSchema = contactFormSchema.shape[fieldName as keyof typeof contactFormSchema.shape];
@@ -110,15 +113,17 @@ export const useContactForm = () => {
 
   const handleTrackingChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTrackingId(e.target.value);
+    if (trackingError) setTrackingError(null);
   };
 
   const handleTrackingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trackingId.trim()) {
-      toaster.create({ title: "Código requerido", type: "warning" });
+      setTrackingError("Ingrese su código de seguimiento.");
       return;
     }
 
+    setTrackingError(null);
     setIsTracking(true);
     setTrackingResult(null);
 
@@ -165,18 +170,21 @@ export const useContactForm = () => {
     }
 
     if (!formData.mathAnswer || !formData.mathAnswer.trim()) {
-      newErrors.mathAnswer = "Debes responder a la pregunta de seguridad";
+      newErrors.mathAnswer = "Debe responder la pregunta de seguridad";
     } else if (!validateMathChallengeLocally(formData.mathAnswer, formData.mathToken)) {
-      newErrors.mathAnswer = "Respuesta incorrecta. Por favor verifica tu cálculo.";
+      newErrors.mathAnswer = "Respuesta incorrecta. Por favor, verifique su cálculo.";
     }
 
     if (!formData.acceptedTerms) {
-      newErrors.acceptedTerms = "Debes aceptar las políticas de privacidad";
+      newErrors.acceptedTerms = "Debe aceptar las políticas de privacidad";
     }
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length > 0) return;
+    if (Object.keys(newErrors).length > 0) {
+      setValidationAttempt((prev) => prev + 1);
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -210,13 +218,14 @@ export const useContactForm = () => {
           mathToken: "",
         });
         setErrors({});
+        setValidationAttempt(0);
       } else {
         throw new Error(result.error);
       }
     } catch (error: unknown) {
       toaster.create({
         title: "Fallo en el servidor",
-        description: error instanceof Error ? error.message : "Hubo un problema al enviar tu mensaje.",
+        description: error instanceof Error ? error.message : "Hubo un problema al enviar su mensaje.",
         type: "error",
       });
     } finally {
@@ -227,6 +236,7 @@ export const useContactForm = () => {
   return {
     formData,
     errors,
+    validationAttempt,
     isSubmitting,
     handleChange,
     handleBlur,
@@ -236,6 +246,7 @@ export const useContactForm = () => {
     trackingId,
     isTracking,
     trackingResult,
+    trackingError,
     handleTrackingChange,
     handleTrackingSubmit,
     isSuccessOpen,

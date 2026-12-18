@@ -10,9 +10,9 @@ import { ContactSuccessModal } from "@/features/contacto/components/ContactSucce
 
 export default function ContactPageClient() {
   const { 
-    formData, errors, isSubmitting, 
+    formData, errors, validationAttempt, isSubmitting, 
     handleChange, handleBlur, handleCheckedChange, handleMathChange, handleSubmit,
-    trackingId, isTracking, trackingResult, handleTrackingChange, handleTrackingSubmit,
+    trackingId, isTracking, trackingResult, trackingError, handleTrackingChange, handleTrackingSubmit,
     isSuccessOpen, handleCloseModal, successTrackingId
   } = useContactForm();
 
@@ -23,7 +23,7 @@ export default function ContactPageClient() {
         <Reveal motion="cine" index={0} mb={10}>
           <VStack gap={3} align="flex-start">
             <Heading as="h1" size={{ base: "2xl", md: "4xl" }} fontWeight="700" letterSpacing="tighter">
-              Cotiza tu Proyecto <br />
+              Cotice su Proyecto <br />
               <Text as="span" color="text.accent">con Glass & Aluminum Company S.A.C.</Text>
             </Heading>
             <Text color="text.muted" fontSize="lg" maxW="2xl">
@@ -37,6 +37,7 @@ export default function ContactPageClient() {
           <ContactFormSection 
             formData={formData}
             errors={errors}
+            validationAttempt={validationAttempt}
             isSubmitting={isSubmitting}
             handleChange={handleChange}
             handleBlur={handleBlur}
@@ -46,7 +47,7 @@ export default function ContactPageClient() {
           />
         </Reveal>
 
-        {/* SECCIÓN 2: Consulta tu Cotización */}
+        {/* SECCIÓN 2: Consulte su Cotización */}
         <Reveal motion="cine" index={2}>
           <VStack gap={6} align="flex-start" pt={8} borderTop="1px solid" borderColor="border.default">
             <Box>
@@ -54,10 +55,10 @@ export default function ContactPageClient() {
                 Seguimiento
               </Badge>
               <Heading as="h2" size={{ base: "xl", md: "2xl" }} fontWeight="700" letterSpacing="tight">
-                Consulta tu Cotización
+                Consulte su Cotización
               </Heading>
               <Text color="text.muted" fontSize="sm" maxW="xl" mt="1">
-                ¿Ya realizaste una cotización o reclamo previamente? Ingresa tu código único de seguimiento para verificar el estado en tiempo real.
+                ¿Ya realizó una cotización o reclamo previamente? Ingrese su código único de seguimiento para verificar el estado en tiempo real.
               </Text>
             </Box>
 
@@ -66,6 +67,7 @@ export default function ContactPageClient() {
                 trackingId={trackingId}
                 isTracking={isTracking}
                 trackingResult={trackingResult}
+                trackingError={trackingError}
                 handleTrackingChange={handleTrackingChange}
                 handleTrackingSubmit={handleTrackingSubmit}
               />

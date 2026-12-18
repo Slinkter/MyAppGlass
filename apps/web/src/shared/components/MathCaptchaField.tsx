@@ -40,15 +40,16 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
     <Box
       w="full"
       p="3.5"
-      bg={error ? { base: "red.50/40", _dark: "red.950/20" } : { base: "gray.50", _dark: "whiteAlpha.50" }}
+      bg={error ? "status.dangerSoft" : "bg.subtle"}
       borderRadius="xl"
       borderWidth="1.5px"
-      borderColor={error ? "red.500" : { base: "gray.200", _dark: "whiteAlpha.200" }}
+      borderColor={error ? "status.dangerBorder" : "border.default"}
       transition="background-color 0.2s ease, border-color 0.2s ease"
+      _motionReduce={{ transition: "none" }}
     >
       <VStack align="stretch" gap="2.5">
         <HStack justify="space-between" align="center">
-          <HStack gap="1.5" color={error ? "red.500" : "text.accent"}>
+          <HStack gap="1.5" color={error ? "status.dangerText" : "text.accent"}>
             <ShieldCheck size={16} style={{ flexShrink: 0 }} />
             <Text fontSize="xs" fontWeight="700" letterSpacing="wide" textTransform="uppercase">
               Verificación de Seguridad
@@ -67,6 +68,7 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             onClick={refreshChallenge}
             transform={isRotating ? "rotate(180deg)" : "rotate(0deg)"}
             transition="transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+            _motionReduce={{ transition: "none", transform: "none" }}
           >
             <RotateCcw size={14} style={{ flexShrink: 0 }} />
           </IconButton>
@@ -89,10 +91,10 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             alignItems="center"
             justifyContent="center"
             textAlign="center"
-            bg={{ base: "white", _dark: "whiteAlpha.100" }}
+            bg="bg.page"
             borderRadius="lg"
             borderWidth="1px"
-            borderColor={error ? "red.300" : { base: "gray.300", _dark: "whiteAlpha.300" }}
+            borderColor={error ? "status.dangerBorder" : "border.default"}
             fontWeight="700"
             fontSize="md"
             color="text.heading"
@@ -110,7 +112,7 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             aria-label={challenge ? `Pregunta de seguridad: ${challenge.question}` : "Respuesta al reto de seguridad matemático"}
             aria-invalid={!!error}
             aria-describedby={error ? `${id}-error` : undefined}
-            placeholder="Tu respuesta"
+            placeholder="Su respuesta"
             value={value}
             onChange={handleInputChange}
             size="md"
@@ -119,14 +121,14 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             minW="0"
             minH="12"
             borderRadius="lg"
-            bg={{ base: "white", _dark: "blackAlpha.600" }}
+            bg="bg.page"
             borderWidth="1px"
-            borderColor={error ? "red.500" : { base: "gray.300", _dark: "whiteAlpha.300" }}
-            _focus={{
-              borderColor: error ? "red.500" : "primary.500",
-              boxShadow: error
-                ? "0 0 0 1px var(--chakra-colors-red-500)"
-                : "0 0 0 1px var(--chakra-colors-primary-500)",
+            borderColor={error ? "status.dangerBorder" : "border.default"}
+            _focusVisible={{
+              borderColor: error ? "status.dangerText" : "ring.primary",
+              outline: "2px solid",
+              outlineColor: error ? "status.dangerText" : "ring.primary",
+              outlineOffset: "0px",
             }}
             fontWeight="700"
             fontSize="md"
@@ -137,7 +139,7 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
         </Flex>
 
         {error && (
-          <HStack id={`${id}-error`} role="alert" aria-live="polite" gap="1.5" color="red.500" fontSize="xs" fontWeight="600" pt="0.5">
+          <HStack id={`${id}-error`} role="alert" aria-live="polite" gap="1.5" color="status.dangerText" fontSize="xs" fontWeight="600" pt="0.5">
             <AlertCircle size={14} style={{ flexShrink: 0 }} />
             <Text>{error}</Text>
           </HStack>

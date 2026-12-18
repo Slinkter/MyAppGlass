@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { Box, Heading, Text, VStack, HStack, Input, SimpleGrid } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-import { Search, CheckCircle2, Clock, FileSearch, CheckCheck } from "lucide-react";
+import { Search, CheckCircle2, Clock, FileSearch, CheckCheck, AlertCircle } from "lucide-react";
 import AuraSurface from "@/shared/components/aura/AuraSurface";
 import { TrackingResult } from "@/features/contacto/hooks/useContactForm";
 
@@ -12,6 +12,7 @@ interface TrackingSectionProps {
   trackingId: string;
   isTracking: boolean;
   trackingResult: TrackingResult | null;
+  trackingError?: string | null;
   handleTrackingChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleTrackingSubmit: (e: React.FormEvent) => void;
 }
@@ -52,6 +53,7 @@ export function TrackingSection({
   trackingId,
   isTracking,
   trackingResult,
+  trackingError,
   handleTrackingChange,
   handleTrackingSubmit,
 }: TrackingSectionProps) {
@@ -77,7 +79,7 @@ export function TrackingSection({
           </Heading>
         </HStack>
         <Text fontSize="xs" color="text.muted">
-          ¿Ya enviaste una cotización o reclamo? Ingresa tu código de seguimiento para ver su avance en tiempo real.
+          ¿Ya envió una cotización o reclamo? Ingrese su código de seguimiento para ver su avance en tiempo real.
         </Text>
         
         <HStack w="full" as="form" onSubmit={handleTrackingSubmit}>
@@ -87,6 +89,8 @@ export function TrackingSection({
             variant="outline" 
             placeholder="Ej. resend-id-... o código oficial" 
             aria-label="Código de seguimiento"
+            aria-invalid={!!trackingError}
+            aria-describedby={trackingError ? "tracking-code-error" : undefined}
             size="md" 
             minH="11"
             fontSize={{ base: "16px", md: "sm" }}
@@ -95,12 +99,14 @@ export function TrackingSection({
             borderRadius="xl"
             bg={inputBg}
             borderWidth="1px"
-            borderColor={inputBorderColor}
-            _hover={{ borderColor: inputHoverBorderColor }}
-            _focus={{ 
+            borderColor={trackingError ? "status.dangerText" : inputBorderColor}
+            _hover={{ borderColor: trackingError ? "status.dangerText" : inputHoverBorderColor }}
+            _focusVisible={{ 
               bg: inputFocusBg,
-              borderColor: "primary.500",
-              boxShadow: "0 0 0 2px var(--chakra-colors-primary-500)"
+              borderColor: trackingError ? "status.dangerText" : "ring.primary",
+              outline: "2px solid",
+              outlineColor: trackingError ? "status.dangerText" : "ring.primary",
+              outlineOffset: "0px",
             }}
           />
           <Button 
@@ -117,6 +123,21 @@ export function TrackingSection({
             BUSCAR
           </Button>
         </HStack>
+
+        {trackingError && (
+          <HStack
+            id="tracking-code-error"
+            role="alert"
+            aria-live="polite"
+            gap="1.5"
+            color="status.dangerText"
+            fontSize="xs"
+            fontWeight="600"
+          >
+            <AlertCircle size={14} style={{ flexShrink: 0 }} aria-hidden="true" />
+            <Text>{trackingError}</Text>
+          </HStack>
+        )}
 
         {trackingResult && (
           <Box w="full" p="4" bg="whiteAlpha.100" _dark={{ bg: "blackAlpha.400" }} borderRadius="xl" border="1px solid" borderColor="border.default">

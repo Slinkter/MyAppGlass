@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useMemo, useRef } from "react";
 import {
   Box,
   Heading,
@@ -9,11 +10,12 @@ import {
   HStack,
   Input,
   Textarea,
+  chakra,
 } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { Field } from "@/shared/ui/field";
-import { Send, Lock } from "lucide-react";
+import { Send, Lock, AlertCircle } from "lucide-react";
 
 /**
  * @file ContactFormSection.tsx
@@ -43,6 +45,7 @@ interface ContactFormSectionProps {
     mathAnswer?: string;
   };
   isSubmitting: boolean;
+  validationAttempt: number;
   handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   handleBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   handleCheckedChange: (checked: boolean) => void;
@@ -58,6 +61,7 @@ export function ContactFormSection({
   formData,
   errors,
   isSubmitting,
+  validationAttempt,
   handleChange,
   handleBlur,
   handleCheckedChange,
@@ -69,6 +73,31 @@ export function ContactFormSection({
   const inputBorderColor = { base: "border.default", _dark: "border.default" };
   const inputHoverBorderColor = { base: "border.strong", _dark: "border.strong" };
   const inputFocusBg = { base: "white", _dark: "blackAlpha.800" };
+
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  // Cada error actual con el id del control al que debe llevar el foco.
+  const errorEntries = useMemo(() => {
+    const entries: Array<{ field: keyof typeof errors; id: string; label: string; message: string }> = [];
+    if (errors.name) entries.push({ field: "name", id: "contact-name", label: "Nombre completo", message: errors.name });
+    if (errors.email) entries.push({ field: "email", id: "contact-email", label: "Correo electrónico", message: errors.email });
+    if (errors.phone) entries.push({ field: "phone", id: "contact-phone", label: "Teléfono de contacto", message: errors.phone });
+    if (errors.message) entries.push({ field: "message", id: "contact-message", label: "Detalles del proyecto", message: errors.message });
+    if (errors.acceptedTerms) entries.push({ field: "acceptedTerms", id: "contact-terms", label: "Términos y privacidad", message: errors.acceptedTerms });
+    if (errors.mathAnswer) entries.push({ field: "mathAnswer", id: "contact-math-captcha", label: "Verificación de seguridad", message: errors.mathAnswer });
+    return entries;
+  }, [errors]);
+
+  const hasErrors = errorEntries.length > 0;
+  const showErrorSummary = hasErrors && validationAttempt > 0;
+
+  // Al fallar el envío, llevar el foco al resumen para que el lector de pantalla lo anuncie.
+  useEffect(() => {
+    if (validationAttempt > 0 && hasErrors) {
+      errorSummaryRef.current?.focus();
+    }
+  }, [validationAttempt, hasErrors]);
+
   return (
     <Box w="full">
       <VStack align="flex-start" gap="7" as="form" onSubmit={handleSubmit}>
@@ -83,9 +112,59 @@ export function ContactFormSection({
             Formulario de Cotización
           </Heading>
           <Text fontSize="sm" color="text.muted">
-            Ingresa tus datos y detallamos tu requerimiento en menos de 24 horas.
+            Ingrese sus datos y detallamos su requerimiento en menos de 24 horas.
           </Text>
         </VStack>
+
+        {showErrorSummary && (
+          <Box
+            ref={errorSummaryRef}
+            role="alert"
+            tabIndex={-1}
+            aria-labelledby="contact-error-summary-title"
+            w="full"
+            p="4"
+            borderRadius="xl"
+            borderWidth="1px"
+            borderColor="status.dangerBorder"
+            bg="status.dangerSoft"
+            _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
+          >
+            <VStack align="flex-start" gap="2" w="full">
+              <HStack gap="2" color="status.dangerText">
+                <AlertCircle size={16} style={{ flexShrink: 0 }} aria-hidden="true" />
+                <Text id="contact-error-summary-title" fontSize="sm" fontWeight="700">
+                  Revise los campos marcados
+                </Text>
+              </HStack>
+              <Box as="ul" w="full" listStyle="none" m="0" p="0">
+                {errorEntries.map((entry) => (
+                  <Box as="li" key={entry.field}>
+                    <chakra.button
+                      type="button"
+                      onClick={() => document.getElementById(entry.id)?.focus()}
+                      display="inline-flex"
+                      alignItems="center"
+                      minH="11"
+                      py="1"
+                      textAlign="left"
+                      fontSize="sm"
+                      fontWeight="600"
+                      color="status.dangerText"
+                      textDecoration="underline"
+                      cursor="pointer"
+                      borderRadius="sm"
+                      _hover={{ color: "text.heading" }}
+                      _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
+                    >
+                      {entry.label}: {entry.message}
+                    </chakra.button>
+                  </Box>
+                ))}
+              </Box>
+            </VStack>
+          </Box>
+        )}
 
         <VStack w="full" gap="5">
           <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
@@ -101,6 +180,7 @@ export function ContactFormSection({
 
           {/* Campo Nombre usando Chakra UI Field */}
           <Field 
+            id="contact-name"
             label="NOMBRE COMPLETO" 
             invalid={!!errors?.name}
             errorText={errors?.name}
@@ -108,6 +188,7 @@ export function ContactFormSection({
             w="full"
           >
             <Input 
+              id="contact-name"
               variant="outline" 
               w="full" 
               placeholder="Ej. Juan Pérez" 
@@ -120,18 +201,21 @@ export function ContactFormSection({
               size="lg"
               bg={inputBg}
               borderWidth="1px"
-              borderColor={errors?.name ? "red.500" : inputBorderColor}
-              _hover={{ borderColor: errors?.name ? "status.dangerBorder" : inputHoverBorderColor }}
-              _focus={{ 
+              borderColor={errors?.name ? "status.dangerText" : inputBorderColor}
+              _hover={{ borderColor: errors?.name ? "status.dangerText" : inputHoverBorderColor }}
+              _focusVisible={{ 
                 bg: inputFocusBg,
-                borderColor: errors?.name ? "red.500" : "primary.500",
-                boxShadow: errors?.name ? "0 0 0 1px var(--chakra-colors-red-500)" : "0 0 0 2px var(--chakra-colors-primary-500)" 
+                borderColor: errors?.name ? "status.dangerText" : "ring.primary",
+                outline: "2px solid",
+                outlineColor: errors?.name ? "status.dangerText" : "ring.primary",
+                outlineOffset: "0px",
               }}
             />
           </Field>
 
           {/* Campo Correo usando Chakra UI Field */}
           <Field 
+            id="contact-email"
             label="CORREO ELECTRÓNICO" 
             invalid={!!errors?.email}
             errorText={errors?.email}
@@ -139,9 +223,10 @@ export function ContactFormSection({
             w="full"
           >
             <Input 
+              id="contact-email"
               variant="outline" 
               w="full" 
-              placeholder="tu@email.com" 
+              placeholder="nombre@correo.com" 
               name="email"
               autoComplete="email"
               value={formData.email}
@@ -152,24 +237,28 @@ export function ContactFormSection({
               size="lg"
               bg={inputBg}
               borderWidth="1px"
-              borderColor={errors?.email ? "red.500" : inputBorderColor}
-              _hover={{ borderColor: errors?.email ? "status.dangerBorder" : inputHoverBorderColor }}
-              _focus={{ 
+              borderColor={errors?.email ? "status.dangerText" : inputBorderColor}
+              _hover={{ borderColor: errors?.email ? "status.dangerText" : inputHoverBorderColor }}
+              _focusVisible={{ 
                 bg: inputFocusBg,
-                borderColor: errors?.email ? "red.500" : "primary.500",
-                boxShadow: errors?.email ? "0 0 0 1px var(--chakra-colors-red-500)" : "0 0 0 2px var(--chakra-colors-primary-500)" 
+                borderColor: errors?.email ? "status.dangerText" : "ring.primary",
+                outline: "2px solid",
+                outlineColor: errors?.email ? "status.dangerText" : "ring.primary",
+                outlineOffset: "0px",
               }}
             />
           </Field>
 
           {/* Campo Teléfono usando Chakra UI Field */}
           <Field 
+            id="contact-phone"
             label="TELÉFONO DE CONTACTO (OPCIONAL)" 
             invalid={!!errors?.phone}
             errorText={errors?.phone}
             w="full"
           >
             <Input 
+              id="contact-phone"
               variant="outline" 
               w="full" 
               placeholder="Ej. +51 987 654 321" 
@@ -183,18 +272,21 @@ export function ContactFormSection({
               size="lg"
               bg={inputBg}
               borderWidth="1px"
-              borderColor={errors?.phone ? "red.500" : inputBorderColor}
-              _hover={{ borderColor: errors?.phone ? "status.dangerBorder" : inputHoverBorderColor }}
-              _focus={{ 
+              borderColor={errors?.phone ? "status.dangerText" : inputBorderColor}
+              _hover={{ borderColor: errors?.phone ? "status.dangerText" : inputHoverBorderColor }}
+              _focusVisible={{ 
                 bg: inputFocusBg,
-                borderColor: errors?.phone ? "red.500" : "primary.500",
-                boxShadow: errors?.phone ? "0 0 0 1px var(--chakra-colors-red-500)" : "0 0 0 2px var(--chakra-colors-primary-500)" 
+                borderColor: errors?.phone ? "status.dangerText" : "ring.primary",
+                outline: "2px solid",
+                outlineColor: errors?.phone ? "status.dangerText" : "ring.primary",
+                outlineOffset: "0px",
               }}
             />
           </Field>
 
           {/* Campo Detalles usando Chakra UI Field */}
           <Field 
+            id="contact-message"
             label="DETALLES DEL PROYECTO" 
             invalid={!!errors?.message}
             errorText={errors?.message}
@@ -202,9 +294,10 @@ export function ContactFormSection({
             w="full"
           >
             <Textarea 
+              id="contact-message"
               variant="outline" 
               w="full" 
-              placeholder="Describe las medidas aproximadas, ubicación de obra o tipo de sistema..." 
+              placeholder="Describa las medidas aproximadas, ubicación de obra o tipo de sistema..." 
               rows={4} 
               name="message"
               value={formData.message}
@@ -213,12 +306,14 @@ export function ContactFormSection({
               borderRadius="xl"
               bg={inputBg}
               borderWidth="1px"
-              borderColor={errors?.message ? "red.500" : inputBorderColor}
-              _hover={{ borderColor: errors?.message ? "status.dangerBorder" : inputHoverBorderColor }}
-              _focus={{ 
+              borderColor={errors?.message ? "status.dangerText" : inputBorderColor}
+              _hover={{ borderColor: errors?.message ? "status.dangerText" : inputHoverBorderColor }}
+              _focusVisible={{ 
                 bg: inputFocusBg,
-                borderColor: errors?.message ? "red.500" : "primary.500",
-                boxShadow: errors?.message ? "0 0 0 1px var(--chakra-colors-red-500)" : "0 0 0 2px var(--chakra-colors-primary-500)" 
+                borderColor: errors?.message ? "status.dangerText" : "ring.primary",
+                outline: "2px solid",
+                outlineColor: errors?.message ? "status.dangerText" : "ring.primary",
+                outlineOffset: "0px",
               }}
             />
           </Field>
@@ -233,6 +328,7 @@ export function ContactFormSection({
 
           {/* Checkbox Términos usando Chakra UI Field */}
           <Field 
+            id="contact-terms-field"
             invalid={!!errors?.acceptedTerms}
             errorText={errors?.acceptedTerms}
             w="full"
@@ -247,6 +343,7 @@ export function ContactFormSection({
               >
                 <Checkbox 
                   name="acceptedTerms"
+                  inputProps={{ id: "contact-terms" }}
                   checked={formData.acceptedTerms}
                   onCheckedChange={(details) => handleCheckedChange(!!details.checked)}
                   minH="11"
@@ -305,7 +402,7 @@ export function ContactFormSection({
           </Button>
           <HStack gap="1" color="text.muted" fontSize="xs" justify="center">
             <Lock size={12} />
-            <Text fontWeight="600">Tus datos están protegidos. Respuesta en menos de 24 horas hábiles.</Text>
+            <Text fontWeight="600">Sus datos están protegidos. Respuesta en menos de 24 horas hábiles.</Text>
           </HStack>
         </VStack>
       </VStack>
