@@ -25,9 +25,9 @@ export const DUR_MS = {
   reducedFade: 150,
   fast: 200,
   toggle: 300,
-  panelOut: 450,
+  panelOut: 350,
   textIn: 500,
-  panelIn: 650,
+  panelIn: 500,
   textDelayAfterPanel: 200,
   staggerMenu: 60,
 } as const;
@@ -37,9 +37,9 @@ export const DUR_CSS = {
   reducedFade: "150ms",
   fast: "200ms",
   toggle: "300ms",
-  panelOut: "450ms",
+  panelOut: "350ms",
   textIn: "500ms",
-  panelIn: "650ms",
+  panelIn: "500ms",
 } as const;
 
 /** Transiciones preconfiguradas de máximo 2 propiedades (Regla R5). */

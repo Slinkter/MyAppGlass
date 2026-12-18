@@ -4,7 +4,7 @@
  * @file LandingPageSection.tsx
  * @description Hero de la home a pantalla completa (100dvh). Marca, título, una línea que se dibuja,
  * descripción. Atención solo en La Molina. Bajo el texto, enlaces a Servicios y Proyectos (dueño, 2026-12-16: reemplazan al navbar de escritorio).
- * Movimiento cinematográfico (~2,2 s, una sola vez, solo transform y opacity): el conjunto se asienta con un
+ * Movimiento cinematográfico (~0,9 s, una sola vez, solo transform y opacity): el conjunto se asienta con un
  * zoom lento, el logo entra con escala, el título se revela línea por línea con máscara y la línea fina se
  * dibuja. Son animaciones CSS (keyframes `hero*` en global.css) con `fill-mode: both`: corren desde el primer
  * pintado sin esperar a JavaScript, así el texto no queda invisible en teléfonos lentos.
@@ -23,10 +23,8 @@ import logoGYA from "@/assets/branding/logosvg.svg";
 import { Button } from "@/shared/ui/button";
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 import { companyData } from "@/shared/config/company-data";
+import { EASE_CINE } from "@/shared/constants/motion";
 import { useMotionBudget } from "@/shared/hooks/ui/useMotionBudget";
-
-/** Curva de salida larga y suave, típica de títulos de cine. */
-const EASE_CINE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 /** Valor de la propiedad `animation` de un bloque, o undefined si no se anima. */
 function anim(on: boolean, name: string, durationMs: number, delayMs = 0): string | undefined {
@@ -37,7 +35,7 @@ function anim(on: boolean, name: string, durationMs: number, delayMs = 0): strin
 function MaskLine({ animated, delayMs, children }: { animated: boolean; delayMs: number; children: React.ReactNode }) {
   return (
     <Box overflow="hidden" py="0.5">
-      <Box animation={anim(animated, "heroMask", 700, delayMs)}>{children}</Box>
+      <Box animation={anim(animated, "heroMask", 480, delayMs)}>{children}</Box>
     </Box>
   );
 }
@@ -79,14 +77,14 @@ const LandingPageSection: React.FC = React.memo(() => {
         w="full"
         position="relative"
         zIndex={1}
-        animation={anim(animated, "heroSettle", 1200)}
+        animation={anim(animated, "heroSettle", 820)}
       >
         {/* Marca */}
         <Box
           position="relative"
           w={{ base: "36", sm: "48", md: "32", "2xl": "64" }}
           h={{ base: "36", sm: "48", md: "32", "2xl": "64" }}
-          animation={anim(animated, "heroLogo", 700)}
+          animation={anim(animated, "heroLogo", 480)}
         >
           <Image
             src={logoGYA}
@@ -109,7 +107,7 @@ const LandingPageSection: React.FC = React.memo(() => {
             textTransform="uppercase"
             color="text.muted"
             mb="3"
-            animation={anim(animated, "heroRise", 600, 100)}
+            animation={anim(animated, "heroRise", 360, 70)}
           >
             Vidriería &amp; Aluminio
           </Text>
@@ -124,10 +122,10 @@ const LandingPageSection: React.FC = React.memo(() => {
             letterSpacing="-0.03em"
             color="text.heading"
           >
-            <MaskLine animated={animated} delayMs={150}>
+            <MaskLine animated={animated} delayMs={80}>
               GLASS &amp; ALUMINUM
             </MaskLine>
-            <MaskLine animated={animated} delayMs={250}>
+            <MaskLine animated={animated} delayMs={150}>
               COMPANY S.A.C.
             </MaskLine>
           </Heading>
@@ -141,7 +139,7 @@ const LandingPageSection: React.FC = React.memo(() => {
             bg="text.heading"
             aria-hidden="true"
             transformOrigin="center"
-            animation={anim(animated, "heroLine", 700, 400)}
+            animation={anim(animated, "heroLine", 440, 240)}
           />
         </Box>
 
@@ -151,7 +149,7 @@ const LandingPageSection: React.FC = React.memo(() => {
           maxW="2xl"
           mx="auto"
           lineHeight="relaxed"
-          animation={anim(animated, "heroRise", 600, 350)}
+          animation={anim(animated, "heroRise", 320, 280)}
         >
           Somos una empresa especializada en la instalación de cristales templados y sistemas de aluminio para
           departamentos, oficinas y casas.
@@ -160,7 +158,7 @@ const LandingPageSection: React.FC = React.memo(() => {
           </Box>
         </Text>
 
-        <HStack as="nav" aria-label="Secciones de la página" gap="3" wrap="wrap" justify="center" animation={anim(animated, "heroRise", 600, 450)}>
+        <HStack as="nav" aria-label="Secciones de la página" gap="3" wrap="wrap" justify="center" animation={anim(animated, "heroRise", 320, 340)}>
           <Button asChild variant="primary" minH="11" px="6">
             <RouterLink href="/#servicios">Servicios</RouterLink>
           </Button>
@@ -186,7 +184,7 @@ const LandingPageSection: React.FC = React.memo(() => {
         display="flex"
         justifyContent="center"
         zIndex={1}
-        animation={anim(animated, "heroFade", 600, 800)}
+        animation={anim(animated, "heroFade", 320, 480)}
       >
         <Flex
           asChild

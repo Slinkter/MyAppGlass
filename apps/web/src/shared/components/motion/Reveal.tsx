@@ -10,7 +10,7 @@
 
 import React from "react";
 import { Box, type BoxProps } from "@chakra-ui/react";
-import { DUR_MS, EASE_REVEAL, MOTION_BUDGET } from "@/shared/constants/motion";
+import { DUR_MS, EASE_CINE, EASE_REVEAL, MOTION_BUDGET } from "@/shared/constants/motion";
 import { useRevealState } from "@/shared/hooks/ui/useRevealState";
 
 /** Duración del revelado de sección (ms). */
@@ -23,7 +23,7 @@ const REVEAL_OFFSET = 16;
 export interface RevealProps extends Omit<BoxProps, "transition"> {
   /** Orden en la cascada; cada paso suma `REVEAL_STAGGER_MS` de retraso (máximo `MOTION_BUDGET.maxStaggerItems`). */
   index?: number;
-  /** Estilo de movimiento: `default` (rápido de sección) o `cine` (cinematográfico suave de 1s con EASE_CINE). */
+  /** Estilo de movimiento: `default` (rápido de sección) o `cine` (cinematográfico suave con EASE_CINE, tope del presupuesto). */
   motion?: "default" | "cine";
   children: React.ReactNode;
 }
@@ -37,8 +37,9 @@ export const Reveal: React.FC<RevealProps> = ({ index = 0, motion = "default", c
   const isCine = motion === "cine" && level === "full";
 
   const delay = reduced ? 0 : Math.min(index, MOTION_BUDGET.maxStaggerItems) * (isCine ? 70 : REVEAL_STAGGER_MS);
-  const dur = reduced ? DUR_MS.reducedFade : isCine ? 1000 : REVEAL_MS;
-  const ease = isCine ? "cubic-bezier(0.16, 1, 0.3, 1)" : EASE_REVEAL;
+  // `cine` nunca supera el presupuesto de movimiento del proyecto (MOTION_BUDGET.maxDurationMs).
+  const dur = reduced ? DUR_MS.reducedFade : isCine ? MOTION_BUDGET.maxDurationMs : REVEAL_MS;
+  const ease = isCine ? EASE_CINE : EASE_REVEAL;
   const offset = isCine ? 24 : REVEAL_OFFSET;
 
   return (

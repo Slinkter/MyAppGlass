@@ -45,14 +45,6 @@ body.light-mode {
   0% { transform: scale(0.95); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-@keyframes floatDown {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
-  50% { transform: translateY(8px); opacity: 1; }
-}
-@keyframes pulse-shadow {
-  0%, 100% { box-shadow: 0 4px 20px var(--chakra-colors-overlay-faint); }
-  50% { box-shadow: var(--chakra-shadows-elevated-lg); }
-}
 
 /* View Transitions API. Valores en variables --vt-* (las publica MotionCssVars desde shared/constants/motion.ts).
    Solo opacity y translate, sin blur (presupuesto de movimiento). */
@@ -101,27 +93,24 @@ body.light-mode {
     var(--vt-move) var(--vt-ease) both vtSlide;
 }
 
-/* Opción 3: Cortina de vidrio (Glass Wipe) para #servicios <-> /servicios/[slug]. */
+/* Opción 3: Cortina de vidrio (Glass Wipe) para #servicios <-> /servicios/[slug].
+   Solo transform y opacity (presupuesto de movimiento); sin clip-path. */
 @keyframes glassWipeIn {
   from {
-    clip-path: inset(0 0 0 100%);
     opacity: 0.92;
     transform: translateX(18px);
   }
   to {
-    clip-path: inset(0 0 0 0);
     opacity: 1;
     transform: translateX(0);
   }
 }
 @keyframes glassWipeBack {
   from {
-    clip-path: inset(0 100% 0 0);
     opacity: 0.92;
     transform: translateX(-18px);
   }
   to {
-    clip-path: inset(0 0 0 0);
     opacity: 1;
     transform: translateX(0);
   }

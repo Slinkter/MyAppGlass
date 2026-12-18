@@ -8,7 +8,7 @@
  * - Zona central scrolleable (MenuNavList): 5 enlaces primarios + acordeón de servicios.
  * - Pie sticky (MenuFooter): CTA "Cotizar por WhatsApp" + cambio de tema, teléfono y mi cuenta.
  * - zIndex `overlay`; `contained` respeta el marco del showcase.
- * - Entrada 650ms (DUR_CSS.panelIn) y salida 450ms (DUR_CSS.panelOut) con solo transform + opacity.
+ * - Entrada 500ms (DUR_CSS.panelIn) y salida 350ms (DUR_CSS.panelOut) con solo transform + opacity.
  * - prefers-reduced-motion: solo fade corto. useFocusTrap, useLockBodyScroll, Escape, popstate y cierre por ruta.
  * - Gutters de 24 px, tipografía mínima `xs`, iconos 16/20 y separadores por CSS.
  */
@@ -62,7 +62,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     onClose();
   }, [onClose]);
 
-  // Mantener en el DOM durante la transición de salida (450ms)
+  // Mantener en el DOM durante la transición de salida (DUR_MS.panelOut, sincronizado con DUR_CSS.panelOut)
   useEffect(() => {
     if (isOpen) {
       setIsVisibleInDom(true);
