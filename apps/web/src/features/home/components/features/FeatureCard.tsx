@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Card, Flex, Heading, Text, VStack } from "@chakra-ui/react";
+import { TRANSITIONS } from "@/shared/constants/motion";
 
 interface FeatureCardProps {
   heading: string;
@@ -11,8 +12,8 @@ interface FeatureCardProps {
 
 /**
  * @component FeatureCard
- * @description Tarjeta de beneficio: superficie plana con borde fino, sin degradados ni
- * animaciones (no es interactiva). Solo tokens del tema.
+ * @description Tarjeta de beneficio: superficie plana con borde fino y contenido centrado.
+ * No es interactiva; el hover solo insinúa relieve con borde y fondo (200 ms, dos propiedades).
  */
 const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, description, icon }) => (
   <Card.Root
@@ -23,15 +24,18 @@ const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, descripti
     borderColor="border.default"
     borderRadius="card"
     boxShadow="none"
+    transition={TRANSITIONS.surface}
+    _hover={{ borderColor: "border.strong", bg: "bg.subtle" }}
+    _motionReduce={{ transition: "none" }}
   >
     <Card.Body
-      p={{ base: "4", md: "5" }}
+      p={{ base: "5", md: "6" }}
       display="flex"
-      flexDirection={{ base: "row", lg: "column" }}
-      alignItems="flex-start"
+      flexDirection="column"
+      alignItems="center"
       justifyContent="flex-start"
-      textAlign="left"
-      gap={{ base: "3.5", lg: "3" }}
+      textAlign="center"
+      gap="3"
       w="full"
       h="full"
     >
@@ -64,7 +68,7 @@ const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, descripti
         </Flex>
       )}
 
-      <VStack gap="1.5" align="flex-start" justify="flex-start" flex="1" w="full" minW="0">
+      <VStack gap="1.5" align="center" justify="flex-start" flex="1" w="full" minW="0">
         <Heading
           as="h3"
           fontFamily="heading"
@@ -72,10 +76,11 @@ const FeatureCard: React.FC<FeatureCardProps> = React.memo(({ heading, descripti
           fontWeight="700"
           lineHeight="1.25"
           color="text.heading"
+          textWrap="balance"
         >
           {heading}
         </Heading>
-        <Text fontSize="sm" color="text.muted" lineHeight="1.5">
+        <Text fontSize="sm" color="text.muted" lineHeight="1.5" textWrap="pretty">
           {description}
         </Text>
       </VStack>

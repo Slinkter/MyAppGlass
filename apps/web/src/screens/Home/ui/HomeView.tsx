@@ -24,7 +24,7 @@ const HomeView: React.FC<HomeViewProps> = React.memo(({ initialServices, initial
             <LandingPageSection />
 
             {/* 2. Beneficios (8 tarjetas) */}
-            <Box id="beneficios" as="section">
+            <Box id="beneficios" as="section" aria-labelledby="beneficios-titulo">
                 <FeaturesSection />
             </Box>
 

@@ -57,9 +57,15 @@ const ItemGridItem: React.FC<ItemGridItemProps> = ({ children, index, delay }) =
 };
 
 interface ItemGridLayoutProps {
+    /** Antetítulo en mayúsculas sobre el título (opcional). */
+    eyebrow?: string;
     /** Opcional: sin título no se muestra cabecera (solo la cuadrícula). */
     title?: string;
     subtitle?: string;
+    /** Id del título para enlazar la sección con `aria-labelledby`. */
+    headingId?: string;
+    /** Fuerza filas de igual altura en la cuadrícula. */
+    equalRows?: boolean;
     /** Margen bajo la cabecera (por defecto 8 móvil / 12 escritorio). Opcional: otras secciones no cambian. */
     headerMb?: BoxProps["mb"];
     children: React.ReactNode;
@@ -81,8 +87,11 @@ interface ItemGridLayoutProps {
 const ItemGridLayout: React.FC<ItemGridLayoutProps> & {
     Item: typeof ItemGridItem;
 } = ({
+    eyebrow,
     title,
     subtitle,
+    headingId,
+    equalRows = false,
     headerMb = { base: "8", md: "12" },
     children,
     columns = { base: 1, md: 2, lg: 3 },
@@ -115,10 +124,23 @@ const ItemGridLayout: React.FC<ItemGridLayoutProps> & {
                 transition={cine ? undefined : `opacity 0.5s ${EASE_REVEAL}, transform 0.5s ${EASE_REVEAL}`}
                 _motionReduce={{ transition: "none", transform: "none", opacity: 1 }}
             >
+                {eyebrow && (
+                    <Text
+                        fontSize="xs"
+                        fontWeight="700"
+                        letterSpacing="0.14em"
+                        textTransform="uppercase"
+                        color="text.accent"
+                    >
+                        {eyebrow}
+                    </Text>
+                )}
+
                 {/* En modo cine el título sube desde detrás de una máscara; en modo normal no hay envoltorio extra */}
                 <Box overflow={cine ? "hidden" : undefined} py={cine ? "0.5" : undefined}>
                     <Heading
                         as={headingAs}
+                        id={headingId}
                         fontFamily="heading"
                         fontWeight="700"
                         letterSpacing="-0.02em"
@@ -181,6 +203,7 @@ const ItemGridLayout: React.FC<ItemGridLayoutProps> & {
                     gap={gap}
                     w="full"
                     alignItems="stretch"
+                    style={equalRows ? { gridAutoRows: "1fr" } : undefined}
                 >
                     {children}
                 </SimpleGrid>
