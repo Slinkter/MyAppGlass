@@ -11,6 +11,7 @@ import React, { useCallback } from "react";
 import Image from "next/image";
 import { Box, BoxProps } from "@chakra-ui/react";
 import { getAssetUrl } from "@/shared/utils/asset-utils";
+import { hasImageVariants } from "@/shared/utils/imageLoader";
 
 interface ResponsiveImageProps extends Omit<BoxProps, 'onLoad'> {
   src?: string;
@@ -52,10 +53,11 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = React.memo(
 
     if (!src) return null;
 
+    const resolvedSrc = getAssetUrl(src);
     return (
       <Box position="relative" overflow="hidden" bg="bg.subtle" {...restProps}>
         <Image
-          src={getAssetUrl(src || "")}
+          src={resolvedSrc}
           alt={alt}
           fill
           priority={isLCP}
@@ -66,6 +68,8 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = React.memo(
           decoding={decoding}
           fetchPriority={isLCP ? "high" : (fetchPriority ?? "auto")}
           quality={quality}
+          // Sin variantes reales el loader devolvería el mismo archivo en todo el srcset.
+          unoptimized={!hasImageVariants(resolvedSrc)}
         />
       </Box>
     );

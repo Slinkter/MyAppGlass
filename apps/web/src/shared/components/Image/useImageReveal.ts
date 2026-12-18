@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BoxProps } from "@chakra-ui/react";
 
 /** Tiempo máximo esperando la foto: pasado este plazo se muestra la tarjeta igualmente. */
-export const IMAGE_REVEAL_TIMEOUT_MS = 7000;
+export const IMAGE_REVEAL_TIMEOUT_MS = 4000;
 
 export type RevealStyleProps = Pick<BoxProps, "opacity" | "transition" | "_motionReduce">;
 

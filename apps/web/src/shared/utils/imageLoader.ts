@@ -51,3 +51,17 @@ export default function gyaImageLoader({
 
   return src;
 }
+
+/** `true` si el loader puede servir una variante distinta según el ancho solicitado. */
+export function hasImageVariants(src: string): boolean {
+  if (!src || src.startsWith("data:") || src.endsWith(".svg")) {
+    return false;
+  }
+  if (src.includes("firebasestorage.googleapis.com") && src.includes("cover.webp")) {
+    return true;
+  }
+  return (
+    /^\/images\/clients-[a-z]+\.webp$/.test(src) ||
+    /^\/images\/renders\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(src)
+  );
+}

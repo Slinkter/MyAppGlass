@@ -91,7 +91,8 @@ const ServiceList: React.FC<ServiceListProps> = React.memo(({ initialData, headi
                 >
                     {preparedServices.map((service, index) => (
                         // Sin descripción en la card: solo título protagonista sobre la foto.
-                        // Las 6 primeras cargan eager para evitar parpadeo al llegar a #servicios.
+                        // Solo la portada de la página propia (isLCP) se adelanta; en la home el bloque está
+                        // bajo el hero y debe cargar de forma diferida para no competir con el primer pintado.
                         <ItemGridLayout.Item key={service.id} index={index}>
                             <ServiceCard
                                 image={service.image}
@@ -100,7 +101,7 @@ const ServiceList: React.FC<ServiceListProps> = React.memo(({ initialData, headi
                                 plink={service.plink}
                                 index={index}
                                 isLCP={headingAs === "h1" && index === 0}
-                                loading={index < 6 ? "eager" : "lazy"}
+                                loading={headingAs === "h1" && index === 0 ? "eager" : "lazy"}
                             />
                         </ItemGridLayout.Item>
                     ))}
