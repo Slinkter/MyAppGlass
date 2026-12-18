@@ -11,7 +11,9 @@ import { ChevronLeft, ChevronRight, MoveHorizontal, Maximize2 } from "lucide-rea
 import FadingImage from "@shared/components/common/FadingImage";
 import { GalleryItem } from "@/shared/types/gallery";
 import { keyframes } from "@emotion/react";
+import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 
+/** Pista de deslizamiento: una sola pasada, termina invisible (fill-mode both). */
 const swipeHint = keyframes`
   0% { opacity: 0; transform: translateY(5px); }
   10% { opacity: 1; transform: translateY(0); }
@@ -50,6 +52,7 @@ const GalleryViewer: React.FC<GalleryViewerProps> = React.memo(({
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
+  const [hasSwiped, setHasSwiped] = useState(false);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
 
@@ -79,8 +82,10 @@ const GalleryViewer: React.FC<GalleryViewerProps> = React.memo(({
     if (!isDragging) return;
     setIsDragging(false);
     if (dragOffset > SWIPE_THRESHOLD) {
+      setHasSwiped(true);
       handlePrevious();
     } else if (dragOffset < -SWIPE_THRESHOLD) {
+      setHasSwiped(true);
       handleNext();
     }
     setDragOffset(0);
@@ -306,11 +311,14 @@ const GalleryViewer: React.FC<GalleryViewerProps> = React.memo(({
                 <Box
                   as="span"
                   display="block"
-                  w={selectedIndex === index ? "24px" : "6px"}
+                  w="24px"
                   h="1.5"
                   bg={selectedIndex === index ? dotActiveColor : "whiteAlpha.400"}
                   borderRadius="full"
-                  transition="width 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1)"
+                  transformOrigin="center"
+                  transform={selectedIndex === index ? "scaleX(1)" : "scaleX(0.25)"}
+                  transition={`transform ${DUR_CSS.toggle} ${EASE_SOFT}`}
+                  _motionReduce={{ transition: "none" }}
                   _hover={{ bg: "whiteAlpha.800" }}
                 />
               </chakra.button>
@@ -319,7 +327,7 @@ const GalleryViewer: React.FC<GalleryViewerProps> = React.memo(({
         </>
       )}
 
-      {imageCount > 1 && (
+      {imageCount > 1 && !hasSwiped && (
         <Box
           position="absolute"
           bottom="14"
@@ -330,7 +338,8 @@ const GalleryViewer: React.FC<GalleryViewerProps> = React.memo(({
           display={{ base: "flex", md: "none" }}
         >
           <Box
-            animation={`${swipeHint} 5s ease-in-out infinite`}
+            animation={`${swipeHint} 4s ${EASE_SOFT} 1 both`}
+            _motionReduce={{ animation: "none" }}
           >
             <HStack
               bg="blackAlpha.700"

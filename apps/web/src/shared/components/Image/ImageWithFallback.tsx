@@ -4,7 +4,7 @@
  * @module shared/components
  * @remarks
  * Uses next/image for better performance even in static export mode.
- * Supports blur-up technique and pulse skeleton for better UX.
+ * Supports opacity skeleton while loading and an opacity + scale entrance.
  */
 
 import React, { useState, useMemo, useCallback } from "react";
@@ -12,16 +12,13 @@ import Image from "next/image";
 import { Box, BoxProps } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
 import { getAssetUrl } from "@/shared/utils/asset-utils";
+import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 
+/** Única animación de carga: solo opacity, respeta prefers-reduced-motion. */
 const pulse = keyframes`
   0% { opacity: 0.6; }
   50% { opacity: 0.8; }
   100% { opacity: 0.6; }
-`;
-
-const shimmer = keyframes`
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
 `;
 
 const imgF = "https://placehold.co/600x600?text=Imagen+no+disponible";
@@ -82,7 +79,6 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = React.memo(
     }, [src, fallbackSrc, hasError]);
 
     const placeholderBg = { base: "gray.100", _dark: "gray.800" };
-    const shimmerBg = { base: "bg.subtle", _dark: "bg.subtle" };
 
     const handleImageError = useCallback(() => {
       setHasError(true);
@@ -105,9 +101,30 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = React.memo(
         position="relative"
         overflow="hidden"
         bg={isLoading ? placeholderBg : "transparent"}
+        aria-busy={isLoading}
         {...restProps}
+        css={{
+          "& img": {
+            opacity: 0,
+            transform: "scale(1.02)",
+            transition: `opacity ${DUR_CSS.toggle} ${EASE_SOFT}, transform ${DUR_CSS.toggle} ${EASE_SOFT}`,
+          },
+          '&[aria-busy="false"] img': {
+            opacity: 1,
+            transform: "scale(1)",
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "& img": {
+              transition: "none",
+              transform: "none",
+            },
+            '&[aria-busy="false"] img': {
+              transform: "none",
+            },
+          },
+        }}
       >
-        {/* Pulse Skeleton - shown while loading */}
+        {/* Skeleton de carga: una sola animación de opacidad */}
         {isLoading && (
           <Box
             position="absolute"
@@ -117,19 +134,9 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = React.memo(
             bottom={0}
             bg={placeholderBg}
             animation={`${pulse} 1.5s ease-in-out infinite`}
+            _motionReduce={{ animation: "none" }}
             zIndex={1}
-          >
-            <Box
-              position="absolute"
-              top={0}
-              left={0}
-              right={0}
-              bottom={0}
-              background={shimmerBg}
-              backgroundSize="200% 100%"
-              animation={`${shimmer} 1.5s linear infinite`}
-            />
-          </Box>
+          />
         )}
 
         {/* Optimized Image using next/image */}
@@ -150,10 +157,6 @@ const ImageWithFallback: React.FC<ImageWithFallbackProps> = React.memo(
           }}
           style={{
             objectFit,
-            opacity: isLoaded ? 1 : 0,
-            transform: isLoaded ? "scale(1)" : "scale(1.02)",
-            transition: "opacity 0.3s ease-out, transform 0.3s ease-out",
-            filter: isLoaded ? "none" : "blur(5px)",
           }}
         />
       </Box>
