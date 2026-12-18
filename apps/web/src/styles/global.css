@@ -20,6 +20,12 @@ html, body {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html, body {
+        transition: none;
+    }
+}
+
 /* Ocultar insignia flotante de reCAPTCHA v3 en pantalla (protegido por texto legal en formularios) */
 .grecaptcha-badge {
     visibility: hidden !important;

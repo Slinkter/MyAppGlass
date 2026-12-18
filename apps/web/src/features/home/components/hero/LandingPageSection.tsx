@@ -175,7 +175,7 @@ const LandingPageSection: React.FC = React.memo(() => {
         </HStack>
       </VStack>
 
-      {/* Indicador de scroll: aparece una vez y lleva a Servicios (sin rebote en bucle) */}
+      {/* Indicador de scroll: aparece una vez y lleva a Beneficios (sin rebote en bucle) */}
       <Box
         position="absolute"
         bottom={{ base: "5", md: "7" }}

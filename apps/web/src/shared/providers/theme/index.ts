@@ -28,10 +28,15 @@ const config = defineConfig({
       padding: 0,
       bg: "bg.page",
       color: "text.body",
-      transitionProperty: "background-color",
-      transitionDuration: "normal",
+      // Solo dos propiedades (presupuesto de movimiento): el cambio de tema se desvanece en lugar de saltar.
+      transitionProperty: "background-color, color",
+      transitionDuration: "200ms",
       textRendering: "optimizeLegibility",
       touchAction: "manipulation",
+    },
+    // Las anclas de sección no deben quedar pegadas al borde superior al navegar con el chevron o el menú.
+    "section[id]": {
+      scrollMarginTop: "8",
     },
     [focusVisibleSelectors]: {
       _focusVisible: {

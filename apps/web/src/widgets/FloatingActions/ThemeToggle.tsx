@@ -2,14 +2,13 @@
 
 import React from "react";
 import { Box, ClientOnly, Skeleton, Switch } from "@chakra-ui/react";
-import { Moon } from "lucide-react";
 import { useColorMode } from "@/shared/ui/color-mode-hooks";
 
 export const ThemeToggleButton: React.FC = () => {
   const { colorMode, toggleColorMode } = useColorMode();
 
   return (
-    <ClientOnly fallback={<Skeleton w="24" h="11" borderRadius="full" />}>
+    <ClientOnly fallback={<Skeleton w="66px" h="11" borderRadius="full" />}>
       <Switch.Root
         checked={colorMode === "dark"}
         onCheckedChange={toggleColorMode}
@@ -24,7 +23,6 @@ export const ThemeToggleButton: React.FC = () => {
         cursor="pointer"
       >
         <Switch.HiddenInput aria-label="Modo oscuro" />
-        <Moon size={16} aria-hidden="true" />
         <Switch.Control />
       </Switch.Root>
     </ClientOnly>
