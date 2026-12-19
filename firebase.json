@@ -100,7 +100,30 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "public": "apps/web/out",
     "rewrites": [],
-    "versionLimit": 2
+    "versionLimit": 2,
+
+    "redirects": [
+      {
+        "source": "/vidrieria/surco",
+        "destination": "/vidrieria/la-molina",
+        "type": 301
+      },
+      {
+        "source": "/vidrieria/san-borja",
+        "destination": "/vidrieria/la-molina",
+        "type": 301
+      },
+      {
+        "source": "/vidrieria/san-isidro",
+        "destination": "/vidrieria/la-molina",
+        "type": 301
+      },
+      {
+        "source": "/vidrieria/miraflores",
+        "destination": "/vidrieria/la-molina",
+        "type": 301
+      }
+    ]
   },
   "storage": {
     "rules": "storage.rules"
