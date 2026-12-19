@@ -31,6 +31,18 @@ Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente
 
 ### Bloque en curso: marca, contratos, design system y documentación
 
+- **Imágenes de servicios y proyectos (2026-12-19):**
+  - Verificar en Firebase Storage que `cover-480w.webp` y `cover-960w.webp` existen y tienen el ancho que indica su nombre: en el navegador, archivos `cover-960w` medían 320 a 470 px.
+  - Revisar los 86 `<img alt="">` del home (¿decorativas o falta texto alternativo?).
+  - Aviso en `/admin/servicios` y `/admin/proyectos` cuando una pieza publicada no tiene portada o usa un placeholder.
+  - Pase del home a 360 px (la validación del 2026-12-19 se hizo con 1528 px de viewport).
+  - Fotos reales de `espejos` y `frenos-hidraulicos` (hoy placeholders locales).
+- **Auditoría de `/design-system` (2026-12-19):**
+  - Radios fuera de la escala de `DESIGN.md` (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`): ~70 usos en el catálogo. Lote aparte; decide el dueño si se normalizan a `card`/`modal`/`field`/`pill`.
+  - Sección `editorial` con la paleta anterior a marca v2 (`#0B0C0E`, `#F3F2EE`, `#9BA1AB`, overlays `rgba`). Decide el dueño si se rediseña a marca v2 o se retira.
+  - Pendiente de revisión visual: `SplitProjectRow` (cambio a `brand.primary`) con capturas a 360 y 1280 px.
+  - `PRODUCT.md` sigue diciendo negro `#111111` como color de marca; contradice marca v2. Requiere decisión del dueño.
+
 Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Abierto:
 
 - **Acceso a `/presupuesto` (regla del dueño, 2026-12-15):** solo vendedor con sesión o administrador; el cliente aún no. En la web ya está restringido con `AdminRouteGuard`, `noindex`, `Disallow` y fuera del sitemap/footer/CTAs (`2b88ece8`, `75ccee58`). Falta decidir: (a) crear el rol/claim `vendedor` (hoy solo hay `admin` y `cliente`; toca functions, `AuthContext` y reglas, y no se hace sin orden) o mantenerlo solo para admin; (b) endurecer las reglas de Firestore de `presupuestos_solicitados` para que no permitan crear solicitudes sin sesión. Los hallazgos UX-01, 02, 07, 08, 09, 10 y UI-06, 10, 14 de las auditorías del 2026-12-15 asumían un cotizador público: quedan en pausa hasta que se abra al cliente.

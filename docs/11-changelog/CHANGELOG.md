@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Fotos de servicios y proyectos que no cargan
+
+### Changed
+- `ResponsiveImage`: reintenta una vez si la foto falla y, si vuelve a fallar, avisa con `onError` y muestra el `fallback` en lugar de la imagen rota.
+- `useImageReveal`: expone `error` y `onError`; la tarjeta se muestra al instante si la foto falla y el plazo máximo bajó de 4 s a 1,5 s.
+- `MediaCard` (base de `ServiceCard` y `ProjectCardContent`): si la foto no carga, muestra una superficie marino con ícono neutro; el título y la leyenda ya estaban visibles.
+- `ImageWithFallback`: deja de usar `placehold.co`; la reserva es un SVG transparente local.
+- `ServiceList`: en la página de servicios, las 3 primeras tarjetas cargan con prioridad. El home mantiene la carga diferida.
+
+## [2026-12-19] - Auditoría del catálogo de diseño y color semántico en prototipo
+
+### Changed
+- `SplitProjectRow` (prototipo de `/design-system/ubicacion`): el borde seleccionado y el hover usan el token `brand.primary` en lugar de `primary.500`. Pendiente de revisión visual.
+
 ## [2026-12-19] - Limpieza de casts de tema y deriva de DESIGN.md
 
 ### Changed
