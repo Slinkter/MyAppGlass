@@ -32,7 +32,7 @@ const AuraHeader: React.FC<AuraHeaderProps> = ({ title, overline, description, b
   return (
     <Box w="full" mb={mb ?? { base: "6", md: "8" }}>
       {/* Top Navigation Row (Always Left Aligned for UX) */}
-      <Flex justify="space-between" align="center" mb={2}>
+      <Flex justify="space-between" align="center" mb={2} display={{ base: "none", sm: "flex" }}>
         {backTo ? (
           <HStack gap={4}>
             <BackButton to={backTo} />

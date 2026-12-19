@@ -212,7 +212,8 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({ title }) => {
   return (
     <Box w="full">
       <VStack gap="2.5" align="stretch">
-        <HStack justify="space-between" align="center" gap="3" flexWrap="wrap">
+        {/* En móvil el botón es un ícono flotante (ver BackButton): la fila solo existe en escritorio. */}
+        <HStack justify="space-between" align="center" gap="3" flexWrap="wrap" display={{ base: "none", md: "flex" }}>
           <BackButton to="/#servicios" />
         </HStack>
 
@@ -224,6 +225,14 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({ title }) => {
           lineHeight="1.1"
           letterSpacing="-0.02em"
           color="text.heading"
+          // Móvil: el nombre ya aparece sobre la foto (etiqueta y título del sistema), así que el h1
+          // queda solo para lectores de pantalla y buscadores y la foto sube.
+          position={{ base: "absolute", md: "static" }}
+          w={{ base: "1px", md: "auto" }}
+          h={{ base: "1px", md: "auto" }}
+          overflow={{ base: "hidden", md: "visible" }}
+          clipPath={{ base: "inset(50%)", md: "none" }}
+          whiteSpace={{ base: "nowrap", md: "normal" }}
         >
           {title}
         </Heading>
