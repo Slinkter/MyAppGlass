@@ -14,7 +14,7 @@ import { PurchaseSummaryCard } from "@/features/admin/components/purchase/Purcha
 import { PurchaseOrdersList } from "@/features/admin/components/purchase/PurchaseOrdersList";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { Button } from "@/shared/ui/button";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 

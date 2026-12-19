@@ -7,8 +7,8 @@ import {
   clampQuantity,
   reconcileWithCatalog,
   getCrossSells,
-} from "@/features/tienda/cart-engine";
-import { INITIAL_PRODUCTS } from "@/entities/product/data/initial-products";
+} from "@/features/tienda/cartEngine";
+import { INITIAL_PRODUCTS } from "@/entities/product/data/initialProducts";
 
 const perfil = INITIAL_PRODUCTS.find((p) => p.sku === "ALU-SERIE25-NEGRO")!;
 

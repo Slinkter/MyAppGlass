@@ -11,7 +11,7 @@ import React, { useRef, useState } from "react";
 import { Box, chakra, Heading, Input, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/nativeSelect";
 import {
   formatMeasure,
   parseMeasure,

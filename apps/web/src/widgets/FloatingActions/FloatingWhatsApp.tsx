@@ -2,7 +2,7 @@
 
 import { Box } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 
 const WHATSAPP_URL = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(companyData.whatsappMessage)}`;

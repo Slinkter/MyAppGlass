@@ -1,4 +1,4 @@
-import { Product } from "@/shared/schemas/ecommerce-schemas";
+import { Product } from "@/shared/schemas/ecommerceSchemas";
 
 export const INITIAL_PRODUCTS: Product[] = [
   {

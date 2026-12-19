@@ -18,7 +18,7 @@ import type {
   UpdateProjectInput,
   Service,
 } from "@/shared/api/firebase/types";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 
 export default function AdminProyectosPage() {
   const [projects, setProjects] = useState<Project[]>([]);

@@ -9,8 +9,8 @@ import {
   Spinner,
 } from "@chakra-ui/react";
 import { PlusCircle } from "lucide-react";
-import { Product } from "@/shared/schemas/ecommerce-schemas";
-import { UNIDAD_LABELS } from "@/shared/schemas/presupuesto-schema";
+import { Product } from "@/shared/schemas/ecommerceSchemas";
+import { UNIDAD_LABELS } from "@/shared/schemas/presupuestoSchema";
 
 interface ProductTableProps {
   products: Product[];

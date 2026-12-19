@@ -84,13 +84,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           </Button>
           {destructive ? (
             <Button
+              variant="danger"
               size="sm"
               minH="11"
               onClick={onConfirm}
               loading={loading}
-              bg="status.dangerText"
-              color="white"
-              _hover={{ opacity: 0.9 }}
             >
               {confirmLabel}
             </Button>

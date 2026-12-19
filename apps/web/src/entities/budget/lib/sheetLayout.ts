@@ -5,7 +5,7 @@
  * @module entities/budget/lib
  */
 import { sinMedidas } from "@gya/shared/lib/vano-dibujo";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { GARANTIA_FIJA, formatVigencia } from "@gya/shared/lib/hoja-presupuesto";
 import { UNIDAD_LABELS } from "../model";
 import type { PresupuestoCategoria, Unidad, Vano } from "../model";

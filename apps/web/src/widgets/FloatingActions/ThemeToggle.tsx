@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Box, ClientOnly, Skeleton, Switch } from "@chakra-ui/react";
-import { useColorMode } from "@/shared/ui/color-mode-hooks";
+import { useColorMode } from "@/shared/ui/colorModeHooks";
 
 export const ThemeToggleButton: React.FC = () => {
   const { colorMode, toggleColorMode } = useColorMode();

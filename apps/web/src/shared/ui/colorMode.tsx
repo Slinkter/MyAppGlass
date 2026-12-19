@@ -6,7 +6,7 @@ import type { ThemeProviderProps } from 'next-themes'
 
 import * as React from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { useColorMode } from './color-mode-hooks'
+import { useColorMode } from './colorModeHooks'
 
 export type ColorModeProviderProps = ThemeProviderProps
 

@@ -5,7 +5,7 @@ import { Box, Heading, HStack, SimpleGrid, Text, VStack } from "@chakra-ui/react
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import LocationMapLazy from "@/features/location/LocationMapLazy";
 import { STORE_DIRECTIONS_URL, STORE_ID, STORE_SCHEDULE } from "@/features/location/useLocationData";

@@ -4,5 +4,5 @@
  * Re-exporta la API pública completa para preservar compatibilidad con todas las páginas y componentes existentes.
  */
 
-export * from "./seo-metadata";
-export * from "./seo-schemas";
+export * from "./seoMetadata";
+export * from "./seoSchemas";

@@ -35,7 +35,7 @@ import {
 } from "@/features/blog/api/blogRepository";
 import { Button } from "@/shared/ui/button";
 import { Badge } from "@/shared/ui/badge";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { logger } from "@/shared/utils/logger";
 
 type StatusFilter = "all" | "published" | "draft";

@@ -9,7 +9,7 @@
 import React from "react";
 import { VStack } from "@chakra-ui/react";
 import { MessageCircle } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import {
   CtaBand,
   GlassCaption,

@@ -14,7 +14,7 @@ import React, { useCallback, useRef, useState } from "react";
 import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import { Phone, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { ColorModeButton } from "@/shared/ui/color-mode";
+import { ColorModeButton } from "@/shared/ui/colorMode";
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 import { glassSurface } from "@/shared/constants/glass";
 import { DUR_CSS, EASE_PANEL } from "@/shared/constants/motion";
@@ -29,7 +29,7 @@ import {
   LAB_PHONE_HREF,
   LAB_PHONE_LABEL,
   LAB_WHATSAPP_URL,
-} from "../lab-data";
+} from "../labData";
 
 export const Variant3Drawer: React.FC = () => {
   const [open, setOpen] = useState(false);

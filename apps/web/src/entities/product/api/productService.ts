@@ -13,10 +13,10 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
-import { Product, productSchema } from "@/shared/schemas/ecommerce-schemas";
-import { INITIAL_PRODUCTS } from "../data/initial-products";
+import { Product, productSchema } from "@/shared/schemas/ecommerceSchemas";
+import { INITIAL_PRODUCTS } from "../data/initialProducts";
 import { logger } from "@/shared/utils/logger";
-import { createLookupMap } from "@/shared/utils/algorithm-utils";
+import { createLookupMap } from "@/shared/utils/algorithmUtils";
 
 const PRODUCTS_COLL = "productos";
 

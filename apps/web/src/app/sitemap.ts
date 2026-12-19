@@ -1,6 +1,6 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import { MetadataRoute } from "next";
-import BLOG_POSTS from "@/features/blog/data/blog-posts";
+import BLOG_POSTS from "@/features/blog/data/blogPosts";
 import { getBuildBlogPosts, getBuildProjects, getBuildServices } from "@/shared/api/firebase/publicRest";
 
 export const dynamic = "force-static";

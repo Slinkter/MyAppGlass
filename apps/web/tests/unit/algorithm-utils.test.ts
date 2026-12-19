@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createLookupMap, createGroupMap } from "@/shared/utils/algorithm-utils";
+import { createLookupMap, createGroupMap } from "@/shared/utils/algorithmUtils";
 
 describe("algorithm-utils", () => {
   const sampleItems = [

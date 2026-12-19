@@ -1,5 +1,5 @@
-import { SITE_URL, companyData } from "@/shared/config/company-data";
-import { resolveSeoImageUrl } from "./seo-metadata";
+import { SITE_URL, companyData } from "@/shared/config/companyData";
+import { resolveSeoImageUrl } from "./seoMetadata";
 
 /**
  * @file seo-schemas.ts
@@ -22,7 +22,6 @@ export const getCompanyJsonLd = () => ({
         { "@type": "WebPage", "name": "Inicio", "url": `${SITE_URL}/` },
         { "@type": "WebPage", "name": "Servicios de Vidriería y Aluminio", "url": `${SITE_URL}/#servicios` },
         { "@type": "WebPage", "name": "Proyectos y Obras", "url": `${SITE_URL}/#proyectos` },
-        { "@type": "WebPage", "name": "Cotizador de Presupuestos Online", "url": `${SITE_URL}/presupuesto` },
         { "@type": "WebPage", "name": "Simulador Visual de Ambientes con IA", "url": `${SITE_URL}/simulador-ai` },
         { "@type": "WebPage", "name": "Blog Técnico de Expertos", "url": `${SITE_URL}/blog` },
         { "@type": "WebPage", "name": "Cotizaciones y Contacto", "url": `${SITE_URL}/contacto` },
@@ -78,10 +77,6 @@ export const getCompanyJsonLd = () => ({
       ],
       "areaServed": [
         { "@type": "AdministrativeArea", "name": "La Molina, Lima" },
-        { "@type": "AdministrativeArea", "name": "Santiago de Surco, Lima" },
-        { "@type": "AdministrativeArea", "name": "San Borja, Lima" },
-        { "@type": "AdministrativeArea", "name": "Miraflores, Lima" },
-        { "@type": "AdministrativeArea", "name": "San Isidro, Lima" },
         { "@type": "City", "name": "Lima" }
       ],
       "sameAs": [
@@ -161,20 +156,13 @@ export const getCompanyJsonLd = () => ({
         {
           "@type": "SiteNavigationElement",
           "position": 6,
-          "name": "Cotizador de Presupuestos Online",
-          "description": "Calcula y configura tu presupuesto referencial de ventanas, mamparas y estructuras de vidrio y aluminio.",
-          "url": `${SITE_URL}/presupuesto`
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 7,
           "name": "Cotizaciones y Contacto",
           "description": "Solicita una visita técnica en La Molina y toda Lima Metropolitana por WhatsApp o formulario web.",
           "url": `${SITE_URL}/contacto`
         },
         {
           "@type": "SiteNavigationElement",
-          "position": 8,
+          "position": 7,
           "name": "Blog Técnico de Vidriería",
           "description": "Guías especializadas sobre aislamiento acústico, vidrio templado, laminado y carpintería de aluminio.",
           "url": `${SITE_URL}/blog`

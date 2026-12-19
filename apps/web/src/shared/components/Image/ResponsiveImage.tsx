@@ -12,7 +12,7 @@
 import React, { useCallback, useState } from "react";
 import Image from "next/image";
 import { Box, BoxProps } from "@chakra-ui/react";
-import { getAssetUrl } from "@/shared/utils/asset-utils";
+import { getAssetUrl } from "@/shared/utils/assetUtils";
 import { hasImageVariants } from "@/shared/utils/imageLoader";
 
 interface ResponsiveImageProps extends Omit<BoxProps, 'onLoad' | 'onError'> {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { reclamationFormSchema } from '@/shared/schemas/reclamation-schema';
+import { reclamationFormSchema } from '@/shared/schemas/reclamationSchema';
 
 describe('ReclamationFormSchema Zod Validation', () => {
   const validData = {

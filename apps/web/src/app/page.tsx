@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { HomeView } from "@/screens/Home";
-import { buildPageMetadata } from "@/shared/utils/seo-utils";
+import { buildPageMetadata } from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { getBuildProjects, getBuildServices } from "@/shared/api/firebase/publicRest";
 import { PageTransition } from "@/shared/components/motion/PageTransition";

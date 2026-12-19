@@ -1,17 +1,17 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import { Metadata } from "next";
 import { ServiceDetailView } from "@/screens/Services";
 import { getBuildServices } from "@/shared/api/firebase/publicRest";
-import { BUILD_SENTINEL } from "@/shared/config/build-sentinel";
+import { BUILD_SENTINEL } from "@/shared/config/buildSentinel";
 import { getServiceSeo } from "@/entities/service/api/serviceMappers";
-import { createLookupMap } from "@/shared/utils/algorithm-utils";
+import { createLookupMap } from "@/shared/utils/algorithmUtils";
 import {
   buildPageMetadata,
   getServiceJsonLd,
   getSectionBreadcrumbJsonLd,
   getFaqJsonLd,
   serializeJsonLd,
-} from "@/shared/utils/seo-utils";
+} from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 

@@ -24,7 +24,7 @@ export {
   MAX_ITEMS_PRESUPUESTO,
   IGV_RATE,
   calcularTotales,
-} from "@/shared/schemas/presupuesto-schema";
+} from "@/shared/schemas/presupuestoSchema";
 
 export {
   PRESUPUESTO_CATEGORIAS,
@@ -50,4 +50,4 @@ export type {
   CambiarEtapaOutput,
   GenerarPdfOutput,
   TotalesPresupuesto,
-} from "@/shared/schemas/presupuesto-schema";
+} from "@/shared/schemas/presupuestoSchema";

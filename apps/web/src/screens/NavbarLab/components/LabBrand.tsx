@@ -9,7 +9,7 @@ import React from "react";
 import Image from "next/image";
 import { HStack, Text } from "@chakra-ui/react";
 import logoGYA from "@/assets/branding/logosvg.svg";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 export interface LabBrandProps {
   /** Token de color del texto. Por defecto `text.heading`. */

@@ -4,8 +4,8 @@ import {
   orderSchema,
   Product,
   Order,
-} from "@/shared/schemas/ecommerce-schemas";
-import { exportInventoryToExcel, exportOrdersToExcel } from "@/shared/utils/excel-export";
+} from "@/shared/schemas/ecommerceSchemas";
+import { exportInventoryToExcel, exportOrdersToExcel } from "@/shared/utils/excelExport";
 
 describe("Módulo de Ventas & Despacho - Pruebas Unitarias de Contratos y Transacciones", () => {
   it("valida un ítem de orden de venta correctamente", () => {

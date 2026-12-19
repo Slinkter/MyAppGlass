@@ -18,7 +18,7 @@ import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 import { glassSurface } from "@/shared/constants/glass";
 import { DUR_CSS, EASE_PANEL, EASE_SOFT } from "@/shared/constants/motion";
 import { LabBrand } from "../components/LabBrand";
-import { LAB_BAR_HEIGHT, LAB_ITEMS, LAB_WHATSAPP_URL } from "../lab-data";
+import { LAB_BAR_HEIGHT, LAB_ITEMS, LAB_WHATSAPP_URL } from "../labData";
 
 const ICONS: Record<string, LucideIcon> = {
   Inicio: Home,

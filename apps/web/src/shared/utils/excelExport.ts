@@ -1,4 +1,4 @@
-import { Product, Order } from "@/shared/schemas/ecommerce-schemas";
+import { Product, Order } from "@/shared/schemas/ecommerceSchemas";
 
 /**
  * Exporta cualquier lista de objetos a un archivo Excel (.xlsx) y dispara la descarga en el navegador.

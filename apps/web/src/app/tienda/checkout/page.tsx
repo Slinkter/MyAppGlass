@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutScreen } from "@/screens/Tienda/CheckoutScreen";
-import { buildPageMetadata } from "@/shared/utils/seo-utils";
+import { buildPageMetadata } from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 
 export const metadata: Metadata = {

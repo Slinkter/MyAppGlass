@@ -6,7 +6,7 @@
  * @module home/components
  */
 
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import React from "react";
 import { useBreakpointValue } from "@chakra-ui/react";
 import ItemGridLayout from "@/shared/components/Layout/ItemGridLayout";

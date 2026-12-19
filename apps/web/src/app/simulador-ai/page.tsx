@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { SimuladorAIScreen } from "@/screens/SimuladorAI/SimuladorAIScreen";
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import {
   buildPageMetadata,
   getWebAppJsonLd,
   getBreadcrumbJsonLd,
   serializeJsonLd,
-} from "@/shared/utils/seo-utils";
+} from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 

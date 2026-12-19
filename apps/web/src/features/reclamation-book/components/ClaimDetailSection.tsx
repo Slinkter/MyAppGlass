@@ -9,12 +9,12 @@ import { Field } from "@/shared/ui/field";
 import {
   NativeSelectField,
   NativeSelectRoot,
-} from "@/shared/ui/native-select";
+} from "@/shared/ui/nativeSelect";
 import {
   FileUploadDropzone,
   FileUploadList,
   FileUploadRoot,
-} from "@/shared/ui/file-upload";
+} from "@/shared/ui/fileUpload";
 import { useReclamationFormContext } from "./ReclamationFormContext";
 import FormCard from "./FormCard";
 

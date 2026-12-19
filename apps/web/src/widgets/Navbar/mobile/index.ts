@@ -19,7 +19,7 @@ export { MenuLink } from "./MenuLink";
 export type { MenuLinkProps } from "./MenuLink";
 
 export { ServicesAccordion } from "./ServicesAccordion";
-export { OFFICIAL_SERVICE_SLUGS } from "./official-services";
+export { OFFICIAL_SERVICE_SLUGS } from "./officialServices";
 export type { ServicesAccordionProps, ServiceItemDef } from "./ServicesAccordion";
 
 export { useLockBodyScroll } from "./hooks/useLockBodyScroll";

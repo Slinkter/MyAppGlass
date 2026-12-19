@@ -1,6 +1,6 @@
 import { QUOTE_PRICING } from "../config/pricing";
 import type { QuoteCalculationInput } from "../model";
-import { BudgetItem } from "@/shared/schemas/ecommerce-schemas";
+import { BudgetItem } from "@/shared/schemas/ecommerceSchemas";
 
 export type { QuoteCalculationInput };
 

@@ -12,7 +12,7 @@
 import React from "react";
 import RouterLink from "next/link";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
-import { LAB_BAR_HEIGHT, LAB_VARIANTS, type LabVariantId } from "./lab-data";
+import { LAB_BAR_HEIGHT, LAB_VARIANTS, type LabVariantId } from "./labData";
 import { Variant1Sheet } from "./variants/Variant1Sheet";
 import { Variant2Dock } from "./variants/Variant2Dock";
 import { Variant3Drawer } from "./variants/Variant3Drawer";

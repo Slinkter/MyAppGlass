@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Text } from "@chakra-ui/react";
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 export interface MenuFooterProps {
   contained?: boolean;

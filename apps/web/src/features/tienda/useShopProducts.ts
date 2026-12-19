@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 import { productService } from "@/entities/product/api/productService";
-import { INITIAL_PRODUCTS } from "@/entities/product/data/initial-products";
+import { INITIAL_PRODUCTS } from "@/entities/product/data/initialProducts";
 import { logger } from "@/shared/utils/logger";
 
 /** Catálogo público (lectura abierta en reglas): activos, con fallback al catálogo base. */

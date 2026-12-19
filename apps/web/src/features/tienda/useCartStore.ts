@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 import { logger } from "@/shared/utils/logger";
 import {
   addToCart,
@@ -10,7 +10,7 @@ import {
   removeFromCart,
   updateQuantity,
   type CartLine,
-} from "./cart-engine";
+} from "./cartEngine";
 
 const STORAGE_KEY = "gya_cart_v1";
 

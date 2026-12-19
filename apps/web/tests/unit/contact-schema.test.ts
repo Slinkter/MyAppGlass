@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { contactFormSchema } from '@/shared/schemas/contact-schema';
+import { contactFormSchema } from '@/shared/schemas/contactSchema';
 
 describe('Formulario de Contacto - contactFormSchema Zod Validation', () => {
   const validContact = {

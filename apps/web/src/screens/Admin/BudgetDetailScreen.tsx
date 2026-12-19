@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { ConfirmDialog } from "@/shared/ui/confirmDialog";
 import { logger } from "@/shared/utils/logger";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { IS_DEMO } from "@/shared/config/demo";

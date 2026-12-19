@@ -2,7 +2,7 @@
 
 import React from "react";
 import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import ItemGridLayout from "@/shared/components/Layout/ItemGridLayout";
 import { ImmersiveLocationMap } from "@/features/location/ImmersiveLocationMap";
 

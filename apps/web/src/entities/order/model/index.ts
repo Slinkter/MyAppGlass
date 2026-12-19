@@ -5,4 +5,4 @@
  * @module entities/order/model
  */
 
-export type { Order, OrderItem } from "@/shared/schemas/ecommerce-schemas";
+export type { Order, OrderItem } from "@/shared/schemas/ecommerceSchemas";

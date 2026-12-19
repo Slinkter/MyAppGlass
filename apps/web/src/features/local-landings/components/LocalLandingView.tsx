@@ -2,7 +2,7 @@
 
 import { Box, Heading, Text, VStack, SimpleGrid, HStack } from "@chakra-ui/react";
 import { CheckCircle2, MapPin, MessageCircle, Phone, Mail } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import AuraContainer from "@shared/components/aura/AuraContainer";
 import AuraHeader from "@shared/components/aura/AuraHeader";
 import AuraSurface from "@shared/components/aura/AuraSurface";

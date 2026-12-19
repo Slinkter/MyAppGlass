@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useState } from "react";
 import { Box, Grid, Heading, Skeleton, Stack, useMediaQuery } from "@chakra-ui/react";
 import { SearchX } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import {
   DrawerBody,
   DrawerCloseTrigger,
@@ -14,7 +14,7 @@ import {
   DrawerTitle,
 } from "@/shared/ui/drawer";
 import { TOUCH_MIN } from "@/shared/constants/layout";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { useIsMobile } from "@/shared/hooks/ui/useIsMobile";
 import LocationMapLazy from "@/features/location/LocationMapLazy";
 import { STORE_ID, useLocationData } from "@/features/location/useLocationData";

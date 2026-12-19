@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import { MetadataRoute } from "next";
 
 export const dynamic = "force-static";

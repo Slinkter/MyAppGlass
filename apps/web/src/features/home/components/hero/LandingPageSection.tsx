@@ -22,7 +22,7 @@ import Image from "next/image";
 import logoGYA from "@/assets/branding/logosvg.svg";
 import { Button } from "@/shared/ui/button";
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { EASE_CINE } from "@/shared/constants/motion";
 import { useMotionBudget } from "@/shared/hooks/ui/useMotionBudget";
 

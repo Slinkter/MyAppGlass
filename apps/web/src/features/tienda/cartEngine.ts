@@ -1,4 +1,4 @@
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 import { round2 } from "@/entities/quote/lib/windowRules";
 
 export const IGV_RATE = 0.18;

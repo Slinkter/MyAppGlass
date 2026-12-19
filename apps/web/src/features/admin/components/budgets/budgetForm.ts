@@ -14,7 +14,7 @@ import {
   type Apertura,
   type Vano,
 } from "@/entities/budget";
-import type { PresupuestoCategoria } from "@/shared/schemas/presupuesto-schema";
+import type { PresupuestoCategoria } from "@/shared/schemas/presupuestoSchema";
 
 export interface BudgetLineDraft {
   /** Clave estable para React; no se envía. */

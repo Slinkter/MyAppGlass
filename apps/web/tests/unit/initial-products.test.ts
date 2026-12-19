@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { INITIAL_PRODUCTS } from "@/entities/product/data/initial-products";
-import { productSchema } from "@/shared/schemas/ecommerce-schemas";
+import { INITIAL_PRODUCTS } from "@/entities/product/data/initialProducts";
+import { productSchema } from "@/shared/schemas/ecommerceSchemas";
 
 describe("Initial Products Data Integrity", () => {
   it("todos los productos iniciales deben cumplir estrictamente el esquema de producto", () => {

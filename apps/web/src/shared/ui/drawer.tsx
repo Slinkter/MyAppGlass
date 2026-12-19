@@ -1,5 +1,5 @@
 import { Drawer as ChakraDrawer, Portal } from "@chakra-ui/react"
-import { CloseButton } from "@/shared/ui/close-button"
+import { CloseButton } from "@/shared/ui/closeButton"
 import * as React from "react"
 
 export interface DrawerContentProps extends ChakraDrawer.ContentProps {

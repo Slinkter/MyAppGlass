@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ShopScreen } from "@/screens/Tienda/ShopScreen";
-import { buildPageMetadata } from "@/shared/utils/seo-utils";
+import { buildPageMetadata } from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 

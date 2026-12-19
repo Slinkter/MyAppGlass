@@ -15,9 +15,9 @@ import RouterLink from "next/link";
 import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import { ArrowUpRight } from "lucide-react";
 import { DUR_CSS, EASE_TEXT, EASE_SOFT } from "@/shared/constants/motion";
-import { OFFICIAL_SERVICE_SLUGS } from "./official-services";
+import { OFFICIAL_SERVICE_SLUGS } from "./officialServices";
 
-export type { ServiceItemDef } from "./official-services";
+export type { ServiceItemDef } from "./officialServices";
 
 /** Servicios destacados en el menú móvil (el resto vive en /servicios/ver). */
 const FEATURED_SERVICE_SLUGS = [

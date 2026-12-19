@@ -29,7 +29,7 @@ import {
   LAB_PHONE_HREF,
   LAB_PHONE_LABEL,
   LAB_WHATSAPP_URL,
-} from "../lab-data";
+} from "../labData";
 
 export const Variant4Curtain: React.FC = () => {
   const [open, setOpen] = useState(false);

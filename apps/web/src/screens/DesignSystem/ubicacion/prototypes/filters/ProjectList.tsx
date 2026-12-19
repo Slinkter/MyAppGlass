@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { Box, Flex, Text, VStack } from "@chakra-ui/react";
 import { Store } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
 import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
 import { useImageReveal } from "@shared/components/Image/useImageReveal";

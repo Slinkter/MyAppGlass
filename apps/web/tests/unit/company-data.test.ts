@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { companyData } from '@/shared/config/company-data';
-import { bankAccountsData } from '@/shared/data/bank-accounts';
+import { companyData } from '@/shared/config/companyData';
+import { bankAccountsData } from '@/shared/data/bankAccounts';
 
 describe('Integridad de Datos Corporativos y Cuentas Bancarias (FASE 5)', () => {
   describe('companyData (company-data.ts)', () => {

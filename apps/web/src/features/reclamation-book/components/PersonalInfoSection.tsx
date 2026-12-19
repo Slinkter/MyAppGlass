@@ -10,7 +10,7 @@ import { Field } from "@/shared/ui/field";
 import {
   NativeSelectField,
   NativeSelectRoot,
-} from "@/shared/ui/native-select";
+} from "@/shared/ui/nativeSelect";
 import { useReclamationFormContext } from "./ReclamationFormContext";
 import FormCard from "./FormCard";
 import { ReclamationFormState, InputChangeEvent } from "@features/reclamation-book/types";

@@ -1,13 +1,13 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { submitReclamationAction } from "@features/reclamation-book/actions";
 import { ReclamationFormState, FormErrors, ReclamationFormContextValue, InputChangeEvent } from "@features/reclamation-book/types";
 import {
   sanitizeReclamationData,
 } from "@features/reclamation-book/utils/sanitizer";
-import { reclamationFormSchema } from "@/shared/schemas/reclamation-schema";
+import { reclamationFormSchema } from "@/shared/schemas/reclamationSchema";
 import { executeRecaptcha, preloadRecaptcha } from "@/shared/utils/recaptcha";
 import { validateMathChallengeLocally } from "@/shared/utils/mathCaptcha";
 import { logger } from "@/shared/utils/logger";

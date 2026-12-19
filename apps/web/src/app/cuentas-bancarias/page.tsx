@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { BankAccountsView } from "@/screens/Legal";
-import { buildPageMetadata } from "@/shared/utils/seo-utils";
+import { buildPageMetadata } from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 

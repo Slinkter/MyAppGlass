@@ -20,7 +20,7 @@ vi.mock("firebase/firestore", () => ({
 vi.mock("@/shared/lib/firebase", () => ({ db: {} }));
 
 import { productService } from "@/entities/product/api/productService";
-import { productSchema } from "@/shared/schemas/ecommerce-schemas";
+import { productSchema } from "@/shared/schemas/ecommerceSchemas";
 
 const base = {
   sku: "VID-01",

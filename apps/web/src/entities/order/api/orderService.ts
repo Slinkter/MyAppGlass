@@ -12,7 +12,7 @@ import {
   onSnapshot,
 } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
-import { Order, orderSchema, OrderItem } from "@/shared/schemas/ecommerce-schemas";
+import { Order, orderSchema, OrderItem } from "@/shared/schemas/ecommerceSchemas";
 import { logger } from "@/shared/utils/logger";
 
 const ORDERS_COLL = "pedidos";

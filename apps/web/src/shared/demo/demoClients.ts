@@ -3,7 +3,7 @@
  * @description Clientes ficticios del modo demo. Nombres, DNI, RUC y teléfonos son inventados
  * (no corresponden a personas reales).
  */
-import type { ClientProfile } from "@/shared/schemas/ecommerce-schemas";
+import type { ClientProfile } from "@/shared/schemas/ecommerceSchemas";
 
 export const DEMO_CLIENTS: ClientProfile[] = [
   { userId: "demo-cli-1", email: "cliente.uno@ejemplo.test", role: "cliente", fullName: "Familia Ejemplo Uno", dniRuc: "00000001", phone: "900000001", address: "Calle Ficticia 101", district: "La Molina", contactName: "Contacto Uno", isActive: true },

@@ -11,7 +11,7 @@ import {
   type Unsubscribe,
 } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
-import type { ClientProfile } from "@/shared/schemas/ecommerce-schemas";
+import type { ClientProfile } from "@/shared/schemas/ecommerceSchemas";
 import { IS_DEMO } from "@/shared/config/demo";
 import { DEMO_CLIENTS } from "@/shared/demo/demoClients";
 

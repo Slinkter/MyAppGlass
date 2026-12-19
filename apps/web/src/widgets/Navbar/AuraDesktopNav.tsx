@@ -3,7 +3,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import RouterLink from "next/link";
 import { Box, HStack } from "@chakra-ui/react";
-import NAV_ITEMS, { type NavItem } from "@/shared/config/nav-items";
+import NAV_ITEMS, { type NavItem } from "@/shared/config/navItems";
 
 import { scrollHome } from "./hooks/scrollHome";
 import { useNavbarActiveSection, type NavbarSection } from "./hooks/useNavbarActiveSection";

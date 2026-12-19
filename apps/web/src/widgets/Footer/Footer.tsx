@@ -31,8 +31,8 @@ import LibroReclamacionesIcon from "@/assets/libro.svg";
 import logoGYA from "@/assets/branding/logosvg.svg";
 import React from "react";
 import type { ElementType, ReactNode } from "react";
-import { FOOTER_EXPLORE_ITEMS } from "@/shared/config/nav-items";
-import { companyData } from "@/shared/config/company-data";
+import { FOOTER_EXPLORE_ITEMS } from "@/shared/config/navItems";
+import { companyData } from "@/shared/config/companyData";
 
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
 import { usePathname } from "next/navigation";

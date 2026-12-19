@@ -5,7 +5,7 @@ import { Box, Heading, Text, VStack } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { Lock, LogIn, MessageSquare } from "lucide-react";
 import Link from "next/link";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 export const LoginRequired: React.FC = () => {
   return (

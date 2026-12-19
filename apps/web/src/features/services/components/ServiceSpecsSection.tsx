@@ -24,11 +24,11 @@ import {
   type AluminumFinishId,
   type GlassTintId,
 } from "@/entities/system";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { TRANSITIONS } from "@/shared/constants/motion";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
-import { createGroupMap } from "@/shared/utils/algorithm-utils";
+import { createGroupMap } from "@/shared/utils/algorithmUtils";
 
 interface ServiceSpecsSectionProps {
   specs: ServiceSpec[];

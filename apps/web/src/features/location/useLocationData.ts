@@ -10,7 +10,7 @@ import { useMemo } from "react";
 import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
 import { useProjects } from "@/entities/project/api/useProjects";
 import { useMapProjects } from "@/entities/project/api/useMapProjects";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { mainStore } from "@/entities/store/data/mapConfig";
 import type { MapProject, StoreLocation } from "@/shared/types/map";
 

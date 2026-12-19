@@ -4,8 +4,8 @@
  * Los enlaces salen de `MOBILE_NAV_ITEMS` y los datos de contacto de `companyData`.
  */
 
-import { companyData } from "@/shared/config/company-data";
-import { MOBILE_NAV_ITEMS } from "@/shared/config/nav-items";
+import { companyData } from "@/shared/config/companyData";
+import { MOBILE_NAV_ITEMS } from "@/shared/config/navItems";
 
 export type LabVariantId = 1 | 2 | 3 | 4;
 

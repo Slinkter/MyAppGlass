@@ -11,7 +11,7 @@ import React, { useState, useMemo, useCallback } from "react";
 import Image from "next/image";
 import { Box, BoxProps } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
-import { getAssetUrl } from "@/shared/utils/asset-utils";
+import { getAssetUrl } from "@/shared/utils/assetUtils";
 import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 
 /** Única animación de carga: solo opacity, respeta prefers-reduced-motion. */

@@ -11,9 +11,9 @@ import {
   Tabs,
 } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
-import { ColorModeButton } from "@/shared/ui/color-mode";
+import { ColorModeButton } from "@/shared/ui/colorMode";
 import { TabFade } from "./components";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 // Secciones del Sistema de Diseño
 import { TokensSection } from "./sections/TokensSection";

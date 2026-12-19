@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import { Clock, MapPin, Navigation } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import type { StoreLocation } from "@/entities/store/model";
 import { STORE_DIRECTIONS_URL, STORE_SCHEDULE } from "@/features/location/useLocationData";

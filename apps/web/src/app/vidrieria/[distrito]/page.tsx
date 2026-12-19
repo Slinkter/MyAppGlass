@@ -1,10 +1,10 @@
 import { Metadata } from "next";
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import {
   buildPageMetadata,
   getSectionBreadcrumbJsonLd,
   serializeJsonLd,
-} from "@/shared/utils/seo-utils";
+} from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import LocalLandingView from "@/features/local-landings/components/LocalLandingView";
 import {

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 import {
   ShowcaseCard,

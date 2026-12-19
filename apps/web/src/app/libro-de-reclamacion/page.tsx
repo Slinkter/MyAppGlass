@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ReclamationForm from "@/features/reclamation-book/components/ReclamationForm";
 import AuraContainer from "@/shared/components/aura/AuraContainer";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
-import { buildPageMetadata } from "@/shared/utils/seo-utils";
+import { buildPageMetadata } from "@/shared/utils/seoUtils";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 
 export const metadata: Metadata = buildPageMetadata({

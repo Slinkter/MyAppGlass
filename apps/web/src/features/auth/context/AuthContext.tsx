@@ -11,7 +11,7 @@ import React, {
 } from "react";
 import type { User } from "firebase/auth";
 import { usePathname } from "next/navigation";
-import type { UserRole, ClientProfile } from "@/shared/schemas/ecommerce-schemas";
+import type { UserRole, ClientProfile } from "@/shared/schemas/ecommerceSchemas";
 import { logger } from "@/shared/utils/logger";
 
 interface AuthContextType {

@@ -9,7 +9,7 @@ export { productService } from "./api/productService";
 export { useRealtimeProducts } from "./api/useRealtimeProducts";
 
 // Data
-export { INITIAL_PRODUCTS } from "./data/initial-products";
+export { INITIAL_PRODUCTS } from "./data/initialProducts";
 
 // Model
 export type { Product } from "./model";

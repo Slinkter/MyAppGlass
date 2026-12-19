@@ -3,7 +3,7 @@ import {
   productSchema,
   clientProfileSchema,
   budgetSchema,
-} from "@/shared/schemas/ecommerce-schemas";
+} from "@/shared/schemas/ecommerceSchemas";
 
 describe("E-commerce & Inventario - Zod Schemas Validation", () => {
   it("valida un producto correctamente con stock y dimensiones", () => {

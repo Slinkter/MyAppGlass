@@ -9,7 +9,7 @@ import {
   ETAPAS_PRESUPUESTO,
   ETAPA_PRESUPUESTO_LABELS,
   clienteCrmSchema,
-} from "@/shared/schemas/presupuesto-schema";
+} from "@/shared/schemas/presupuestoSchema";
 
 describe("calcularTotales (presupuesto formal)", () => {
   it("el total es la suma de los importes y el IGV 18 % se desglosa", () => {

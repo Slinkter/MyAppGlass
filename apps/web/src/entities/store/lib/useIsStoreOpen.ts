@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 /** Horario centralizado desde companyData (hora de Lima). */
 const OPEN_MINUTE = companyData.schedule.openHour * 60;

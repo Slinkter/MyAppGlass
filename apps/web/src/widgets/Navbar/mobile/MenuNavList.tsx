@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Box, VStack } from "@chakra-ui/react";
-import { MOBILE_NAV_ITEMS } from "@/shared/config/nav-items";
+import { MOBILE_NAV_ITEMS } from "@/shared/config/navItems";
 import { MenuLink } from "./MenuLink";
 import { ServicesAccordion } from "./ServicesAccordion";
 

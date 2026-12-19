@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Product } from "@/shared/schemas/ecommerce-schemas";
+import { Product } from "@/shared/schemas/ecommerceSchemas";
 import { productService } from "./productService";
-import { INITIAL_PRODUCTS } from "../data/initial-products";
+import { INITIAL_PRODUCTS } from "../data/initialProducts";
 import { IS_DEMO } from "@/shared/config/demo";
 
 export function useRealtimeProducts() {

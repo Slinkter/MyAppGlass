@@ -13,9 +13,9 @@ import { ArrowRight, Check, Inbox, Ruler, ShieldCheck, Store } from "lucide-reac
 import { Alert } from "@/shared/ui/alert";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import { Field } from "@/shared/ui/field";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/nativeSelect";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 import { ShowcaseCard, SubsectionLabel } from "../components";

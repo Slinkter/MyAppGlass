@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Box, Flex, Heading, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { ChevronDown, ChevronUp, MapPinOff } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import { FilterPill } from "@/shared/components/FilterPill";

@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { ListFilter, X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/nativeSelect";
 import { FilterPill } from "@/shared/components/FilterPill";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 

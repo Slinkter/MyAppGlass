@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
-import type { OrderItem, Product } from "@/shared/schemas/ecommerce-schemas";
+import type { OrderItem, Product } from "@/shared/schemas/ecommerceSchemas";
 
 export interface OrderClientData {
   id: string;

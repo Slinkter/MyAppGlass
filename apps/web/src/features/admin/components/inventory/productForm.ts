@@ -1,4 +1,4 @@
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 
 export interface ProductFormData {
   id?: string;

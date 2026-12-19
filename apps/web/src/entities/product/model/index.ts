@@ -5,4 +5,4 @@
  * @module entities/product/model
  */
 
-export type { Product } from "@/shared/schemas/ecommerce-schemas";
+export type { Product } from "@/shared/schemas/ecommerceSchemas";

@@ -6,7 +6,7 @@ import {
   normalizeMobile,
   quickCustomerSchema,
   validateQuickCustomer,
-} from "@/features/presupuesto/schemas/quote-form-schema";
+} from "@/features/presupuesto/schemas/quoteFormSchema";
 import { QUOTE_TEXTS } from "@/features/presupuesto/components/quoteTexts";
 
 const validCustomer = {

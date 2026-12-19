@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import yapeLogo from "@/assets/branding/B1-Yape.svg";
 import plinLogo from "@/assets/branding/B2-plin.svg";
 import bbvaLogo from "@/assets/bbva.svg";

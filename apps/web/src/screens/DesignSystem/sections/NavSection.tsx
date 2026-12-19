@@ -11,7 +11,7 @@ import { Box, HStack, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { Phone } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { glassSurface } from "@/shared/constants/glass";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { ShowcaseCard, SubsectionLabel } from "../components";
 import { BrandLockup, BrandMark } from "../components/BrandMark";
 

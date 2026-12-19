@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isValidDniRuc } from "@/features/auth/services/auth-service";
+import { isValidDniRuc } from "@/features/auth/services/authService";
 
 describe("auth-service", () => {
   it("isValidDniRuc acepta 8 u 11 dígitos", () => {

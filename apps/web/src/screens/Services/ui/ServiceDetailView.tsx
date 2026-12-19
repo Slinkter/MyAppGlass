@@ -4,7 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { Box } from "@chakra-ui/react";
 import type { Service } from "@/shared/api/firebase/types";
-import { BUILD_SENTINEL } from "@/shared/config/build-sentinel";
+import { BUILD_SENTINEL } from "@/shared/config/buildSentinel";
 import ServicePageLayout from "@/features/services/components/ServicePageLayout";
 import { ServiceDetailSkeleton } from "@/entities/service/ui/ServiceSkeletons";
 import { useService } from "@/entities/service/api/useServices";

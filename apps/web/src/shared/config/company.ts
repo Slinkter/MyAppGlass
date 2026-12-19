@@ -6,7 +6,7 @@
  * @module shared/config
  */
 import { ANTICIPO_PCT_DEFECTO, HOJA_GIRO, HOJA_PAGO, VIGENCIA_DIAS_DEFECTO } from "@gya/shared/lib/hoja-presupuesto";
-import { companyData, SITE_URL } from "./company-data";
+import { companyData, SITE_URL } from "./companyData";
 
 /** Encabezado y pie de la hoja del cliente. La dirección sale de `companyData.direccion` (pendiente de confirmar con el dueño). */
 export const SHEET_COMPANY = {

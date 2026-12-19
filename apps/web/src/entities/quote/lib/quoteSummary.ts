@@ -1,4 +1,4 @@
-import type { BudgetItem } from "@/shared/schemas/ecommerce-schemas";
+import type { BudgetItem } from "@/shared/schemas/ecommerceSchemas";
 import type { QuoteLineInput } from "../model";
 import { quoteCalculator } from "./quoteCalculator";
 import { round2 } from "./windowRules";

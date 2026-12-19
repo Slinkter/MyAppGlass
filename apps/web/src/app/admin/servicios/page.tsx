@@ -17,7 +17,7 @@ import type {
   CreateServiceInput,
   UpdateServiceInput,
 } from "@/shared/api/firebase/types";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 
 export default function AdminServiciosPage() {
   const [services, setServices] = useState<Service[]>([]);

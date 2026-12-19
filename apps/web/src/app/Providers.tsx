@@ -2,7 +2,7 @@
 
 import { ChakraProvider } from "@chakra-ui/react";
 import { system } from "@/shared/providers/theme";
-import { ColorModeProvider } from "@/shared/ui/color-mode";
+import { ColorModeProvider } from "@/shared/ui/colorMode";
 import { Toaster } from "@/shared/ui/toaster";
 import * as React from "react";
 

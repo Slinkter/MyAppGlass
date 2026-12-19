@@ -7,20 +7,20 @@ import { Badge } from "@/shared/ui/badge";
 import MediaCard from "@/shared/components/Card/MediaCard";
 import AuraHeader from "@/shared/components/aura/AuraHeader";
 import { CopyButton } from "@/shared/components/CopyButton";
-import { CloseButton } from "@/shared/ui/close-button";
+import { CloseButton } from "@/shared/ui/closeButton";
 import { Alert } from "@/shared/ui/alert";
 import {
   FileUploadRoot,
   FileUploadDropzone,
   FileUploadList,
-} from "@/shared/ui/file-upload";
+} from "@/shared/ui/fileUpload";
 import {
   ScrollAreaRoot,
   ScrollAreaViewport,
   ScrollAreaContent,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
-} from "@/shared/ui/scroll-area";
+} from "@/shared/ui/scrollArea";
 import { ShowcaseCard, ShowcaseStack, SubsectionLabel } from "../components";
 
 const BADGES = [

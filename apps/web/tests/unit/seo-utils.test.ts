@@ -9,7 +9,7 @@ import {
   cleanSeoTitle,
   resolveSeoImageUrl,
   buildPageMetadata,
-} from '@/shared/utils/seo-utils';
+} from '@/shared/utils/seoUtils';
 
 describe('SEO JSON-LD Generators & Metadata Helpers', () => {
   it('should generate valid Schema.org graph for Company including SiteNavigationElement', () => {

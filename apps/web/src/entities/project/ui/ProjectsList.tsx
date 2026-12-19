@@ -9,7 +9,7 @@
  * - Each card reveals itself when its photo loads (no staggered mount animation).
  */
 
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import React, { useMemo, useCallback } from "react";
 import { Box } from "@chakra-ui/react";
 import ItemGridLayout from "@shared/components/Layout/ItemGridLayout";
@@ -18,7 +18,7 @@ import { useProjects } from "@/entities/project/api/useProjects";
 import { ProjectCardSkeletons } from "./ProjectSkeletons";
 import type { Project } from "@shared/types/project";
 import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import { AlertTriangle } from "lucide-react";
 import useFilterableList from "@shared/hooks/ui/useFilterableList";
 

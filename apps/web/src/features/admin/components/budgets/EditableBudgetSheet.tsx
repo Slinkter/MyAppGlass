@@ -17,9 +17,9 @@ import {
   PRESUPUESTO_CATEGORIAS,
   PRESUPUESTO_CATEGORIA_LABELS,
   type PresupuestoCategoria,
-} from "@/shared/schemas/presupuesto-schema";
+} from "@/shared/schemas/presupuestoSchema";
 import { Button } from "@/shared/ui/button";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/nativeSelect";
 import {
   APERTURA_LABELS,
   ClientCardFrame,

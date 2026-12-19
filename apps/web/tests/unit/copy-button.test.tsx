@@ -4,7 +4,7 @@ import React from 'react';
 import { CopyButton } from '@/shared/components/CopyButton';
 import { ChakraProvider } from '@chakra-ui/react';
 import { system } from '@/shared/providers/theme';
-import { toaster } from '@/shared/ui/toaster-instance';
+import { toaster } from '@/shared/ui/toasterInstance';
 
 const renderWithProvider = (ui: React.ReactElement) => {
   return render(<ChakraProvider value={system}>{ui}</ChakraProvider>);

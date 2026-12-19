@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Order } from "@/shared/schemas/ecommerce-schemas";
+import { Order } from "@/shared/schemas/ecommerceSchemas";
 import { orderService } from "./orderService";
 
 export function useRealtimeOrders(limitCount: number = 50) {

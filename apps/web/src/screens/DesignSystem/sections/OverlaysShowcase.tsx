@@ -34,7 +34,7 @@ import {
   DrawerTrigger,
 } from "@/shared/ui/drawer";
 import { Tooltip } from "@/shared/ui/tooltip";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import { ShowcaseCard, ShowcasePanel, ShowcaseStack, SubsectionLabel } from "../components";
 

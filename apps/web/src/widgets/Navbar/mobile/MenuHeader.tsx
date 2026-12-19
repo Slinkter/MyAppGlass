@@ -4,7 +4,7 @@ import React from "react";
 import { HStack } from "@chakra-ui/react";
 import { X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { ColorModeButton } from "@/shared/ui/color-mode";
+import { ColorModeButton } from "@/shared/ui/colorMode";
 
 export interface MenuHeaderProps {
   onClose: () => void;

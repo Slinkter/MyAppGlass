@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Container, Heading, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
 import { BRAND_DONTS, BRAND_DOS, BRAND_SWATCHES, BRAND_TYPOGRAPHY } from "@/shared/config/brandPalette";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 /** Manual de marca vigente: paleta, tipografía, usos y prohibidos (datos en brandPalette.ts). */
 export const MarcaScreen: React.FC = () => (

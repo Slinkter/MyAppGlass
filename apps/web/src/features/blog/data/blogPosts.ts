@@ -23,10 +23,10 @@ const BLOG_POSTS: BlogPost[] = [
     id: "1",
     slug: "tendencias-vidrio-templado-2026",
     title: "Tendencias en Vidrio Templado para el 2026",
-    description: "Descubre las últimas innovaciones en vidrio templado y cómo transformar tu hogar con elegancia y seguridad.",
+    description: "Conozca las últimas innovaciones en vidrio templado y cómo renovar su hogar con elegancia y seguridad.",
     excerpt: "El vidrio templado sigue evolucionando. En este artículo exploramos las texturas, colores y aplicaciones que dominarán la arquitectura moderna este año.",
     date: "2026-03-15",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/home-img_t01.webp",
     tags: ["Vidrio Templado", "Arquitectura", "Diseño"],
     content: `
@@ -37,11 +37,11 @@ const BLOG_POSTS: BlogPost[] = [
       <p>Atrás quedaron los vidrios puramente lisos. La tendencia ahora se inclina por grabados sutiles y arenados decorativos que juegan con la luz natural, proporcionando privacidad sin sacrificar la luminosidad en <a href="/servicios/mampara">mamparas de vidrio</a>.</p>
 
       <h3>2. Sostenibilidad y Eficiencia Térmica</h3>
-      <p>Los nuevos procesos de templado permiten integrar capas de control solar invisibles, reduciendo el consumo energético en climatización hasta en un 30% en residencias de La Molina y Surco.</p>
+      <p>Los nuevos procesos de templado permiten integrar capas de control solar invisibles, que ayudan a reducir el calor que entra a la vivienda. [POR CONFIRMAR: porcentaje de ahorro energético y proveedor que lo respalda]</p>
 
       <blockquote>"El vidrio no solo es lo que ves a través de él, es cómo transforma el espacio que habitas."</blockquote>
 
-      <p>En Glass & Aluminum Company S.A.C., estamos a la vanguardia de estas tecnologías para ofrecer cerramientos que superan las exigencias estéticas y estructurales. Conoce más en nuestra sección de <a href="/#servicios">servicios de vidriería</a>.</p>
+      <p>En Glass & Aluminum Company S.A.C., compramos el vidrio y el aluminio, ensamblamos en nuestro taller e instalamos en su vivienda. Conozca más en nuestra sección de <a href="/#servicios">servicios de vidriería</a>.</p>
     `,
   },
   {
@@ -51,7 +51,7 @@ const BLOG_POSTS: BlogPost[] = [
     description: "Por qué el aluminio es el aliado perfecto para las fachadas modernas y perfiles ultra delgados.",
     excerpt: "Analizamos la durabilidad y versatilidad del aluminio en proyectos residenciales y comerciales de alto nivel.",
     date: "2026-04-10",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/home-img_t05.webp",
     tags: ["Aluminio", "Minimalismo", "Construcción"],
     content: `
@@ -68,22 +68,22 @@ const BLOG_POSTS: BlogPost[] = [
   {
     id: "3",
     slug: "vidrieria-en-la-molina-guia",
-    title: "Vidriería en La Molina: Soluciones Modernas para tu Hogar",
-    description: "Encuentra la mejor vidriería en La Molina. Ofrecemos instalación de mamparas, ventanas de aluminio y acabados de primera.",
-    excerpt: "Si buscas renovar tus espacios con vidrio templado de calidad, te mostramos los servicios de vidriería en La Molina más solicitados.",
+    title: "Vidriería en La Molina: Ventanas y Mamparas para su Hogar",
+    description: "Vidriería en La Molina. Ensamblamos e instalamos mamparas de vidrio templado y ventanas de aluminio en su vivienda.",
+    excerpt: "Si desea renovar sus espacios con vidrio templado, le mostramos los servicios de vidriería en La Molina más solicitados.",
     date: "2026-05-05",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init01.webp",
     tags: ["La Molina", "Vidriería", "Decoración"],
     content: `
       <h2>Servicios de Vidriería Especializada en La Molina</h2>
-      <p>La arquitectura moderna en distritos residenciales exige acabados de alta precisión. Si buscas un servicio de <strong>vidriería en La Molina</strong> que combine puntualidad, materiales certificados por Indecopi y mano de obra experta con más de 12 años de trayectoria, en GYA Company tenemos la solución.</p>
+      <p>La arquitectura moderna en distritos residenciales exige acabados de alta precisión. Si busca un servicio de <strong>vidriería en La Molina</strong> con instalación a domicilio, en Glass & Aluminum Company S.A.C. ensamblamos y colocamos su ventana o mampara a la medida.</p>
       
       <h3>Mamparas y Terrazas en Zonas Residenciales</h3>
       <p>En La Molina, las residencias suelen destacar por sus amplios jardines y terrazas. Instalar <a href="/servicios/mampara">mamparas de vidrio templado</a> es la mejor solución para conectar la sala con las áreas exteriores, logrando un flujo de luz natural óptimo.</p>
 
       <h3>Ventanas Antirruido y Herméticas</h3>
-      <p>Para viviendas ubicadas cerca de avenidas como Javier Prado, La Fontana o Los Fresnos, recomendamos nuestras <a href="/servicios/ventana">ventanas acústicas antirruido</a> con perfiles herméticos, ideales para aislar el sonido exterior y garantizar el descanso de tu familia. <a href="/contacto">Solicita tu cotización a domicilio aquí</a>.</p>
+      <p>Para viviendas ubicadas cerca de avenidas como Javier Prado, La Fontana o Los Fresnos, recomendamos nuestras <a href="/servicios/ventana">ventanas acústicas antirruido</a> con perfiles herméticos, ideales para aislar el sonido exterior y garantizar el descanso de su familia. <a href="/contacto">Solicite su cotización a domicilio aquí</a>.</p>
     `,
   },
   {
@@ -91,9 +91,9 @@ const BLOG_POSTS: BlogPost[] = [
     slug: "mamparas-de-vidrio-templado-lima",
     title: "Mamparas de Vidrio Templado en Lima: Espacios Amplios y Seguros",
     description: "Guía completa sobre mamparas de vidrio templado en Lima. Conoce los sistemas Nova y corredizos para optimizar luz y espacio.",
-    excerpt: "Las mamparas de vidrio templado son ideales para conectar tu sala con la terraza. Descubre los precios y diseños en tendencia en Lima.",
+    excerpt: "Las mamparas de vidrio templado son ideales para conectar su sala con la terraza. Conozca los diseños en tendencia en Lima.",
     date: "2026-05-20",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init02a.webp",
     tags: ["Mamparas", "Vidrio Templado", "Lima"],
     content: `
@@ -104,7 +104,7 @@ const BLOG_POSTS: BlogPost[] = [
       <p>Nuestras <a href="/servicios/mampara">mamparas de vidrio templado</a> vienen equipadas con sistemas corredizos de alta resistencia (como la Serie 25 y Nova) con felpas perimetrales y rodamientos reforzados que garantizan un deslizamiento ultrasuave y hermético.</p>
 
       <h3>Puertas Batientes y de Seguridad</h3>
-      <p>Si buscas una opción para ingresos principales o divisiones comerciales, las <a href="/servicios/pvidrio">puertas de vidrio templado</a> con cerraduras centrales y freno hidráulico de piso son la alternativa ideal.</p>
+      <p>Si busca una opción para ingresos principales o divisiones comerciales, las <a href="/servicios/pvidrio">puertas de vidrio templado</a> con cerraduras centrales y freno hidráulico de piso son la alternativa ideal.</p>
     `,
   },
   {
@@ -114,7 +114,7 @@ const BLOG_POSTS: BlogPost[] = [
     description: "Las barandas de acero y vidrio ofrecen resistencia y una estética minimalista inigualable. Ideal para balcones y escaleras.",
     excerpt: "Exploramos las ventajas de instalar barandas de acero y vidrio en escaleras internas y terrazas para un look sofisticado.",
     date: "2026-06-02",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init06.webp",
     tags: ["Barandas", "Acero", "Diseño de Interiores"],
     content: `
@@ -132,21 +132,21 @@ const BLOG_POSTS: BlogPost[] = [
     id: "6",
     slug: "techos-de-policarbonato-y-vidrio-terrazas",
     title: "Techos de Policarbonato y Vidrio para Terrazas en Lima",
-    description: "Compara techos de policarbonato y vidrio templado. Elige la mejor cobertura para proteger tu terraza de la lluvia y el sol.",
+    description: "Compara techos de policarbonato y vidrio templado. Elija la mejor cobertura para proteger su terraza de la lluvia y el sol.",
     excerpt: "Disfrute de su terraza todo el año instalando techos de policarbonato o vidrio que garanticen paso de luz y protección total.",
     date: "2026-06-15",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init04.webp",
     tags: ["Techos", "Policarbonato", "Terrazas"],
     content: `
       <h2>Coberturas para Exteriores: Vidrio vs. Policarbonato</h2>
-      <p>Si deseas remodelar tu patio o terraza, los <strong>techos de policarbonato y vidrio</strong> son las dos opciones más demandadas para cubrir estructuras en la ciudad.</p>
+      <p>Si desea remodelar su patio o terraza, los <strong>techos de policarbonato y vidrio</strong> son las dos opciones más demandadas para cubrir estructuras en la ciudad.</p>
 
       <h3>Ventajas del Policarbonato Alveolar</h3>
-      <p>Es sumamente ligero, económico y ofrece un filtro UV al 99%, lo cual es ideal para estructuras ligeras de aluminio en jardines y cocheras.</p>
+      <p>Es sumamente ligero, económico y ofrece filtro UV [POR CONFIRMAR: porcentaje de filtro UV según la ficha del proveedor], lo cual es ideal para estructuras ligeras de aluminio en jardines y cocheras.</p>
 
       <h3>Elegancia y Claridad con Vidrio Laminado o Templado</h3>
-      <p>Para un acabado premium y libre de ruidos en días de garúa, los <a href="/servicios/techo">techos de cristal templado</a> con perfiles de aluminio estructural son inigualables en estética y resistencia. <a href="/contacto">Cotiza tu terraza a medida</a>.</p>
+      <p>Para un acabado premium y libre de ruidos en días de garúa, los <a href="/servicios/techo">techos de cristal templado</a> con perfiles de aluminio estructural son inigualables en estética y resistencia. <a href="/contacto">Cotice su terraza a medida</a>.</p>
     `,
   },
   {
@@ -154,9 +154,9 @@ const BLOG_POSTS: BlogPost[] = [
     slug: "guia-ventanas-de-aluminio-lima",
     title: "Guía Completa de Ventanas de Aluminio y Sistemas Herméticos",
     description: "Todo sobre ventanas de aluminio en Lima: sistema Nova, Serie 25 y perfiles acústicos para aislar el ruido exterior.",
-    excerpt: "Las ventanas de aluminio son duraderas, ligeras y modernas. Conoce cómo elegir el mejor sistema para tus habitaciones.",
+    excerpt: "Las ventanas de aluminio son duraderas, ligeras y modernas. Conozca cómo elegir el mejor sistema para sus habitaciones.",
     date: "2026-07-01",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init01.webp",
     tags: ["Ventanas", "Aluminio", "Aislamiento Acústico"],
     content: `
@@ -173,18 +173,18 @@ const BLOG_POSTS: BlogPost[] = [
   {
     id: "8",
     slug: "vidrio-templado-para-duchas-modernas",
-    title: "Vidrio Templado para Duchas: Transforma tu Baño en un Spa",
-    description: "Descubre cómo elegir el vidrio templado para duchas. Diseños en 8mm y sistemas corredizos o batientes para tu baño.",
-    excerpt: "Moderniza tu baño con mamparas y vidrio templado para duchas. Más higiénicos, seguros y estéticamente superiores que las cortinas.",
+    title: "Vidrio Templado para Duchas: Un Baño Moderno y Seguro",
+    description: "Conozca cómo elegir el vidrio templado para duchas. Diseños en 8mm y sistemas corredizos o batientes para su baño.",
+    excerpt: "Modernice su baño con mamparas y vidrio templado para duchas. Más higiénicos, seguros y estéticamente superiores que las cortinas.",
     date: "2026-07-15",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init03.webp",
     tags: ["Duchas", "Vidrio Templado", "Baños"],
     content: `
       <h2>Duchas Modernas, Higiénicas y Seguras</h2>
       <p>El uso de <strong>vidrio templado para duchas</strong> es la forma definitiva de brindar amplitud, higiene impecable y sofisticación a baños residenciales y hoteleros.</p>
 
-      <h3>Espesor de Seguridad Certificado de 8mm</h3>
+      <h3>Espesor de Seguridad de 8mm</h3>
       <p>Un box de ducha moderno requiere cristales de seguridad de 8mm para garantizar la máxima estabilidad estructural y resistencia al impacto térmico.</p>
 
       <h3>Sistemas Corredizos KIT de Acero Inoxidable</h3>
@@ -239,9 +239,9 @@ const BLOG_POSTS: BlogPost[] = [
     slug: "vidrio-templado-vs-laminado-mamparas-terrazas",
     title: "Vidrio Templado vs. Laminado: ¿Cuál Elegir para Mamparas de Terraza y Balcones?",
     description: "Comparativa técnica entre vidrio templado y vidrio laminado según la Norma Técnica E.040. Seguridad, resistencia y aplicaciones en Lima.",
-    excerpt: "Descubre las diferencias clave entre cristal templado y laminado para mamparas y balcones según las normas de construcción peruanas.",
+    excerpt: "Conozca las diferencias clave entre cristal templado y laminado para mamparas y balcones según las normas de construcción peruanas.",
     date: "2026-08-10",
-    author: "GYA Company",
+    author: "Glass & Aluminum Company S.A.C.",
     image: "/images/services-general-init02a.webp",
     tags: ["Vidrio Templado", "Vidrio Laminado", "Normas de Seguridad"],
     content: `
@@ -260,12 +260,12 @@ const BLOG_POSTS: BlogPost[] = [
       <p>El vidrio laminado está formado por dos láminas de vidrio unidas mediante una película intermedia de polivinil butiral (PVB):</p>
       <ul>
         <li><strong>Seguridad Residual:</strong> Si el vidrio se rompe, los fragmentos quedan firmemente adheridos a la lámina de PVB, manteniendo la barrera protectora sin caer al vacío.</li>
-        <li><strong>Filtro Acústico y UV:</strong> Bloquea más del 98% de los rayos ultravioleta, protegiendo muebles y cortinas de la decoloración solar.</li>
+        <li><strong>Filtro Acústico y UV:</strong> Bloquea gran parte de los rayos ultravioleta [POR CONFIRMAR: porcentaje según la ficha del proveedor], protegiendo muebles y cortinas de la decoloración solar.</li>
         <li><strong>Ideal para:</strong> <a href="/servicios/baranda">Barandas en altura</a>, <a href="/servicios/balcones">balcones de pisos altos</a> y <a href="/servicios/techo">techos de cristal</a>.</li>
       </ul>
 
-      <h3>¿Cuál es la Mejor Opción para tu Proyecto?</h3>
-      <p>Para mamparas corredizas de terraza recomendamos <strong>cristal templado de 8mm o 10mm</strong> con perfiles Serie Nova. Para cerramientos en pisos altos o barandas sin marco, la combinación de <strong>vidrio templado-laminado</strong> brinda el estándar más alto de seguridad. <a href="/contacto">Contáctanos para evaluar tu proyecto en obra</a>.</p>
+      <h3>¿Cuál es la Mejor Opción para su Proyecto?</h3>
+      <p>Para mamparas corredizas de terraza recomendamos <strong>cristal templado de 8mm o 10mm</strong> con perfiles Serie Nova. Para cerramientos en pisos altos o barandas sin marco, la combinación de <strong>vidrio templado-laminado</strong> brinda el estándar más alto de seguridad. <a href="/contacto">Contáctenos para evaluar su proyecto en obra</a>.</p>
     `,
   }
 ];

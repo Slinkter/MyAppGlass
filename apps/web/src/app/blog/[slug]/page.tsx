@@ -1,17 +1,17 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findPostBySlug } from "@/features/blog/services/blogService";
 import { getBuildBlogPosts } from "@/shared/api/firebase/publicRest";
 import type { BlogPost } from "@/shared/api/firebase/types";
-import BLOG_POSTS from "@/features/blog/data/blog-posts";
+import BLOG_POSTS from "@/features/blog/data/blogPosts";
 import BlogPostView from "@/screens/Blog/ui/BlogPostView";
 import {
   buildPageMetadata,
   getBlogPostJsonLd,
   getSectionBreadcrumbJsonLd,
   serializeJsonLd,
-} from "@/shared/utils/seo-utils";
+} from "@/shared/utils/seoUtils";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 
