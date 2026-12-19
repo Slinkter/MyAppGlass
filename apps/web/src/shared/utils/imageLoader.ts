@@ -16,10 +16,13 @@ export default function gyaImageLoader({
 
   // Case 1: Firebase Storage covers
   if (src.includes('firebasestorage.googleapis.com') && src.includes('cover.webp')) {
-    if (width <= 640) {
+    // Regla: cada variante solo cubre su ancho nominal (480 o 960 px). Si el ancho
+    // pedido lo supera, se sirve cover.webp (el original) para no ampliar una
+    // variante y verla blanda.
+    if (width <= 480) {
       return src.replace(/cover\.webp/, 'cover-480w.webp');
     }
-    if (width <= 1080) {
+    if (width <= 960) {
       return src.replace(/cover\.webp/, 'cover-960w.webp');
     }
     return src;

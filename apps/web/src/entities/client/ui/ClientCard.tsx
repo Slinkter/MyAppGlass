@@ -25,7 +25,7 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client: c, onCreateSale,
   return (
       <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -109,25 +109,25 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client: c, onCreateSale,
 
       <VStack pt="6" w="full" gap="2" align="stretch">
         {onCreateBudget && (
-          <Button size="sm" borderRadius="xl" w="full" minH="11" disabled={isInactive} onClick={() => onCreateBudget(c)}>
+          <Button size="sm" borderRadius="full" w="full" minH="11" disabled={isInactive} onClick={() => onCreateBudget(c)}>
             <FileText size={14} style={{ flexShrink: 0, marginRight: 6 }} />
             Armar presupuesto
           </Button>
         )}
-        <Button variant="subtle" size="sm" borderRadius="xl" w="full" minH="11" onClick={() => onCreateSale(c)}>
+        <Button variant="subtle" size="sm" borderRadius="full" w="full" minH="11" onClick={() => onCreateSale(c)}>
           <ShoppingCart size={14} style={{ flexShrink: 0, marginRight: 6 }} />
           Emitir Venta a este Cliente
         </Button>
         {(onEdit || onToggleActive) && (
           <HStack gap="2">
             {onEdit && (
-              <Button variant="outline" size="sm" borderRadius="xl" flex="1" minH="11" onClick={() => onEdit(c)}>
+              <Button variant="outline" size="sm" borderRadius="full" flex="1" minH="11" onClick={() => onEdit(c)}>
                 <Pencil size={14} style={{ flexShrink: 0, marginRight: 6 }} />
                 Editar
               </Button>
             )}
             {onToggleActive && (
-              <Button variant="outline" size="sm" borderRadius="xl" flex="1" minH="11" onClick={() => onToggleActive(c)}>
+              <Button variant="outline" size="sm" borderRadius="full" flex="1" minH="11" onClick={() => onToggleActive(c)}>
                 <Power size={14} style={{ flexShrink: 0, marginRight: 6 }} />
                 {isInactive ? "Activar" : "Desactivar"}
               </Button>

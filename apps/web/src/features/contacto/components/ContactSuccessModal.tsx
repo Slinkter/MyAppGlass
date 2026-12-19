@@ -45,7 +45,7 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
         borderColor="border.default"
         backdropFilter="blur(16px)"
         boxShadow="lg"
-        borderRadius="2xl"
+        borderRadius="modal"
         color="text.body"
         p={4}
       >
@@ -74,7 +74,7 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
             <Text fontSize="sm" color="text.body">
               Hemos registrado su solicitud de cotización correctamente.
             </Text>
-            <VStack gap={1} bg="bg.subtle" p={3} borderRadius="xl" border="1px solid" borderColor="border.default" w="full">
+            <VStack gap={1} bg="bg.subtle" p={3} borderRadius="card" border="1px solid" borderColor="border.default" w="full">
               <Text fontSize="xs" color="text.muted" fontWeight="700" letterSpacing="widest" textTransform="uppercase">
                 Código de Seguimiento
               </Text>

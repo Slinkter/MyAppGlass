@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import ProjectCardContent from "./ProjectCardContent";
-import { useRouter } from "next/navigation";
 import logger from "@shared/utils/logger";
 import { getProjectHref } from "@/entities/project/api/projectMappers";
 
@@ -11,6 +10,8 @@ export interface ProjectCardProps {
   address: string;
   year: string | number;
   image: string;
+  /** Nombre del cliente (campo `name` del proyecto); se muestra bajo el título si es distinto. */
+  name?: string;
   /** Enlace al detalle (prerenderizado o `/proyectos/ver?id=`); si falta se calcula del id. */
   href?: string;
   isLCP?: boolean;
@@ -18,23 +19,25 @@ export interface ProjectCardProps {
   fetchPriority?: "auto" | "high" | "low";
 }
 
+/** Destino de respaldo cuando el proyecto llega sin id válido. */
+const FALLBACK_HREF = "/#proyectos";
+
 /**
  * @component ProjectCard
- * @description Container component for a project card that handles navigation to the detail page.
+ * @description Contenedor de la tarjeta de proyecto: resuelve el enlace al detalle.
  */
 const ProjectCard: React.FC<ProjectCardProps> = React.memo((props) => {
-  const router = useRouter();
   const {
-    id, residencial, address, year, image, href, isLCP, loading, fetchPriority,
+    id, residencial, address, year, image, name, href, isLCP, loading, fetchPriority,
   } = props;
 
-  const handleNavigate = React.useCallback(() => {
+  const destination = React.useMemo(() => {
     if (!id || id === "undefined") {
-      logger.warn({ id, props }, "ProjectCard: Attempted to navigate with undefined ID");
-      return;
+      logger.warn({ id, residencial }, "ProjectCard: proyecto sin ID válido; se enlaza a la lista");
+      return FALLBACK_HREF;
     }
-    router.push(href ?? getProjectHref(id));
-  }, [id, href, router, props]);
+    return href ?? getProjectHref(id);
+  }, [id, href, residencial]);
 
   return (
     <ProjectCardContent
@@ -42,7 +45,8 @@ const ProjectCard: React.FC<ProjectCardProps> = React.memo((props) => {
       residencial={residencial}
       address={address}
       year={year}
-      onExplore={handleNavigate}
+      client={name}
+      href={destination}
       isLCP={isLCP}
       loading={loading}
       fetchPriority={fetchPriority}

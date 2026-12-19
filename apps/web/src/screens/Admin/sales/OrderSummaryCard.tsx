@@ -4,7 +4,7 @@ import React from "react";
 import { Box, VStack, HStack, Heading, Text, Button, Input, NativeSelectRoot, NativeSelectField } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
 import { ShoppingCart, Trash2, CheckCircle2, AlertCircle } from "lucide-react";
-import type { OrderItem } from "@/shared/schemas/ecommerce-schemas";
+import type { OrderItem } from "@/shared/schemas/ecommerceSchemas";
 import type { PaymentMethod } from "@/features/admin/context/OrderDraftContext";
 
 interface OrderSummaryCardProps {
@@ -41,7 +41,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
   return (
     <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -64,7 +64,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
 
       {/* Lista de Ítems en la Orden */}
       {items.length === 0 ? (
-        <Box p={{ base: "5", md: "8" }} textAlign="center" borderRadius="xl" bg="bg.subtle" border="1px dashed" borderColor="border.default">
+        <Box p={{ base: "5", md: "8" }} textAlign="center" borderRadius="card" bg="bg.subtle" border="1px dashed" borderColor="border.default">
           <Text color="text.muted" fontSize="xs">
             Selecciona productos del catálogo izquierdo para agregarlos a la orden de despacho.
           </Text>
@@ -75,7 +75,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
             <HStack
               key={item.productId}
               p="3"
-              borderRadius="xl"
+              borderRadius="card"
               bg="bg.subtle"
               justify="space-between"
               border="1px solid"
@@ -163,7 +163,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
           </Text>
           <Input
             size="sm"
-            borderRadius="xl"
+            borderRadius="field"
             placeholder="ej. Entregar en obra con factura..."
             value={notes}
             onChange={(e) => onNotesChange(e.target.value)}
@@ -173,7 +173,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
 
       {/* Alerta de Error */}
       {errorMessage && (
-        <Box p="3" mb="3" borderRadius="xl" bg="status.dangerSoft" color="status.dangerText" border="1px solid" borderColor="status.dangerBorder" fontSize="xs">
+        <Box p="3" mb="3" borderRadius="card" bg="status.dangerSoft" color="status.dangerText" border="1px solid" borderColor="status.dangerBorder" fontSize="xs">
           <HStack gap="2">
             <AlertCircle size={14} style={{ flexShrink: 0 }} />
             <Text>{errorMessage}</Text>
@@ -184,7 +184,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
       {/* Botón de Emisión Atómica */}
       <Button
         size="lg"
-        borderRadius="xl"
+        borderRadius="full"
         w="full"
         loading={isSubmitting}
         disabled={items.length === 0 || isSubmitting}

@@ -172,7 +172,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     return truncateConcise(chosen, 220);
   }, [systemDescription, activeSystemSheet, shortDescription, fullDescription, systemLabel]);
 
-  // Separa la última palabra para resaltar 1 palabra en brand.coral (DESIGN.md)
+  // Separa la última palabra para mantenerla unida en una línea (el coral no se usa en texto)
   const { leadingTitle, accentWord } = React.useMemo(() => {
     const cleanSystem = systemLabel.trim();
     const parts = cleanSystem.split(/\s+/);
@@ -409,7 +409,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         color="text.heading"
       >
         {leadingTitle}
-        <Box as="span" color="brand.coral" whiteSpace="nowrap">
+        <Box as="span" whiteSpace="nowrap">
           {accentWord}
         </Box>
       </Text>

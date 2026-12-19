@@ -53,7 +53,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
           flexShrink={0}
           w="48px"
           h="48px"
-          borderRadius="xl"
+          borderRadius="card"
         >
           <Cover key={activePhoto} src={activePhoto} alt={`Portada de ${project.name}`} />
         </Box>
@@ -74,7 +74,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             h={TOUCH_MIN}
             w={TOUCH_MIN}
             p="0"
-            borderRadius="xl"
+            borderRadius="full"
           >
             <RouterLink
               href={href}
@@ -101,7 +101,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             h={TOUCH_MIN}
             w={TOUCH_MIN}
             p="0"
-            borderRadius="xl"
+            borderRadius="full"
           >
             <X size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
           </Button>
@@ -227,7 +227,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             )}
           </Box>
 
-          <Button asChild variant="primary" size="sm" minH={TOUCH_MIN} minW={TOUCH_MIN} h={TOUCH_MIN} borderRadius="xl" w="full">
+          <Button asChild variant="primary" size="sm" minH={TOUCH_MIN} minW={TOUCH_MIN} h={TOUCH_MIN} borderRadius="full" w="full">
             <RouterLink
               href={href}
               aria-label={`Ver detalles de la obra ${project.name}`}

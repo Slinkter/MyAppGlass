@@ -51,7 +51,7 @@ export const FormModalShell: React.FC<FormModalShellProps> = ({
     size="xl"
     scrollBehavior="inside"
   >
-    <DialogContent maxW={{ base: "95vw", md: maxW }} borderRadius="2xl" p="0" overflow="hidden">
+    <DialogContent maxW={{ base: "95vw", md: maxW }} borderRadius="modal" p="0" overflow="hidden">
       <form onSubmit={onSubmit}>
         <DialogHeader p={{ base: "3", md: "5" }} borderBottom="1px solid" borderColor="border.default" bg="bg.subtle">
           <HStack justify="space-between">

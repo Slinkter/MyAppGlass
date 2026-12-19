@@ -35,7 +35,7 @@ export const alertRecipe = defineSlotRecipe({
     variant: {
       /* Aura Studio: radio grande, título en la fuente de títulos. */
       studio: {
-        root: { bg: "bg.surface", borderRadius: "2xl", borderWidth: "1px", borderColor: "border.default" },
+        root: { bg: "bg.surface", borderRadius: "card", borderWidth: "1px", borderColor: "border.default" },
         title: { fontFamily: "heading", fontWeight: "700", fontSize: "lg" },
       },
       success: alertStatusVariant("success"),

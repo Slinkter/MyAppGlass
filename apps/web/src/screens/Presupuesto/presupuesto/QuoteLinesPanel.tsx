@@ -5,7 +5,7 @@ import { Box, Heading, HStack, Text, VStack, SimpleGrid, Field, NativeSelect, In
 import { Button } from "@/shared/ui/button";
 import { Calculator, Plus, Trash2 } from "lucide-react";
 import { QUOTE_PRICING } from "@/entities/quote/config/pricing";
-import { QUOTE_LIMITS, type FieldErrors } from "@/features/presupuesto/schemas/quote-form-schema";
+import { QUOTE_LIMITS, type FieldErrors } from "@/features/presupuesto/schemas/quoteFormSchema";
 import { createQuoteLine } from "@/entities/quote/lib/quoteLines";
 import type { QuoteLineInput } from "@/entities/quote/model";
 
@@ -27,7 +27,7 @@ export const QuoteLinesPanel: React.FC<QuoteLinesPanelProps> = ({ lines, setLine
     <Box
       bg="surface.card"
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
      
@@ -45,7 +45,7 @@ export const QuoteLinesPanel: React.FC<QuoteLinesPanelProps> = ({ lines, setLine
           const system = QUOTE_PRICING.systems[line.systemType];
           const pending = "pricePending" in system && system.pricePending === true;
           return (
-            <Box key={line.id} p={{ base: "3", md: "5" }} borderRadius="xl" border="1px solid" borderColor="border.default">
+            <Box key={line.id} p={{ base: "3", md: "5" }} borderRadius="card" border="1px solid" borderColor="border.default">
               <HStack justify="space-between" mb="3">
                 <Text fontWeight="semibold">Partida {index + 1}</Text>
                 {lines.length > 1 && (

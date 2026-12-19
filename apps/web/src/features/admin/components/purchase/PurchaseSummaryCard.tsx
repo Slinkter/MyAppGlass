@@ -44,7 +44,7 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
   return (
     <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -61,7 +61,7 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
       </VStack>
 
       {isEmpty ? (
-        <Box p={{ base: "5", md: "8" }} textAlign="center" borderRadius="xl" bg="bg.subtle" border="1px dashed" borderColor="border.default" mb="4">
+        <Box p={{ base: "5", md: "8" }} textAlign="center" borderRadius="card" bg="bg.subtle" border="1px dashed" borderColor="border.default" mb="4">
           <Text color="text.muted" fontSize="xs">
             Todavía no agregó productos. Búsquelos en el catálogo y pulse Agregar.
           </Text>
@@ -69,7 +69,7 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
       ) : (
         <VStack align="stretch" gap="4" mb="4" maxH="96" overflowY="auto" pr="1">
           {groups.map((group) => (
-            <Box key={group.proveedor} p="3" borderRadius="xl" bg="bg.subtle" border="1px solid" borderColor="border.default">
+            <Box key={group.proveedor} p="3" borderRadius="card" bg="bg.subtle" border="1px solid" borderColor="border.default">
               <Heading size="sm" color="text.heading" mb="3">
                 {SUPPLIER_LABELS[group.proveedor]}
               </Heading>
@@ -96,7 +96,7 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
                       size="sm"
                       w="20"
                       minH="11"
-                      borderRadius="xl"
+                      borderRadius="field"
                       aria-label={`Cantidad de ${line.cod}`}
                       value={line.cantidad}
                       onChange={(e) => {
@@ -156,7 +156,7 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
         </Text>
         <Textarea
           size="sm"
-          borderRadius="xl"
+          borderRadius="field"
           w="full"
           rows={3}
           placeholder="Opcional: indique condiciones o instrucciones para el proveedor."
@@ -166,13 +166,13 @@ export const PurchaseSummaryCard: React.FC<PurchaseSummaryCardProps> = ({
       </VStack>
 
       <VStack align="stretch" gap="2">
-        <Button variant="outline" minH="11" w="full" borderRadius="xl" disabled={isEmpty || saving} onClick={onSaveDraft}>
+        <Button variant="outline" minH="11" w="full" borderRadius="full" disabled={isEmpty || saving} onClick={onSaveDraft}>
           Guardar borrador
         </Button>
-        <Button variant="outline" minH="11" w="full" borderRadius="xl" disabled={isEmpty || saving} onClick={onPreview}>
+        <Button variant="outline" minH="11" w="full" borderRadius="full" disabled={isEmpty || saving} onClick={onPreview}>
           Vista previa A4
         </Button>
-        <Button minH="11" w="full" borderRadius="xl" loading={saving} disabled={isEmpty || saving} onClick={onSubmit}>
+        <Button minH="11" w="full" borderRadius="full" loading={saving} disabled={isEmpty || saving} onClick={onSubmit}>
           Enviar a aprobación
         </Button>
       </VStack>

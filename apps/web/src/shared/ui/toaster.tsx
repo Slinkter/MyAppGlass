@@ -7,7 +7,7 @@ import {
   Stack,
   Toast,
 } from '@chakra-ui/react'
-import { toaster } from './toaster-instance'
+import { toaster } from './toasterInstance'
 
 export const Toaster = () => {
   return (
@@ -16,7 +16,7 @@ export const Toaster = () => {
         {(toast) => (
           <Toast.Root width={{ md: 'sm' }}>
             {toast.type === 'loading' ? (
-              <Spinner size='sm' color='blue.solid' />
+              <Spinner size='sm' color='brand.primary' />
             ) : (
               <Toast.Indicator />
             )}

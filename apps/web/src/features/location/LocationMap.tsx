@@ -5,7 +5,7 @@ import { GoogleMap } from "@react-google-maps/api";
 import { Box } from "@chakra-ui/react";
 import { Compass } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { useColorMode } from "@/shared/ui/color-mode-hooks";
+import { useColorMode } from "@/shared/ui/colorModeHooks";
 import { useIsMobile } from "@/shared/hooks/ui/useIsMobile";
 import { useGoogleMapsLoader } from "@shared/hooks/map/useGoogleMapsLoader";
 import { useMapState } from "@shared/hooks/map/useMapState";
@@ -13,7 +13,7 @@ import MapLoader from "@shared/components/map/MapLoader";
 import MapError from "@shared/components/map/MapError";
 import { containerStyle, center, mainStore } from "@/entities/store/data/mapConfig";
 import { mapStyles } from "@shared/components/map/mapStyles";
-import { createLookupMap } from "@/shared/utils/algorithm-utils";
+import { createLookupMap } from "@/shared/utils/algorithmUtils";
 import LocationMarker from "./LocationMarker";
 import type { LocationProject } from "./useLocationData";
 
@@ -176,7 +176,7 @@ const LocationMap: React.FC<LocationMapProps> = ({
             minH="11"
             bg="bg.surface/88"
             backdropFilter="blur(24px) saturate(1.4)"
-            borderRadius="xl"
+            borderRadius="full"
             boxShadow="md"
             aria-label="Ver todas las ubicaciones"
             onClick={fitAll}

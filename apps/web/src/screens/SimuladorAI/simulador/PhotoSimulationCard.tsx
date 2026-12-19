@@ -41,7 +41,7 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
     <Box
       bg="surface.card"
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
       backdropFilter="blur(16px)"
@@ -54,7 +54,7 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
         <Box
           border="2px dashed"
           borderColor="whiteAlpha.300"
-          borderRadius="xl"
+          borderRadius="card"
           p={{ base: "5", md: "8" }}
           textAlign="center"
           position="relative"
@@ -75,7 +75,7 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
               height: "100%",
             }}
           />
-          <Box display="inline-flex" p="4" bg="blue.500/10" color="blue.400" borderRadius="full" mb="3">
+          <Box display="inline-flex" p="4" bg="surface.icon" color="text.accent" borderRadius="full" mb="3">
             <ImageIcon size={32} style={{ flexShrink: 0 }} />
           </Box>
           <Text fontWeight="bold" fontSize="md">
@@ -90,10 +90,10 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
           {/* CANVAS COMPUESTO: FOTO DEL CLIENTE + PRODUCTO FUSIONADO */}
           <Box
             position="relative"
-            borderRadius="xl"
+            borderRadius="card"
             overflow="hidden"
             border="2px solid"
-            borderColor={simulatedReady ? "purple.400" : "whiteAlpha.200"}
+            borderColor={simulatedReady ? "accent.ink" : "whiteAlpha.200"}
             h="22.5rem"
             bg="brand.ink"
           >
@@ -157,8 +157,8 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
 
           {/* CONTROLES DE AJUSTE SI LA SIMULACIÓN ESTÁ LISTA */}
           {simulatedReady && (
-            <Box bg="surface.card" p="4" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.100">
-              <Text fontSize="xs" fontWeight="bold" color="purple.300" mb="3" display="flex" alignItems="center" gap="1">
+            <Box bg="surface.card" p="4" borderRadius="card" border="1px solid" borderColor="whiteAlpha.100">
+              <Text fontSize="xs" fontWeight="bold" color="text.accent" mb="3" display="flex" alignItems="center" gap="1">
                 <Layers size={14} style={{ flexShrink: 0 }} /> Controles de Calibración sobre tu Foto:
               </Text>
               <SimpleGrid columns={{ base: 1, sm: 3 }} gap="4" fontSize="xs">

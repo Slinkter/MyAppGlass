@@ -6,7 +6,7 @@ import { Search } from "lucide-react";
 import { SUPPLIER_LABELS, SupplierProductImage } from "@/entities/supplier";
 import type { SupplierId, SupplierProduct } from "@/entities/supplier";
 import { Button } from "@/shared/ui/button";
-import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/native-select";
+import { NativeSelectField, NativeSelectRoot } from "@/shared/ui/nativeSelect";
 
 interface SupplierProductPickerProps {
   products: SupplierProduct[];
@@ -119,7 +119,7 @@ export function SupplierProductPicker({
             <Flex
               key={p.id}
               p="3"
-              borderRadius="xl"
+              borderRadius="card"
               bg="bg.subtle"
               border="1px solid"
               borderColor="border.default"
@@ -169,7 +169,7 @@ export function SupplierProductPicker({
   return (
     <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"

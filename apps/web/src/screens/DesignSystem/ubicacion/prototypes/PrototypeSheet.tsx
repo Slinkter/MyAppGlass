@@ -3,7 +3,7 @@
 import React, { useCallback, useId, useRef, useState } from "react";
 import { Box, Flex, HStack, Skeleton, Text, VStack, chakra } from "@chakra-ui/react";
 import { MapPinOff } from "lucide-react";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import LocationMapLazy from "@/features/location/LocationMapLazy";
 import { STORE_ID, useLocationData } from "@/features/location/useLocationData";
 import { SplitProjectRow } from "./split/SplitProjectRow";
@@ -97,7 +97,7 @@ export const PrototypeSheet: React.FC = () => {
         borderTopWidth={{ base: "1px", md: "1px" }}
         borderWidth={{ md: "1px" }}
         borderTopRadius="card"
-        borderBottomRadius={{ base: "0", md: "2xl" }}
+        borderBottomRadius={{ base: "0", md: "card" }}
         boxShadow="xl"
         transition="height 0.25s ease"
         _motionReduce={{ transition: "none" }}

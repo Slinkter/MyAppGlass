@@ -38,7 +38,7 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
 }) => {
   return (
     <Box
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -84,7 +84,7 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
       {/* Contenido / Tabla */}
       {loading ? (
         <Box p={{ base: "8", md: "16" }} textAlign="center">
-          <Spinner size="xl" color="purple.500" />
+          <Spinner size="xl" color="brand.primary" />
           <Text mt="4" color="text.muted" fontSize="sm">
             Cargando portafolio de proyectos desde Firebase Firestore...
           </Text>

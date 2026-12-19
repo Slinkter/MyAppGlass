@@ -10,7 +10,7 @@ import { Box, Text } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
 import LocationMapLazy from "./LocationMapLazy";
-import { createLookupMap } from "@/shared/utils/algorithm-utils";
+import { createLookupMap } from "@/shared/utils/algorithmUtils";
 import { STORE_ID, useLocationData } from "./useLocationData";
 import { StorePanel, ProjectDetail } from "./immersive/FloatingPanel";
 import { ProjectCarousel } from "./immersive/ProjectCarousel";
@@ -79,7 +79,7 @@ export const ImmersiveLocationMap: React.FC<ImmersiveLocationMapProps> = ({ init
       display={{ base: "flex", md: "block" }}
       flexDirection={{ base: "column", md: undefined }}
       h={{ base: "auto", md: "620px", lg: "680px" }}
-      borderRadius={{ base: "2xl", lg: "3xl" }}
+      borderRadius={{ base: "card", lg: "modal" }}
       borderWidth="1px"
       borderColor="border.default"
       bg="bg.surface"
@@ -128,7 +128,7 @@ export const ImmersiveLocationMap: React.FC<ImmersiveLocationMapProps> = ({ init
           borderWidth={{ base: "0", md: "1px" }}
           borderTopWidth="1px"
           borderColor="border.default"
-          borderRadius={{ base: "none", md: "2xl" }}
+          borderRadius={{ base: "none", md: "card" }}
           p="4"
           css={{
             "@media (min-width: 768px)": {

@@ -18,7 +18,7 @@ export const ProjectServiceSelect: React.FC<ProjectServiceSelectProps> = ({ valu
         minHeight: "44px",
         paddingLeft: "0.75rem",
         paddingRight: "0.75rem",
-        borderRadius: "0.375rem",
+        borderRadius: "var(--chakra-radii-field)",
         border: "1px solid var(--chakra-colors-border\\.default, var(--chakra-colors-border\\.slate))",
         backgroundColor: "var(--chakra-colors-surface\\.card, transparent)",
         color: "inherit",

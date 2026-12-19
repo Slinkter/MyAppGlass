@@ -96,7 +96,7 @@ const BlogPostView: React.FC<BlogPostViewProps> = ({ post }) => {
           <Box 
             w="full" 
             h={{ base: "18.75rem", md: "31.25rem" }}
-            borderRadius="3xl" 
+            borderRadius="modal" 
             overflow="hidden" 
             boxShadow="md"
             border="1px solid"

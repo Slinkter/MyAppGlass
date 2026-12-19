@@ -15,7 +15,7 @@ const FormCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (
     bg="surface.card"
     borderWidth="1px"
     borderColor="border.default"
-    borderRadius={{ base: "xl", md: "2xl" }}
+    borderRadius="card"
     p={{ base: "4", md: "6" }}
   >
     {children}

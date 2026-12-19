@@ -41,9 +41,10 @@ export const glassSurface = {
  * ≥ 14:1 sobre cualquier foto (blanco 90 % sobre negro ≈ #E6E6E6 con texto #111).
  */
 export const glassLightOnPhoto = {
-  bg: "whiteAlpha.900",
+  // Claro: vidrio blanco con texto marino. Oscuro: vidrio oscuro con texto claro (los tokens de texto ya cambian solos).
+  bg: { base: "whiteAlpha.900", _dark: "blackAlpha.800" },
   borderWidth: "1px",
-  borderColor: "whiteAlpha.800",
+  borderColor: { base: "whiteAlpha.800", _dark: "whiteAlpha.300" },
   css: {
     backdropFilter: GLASS_BLUR,
     WebkitBackdropFilter: GLASS_BLUR,
@@ -52,6 +53,7 @@ export const glassLightOnPhoto = {
       backdropFilter: "none",
       WebkitBackdropFilter: "none",
       background: "{colors.white}",
+      "[data-theme=dark] &": { background: "{colors.noche.800}" },
     },
   },
 } as const;

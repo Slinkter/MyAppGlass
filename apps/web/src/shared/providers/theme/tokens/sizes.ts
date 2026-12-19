@@ -16,7 +16,6 @@ export const radii = {
   sm: { value: "8px" },
   md: { value: "12px" },
   lg: { value: "16px" },
-  xl: { value: "28px" },
   full: { value: "9999px" },
   card: { value: "16px" },
   modal: { value: "24px" },

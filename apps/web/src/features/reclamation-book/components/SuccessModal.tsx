@@ -49,7 +49,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose, trackingId
         borderColor="border.default"
         backdropFilter="blur(16px)"
         boxShadow="modalLg"
-        borderRadius="2xl"
+        borderRadius="modal"
         color="text.body"
         maxW="540px"
         p={{ base: "4", md: "6" }}
@@ -74,7 +74,7 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose, trackingId
 
             <Box
               p="4"
-              borderRadius="xl"
+              borderRadius="card"
               bg="bg.subtle"
               border="1px dashed"
               borderColor="primary.500"

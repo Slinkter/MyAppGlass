@@ -36,7 +36,7 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({ chatMessages, chat
     <Box
       bg="surface.card"
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
       backdropFilter="blur(16px)"
@@ -45,7 +45,7 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({ chatMessages, chat
       flexDirection="column"
     >
       <HStack gap="3" mb="4" pb="4" borderBottom="1px solid" borderColor="whiteAlpha.100">
-        <Box p="2.5" bg="purple.500/20" color="purple.300" borderRadius="xl">
+        <Box p="2.5" bg="surface.icon" color="text.accent" borderRadius="card">
           <Bot size={24} style={{ flexShrink: 0 }} />
         </Box>
         <Box>
@@ -60,12 +60,12 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({ chatMessages, chat
           <Box
             key={getMessageKey(msg)}
             alignSelf={msg.sender === "user" ? "flex-end" : "flex-start"}
-            bg={msg.sender === "user" ? "blue.600" : "whiteAlpha.100"}
+            bg={msg.sender === "user" ? "brand.marino" : "whiteAlpha.100"}
             color="white"
             p="3.5"
-            borderRadius="2xl"
-            borderTopRightRadius={msg.sender === "user" ? "none" : "2xl"}
-            borderTopLeftRadius={msg.sender === "ai" ? "none" : "2xl"}
+            borderRadius="card"
+            borderTopRightRadius={msg.sender === "user" ? "none" : "card"}
+            borderTopLeftRadius={msg.sender === "ai" ? "none" : "card"}
             maxW="85%"
             fontSize="sm"
             lineHeight="relaxed"

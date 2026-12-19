@@ -5,9 +5,9 @@ import { Box, Heading, Text, VStack, HStack, Field, Input, Tabs } from "@chakra-
 import { Badge } from "@/shared/ui/badge";
 import Link from "next/link";
 import { Button } from "@/shared/ui/button";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { useAuth } from "@/features/auth/context/AuthContext";
-import { isValidDniRuc } from "@/features/auth/services/auth-service";
+import { isValidDniRuc } from "@/features/auth/services/authService";
 import {
   Lock,
   Mail,
@@ -120,7 +120,7 @@ export const LoginScreen: React.FC = () => {
       <Box py="12" maxW="36.25rem" mx="auto" px="4">
         <Box
           bg="surface.card"
-          borderRadius="2xl"
+          borderRadius="card"
           p={{ base: "6", md: "8" }}
           border="1px solid"
           borderColor="border.default"
@@ -130,8 +130,8 @@ export const LoginScreen: React.FC = () => {
           <VStack gap="6" align="center" textAlign="center">
             <Box
               p="4"
-              bg={isAdmin ? "purple.500/10" : "blue.500/10"}
-              color={isAdmin ? "purple.400" : "blue.400"}
+              bg={isAdmin ? "brand.marino/10" : "bg.hielo"}
+              color={isAdmin ? "accent.ink" : "text.accent"}
               borderRadius="full"
             >
               <ShieldCheck size={44} />
@@ -151,7 +151,7 @@ export const LoginScreen: React.FC = () => {
             </Badge>
 
             {profile && (
-              <VStack align="start" w="full" bg="whiteAlpha.50" p="4" borderRadius="xl" fontSize="xs" gap="1" textAlign="left">
+              <VStack align="start" w="full" bg="whiteAlpha.50" p="4" borderRadius="card" fontSize="xs" gap="1" textAlign="left">
                 <Text><strong>Nombre:</strong> {profile.fullName}</Text>
                 <Text><strong>DNI / RUC:</strong> {profile.dniRuc}</Text>
                 <Text><strong>Teléfono:</strong> {profile.phone}</Text>
@@ -223,7 +223,7 @@ export const LoginScreen: React.FC = () => {
     <Box py="12" maxW="33.75rem" mx="auto">
       <Box
         bg="surface.card"
-        borderRadius="2xl"
+        borderRadius="card"
         p={{ base: "6", md: "8" }}
         border="1px solid"
         borderColor="border.default"

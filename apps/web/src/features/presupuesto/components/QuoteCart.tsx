@@ -10,7 +10,7 @@ import React, { useId, useMemo } from "react";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import { Checkbox } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
-import { EmptyState } from "@/shared/ui/empty-state";
+import { EmptyState } from "@/shared/ui/emptyState";
 import { WINDOW_PRICING, formatSoles, priceWindow, quoteTotals, type WindowQuoteItem } from "@/entities/quote";
 import { QuoteCartLine } from "./QuoteCartLine";
 import { QuoteTotalsPanel } from "./QuoteTotalsPanel";
@@ -76,7 +76,7 @@ export const QuoteCart: React.FC<QuoteCartProps> = ({
 
         <Box
           p="4"
-          borderRadius="xl"
+          borderRadius="card"
           bg="bg.subtle"
           border="1px solid"
           borderColor="border.subtle"

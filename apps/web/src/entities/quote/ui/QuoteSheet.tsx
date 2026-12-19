@@ -12,7 +12,7 @@
 import React from "react";
 import { Box, Flex, Heading, Text, SimpleGrid, chakra } from "@chakra-ui/react";
 import { ShieldCheck } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { QUOTE_PRICING } from "../config/pricing";
 import { formatSoles as money } from "../lib/formatSoles";
 import type { QuoteSummary } from "../lib/quoteSummary";
@@ -60,7 +60,7 @@ export const QuoteSheet: React.FC<QuoteSheetProps> = ({ customer, quote, formatt
       p={{ base: "5", md: "10" }}
       bg="white"
       color="gray.900"
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="gray.200"
       boxShadow="cardLift"

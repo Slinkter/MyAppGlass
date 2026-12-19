@@ -20,7 +20,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
     <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap="4" mb="8">
       <Box
         p={{ base: "4", md: "6" }}
-        borderRadius="2xl"
+        borderRadius="card"
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
@@ -39,7 +39,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
               {stats.totalOrders} órdenes registradas
             </Text>
           </VStack>
-          <Box p="3" borderRadius="xl" bg="status.successSoft" color="var(--chakra-colors-status-success)">
+          <Box p="3" borderRadius="card" bg="status.successSoft" color="var(--chakra-colors-status-success)">
             <DollarSign size={22} style={{ flexShrink: 0 }} />
           </Box>
         </HStack>
@@ -47,7 +47,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
 
       <Box
         p={{ base: "4", md: "6" }}
-        borderRadius="2xl"
+        borderRadius="card"
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
@@ -66,7 +66,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
               Por transacción
             </Text>
           </VStack>
-          <Box p="3" borderRadius="xl" bg="status.infoSoft" color="var(--chakra-colors-status-info)">
+          <Box p="3" borderRadius="card" bg="status.infoSoft" color="var(--chakra-colors-status-info)">
             <TrendingUp size={22} style={{ flexShrink: 0 }} />
           </Box>
         </HStack>
@@ -74,7 +74,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
 
       <Box
         p={{ base: "4", md: "6" }}
-        borderRadius="2xl"
+        borderRadius="card"
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
@@ -93,7 +93,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
               Vidrios, barras y accesorios
             </Text>
           </VStack>
-          <Box p="3" borderRadius="xl" bg="bg.tint" color="var(--chakra-colors-accent-violet-soft)">
+          <Box p="3" borderRadius="card" bg="bg.tint" color="var(--chakra-colors-accent-violet-soft)">
             <Package size={22} style={{ flexShrink: 0 }} />
           </Box>
         </HStack>
@@ -101,7 +101,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
 
       <Box
         p={{ base: "4", md: "6" }}
-        borderRadius="2xl"
+        borderRadius="card"
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
@@ -120,7 +120,7 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
               Todos confirmados
             </Text>
           </VStack>
-          <Box p="3" borderRadius="xl" bg="status.successSoft" color="var(--chakra-colors-status-success)">
+          <Box p="3" borderRadius="card" bg="status.successSoft" color="var(--chakra-colors-status-success)">
             <FileCheck size={22} style={{ flexShrink: 0 }} />
           </Box>
         </HStack>

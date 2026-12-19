@@ -11,11 +11,11 @@ const fieldOutline = {
   fontSize: "md",
   bg: "surface.container",
   borderWidth: "1px",
-  borderColor: "border.default",
-  borderRadius: "xl",
+  borderColor: "border.input",
+  borderRadius: "field",
   transition: `border-color ${DUR_CSS.fast} ${EASE_SOFT}, background-color ${DUR_CSS.fast} ${EASE_SOFT}`,
   _placeholder: { color: "text.muted" },
-  _hover: { borderColor: "border.strong" },
+  _hover: { borderColor: "border.inputHover" },
   _focusVisible: {
     borderColor: "ring.primary",
     outline: "2px solid",
@@ -36,7 +36,7 @@ const fieldStudio = {
   ...fieldOutline,
   minH: "12",
   bg: "bg.surface",
-  borderRadius: "xl",
+  borderRadius: "field",
   px: "4",
   fontSize: "md",
 };
@@ -48,8 +48,8 @@ const fieldStudio = {
 const fieldClean = {
   ...fieldOutline,
   bg: "bg.surface",
-  borderColor: "border.warm",
-  _hover: { borderColor: "border.warmStrong" },
+  borderColor: "border.input",
+  _hover: { borderColor: "border.inputHover" },
   _invalid: {
     borderColor: "status.dangerText",
     outline: "2px solid",

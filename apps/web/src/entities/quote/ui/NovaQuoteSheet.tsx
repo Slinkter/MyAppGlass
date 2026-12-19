@@ -3,7 +3,7 @@
 import React from "react";
 import { Box, Flex, Heading, Text, SimpleGrid, chakra } from "@chakra-ui/react";
 import { ShieldCheck } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { computeSashes, priceWindow, quoteTotals, splitBodies } from "../lib/windowRules";
 import { formatSoles } from "../lib/formatSoles";
 import type { WindowQuoteItem } from "../model";
@@ -78,7 +78,7 @@ export const NovaQuoteSheet: React.FC<NovaQuoteSheetProps> = ({
       p={{ base: "5", md: "10" }}
       bg="white"
       color="gray.900"
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="gray.200"
       boxShadow="cardLift"

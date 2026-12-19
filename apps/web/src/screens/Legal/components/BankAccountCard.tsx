@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Flex, Box, Image, Text, Stack, HStack } from "@chakra-ui/react";
-import { BankAccount } from "@/shared/data/bank-accounts";
+import { BankAccount } from "@/shared/data/bankAccounts";
 import { CopyButton } from "@/shared/components/CopyButton";
 
 interface BankAccountCardProps extends Omit<BankAccount, 'logoBg'> {
@@ -48,7 +48,7 @@ export const BankAccountCard: React.FC<BankAccountCardProps> = ({
             w="48px"
             h="48px"
             bg="white"
-            borderRadius="xl"
+            borderRadius="card"
             display="flex"
             alignItems="center"
             justifyContent="center"

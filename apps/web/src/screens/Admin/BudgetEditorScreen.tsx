@@ -181,7 +181,7 @@ export const BudgetEditorScreen: React.FC<BudgetEditorScreenProps> = ({ numero, 
           <Spinner size="lg" color="brand.primary" />
         </HStack>
       ) : loadError ? (
-        <Box p="6" borderRadius="2xl" bg="surface.card" border="1px solid" borderColor="border.default" role="alert">
+        <Box p="6" borderRadius="card" bg="surface.card" border="1px solid" borderColor="border.default" role="alert">
           <Text color="text.heading" fontWeight="600">
             {loadError}
           </Text>

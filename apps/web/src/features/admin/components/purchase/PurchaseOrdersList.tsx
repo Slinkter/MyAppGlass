@@ -88,7 +88,7 @@ export const PurchaseOrdersList: React.FC<PurchaseOrdersListProps> = ({
 }) => {
   return (
     <Box
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"

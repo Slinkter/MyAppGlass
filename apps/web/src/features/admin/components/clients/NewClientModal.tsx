@@ -42,7 +42,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
           </Text>
           <Input
             required
-            borderRadius="xl"
+            borderRadius="field"
             placeholder="ej. Constructora Los Fresnos S.A.C."
             value={newClient.fullName}
             onChange={(e) => onChange({ ...newClient, fullName: e.target.value })}
@@ -56,7 +56,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             </Text>
             <Input
               required
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="8 u 11 dígitos"
               value={newClient.dniRuc}
               onChange={(e) => onChange({ ...newClient, dniRuc: e.target.value })}
@@ -69,7 +69,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             </Text>
             <Input
               required
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="974278303"
               value={newClient.phone}
               onChange={(e) => onChange({ ...newClient, phone: e.target.value })}
@@ -82,7 +82,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             Persona de contacto:
           </Text>
           <Input
-            borderRadius="xl"
+            borderRadius="field"
             placeholder="ej. Ing. residente o encargado de compras"
             value={newClient.contactName}
             onChange={(e) => onChange({ ...newClient, contactName: e.target.value })}
@@ -95,7 +95,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
           </Text>
           <Input
             type="email"
-            borderRadius="xl"
+            borderRadius="field"
             placeholder="contacto@empresa.com"
             value={newClient.email}
             onChange={(e) => onChange({ ...newClient, email: e.target.value })}
@@ -109,7 +109,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             </Text>
             <Input
               required
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="Av. Los Fresnos 1214"
               value={newClient.address}
               onChange={(e) => onChange({ ...newClient, address: e.target.value })}
@@ -122,7 +122,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             </Text>
             <Input
               required
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="La Molina"
               value={newClient.district}
               onChange={(e) => onChange({ ...newClient, district: e.target.value })}
@@ -135,7 +135,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
             Notas internas:
           </Text>
           <Input
-            borderRadius="xl"
+            borderRadius="field"
             maxLength={500}
             placeholder="ej. Prefiere coordinar por WhatsApp en la tarde"
             value={newClient.notes}
@@ -146,7 +146,7 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
         {statusMessage && (
           <Box
             p="3"
-            borderRadius="xl"
+            borderRadius="card"
             bg={statusMessage.type === "success" ? "status.successSoft" : "status.dangerSoft"}
             color={statusMessage.type === "success" ? "status.successText" : "status.dangerText"}
             border="1px solid"
@@ -158,10 +158,10 @@ export const NewClientModal: React.FC<NewClientModalProps> = ({
         )}
 
         <HStack justify="end" gap="2" pt="2" wrap="wrap">
-          <Button variant="outline" size="sm" borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="button" onClick={() => onClose()}>
+          <Button variant="outline" size="sm" borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="button" onClick={() => onClose()}>
             Cancelar
           </Button>
-          <Button size="sm" borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="submit" loading={actionLoading}>
+          <Button size="sm" borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="submit" loading={actionLoading}>
             <CheckCircle2 size={16} style={{ flexShrink: 0, marginRight: 6 }} />
             {isEditing ? "Guardar cambios" : "Guardar cliente"}
           </Button>

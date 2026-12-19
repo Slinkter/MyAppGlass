@@ -14,7 +14,7 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
   return (
     <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -37,7 +37,7 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
           </Text>
           <Input
             required
-            borderRadius="xl"
+            borderRadius="field"
             name="name"
             placeholder="ej. Constructora Los Fresnos S.A.C."
             value={clientForm.name}
@@ -50,7 +50,7 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
             DNI o RUC:
           </Text>
           <Input
-            borderRadius="xl"
+            borderRadius="field"
             name="dniRuc"
             placeholder="ej. 20606432870"
             value={clientForm.dniRuc}
@@ -63,7 +63,7 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
             Teléfono / Celular:
           </Text>
           <Input
-            borderRadius="xl"
+            borderRadius="field"
             name="phone"
             placeholder="ej. 974 278 303"
             value={clientForm.phone}
@@ -76,7 +76,7 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
             Distrito de Entrega:
           </Text>
           <Input
-            borderRadius="xl"
+            borderRadius="field"
             name="district"
             placeholder="ej. La Molina, Surco..."
             value={clientForm.district}

@@ -4,8 +4,8 @@ import React, { useState, useMemo, useCallback } from "react";
 import { Box, VStack, HStack, Heading, Text, Button, Input } from "@chakra-ui/react";
 import { FileSpreadsheet, Search } from "lucide-react";
 import { useRealtimeOrders } from "@/entities/order/api/useRealtimeOrders";
-import { Order } from "@/shared/schemas/ecommerce-schemas";
-import { exportOrdersToExcel } from "@/shared/utils/excel-export";
+import { Order } from "@/shared/schemas/ecommerceSchemas";
+import { exportOrdersToExcel } from "@/shared/utils/excelExport";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { ReportsMetrics } from "./reports/ReportsMetrics";
 import { OrdersList } from "./reports/OrdersList";
@@ -73,7 +73,7 @@ export const ReportsScreen: React.FC = () => {
 
         <Button
           variant="outline"
-          borderRadius="xl"
+          borderRadius="full"
           onClick={() => exportOrdersToExcel(orders)}
           size="md"
         >
@@ -86,7 +86,7 @@ export const ReportsScreen: React.FC = () => {
       <ReportsMetrics stats={stats} />
 
       {/* Buscador */}
-      <Box p="4" borderRadius="2xl" bg="surface.card" border="1px solid" borderColor="border.default" mb="6">
+      <Box p="4" borderRadius="card" bg="surface.card" border="1px solid" borderColor="border.default" mb="6">
         <HStack gap="2">
           <Box color="text.muted" pl="2">
             <Search size={18} style={{ flexShrink: 0 }} />
@@ -97,7 +97,7 @@ export const ReportsScreen: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="subtle"
             size="md"
-            borderRadius="xl"
+            borderRadius="field"
           />
         </HStack>
       </Box>

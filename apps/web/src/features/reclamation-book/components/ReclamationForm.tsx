@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { Box, Heading, Stack, Text, VStack, HStack, SimpleGrid } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { ReclamationFormProvider, useReclamationFormContext } from "./ReclamationFormContext";
 import PersonalInfoSection from "./PersonalInfoSection";
 import ProductSection from "./ProductSection";
@@ -72,7 +72,7 @@ const ReclamationFormInner: React.FC = () => {
       {/* Ficha Proveedor / Razón Social */}
       <Box
         bg="surface.card"
-        borderRadius={{ base: "xl", md: "2xl" }}
+        borderRadius="card"
         p={{ base: "3.5", sm: "5" }}
         mb={{ base: "6", md: "8" }}
         borderWidth="1px"

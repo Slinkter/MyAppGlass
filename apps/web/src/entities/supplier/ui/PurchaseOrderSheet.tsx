@@ -11,7 +11,7 @@
 
 import React from "react";
 import { Box, Flex, Heading, Text, chakra } from "@chakra-ui/react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { formatSoles } from "@/entities/quote/lib/formatSoles";
 import { groupBySupplier } from "../lib/groupBySupplier";
 import { SUPPLIER_LABELS } from "../model";
@@ -78,7 +78,7 @@ export const PurchaseOrderSheet: React.FC<PurchaseOrderSheetProps> = ({ order })
       p={{ base: "5", md: "10" }}
       bg="white"
       color="gray.900"
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="gray.200"
       boxShadow="cardLift"

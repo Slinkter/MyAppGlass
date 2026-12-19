@@ -124,7 +124,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           <Box
             role="alert"
             p="3"
-            borderRadius="xl"
+            borderRadius="card"
             bg="status.dangerSoft"
             border="1px solid"
             borderColor="status.dangerBorder"
@@ -222,7 +222,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           <Button
             variant="outline"
             size="sm"
-            borderRadius="xl"
+            borderRadius="full"
             flex={{ base: "1 1 100%", sm: "0 0 auto" }}
             onClick={onClose}
             disabled={loading}
@@ -232,7 +232,7 @@ export const ProjectFormModal: React.FC<ProjectFormModalProps> = ({
           </Button>
           <Button
             size="sm"
-            borderRadius="xl"
+            borderRadius="full"
             flex={{ base: "1 1 100%", sm: "0 0 auto" }}
             type="submit"
             loading={loading}

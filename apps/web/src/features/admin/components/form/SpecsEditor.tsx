@@ -60,7 +60,7 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
       {specs.length === 0 ? (
         <Box
           p="3"
-          borderRadius="xl"
+          borderRadius="card"
           border="1px dashed"
           borderColor="border.default"
           bg="bg.subtle"
@@ -75,7 +75,7 @@ export const SpecsEditor: React.FC<SpecsEditorProps> = ({
             <Box
               key={rowKeys[idx]}
               p="3"
-              borderRadius="xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="border.default"
               bg="surface.card"

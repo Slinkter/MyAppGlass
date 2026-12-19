@@ -5,8 +5,8 @@ import NextLink from "next/link";
 import { Box, Heading, HStack, Input, Text, Textarea, VStack } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { TOUCH_MIN } from "@/shared/constants/layout";
-import { companyData } from "@/shared/config/company-data";
-import { buildWhatsAppOrderMessage } from "@/features/tienda/cart-engine";
+import { companyData } from "@/shared/config/companyData";
+import { buildWhatsAppOrderMessage } from "@/features/tienda/cartEngine";
 import { formatSoles as money } from "@/entities/quote/lib/formatSoles";
 import { useCartStore } from "@/features/tienda/useCartStore";
 
@@ -40,7 +40,7 @@ export function CheckoutScreen() {
         </VStack>
       ) : (
         <VStack align="stretch" gap="6">
-          <Box p={{ base: "4", md: "6" }} borderWidth="1px" borderRadius="xl">
+          <Box p={{ base: "4", md: "6" }} borderWidth="1px" borderRadius="card">
             <Text fontWeight="bold" mb="3">
               Resumen
             </Text>
@@ -70,7 +70,7 @@ export function CheckoutScreen() {
             </VStack>
           </Box>
 
-          <Box p={{ base: "4", md: "6" }} borderWidth="1px" borderRadius="xl">
+          <Box p={{ base: "4", md: "6" }} borderWidth="1px" borderRadius="card">
             <Text fontWeight="bold" mb="3">
               Datos de envío o visita técnica
             </Text>

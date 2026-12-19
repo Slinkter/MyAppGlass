@@ -61,7 +61,7 @@ export const PhotoFrame: React.FC<PhotoFrameProps> = ({
       ref={ref}
       position="relative"
       overflow="hidden"
-      borderRadius="2xl"
+      borderRadius="card"
       bg="bg.subtle"
       style={{ aspectRatio: ratio }}
       {...rest}
@@ -89,8 +89,8 @@ export const GlassCaption: React.FC<GlassCaptionProps> = ({ title, children, ...
     bottom={{ base: "3", md: "5" }}
     maxW={{ md: "23.75rem" }}
     p={{ base: "4", md: "5" }}
-    borderRadius="2xl"
-    color="gray.900"
+    borderRadius="card"
+    color="text.heading"
     boxShadow="lg"
     {...glassLightOnPhoto}
     {...rest}
@@ -101,7 +101,7 @@ export const GlassCaption: React.FC<GlassCaptionProps> = ({ title, children, ...
       </Heading>
     )}
     {children && (
-      <Text fontSize="sm" color="gray.700" lineHeight="relaxed">
+      <Text fontSize="sm" color="text.body" lineHeight="relaxed">
         {children}
       </Text>
     )}
@@ -178,7 +178,7 @@ export interface MomentBandProps {
 export const MomentBand: React.FC<MomentBandProps> = ({ image, caption, ratio = "4 / 5" }) => (
   <PhotoFrame src={image.src} alt={image.alt} ratio={ratio} effect="rise" maxW="40rem" mx="auto" w="full">
     <GlassCaption left={{ base: "3", md: "5" }} right={{ base: "3", md: "5" }} maxW="none">
-      <Text as="span" fontFamily="heading" fontSize={{ base: "lg", md: "xl" }} color="gray.900" lineHeight="1.25" display="block">
+      <Text as="span" fontFamily="heading" fontSize={{ base: "lg", md: "xl" }} color="text.heading" lineHeight="1.25" display="block">
         {caption}
       </Text>
     </GlassCaption>
@@ -196,9 +196,9 @@ export interface CtaBandProps {
 export const CtaBand: React.FC<CtaBandProps> = ({ title, primary, secondary }) => (
   <Box
     p={{ base: "6", md: "10" }}
-    borderRadius="3xl"
+    borderRadius="modal"
     textAlign="center"
-    color="gray.900"
+    color="text.heading"
     boxShadow="lg"
     {...glassLightOnPhoto}
   >
@@ -212,7 +212,6 @@ export const CtaBand: React.FC<CtaBandProps> = ({ title, primary, secondary }) =
         px="6"
         flex="1"
         whiteSpace="nowrap"
-        _dark={{ bg: "gray.900", color: "white", _hover: { bg: "gray.800" } }}
       >
         <a href={primary.href} {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {primary.icon}
@@ -226,7 +225,6 @@ export const CtaBand: React.FC<CtaBandProps> = ({ title, primary, secondary }) =
           px="6"
           flex="1"
           whiteSpace="nowrap"
-          _dark={{ bg: "transparent", color: "gray.900", borderColor: "gray.900", _hover: { bg: "blackAlpha.100" } }}
         >
           <RouterLink href={secondary.href}>{secondary.label}</RouterLink>
         </Button>

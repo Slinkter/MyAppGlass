@@ -42,7 +42,7 @@ export const ConfirmDeleteDialog: React.FC<ConfirmDeleteDialogProps> = ({
       placement="center"
       scrollBehavior="inside"
     >
-      <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", sm: "480px" }} borderRadius="2xl" p="0" overflow="hidden">
+      <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", sm: "480px" }} borderRadius="modal" p="0" overflow="hidden">
         <DialogHeader p={{ base: "4", md: "5" }} borderBottom="1px solid" borderColor="border.subtle" bg="bg.subtle">
           <HStack justify="space-between" align="center">
             <HStack gap="2.5">

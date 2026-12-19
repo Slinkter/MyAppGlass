@@ -3,7 +3,7 @@
 import React from "react";
 import { Box, VStack, HStack, Heading, Text, Button, Input, Badge, Spinner } from "@chakra-ui/react";
 import { Package, Plus, Minus, Search } from "lucide-react";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 
 interface ProductPickerCardProps {
   products: Product[];
@@ -31,7 +31,7 @@ export const ProductPickerCard: React.FC<ProductPickerCardProps> = ({
   return (
     <Box
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -100,7 +100,7 @@ export const ProductPickerCard: React.FC<ProductPickerCardProps> = ({
               <HStack
                 key={prod.id || prod.sku}
                 p="3.5"
-                borderRadius="xl"
+                borderRadius="card"
                 bg="bg.subtle"
                 justify="space-between"
                 border="1px solid"

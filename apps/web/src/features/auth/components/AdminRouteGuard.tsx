@@ -36,7 +36,7 @@ export const AdminRouteGuard: React.FC<AdminRouteGuardProps> = ({ children }) =>
         mx="auto"
         my="16"
         p={{ base: "4", md: "8" }}
-        borderRadius="2xl"
+        borderRadius="card"
         bg="bg.surface"
         border="1px solid"
         borderColor="border.subtle"

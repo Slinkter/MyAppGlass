@@ -13,7 +13,7 @@ import {
     DialogRoot,
     DialogTitle,
 } from "@/shared/ui/dialog";
-import { CloseButton } from "@/shared/ui/close-button";
+import { CloseButton } from "@/shared/ui/closeButton";
 import React, { createContext, useContext, useEffect, useMemo } from "react";
 
 import { useGallery, UseGalleryReturn } from "@shared/hooks/ui/useGallery";
@@ -22,14 +22,14 @@ import { Skeleton } from "@/shared/ui/skeleton";
 
 const InternalViewer = dynamic(() => import("./gallery/GalleryViewer"), {
     ssr: false, // Opcional, pero recomendado para galerías pesadas
-    loading: () => <Skeleton flex="1" w="full" h="full" minH="0" borderRadius="3xl" />,
+    loading: () => <Skeleton flex="1" w="full" h="full" minH="0" borderRadius="modal" />,
 });
 
 const InternalThumbnails = dynamic(
     () => import("./gallery/GalleryThumbnails"),
     {
         ssr: false,
-        loading: () => <Skeleton h={{ base: "96px", md: "full" }} w={{ base: "full", md: "120px" }} borderRadius="xl" />,
+        loading: () => <Skeleton h={{ base: "96px", md: "full" }} w={{ base: "full", md: "120px" }} borderRadius="card" />,
     },
 );
 import { X } from "lucide-react";
@@ -173,7 +173,7 @@ const GalleryViewer: React.FC = () => {
             minH="0"
             w="100%"
             position="relative"
-            borderRadius="3xl"
+            borderRadius="modal"
             overflow="hidden"
         >
             <InternalViewer
@@ -257,7 +257,7 @@ const GalleryViewer: React.FC = () => {
                                 w={{ base: "94vw", md: "80vw" }}
                                 h={{ base: "75dvh", md: "80dvh" }}
                                 position="relative"
-                                borderRadius="2xl"
+                                borderRadius="card"
                                 overflow="hidden"
                                 boxShadow="0 25px 60px var(--chakra-colors-overlay-scrim)"
                                 onClick={(e) => e.stopPropagation()}
@@ -270,7 +270,7 @@ const GalleryViewer: React.FC = () => {
                                     objectFit="contain"
                                     loading="eager"
                                     fetchPriority="high"
-                                    borderRadius="2xl"
+                                    borderRadius="card"
                                 />
                             </Box>
                         </DialogBody>

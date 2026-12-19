@@ -7,7 +7,7 @@ import { formatSoles as money } from "@/entities/quote/lib/formatSoles";
 import type { QuoteSummary } from "@/entities/quote/lib/quoteSummary";
 
 export const QuoteSummaryCard: React.FC<{ summary: QuoteSummary }> = ({ summary }) => (
-  <Box bg="surface.card" p={{ base: "4", md: "6" }} borderRadius="2xl" border="1px solid" borderColor="border.default">
+  <Box bg="surface.card" p={{ base: "4", md: "6" }} borderRadius="card" border="1px solid" borderColor="border.default">
     <Heading size="md" mb="4" display="flex" alignItems="center" gap="2">
       <Receipt size={20} style={{ flexShrink: 0 }} /> Resumen estimado
     </Heading>

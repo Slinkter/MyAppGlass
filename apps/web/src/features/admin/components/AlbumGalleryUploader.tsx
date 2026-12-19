@@ -214,7 +214,7 @@ export const AlbumGalleryUploader: React.FC<AlbumGalleryUploaderProps> = ({
       {/* Zona de Drop para agregar imágenes al álbum */}
       <Box
         p={{ base: "3", md: "5" }}
-        borderRadius="xl"
+        borderRadius="card"
         border="2px dashed"
         borderColor={isDragging ? "brand.primary" : "border.subtle"}
         bg={isDragging ? "bg.tint" : "bg.subtle"}
@@ -268,7 +268,7 @@ export const AlbumGalleryUploader: React.FC<AlbumGalleryUploaderProps> = ({
           {items.map((item, index) => (
             <Box
               key={item.id || item.url}
-              borderRadius="xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="border.default"
               bg="surface.card"
@@ -325,9 +325,7 @@ export const AlbumGalleryUploader: React.FC<AlbumGalleryUploaderProps> = ({
                   <IconButton
                     aria-label="Eliminar foto"
                     size="2xs"
-                    variant="ghost"
-                    color="red.300"
-                    _hover={{ bg: "red.500", color: "white" }}
+                    variant="danger"
                     onClick={() => handleRemovePhoto(index)}
                   >
                     <Trash2 size={12} style={{ flexShrink: 0 }} />

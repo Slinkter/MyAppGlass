@@ -13,7 +13,7 @@ export const liquidGlassRegular = {
   borderWidth: { base: "0", md: "1px" },
   borderBottomWidth: "1px",
   borderColor: "border.default",
-  borderRadius: { base: "none", md: "2xl" },
+  borderRadius: { base: "none", md: "card" },
   boxShadow: { base: "none", md: "xl" },
   css: {
     "@media (min-width: 768px)": {

@@ -70,8 +70,8 @@ export function ContactFormSection({
 }: ContactFormSectionProps) {
   // Condiciones CSS (base/_dark) en lugar del hook de color mode: mismo HTML en servidor y cliente
   const inputBg = { base: "bg.subtle", _dark: "bg.subtle" };
-  const inputBorderColor = { base: "border.default", _dark: "border.default" };
-  const inputHoverBorderColor = { base: "border.strong", _dark: "border.strong" };
+  const inputBorderColor = { base: "border.input", _dark: "border.input" };
+  const inputHoverBorderColor = { base: "border.inputHover", _dark: "border.inputHover" };
   const inputFocusBg = { base: "white", _dark: "blackAlpha.800" };
 
   const errorSummaryRef = useRef<HTMLDivElement>(null);
@@ -100,7 +100,14 @@ export function ContactFormSection({
 
   return (
     <Box w="full">
-      <VStack align="flex-start" gap="7" as="form" onSubmit={handleSubmit}>
+      <VStack
+        align="flex-start"
+        gap="7"
+        as="form"
+        onSubmit={handleSubmit}
+        pb={{ base: "24", md: "0" }}
+        css={{ "& input, & textarea": { scrollMarginBottom: "24" } }}
+      >
         <VStack align="flex-start" gap="1">
           <HStack gap="2">
             <Box w="2" h="2" borderRadius="full" bg="text.accent" />
@@ -112,7 +119,7 @@ export function ContactFormSection({
             Formulario de Cotización
           </Heading>
           <Text fontSize="sm" color="text.muted">
-            Ingrese sus datos y detallamos su requerimiento en menos de 24 horas.
+            Ingrese sus datos y le respondemos en 24 horas hábiles.
           </Text>
         </VStack>
 
@@ -124,7 +131,7 @@ export function ContactFormSection({
             aria-labelledby="contact-error-summary-title"
             w="full"
             p="4"
-            borderRadius="xl"
+            borderRadius="card"
             borderWidth="1px"
             borderColor="status.dangerBorder"
             bg="status.dangerSoft"
@@ -197,7 +204,7 @@ export function ContactFormSection({
               value={formData.name}
               onChange={handleChange}
               onBlur={handleBlur}
-              borderRadius="xl"
+              borderRadius="field"
               size="lg"
               bg={inputBg}
               borderWidth="1px"
@@ -233,7 +240,7 @@ export function ContactFormSection({
               onChange={handleChange}
               onBlur={handleBlur}
               type="email"
-              borderRadius="xl"
+              borderRadius="field"
               size="lg"
               bg={inputBg}
               borderWidth="1px"
@@ -268,7 +275,7 @@ export function ContactFormSection({
               onChange={handleChange}
               onBlur={handleBlur}
               type="tel"
-              borderRadius="xl"
+              borderRadius="field"
               size="lg"
               bg={inputBg}
               borderWidth="1px"
@@ -303,7 +310,7 @@ export function ContactFormSection({
               value={formData.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              borderRadius="xl"
+              borderRadius="field"
               bg={inputBg}
               borderWidth="1px"
               borderColor={errors?.message ? "status.dangerText" : inputBorderColor}
@@ -402,7 +409,7 @@ export function ContactFormSection({
           </Button>
           <HStack gap="1" color="text.muted" fontSize="xs" justify="center">
             <Lock size={12} />
-            <Text fontWeight="600">Sus datos están protegidos. Respuesta en menos de 24 horas hábiles.</Text>
+            <Text fontWeight="600">Sus datos están protegidos. Respuesta en 24 horas hábiles.</Text>
           </HStack>
         </VStack>
       </VStack>

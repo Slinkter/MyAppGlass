@@ -3,7 +3,7 @@
 import React from "react";
 import { Box, VStack, HStack, Text, Button, Input, chakra } from "@chakra-ui/react";
 import { PlusCircle } from "lucide-react";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 import { AdminDialog } from "@/features/admin/components/form/AdminDialog";
 import type { InventoryStatusMessage } from "./productForm";
 
@@ -29,7 +29,7 @@ export const ReplenishStockModal: React.FC<ReplenishStockModalProps> = ({
   return (
     <AdminDialog eyebrow="Inventario" title="Entrada rápida de stock" maxW="md" onClose={onClose}>
       <VStack align="stretch" gap="4">
-        <Box p="3.5" borderRadius="xl" bg="bg.subtle" border="1px solid" borderColor="border.default">
+        <Box p="3.5" borderRadius="card" bg="bg.subtle" border="1px solid" borderColor="border.default">
           <Text fontSize="sm" fontWeight="bold" color="text.heading">
             {product.name}
           </Text>
@@ -48,7 +48,7 @@ export const ReplenishStockModal: React.FC<ReplenishStockModalProps> = ({
             inputMode="numeric"
             min="1"
             minH="11"
-            borderRadius="xl"
+            borderRadius="field"
             value={replenishQty}
             onChange={(e) => onQtyChange(Number(e.target.value))}
           />
@@ -58,7 +58,7 @@ export const ReplenishStockModal: React.FC<ReplenishStockModalProps> = ({
           <Box
             role="status"
             p="3"
-            borderRadius="xl"
+            borderRadius="card"
             bg={statusMessage.type === "success" ? "status.successSoft" : "status.dangerSoft"}
             color={statusMessage.type === "success" ? "status.successText" : "status.dangerText"}
             border="1px solid"
@@ -70,10 +70,10 @@ export const ReplenishStockModal: React.FC<ReplenishStockModalProps> = ({
         )}
 
         <HStack justify="end" gap="2" pt="2" wrap="wrap">
-          <Button variant="outline" borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} onClick={() => onClose()}>
+          <Button variant="outline" borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} onClick={() => onClose()}>
             Cancelar
           </Button>
-          <Button borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} loading={actionLoading} onClick={onConfirm}>
+          <Button borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} loading={actionLoading} onClick={onConfirm}>
             <PlusCircle size={16} aria-hidden="true" style={{ flexShrink: 0, marginRight: 6 }} />
             Confirmar ingreso
           </Button>

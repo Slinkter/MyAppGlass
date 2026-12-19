@@ -15,7 +15,7 @@ export const ProductSelector: React.FC<ProductSelectorProps> = ({ selectedProduc
     <Box
       bg="surface.card"
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
       backdropFilter="blur(16px)"
@@ -35,7 +35,7 @@ export const ProductSelector: React.FC<ProductSelectorProps> = ({ selectedProduc
               w="full"
               textAlign="left"
               p="4"
-              borderRadius="xl"
+              borderRadius="card"
               border="2px solid"
               borderColor={isSelected ? "brand.primary" : "border.default"}
               bg={isSelected ? "bg.subtle" : "surface.card"}

@@ -63,7 +63,7 @@ export const AdminPresupuestosScreen: React.FC = () => {
                   variant={view === v.id ? "primary" : "outline"}
                   size="sm"
                   minH="11"
-                  borderRadius="xl"
+                  borderRadius="full"
                   onClick={() => setView(v.id)}
                 >
                   {v.label}

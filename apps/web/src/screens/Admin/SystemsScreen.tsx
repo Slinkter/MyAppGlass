@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogCloseTrigger,
 } from "@/shared/ui/dialog";
-import { NativeSelectRoot, NativeSelectField } from "@/shared/ui/native-select";
+import { NativeSelectRoot, NativeSelectField } from "@/shared/ui/nativeSelect";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { SystemAdminTable } from "@/features/admin/components/SystemAdminTable";
 import { ConfirmDeleteDialog } from "@/features/admin/components/ConfirmDeleteDialog";
@@ -248,7 +248,7 @@ export const SystemsScreen: React.FC = () => {
         placement="center"
         scrollBehavior="inside"
       >
-        <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", md: "560px" }} borderRadius="2xl" p="0" overflow="hidden">
+        <DialogContent maxW={{ base: "calc(100% - var(--chakra-spacing-4))", md: "560px" }} borderRadius="modal" p="0" overflow="hidden">
           {viewing && (
             <>
               <DialogHeader p={{ base: "4", md: "5" }} borderBottom="1px solid" borderColor="border.subtle" bg="bg.subtle">

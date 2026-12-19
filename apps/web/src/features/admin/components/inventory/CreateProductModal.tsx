@@ -15,7 +15,7 @@ import {
 import { CheckCircle2 } from "lucide-react";
 import { AdminDialog } from "@/features/admin/components/form/AdminDialog";
 import { ImageUploadZone } from "@/features/admin/components/ImageUploadZone";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
 import type { InventoryStatusMessage, ProductFormData } from "./productForm";
 
 interface CreateProductModalProps {
@@ -55,7 +55,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               </Text>
               <Input
                 required
-                borderRadius="xl"
+                borderRadius="field"
                 value={formData.sku}
                 onChange={(e) => onChange({ ...formData, sku: e.target.value.toUpperCase() })}
               />
@@ -86,7 +86,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             </Text>
             <Input
               required
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="ej. Vidrio Templado 8mm Incoloro"
               value={formData.name}
               onChange={(e) => onChange({ ...formData, name: e.target.value })}
@@ -98,7 +98,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               Descripción o Detalle Técnico:
             </Text>
             <Input
-              borderRadius="xl"
+              borderRadius="field"
               placeholder="ej. Cristal de seguridad para mamparas y balcones..."
               value={formData.description}
               onChange={(e) => onChange({ ...formData, description: e.target.value })}
@@ -133,7 +133,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               <Input
                 type="number"
                 min="0"
-                borderRadius="xl"
+                borderRadius="field"
                 value={formData.stock}
                 onChange={(e) => onChange({ ...formData, stock: Number(e.target.value) })}
               />
@@ -146,7 +146,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
               <Input
                 type="number"
                 min="1"
-                borderRadius="xl"
+                borderRadius="field"
                 value={formData.minStockAlert}
                 onChange={(e) => onChange({ ...formData, minStockAlert: Number(e.target.value) })}
               />
@@ -162,7 +162,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 type="number"
                 step="0.01"
                 min="0"
-                borderRadius="xl"
+                borderRadius="field"
                 value={formData.unitPrice}
                 onChange={(e) => onChange({ ...formData, unitPrice: Number(e.target.value) })}
               />
@@ -176,7 +176,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
                 type="number"
                 step="0.01"
                 min="0"
-                borderRadius="xl"
+                borderRadius="field"
                 value={formData.costPrice}
                 onChange={(e) => onChange({ ...formData, costPrice: Number(e.target.value) })}
               />
@@ -196,7 +196,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           {statusMessage && (
             <Box
               p="3"
-              borderRadius="xl"
+              borderRadius="card"
               bg={statusMessage.type === "success" ? "status.successSoft" : "status.dangerSoft"}
               color={statusMessage.type === "success" ? "status.successText" : "status.dangerText"}
               border="1px solid"
@@ -223,10 +223,10 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
           )}
 
           <HStack justify="end" gap="2" pt="3" wrap="wrap">
-            <Button variant="outline" size="sm" borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="button" onClick={() => onClose()}>
+            <Button variant="outline" size="sm" borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="button" onClick={() => onClose()}>
               Cancelar
             </Button>
-            <Button size="sm" borderRadius="xl" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="submit" loading={actionLoading}>
+            <Button size="sm" borderRadius="full" flex={{ base: "1 1 100%", sm: "0 0 auto" }} type="submit" loading={actionLoading}>
               <CheckCircle2 size={16} style={{ flexShrink: 0, marginRight: 6 }} />
               {isEditing ? "Guardar Cambios" : "Crear Producto"}
             </Button>

@@ -4,7 +4,7 @@ import React from "react";
 import { Box, VStack, HStack, Heading, Text, Button, Spinner } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
 import { Printer, ChevronDown, ChevronUp } from "lucide-react";
-import type { Order } from "@/shared/schemas/ecommerce-schemas";
+import type { Order } from "@/shared/schemas/ecommerceSchemas";
 
 interface OrdersListProps {
   orders: Order[];
@@ -28,7 +28,7 @@ function formatOrderDate(createdAt: Order["createdAt"]): string {
 export const OrdersList: React.FC<OrdersListProps> = ({ orders, loading, expandedOrderId, onToggleExpand, onPrint }) => {
   return (
     <Box
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"

@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, VStack } from "@chakra-ui/react";
-import { DataListItem, DataListRoot } from "@/shared/ui/data-list";
+import { DataListItem, DataListRoot } from "@/shared/ui/dataList";
 import { LucideIcon } from "lucide-react";
 
 interface ProjectDetailItemProps {
@@ -21,7 +21,7 @@ const ProjectDetailItem: React.FC<ProjectDetailItemProps> = ({ icon: IconComp, l
       gap="5"
       p={{ base: "3", md: "5" }}
       bg="bg.subtle"
-      borderRadius="xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
       transition="transform 0.2s ease, border-color 0.2s ease"

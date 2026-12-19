@@ -6,7 +6,7 @@ import { RefreshCw } from "lucide-react";
 import { useRealtimeProducts } from "@/entities/product/api/useRealtimeProducts";
 import { useOrderDraft } from "@/features/admin/context/OrderDraftContext";
 import { useAuth } from "@/features/auth/context/AuthContext";
-import { Product } from "@/shared/schemas/ecommerce-schemas";
+import { Product } from "@/shared/schemas/ecommerceSchemas";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { OrderSuccessBanner } from "./sales/OrderSuccessBanner";
 import { ClientDataCard } from "./sales/ClientDataCard";
@@ -143,7 +143,7 @@ export const SalesOrderScreen: React.FC = () => {
         </VStack>
 
         {items.length > 0 && (
-          <Button variant="ghost" color="status.danger" size="sm" borderRadius="xl" onClick={clearDraft}>
+          <Button variant="ghost" color="status.danger" size="sm" borderRadius="full" onClick={clearDraft}>
             <RefreshCw size={14} style={{ flexShrink: 0, marginRight: 6 }} />
             Limpiar Borrador ({items.length} partidas)
           </Button>

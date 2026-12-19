@@ -50,7 +50,7 @@ export const cardRecipe = defineSlotRecipe({
       },
       /* Aura Studio: radio grande, borde fino, sin sombra; título en la fuente de títulos. */
       studio: {
-        root: { bg: "bg.surface", borderWidth: "1px", borderColor: "border.default", borderRadius: "3xl", boxShadow: "none" },
+        root: { bg: "bg.surface", borderWidth: "1px", borderColor: "border.default", borderRadius: "card", boxShadow: "none" },
         title: { fontFamily: "heading", fontWeight: "700", color: "text.heading" },
         description: { color: "text.muted" },
       },

@@ -33,7 +33,7 @@ const itemStyle = ({ active }: PillSharedProps) =>
     borderWidth: "1px",
     borderStyle: "solid",
     borderColor: active ? "brand.primary" : "transparent",
-    borderRadius: "xl",
+    borderRadius: "card",
     boxShadow: active ? "sm" : "none",
     transition: "border-color 0.2s ease, background-color 0.2s ease",
     _hover: { bg: "bg.surface/70" },
@@ -180,7 +180,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, sele
       borderWidth={{ base: "0", md: "1px" }}
       borderTopWidth="1px"
       borderColor="border.default"
-      borderRadius={{ base: "none", md: "2xl" }}
+      borderRadius={{ base: "none", md: "card" }}
       boxShadow={{ base: "none", md: "lg" }}
       p={{ base: "2", md: "1.5" }}
       css={{

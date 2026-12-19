@@ -42,7 +42,7 @@ export const dialogRecipe = defineSlotRecipe({
     variant: {
       /* Aura Studio: radio 3xl y título con peso 500. */
       studio: {
-        content: { borderRadius: "3xl", boxShadow: "xl" },
+        content: { borderRadius: "modal", boxShadow: "xl" },
         title: { fontWeight: "500" },
       },
     },

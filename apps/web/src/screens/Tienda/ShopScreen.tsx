@@ -78,7 +78,7 @@ export function ShopScreen() {
               <Box
                 p={{ base: "4", md: "6" }}
                 borderWidth="1px"
-                borderRadius="xl"
+                borderRadius="card"
                 bg="surface.card"
                 borderColor="border.default"
                 h="full"

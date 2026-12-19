@@ -59,8 +59,8 @@ export function TrackingSection({
 }: TrackingSectionProps) {
   // Condiciones CSS (base/_dark) en lugar del hook de color mode: mismo HTML en servidor y cliente
   const inputBg = { base: "bg.subtle", _dark: "bg.subtle" };
-  const inputBorderColor = { base: "border.default", _dark: "border.default" };
-  const inputHoverBorderColor = { base: "border.strong", _dark: "border.strong" };
+  const inputBorderColor = { base: "border.input", _dark: "border.input" };
+  const inputHoverBorderColor = { base: "border.inputHover", _dark: "border.inputHover" };
   const inputFocusBg = { base: "white", _dark: "blackAlpha.800" };
 
   const currentStageIndex = trackingResult ? getStageIndex(trackingResult.status) : 0;
@@ -87,7 +87,7 @@ export function TrackingSection({
             id="tracking-code-input"
             name="trackingCode"
             variant="outline" 
-            placeholder="Ej. resend-id-... o código oficial" 
+            placeholder="Ej. GYA-2026-0001"
             aria-label="Código de seguimiento"
             aria-invalid={!!trackingError}
             aria-describedby={trackingError ? "tracking-code-error" : undefined}
@@ -96,7 +96,7 @@ export function TrackingSection({
             fontSize={{ base: "16px", md: "sm" }}
             value={trackingId}
             onChange={handleTrackingChange}
-            borderRadius="xl"
+            borderRadius="field"
             bg={inputBg}
             borderWidth="1px"
             borderColor={trackingError ? "status.dangerText" : inputBorderColor}
@@ -118,7 +118,7 @@ export function TrackingSection({
             minW="11"
             h="11"
             px="6"
-            borderRadius="xl"
+            borderRadius="full"
           >
             BUSCAR
           </Button>
@@ -140,7 +140,7 @@ export function TrackingSection({
         )}
 
         {trackingResult && (
-          <Box w="full" p="4" bg="whiteAlpha.100" _dark={{ bg: "blackAlpha.400" }} borderRadius="xl" border="1px solid" borderColor="border.default">
+          <Box w="full" p="4" bg="whiteAlpha.100" _dark={{ bg: "blackAlpha.400" }} borderRadius="card" border="1px solid" borderColor="border.default">
             <VStack align="flex-start" gap="3" w="full">
               <HStack justify="space-between" w="full" wrap="wrap" gap="2">
                 <VStack align="start" gap="0">

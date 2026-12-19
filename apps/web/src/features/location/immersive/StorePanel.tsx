@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import { Clock, MapPin, Navigation } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import {
   STORE_DIRECTIONS_URL,
@@ -54,7 +54,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
             px="1"
             py="1"
             textAlign="left"
-            borderRadius="xl"
+            borderRadius="card"
             cursor="pointer"
             _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
           >
@@ -89,7 +89,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               minW={TOUCH_MIN}
               minH={TOUCH_MIN}
               h={TOUCH_MIN}
-              borderRadius="xl"
+              borderRadius="full"
             >
               <a
                 href={STORE_DIRECTIONS_URL}
@@ -181,7 +181,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               minH={TOUCH_MIN}
               minW={TOUCH_MIN}
               h={TOUCH_MIN}
-              borderRadius="xl"
+              borderRadius="full"
             >
               <a
                 href={STORE_DIRECTIONS_URL}

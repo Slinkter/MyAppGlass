@@ -79,14 +79,15 @@ export const EditorialCardsShowcase: React.FC = () => {
               address="La Molina, Lima"
               year="2026"
               image="/images/home-img_t01.webp"
-              onExplore={() => {}}
+              client="Constructora de ejemplo S.A.C."
+              href="#proyectos"
             />
             <ProjectCardContent
               residencial="Edificio Corporativo El Derby"
               address="Surco, Lima"
               year="2025"
               image="/images/home-img_t02.webp"
-              onExplore={() => {}}
+              href="#proyectos"
             />
           </SimpleGrid>
         </ShowcaseCard>

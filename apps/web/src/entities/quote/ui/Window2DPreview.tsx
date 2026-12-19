@@ -197,7 +197,7 @@ export const Window2DPreview: React.FC<Window2DPreviewProps> = ({
   return (
     <Box
       p="3"
-      borderRadius="xl"
+      borderRadius="card"
       bg="bg.subtle"
       border="1px solid"
       borderColor="border.subtle"

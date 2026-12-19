@@ -166,7 +166,7 @@ export const ServiceFormModal: React.FC<ServiceFormModalProps> = ({
           <Box
             role="alert"
             p="3"
-            borderRadius="xl"
+            borderRadius="card"
             bg="status.dangerSoft"
             border="1px solid"
             borderColor="status.dangerBorder"
@@ -234,7 +234,7 @@ export const ServiceFormModal: React.FC<ServiceFormModalProps> = ({
           maxFiles={15}
         />
 
-        <Accordion.Root multiple variant="outline" borderRadius="xl" borderColor="border.default">
+        <Accordion.Root multiple variant="outline" borderRadius="card" borderColor="border.default">
           <Accordion.Item value="ficha-tecnica">
             <Accordion.ItemTrigger minH="11" px="4" py="3" cursor="pointer">
               <HStack flex="1" justify="space-between">
@@ -318,7 +318,7 @@ export const ServiceFormModal: React.FC<ServiceFormModalProps> = ({
           <Button
             variant="outline"
             size="sm"
-            borderRadius="xl"
+            borderRadius="full"
             flex={{ base: "1 1 100%", sm: "0 0 auto" }}
             onClick={onClose}
             disabled={loading}
@@ -328,7 +328,7 @@ export const ServiceFormModal: React.FC<ServiceFormModalProps> = ({
           </Button>
           <Button
             size="sm"
-            borderRadius="xl"
+            borderRadius="full"
             flex={{ base: "1 1 100%", sm: "0 0 auto" }}
             type="submit"
             loading={loading}

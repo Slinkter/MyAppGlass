@@ -41,7 +41,7 @@ export const ServiceAdminTable: React.FC<ServiceAdminTableProps> = ({
 }) => {
   return (
     <Box
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"

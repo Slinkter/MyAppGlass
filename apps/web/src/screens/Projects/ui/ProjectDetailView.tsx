@@ -19,7 +19,7 @@ import {
 import { Button } from "@/shared/ui/button";
 import { Map, Image as Photo, Home, Building2, MapPin, Calendar } from "lucide-react";
 import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
-import { BUILD_SENTINEL } from "@/shared/config/build-sentinel";
+import { BUILD_SENTINEL } from "@/shared/config/buildSentinel";
 import { useProject } from "@/entities/project/api/useProjects";
 import { ProjectDetailSkeleton } from "@/entities/project/ui/ProjectSkeletons";
 import VisualViewer from "@/entities/project/ui/modal/VisualViewer";
@@ -152,14 +152,14 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                 w="full"
                 h={{ base: "20rem", sm: "23.75rem", md: "26rem" }}
                 position="relative"
-                borderRadius="3xl"
+                borderRadius="modal"
                 overflow="hidden"
               >
                 <Skeleton
                   loading={isPending}
                   h="full"
                   w="full"
-                  borderRadius="3xl"
+                  borderRadius="modal"
                 >
                   <VisualViewer
                     viewMode="map"

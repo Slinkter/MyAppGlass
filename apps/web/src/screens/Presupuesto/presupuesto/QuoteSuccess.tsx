@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Heading, Text, VStack, HStack } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { CheckCircle2, MessageCircle, Printer, RotateCcw } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 interface QuoteSuccessProps {
   quoteNumber: string;
@@ -19,7 +19,7 @@ export const QuoteSuccess: React.FC<QuoteSuccessProps> = ({ quoteNumber, total, 
   const whatsappLink = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <Box bg="surface.card" p={{ base: "4", md: "8" }} borderRadius="2xl" border="1px solid" borderColor="border.default" mb="8">
+    <Box bg="surface.card" p={{ base: "4", md: "8" }} borderRadius="card" border="1px solid" borderColor="border.default" mb="8">
       <VStack gap="4" align="start">
         <Heading size="lg" display="flex" alignItems="center" gap="2">
           <CheckCircle2 size={24} style={{ flexShrink: 0 }} /> Solicitud registrada

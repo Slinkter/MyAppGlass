@@ -156,7 +156,7 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
       <Box
         position="relative"
         w="full"
-        borderRadius="xl"
+        borderRadius="card"
         border="2px dashed"
         borderColor={
           errorMessage

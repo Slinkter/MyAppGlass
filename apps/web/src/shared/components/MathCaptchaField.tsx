@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import { Box, Flex, HStack, VStack, Text, Input, IconButton, chakra } from "@chakra-ui/react";
 import { RotateCcw, ShieldCheck, AlertCircle } from "lucide-react";
 import { generateMathChallenge, MathChallenge } from "@/shared/utils/mathCaptcha";
@@ -20,8 +20,24 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
   id = "math-captcha-input",
   name = "mathCaptchaAnswer",
 }) => {
-  const [challenge, setChallenge] = useState<MathChallenge | null>(() => generateMathChallenge());
+  // Empieza en null para que servidor y primer render de cliente coincidan (sin Math.random ni Date.now en render).
+  const [challenge, setChallenge] = useState<MathChallenge | null>(null);
   const [isRotating, setIsRotating] = useState(false);
+
+  // Última versión de value/onChange, para leerla en el efecto de montaje sin re-ejecutarlo.
+  const latestRef = useRef({ value, onChange });
+  useEffect(() => {
+    latestRef.current = { value, onChange };
+  });
+
+  // Tras la hidratación genera el reto y emite su token al padre, para que el token
+  // nunca quede vacío mientras el campo ya muestra una pregunta.
+  useEffect(() => {
+    const first = generateMathChallenge();
+    setChallenge(first);
+    const { value: currentValue, onChange: emit } = latestRef.current;
+    emit(currentValue, first.token);
+  }, []);
 
   const refreshChallenge = useCallback(() => {
     setIsRotating(true);
@@ -41,9 +57,9 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
       w="full"
       p="3.5"
       bg={error ? "status.dangerSoft" : "bg.subtle"}
-      borderRadius="xl"
+      borderRadius="card"
       borderWidth="1.5px"
-      borderColor={error ? "status.dangerBorder" : "border.default"}
+      borderColor={error ? "status.dangerBorder" : "border.input"}
       transition="background-color 0.2s ease, border-color 0.2s ease"
       _motionReduce={{ transition: "none" }}
     >
@@ -91,10 +107,10 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             alignItems="center"
             justifyContent="center"
             textAlign="center"
-            bg="bg.page"
-            borderRadius="lg"
+            bg="bg.surface"
+            borderRadius="field"
             borderWidth="1px"
-            borderColor={error ? "status.dangerBorder" : "border.default"}
+            borderColor={error ? "status.dangerBorder" : "border.input"}
             fontWeight="700"
             fontSize="md"
             color="text.heading"
@@ -120,10 +136,8 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
             flex={{ base: "none", sm: "1" }}
             minW="0"
             minH="12"
-            borderRadius="lg"
-            bg="bg.page"
-            borderWidth="1px"
-            borderColor={error ? "status.dangerBorder" : "border.default"}
+            variant="field"
+            {...(error ? { borderColor: "status.dangerBorder" } : {})}
             _focusVisible={{
               borderColor: error ? "status.dangerText" : "ring.primary",
               outline: "2px solid",

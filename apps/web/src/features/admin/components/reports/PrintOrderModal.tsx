@@ -3,9 +3,9 @@
 import React from "react";
 import { Box, VStack, HStack, Heading, Text, Button, Badge, SimpleGrid } from "@chakra-ui/react";
 import { Printer } from "lucide-react";
-import type { Order } from "@/shared/schemas/ecommerce-schemas";
+import type { Order } from "@/shared/schemas/ecommerceSchemas";
 import { AdminDialog } from "@/features/admin/components/form/AdminDialog";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 
 interface PrintOrderModalProps {
   order: Order;
@@ -16,7 +16,7 @@ interface PrintOrderModalProps {
 export const PrintOrderModal: React.FC<PrintOrderModalProps> = ({ order, onPrint, onClose }) => {
   return (
     <AdminDialog title="Guía de salida del pedido" maxW="3xl" onClose={onClose} hideHeader>
-      <Box bg="white" color="brand.ink" px={{ base: "4", md: "8" }} pb={{ base: "4", md: "8" }} pt="14" borderRadius="2xl" id="printable-order-guide">
+      <Box bg="white" color="brand.ink" px={{ base: "4", md: "8" }} pb={{ base: "4", md: "8" }} pt="14" borderRadius="card" id="printable-order-guide">
         {/* Cabecera del Documento */}
         <HStack justify="space-between" align="start" borderBottom="2px solid" borderBottomColor="brand.ink" pb="4" mb="4">
           <VStack align="start" gap="0">

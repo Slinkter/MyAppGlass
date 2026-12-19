@@ -114,7 +114,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               gridRow={isHero ? { lg: "span 2" } : undefined}
               position="relative"
               overflow="hidden"
-              borderRadius="2xl"
+              borderRadius="card"
               bg="bg.subtle"
               border="1px solid"
               borderColor="border.default"
@@ -200,7 +200,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               w="auto"
               maxW="full"
               objectFit="contain"
-              borderRadius="xl"
+              borderRadius="card"
             />
 
             <HStack gap={4}>

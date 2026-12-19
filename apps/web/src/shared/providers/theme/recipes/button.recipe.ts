@@ -3,7 +3,7 @@ import { EASE_SOFT, DUR_CSS } from "@/shared/constants/motion";
 
 /**
  * Receta de botones (apps/web/DESIGN.md): píldora, texto en oración, negro de marca.
- * - Variantes: `primary` (negro; blanco en modo oscuro), `outline`, `ghost` y `whatsapp` (verde accesible).
+ * - Variantes: `primary` (negro; blanco en modo oscuro), `outline`, `ghost`, `danger` (destructivo) y `whatsapp` (verde accesible).
  * - Todos los tamaños garantizan área táctil >= 44px (`minH: "11"`, `minW: "11"`).
  * - `transition` restringida a 2 propiedades; `:active` escala 0,98 (sin sombras ni elevación).
  */
@@ -46,6 +46,15 @@ const ghostButton = {
   _dark: { color: "gray.300", _hover: { bg: "state.hover", color: "white" }, _active: { bg: "state.pressed" } },
 } as const;
 
+/* Acción destructiva: fondo `status.dangerText` (>= 4,5:1 con texto blanco en claro; marino en oscuro). */
+const dangerButton = {
+  bg: "status.dangerText",
+  color: "white",
+  _hover: { opacity: 0.9 },
+  _active: { opacity: 0.8 },
+  _dark: { color: "brand.ink" },
+} as const;
+
 export const buttonRecipe = defineRecipe({
   base: {
     fontWeight: "600",
@@ -73,6 +82,7 @@ export const buttonRecipe = defineRecipe({
       coral: coralButton,
       outline: outlineButton,
       ghost: ghostButton,
+      danger: dangerButton,
       whatsapp: {
         // Verde accesible: blanco sobre #15803d da >= 4,5:1 (el #25D366 daba 1,98:1).
         bg: "brand.whatsappAccessible",
@@ -90,7 +100,7 @@ export const buttonRecipe = defineRecipe({
         gap: "2.5",
         px: "1.5",
         pr: "3",
-        borderRadius: "xl",
+        borderRadius: "full",
         borderWidth: "1px",
         borderColor: "transparent",
         bg: "transparent",

@@ -17,13 +17,13 @@ export const QuotePrompt: React.FC<QuotePromptProps> = ({ selectedProduct }) => 
     <Box
           bg="surface.card"
           p={{ base: "4", md: "6" }}
-          borderRadius="2xl"
+          borderRadius="card"
           border="2px solid"
-          borderColor="purple.400"
+          borderColor="accent.ink"
           boxShadow="md"
         >
           <HStack justify="space-between" mb="3">
-            <Heading size="md" color="purple.300" display="flex" alignItems="center" gap="2">
+            <Heading size="md" color="text.accent" display="flex" alignItems="center" gap="2">
               <Eye size={20} style={{ flexShrink: 0 }} /> Simulación Compuesta Lista
             </Heading>
             <Badge variant="success">Listo para Cotizar</Badge>

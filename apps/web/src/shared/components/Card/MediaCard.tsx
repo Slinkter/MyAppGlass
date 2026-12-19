@@ -132,7 +132,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
             px="3"
             py="1"
             borderRadius="full"
-            color="gray.900"
+            color="text.heading"
             {...glassLightOnPhoto}
           >
             {badge}
@@ -146,8 +146,8 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
           left={{ base: "2", md: "3" }}
           right={{ base: "2", md: "3" }}
           zIndex={2}
-          borderRadius={{ base: "xl", md: "2xl" }}
-          color="gray.900"
+          borderRadius="card"
+          color="text.heading"
           {...glassLightOnPhoto}
           p={{ base: "3", md: "4" }}
           justify="space-between"
@@ -159,7 +159,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
               as="h3"
               fontFamily="heading"
               fontSize={{ base: "xl", md: "2xl" }}
-              color="gray.900"
+              color="text.heading"
               fontWeight="700"
               letterSpacing="-0.02em"
               lineHeight="tight"
@@ -168,7 +168,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
               {title}
             </Heading>
             {description && (
-              <Text fontSize="sm" color="gray.700" lineClamp={2} fontWeight="normal">
+              <Text fontSize="sm" color="text.body" lineClamp={2} fontWeight="normal">
                 {description}
               </Text>
             )}

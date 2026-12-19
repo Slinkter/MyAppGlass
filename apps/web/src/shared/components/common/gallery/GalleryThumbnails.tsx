@@ -2,7 +2,7 @@
 import React, { useLayoutEffect } from "react";
 import { Flex, chakra } from "@chakra-ui/react";
 import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
-import { ScrollAreaRoot, ScrollAreaViewport, ScrollAreaScrollbar } from "@/shared/ui/scroll-area";
+import { ScrollAreaRoot, ScrollAreaViewport, ScrollAreaScrollbar } from "@/shared/ui/scrollArea";
 import { GalleryItem } from "@/shared/types/gallery";
 import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
 import { useImageReveal } from "@shared/components/Image/useImageReveal";
@@ -29,7 +29,7 @@ const GalleryThumbnailItem = React.memo(
         minW="11"
         minH="11"
         cursor="pointer"
-        borderRadius="xl"
+        borderRadius="card"
         borderWidth="2px"
         borderStyle="solid"
         borderColor={isSelected ? "text.heading" : "border.subtle"}
@@ -44,7 +44,7 @@ const GalleryThumbnailItem = React.memo(
           borderColor: isSelected ? "text.heading" : "border.strong",
         }}
       >
-        <ImageRevealSkeleton loaded={loaded} borderRadius="xl" />
+        <ImageRevealSkeleton loaded={loaded} borderRadius="card" />
         <ResponsiveImage
           sizes="96px"
           w="100%"

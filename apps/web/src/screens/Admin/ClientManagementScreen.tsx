@@ -18,12 +18,12 @@ import {
   FileSpreadsheet,
 } from "lucide-react";
 import { subscribeToClients, addClient, updateClient, setClientActive } from "@/entities/client/api/clientsRepository";
-import { clienteCrmSchema } from "@/shared/schemas/presupuesto-schema";
+import { clienteCrmSchema } from "@/shared/schemas/presupuestoSchema";
 import { ClientCard } from "@/entities/client/ui/ClientCard";
 import { NewClientModal } from "@/features/admin/components/clients/NewClientModal";
 import { EMPTY_NEW_CLIENT, type NewClientForm } from "@/features/admin/components/clients/newClientForm";
-import { ClientProfile } from "@/shared/schemas/ecommerce-schemas";
-import { exportToExcel } from "@/shared/utils/excel-export";
+import { ClientProfile } from "@/shared/schemas/ecommerceSchemas";
+import { exportToExcel } from "@/shared/utils/excelExport";
 import { AdminNav } from "@/widgets/AdminNav/AdminNav";
 import { useOrderDraft } from "@/features/admin/context/OrderDraftContext";
 import { useRouter } from "next/navigation";
@@ -198,11 +198,11 @@ export const ClientManagementScreen: React.FC = () => {
         </VStack>
 
         <HStack gap="3">
-          <Button variant="outline" borderRadius="xl" onClick={handleExportClients} size="md">
+          <Button variant="outline" borderRadius="full" onClick={handleExportClients} size="md">
             <FileSpreadsheet size={16} style={{ flexShrink: 0, marginRight: 6 }} />
             Exportar Excel
           </Button>
-          <Button borderRadius="xl" onClick={openCreateModal} size="md">
+          <Button borderRadius="full" onClick={openCreateModal} size="md">
             <UserPlus size={16} style={{ flexShrink: 0, marginRight: 6 }} />
             Registrar Cliente
           </Button>
@@ -210,7 +210,7 @@ export const ClientManagementScreen: React.FC = () => {
       </HStack>
 
       {/* Búsqueda */}
-      <Box p="4" borderRadius="2xl" bg="surface.card" border="1px solid" borderColor="border.default" mb="6">
+      <Box p="4" borderRadius="card" bg="surface.card" border="1px solid" borderColor="border.default" mb="6">
         <HStack gap="2">
           <Box color="text.muted" pl="2">
             <Search size={18} style={{ flexShrink: 0 }} />
@@ -221,7 +221,7 @@ export const ClientManagementScreen: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             variant="subtle"
             size="md"
-            borderRadius="xl"
+            borderRadius="field"
           />
         </HStack>
       </Box>
@@ -235,7 +235,7 @@ export const ClientManagementScreen: React.FC = () => {
           </Text>
         </Box>
       ) : filteredClients.length === 0 ? (
-        <Box p="16" textAlign="center" borderRadius="2xl" bg="surface.card" border="1px dashed" borderColor="border.default">
+        <Box p="16" textAlign="center" borderRadius="card" bg="surface.card" border="1px dashed" borderColor="border.default">
           <Text color="text.muted">No se encontraron clientes coincidentes con la búsqueda.</Text>
         </Box>
       ) : (

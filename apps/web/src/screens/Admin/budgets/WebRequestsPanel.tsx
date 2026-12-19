@@ -11,7 +11,7 @@ import { Box, VStack, HStack, Text, Input, SimpleGrid, Spinner, Badge } from "@c
 import { Search, Calculator, Phone, User } from "lucide-react";
 import { collection, query, orderBy, limit, onSnapshot } from "firebase/firestore";
 import { db } from "@/shared/lib/firebase";
-import { formatSoles } from "@/entities/quote";
+import { sheetSoles } from "@/entities/budget";
 
 export interface PresupuestoSolicitadoDoc {
   id: string;
@@ -69,7 +69,7 @@ export const WebRequestsPanel: React.FC = () => {
   return (
     <VStack align="stretch" gap="6">
       <Box maxW="450px">
-        <HStack bg="bg.panel" px="3" py="2" borderRadius="xl" border="1px solid" borderColor="border.subtle">
+        <HStack bg="bg.panel" px="3" py="2" borderRadius="card" border="1px solid" borderColor="border.subtle">
           <Search size={18} color="var(--chakra-colors-text-muted)" />
           <Input
             aria-label="Buscar solicitud"
@@ -87,7 +87,7 @@ export const WebRequestsPanel: React.FC = () => {
           <Spinner size="lg" color="brand.coral" />
         </HStack>
       ) : filtered.length === 0 ? (
-        <Box bg="bg.panel" p="8" borderRadius="2xl" border="1px solid" borderColor="border.subtle" textAlign="center">
+        <Box bg="bg.panel" p="8" borderRadius="card" border="1px solid" borderColor="border.subtle" textAlign="center">
           <Calculator size={40} style={{ margin: "0 auto", color: "var(--chakra-colors-text-muted)" }} />
           <Text mt="3" fontWeight="medium" color="text.heading">
             No se encontraron presupuestos
@@ -103,7 +103,7 @@ export const WebRequestsPanel: React.FC = () => {
               key={p.id}
               bg="bg.panel"
               p="5"
-              borderRadius="2xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="border.subtle"
               boxShadow="cardLift"
@@ -138,7 +138,7 @@ export const WebRequestsPanel: React.FC = () => {
                     Total cotizado:
                   </Text>
                   <Text fontSize="lg" fontWeight="bold" color="brand.coral">
-                    {formatSoles(p.total || 0)}
+                    {sheetSoles(p.total || 0)}
                   </Text>
                 </HStack>
               </VStack>

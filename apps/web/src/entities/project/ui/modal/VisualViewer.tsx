@@ -73,7 +73,7 @@ const VisualViewer: React.FC<VisualViewerProps> = React.memo(({ viewMode, lat, l
             <Box
               w="full"
               h="full"
-              borderRadius="3xl"
+              borderRadius="modal"
               overflow="hidden"
               boxShadow="2xl"
               border="1px solid"

@@ -2,13 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { reclamationFormSchema } from '@/shared/schemas/reclamation-schema';
+import { reclamationFormSchema } from '@/shared/schemas/reclamationSchema';
 
 /**
  * Contrato frontend <-> backend del Libro de Reclamaciones.
  * La fuente es `docs/08-seguridad-y-backend/api/openapi.json` (generado desde los schemas Zod del backend con
  * `pnpm run contract:generate`). Si este test falla, el frontend se desalineó del backend:
- * ajusta `packages/shared/src/schemas/reclamation-schema.ts` al contrato.
+ * ajusta `packages/shared/src/schemas/reclamationSchema.ts` al contrato.
  */
 
 type JsonSchema = {

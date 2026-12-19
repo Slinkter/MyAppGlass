@@ -15,8 +15,8 @@ import {
   DrawerTitle,
 } from "@/shared/ui/drawer";
 import { TOUCH_MIN } from "@/shared/constants/layout";
-import type { Product } from "@/shared/schemas/ecommerce-schemas";
-import { getCrossSells } from "@/features/tienda/cart-engine";
+import type { Product } from "@/shared/schemas/ecommerceSchemas";
+import { getCrossSells } from "@/features/tienda/cartEngine";
 import { formatSoles as money } from "@/entities/quote/lib/formatSoles";
 import { useCartStore } from "@/features/tienda/useCartStore";
 
@@ -44,7 +44,7 @@ export function CartDrawer({ catalog }: { catalog: Product[] }) {
           ) : (
             <VStack align="stretch" gap="3">
               {cart.lines.map((l) => (
-                <Box key={l.productId} p="3" borderWidth="1px" borderRadius="xl">
+                <Box key={l.productId} p="3" borderWidth="1px" borderRadius="card">
                   <Text fontSize="sm" fontWeight="semibold">
                     {l.name}
                   </Text>

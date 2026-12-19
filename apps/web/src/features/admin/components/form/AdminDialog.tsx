@@ -62,7 +62,7 @@ export const AdminDialog: React.FC<AdminDialogProps> = ({
       <DialogContent
         id={contentId}
         maxW={{ base: "calc(100% - var(--chakra-spacing-4))", md: maxW }}
-        borderRadius="2xl"
+        borderRadius="modal"
         {...glassSurface}
         boxShadow="cardLift"
         p="0"

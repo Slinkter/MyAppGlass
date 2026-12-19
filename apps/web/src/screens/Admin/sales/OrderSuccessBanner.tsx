@@ -15,7 +15,7 @@ export const OrderSuccessBanner: React.FC<OrderSuccessBannerProps> = ({ orderId,
     <Box
       p={{ base: "5", md: "8" }}
       mb="8"
-      borderRadius="2xl"
+      borderRadius="card"
       bg="status.successSoft"
       border="1px solid" borderColor="status.successBorder"
       backdropFilter="blur(16px)"
@@ -37,13 +37,13 @@ export const OrderSuccessBanner: React.FC<OrderSuccessBannerProps> = ({ orderId,
         </HStack>
 
         <HStack gap="3">
-          <Button asChild size="md" borderRadius="xl">
+          <Button asChild size="md" borderRadius="full">
             <Link href="/admin/reportes">
               <FileCheck size={16} style={{ flexShrink: 0, marginRight: 6 }} />
               Ver Historial de Ventas
             </Link>
           </Button>
-          <Button variant="outline" size="md" borderRadius="xl" onClick={() => onNewSale()}>
+          <Button variant="outline" size="md" borderRadius="full" onClick={() => onNewSale()}>
             Nueva Venta
           </Button>
         </HStack>

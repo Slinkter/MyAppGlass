@@ -33,6 +33,9 @@ export const semanticTokens = {
 
     // Borders (escala cálida line / line-strong según apps/web/DESIGN.md)
     "border.default": { value: { _light: "{colors.brand.line}", _dark: "rgba(255,255,255,0.08)" } },
+    "border.input": { value: { _light: "{colors.brand.lineInput}", _dark: "{colors.brand.lineInputDark}" } },
+    "border.inputHover": { value: { _light: "{colors.brand.ink}", _dark: "whiteAlpha.800" } },
+    "border.emphasized": { value: { _light: "{colors.brand.lineInput}", _dark: "{colors.brand.lineInputDark}" } },
     "border.subtle": { value: { _light: "{colors.hielo.200}", _dark: "rgba(255,255,255,0.08)" } },
     "border.strong": { value: { _light: "{colors.brand.lineStrong}", _dark: "rgba(255,255,255,0.14)" } },
     "border.warm": { value: { _light: "{colors.brand.line}", _dark: "rgba(255,255,255,0.08)" } },

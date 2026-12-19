@@ -92,7 +92,7 @@ export const SystemAdminTable: React.FC<SystemAdminTableProps> = ({
     {/* Escritorio (md en adelante): tabla */}
     <Box
       display={{ base: "none", md: "block" }}
-      borderRadius="2xl"
+      borderRadius="card"
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
@@ -161,7 +161,7 @@ export const SystemAdminTable: React.FC<SystemAdminTableProps> = ({
       {systems.map((system) => (
         <Box
           key={system.id}
-          borderRadius="2xl"
+          borderRadius="card"
           bg="surface.card"
           border="1px solid"
           borderColor="border.default"

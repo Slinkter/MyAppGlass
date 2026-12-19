@@ -75,6 +75,10 @@ export const colors = {
     /* Líneas frías derivadas del azul hielo. */
     line: { value: "#D5E0EA" },
     lineStrong: { value: "#B6C6D6" },
+    /* Borde de campos y casillas: >= 3:1 (WCAG 1.4.11) sobre blanco y sobre el relleno hielo. */
+    lineInput: { value: "#6B7F99" },
+    /* Igual en modo oscuro: gris neutro (sin tinte azul) sobre #121212 y sobre el relleno de 6 %. */
+    lineInputDark: { value: "#8A8A8A" },
   },
   status: {
     info: { value: "#38bdf8" },

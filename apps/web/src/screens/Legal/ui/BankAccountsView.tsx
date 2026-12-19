@@ -15,8 +15,8 @@ import {
     Mail,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { companyData } from "@/shared/config/company-data";
-import { bankAccountsData } from "@/shared/data/bank-accounts";
+import { companyData } from "@/shared/config/companyData";
+import { bankAccountsData } from "@/shared/data/bankAccounts";
 import AuraContainer from "@shared/components/aura/AuraContainer";
 import AuraHeader from "@shared/components/aura/AuraHeader";
 import { InfoItem } from "@/shared/components/InfoItem";
@@ -116,7 +116,7 @@ const BankAccountsView: React.FC = () => {
                                     w={{ base: "full", md: "240px" }}
                                     p="3"
                                     bg="white"
-                                    borderRadius="2xl"
+                                    borderRadius="card"
                                     boxShadow="md"
                                     position="relative"
                                     overflow="hidden"
@@ -127,7 +127,7 @@ const BankAccountsView: React.FC = () => {
                                         alt="QR Transferencias"
                                         w="full"
                                         h="auto"
-                                        borderRadius="xl"
+                                        borderRadius="card"
                                     />
                                 </Box>
 
@@ -173,7 +173,7 @@ const BankAccountsView: React.FC = () => {
                                         w="full"
                                         p="3.5"
                                         bg="surface.card"
-                                        borderRadius="2xl"
+                                        borderRadius="card"
                                         border="1px solid"
                                         borderColor="border.default"
                                         justify="space-between"

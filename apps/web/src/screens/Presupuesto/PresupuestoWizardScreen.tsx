@@ -2,21 +2,21 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Box, Heading, Text, VStack, HStack, Input, Checkbox } from "@chakra-ui/react";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { submitQuoteRequest } from "@/features/presupuesto/services/quoteService";
 import { WindowForm } from "@/features/presupuesto/components/WindowForm";
 import { QuoteCart } from "@/features/presupuesto/components/QuoteCart";
-import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { ConfirmDialog } from "@/shared/ui/confirmDialog";
 import { useQuoteCart } from "@/features/presupuesto/hooks/useQuoteCart";
 import { NovaQuoteSheet } from "@/entities/quote";
-import { normalizeMobile } from "@/features/presupuesto/schemas/quote-form-schema";
+import { normalizeMobile } from "@/features/presupuesto/schemas/quoteFormSchema";
 import { QUOTE_TEXTS } from "@/features/presupuesto/components/quoteTexts";
 import { priceWindow, quoteTotals } from "@/entities/quote/lib/windowRules";
 import { Button } from "@/shared/ui/button";
 import { ArrowLeft, CheckCircle2, Download, Phone } from "lucide-react";
 import type { WindowQuoteItem } from "@/entities/quote";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import Link from "next/link";
 
 const QUOTE_DATE_FORMATTER = new Intl.DateTimeFormat("es-PE", {
@@ -185,7 +185,7 @@ export const PresupuestoWizardScreen: React.FC = () => {
             <Box
               bg="bg.panel"
               p={{ base: "4", sm: "6" }}
-              borderRadius="2xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="border.subtle"
             >
@@ -293,7 +293,7 @@ export const PresupuestoWizardScreen: React.FC = () => {
             <Box
               bg="bg.panel"
               p="5"
-              borderRadius="2xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="border.subtle"
             >
@@ -333,7 +333,7 @@ export const PresupuestoWizardScreen: React.FC = () => {
             <HStack
               bg="status.successSoft"
               p="4"
-              borderRadius="xl"
+              borderRadius="card"
               border="1px solid"
               borderColor="status.success"
               color="text.heading"

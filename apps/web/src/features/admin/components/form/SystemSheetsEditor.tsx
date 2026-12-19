@@ -67,7 +67,7 @@ const SystemSheetCard: React.FC<SystemSheetCardProps> = ({
   return (
     <Box
       p="4"
-      borderRadius="xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
       bg="surface.card"
@@ -296,7 +296,7 @@ export const SystemSheetsEditor: React.FC<SystemSheetsEditorProps> = ({
       {systemSheets.length === 0 ? (
         <Box
           p="3"
-          borderRadius="xl"
+          borderRadius="card"
           border="1px dashed"
           borderColor="border.default"
           bg="bg.subtle"

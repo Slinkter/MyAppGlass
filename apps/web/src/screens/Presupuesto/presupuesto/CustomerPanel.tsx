@@ -4,7 +4,7 @@ import React from "react";
 import { Box, Heading, VStack, SimpleGrid, Field, Input } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { FileCheck, Send } from "lucide-react";
-import type { FieldErrors } from "@/features/presupuesto/schemas/quote-form-schema";
+import type { FieldErrors } from "@/features/presupuesto/schemas/quoteFormSchema";
 import type { QuoteCustomer } from "./types";
 
 interface CustomerPanelProps {
@@ -22,7 +22,7 @@ export const CustomerPanel: React.FC<CustomerPanelProps> = ({ customer, setCusto
     <Box
       bg="surface.card"
       p={{ base: "4", md: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.default"
      

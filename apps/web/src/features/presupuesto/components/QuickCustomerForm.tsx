@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Box, VStack, Heading, Text, Input, Checkbox, HStack } from "@chakra-ui/react";
 import { Button } from "@/shared/ui/button";
 import { QUOTE_TEXTS } from "./quoteTexts";
-import { validateQuickCustomer, type FieldErrors } from "../schemas/quote-form-schema";
+import { validateQuickCustomer, type FieldErrors } from "../schemas/quoteFormSchema";
 import Link from "next/link";
 
 export interface QuickCustomerFormProps {
@@ -47,7 +47,7 @@ export const QuickCustomerForm: React.FC<QuickCustomerFormProps> = ({
       onSubmit={handleSubmit}
       bg="bg.panel"
       p={{ base: "4", sm: "6" }}
-      borderRadius="2xl"
+      borderRadius="card"
       border="1px solid"
       borderColor="border.subtle"
       maxW="560px"
