@@ -32,7 +32,7 @@ Eres un diseñador-ingeniero senior de sistemas de diseño. Mantienes el catálo
 
 ## Restricciones (de CLAUDE.md)
 - Tokens del tema: sin hex, `rgba`, `colorPalette`, degradados, emojis ni `100vh` en componentes.
-- Datos de la empresa solo desde `companyData` (`@/shared/config/company-data`).
+- Datos de la empresa solo desde `companyData` (`@/shared/config/companyData`).
 - No cambies páginas del sitio real ni el navbar o footer reales; tu alcance es `apps/web/src/screens/DesignSystem/` y, solo si es imprescindible, los componentes compartidos de movimiento (`shared/components/motion`, `shared/constants/motion.ts`).
 - No hagas commit ni merge ni deploy. No crees archivos `.md`; el trabajo abierto se anota en `docs/PENDIENTES.md` y lo terminado en `docs/05_CHANGELOG.md` solo si el dueño lo pide.
 - No toques `firebase.json` ni nada marcado como congelado en `AGENTS.md`.

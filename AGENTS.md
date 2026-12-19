@@ -97,15 +97,18 @@ packages/shared/   @gya/shared — companyData, SITE_URL, schemas del contrato
 
 ## 3. Reglas de negocio (decididas por el dueño)
 
-**Identidad y contacto** — fuente única: `companyData` de `@/shared/config/company-data` (reexporta
+**Identidad y contacto** — fuente única: `companyData` de `@/shared/config/companyData` (reexporta
 `@gya/shared`). Razón social literal: `"GLASS & ALUMINUM COMPANY S.A.C."`. Dirección
 **Av. Los Fresnos 1250 - La Molina**; WhatsApp **974 278 303**; correo **acueva@gyacompany.com**.
 La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
 
 - Nombre completo siempre; sin nombre corto.
 - Trato de **usted** al cliente. Fundada en 2021; 4 personas. Emite boleta o factura.
-- Zona con proyectos: **La Molina, Surco, San Borja, San Isidro y Miraflores**. Fuera de ahí solo casos
-  cercanos; no se aceptan proyectos en otros distritos.
+- Zona (decidido por el dueño el 2026-12-19): **solo La Molina** para trabajos pequeños. Excepción: obras
+  grandes de construcción, caso por caso. No escriba el monto de referencia en textos públicos; el texto
+  público dice simplemente "Solo La Molina". Las obras entregadas en otros distritos siguen visibles en
+  Proyectos (son obras reales). Solo existe la landing `/vidrieria/la-molina`; Surco, San Borja, San Isidro
+  y Miraflores se retiraron (redirect 301 pendiente en `firebase.json`).
 - La empresa **no fabrica** perfiles ni vidrio: compra a proveedores y ensambla/instala. El cliente no
   ve proveedores, sus fotos ni sus planos.
 
@@ -167,6 +170,10 @@ se eliminó en `2ca4f3e`; no lo reactives sin pedido explícito. No es cotizador
   `colorPalette` ni `bg`/`_hover` a mano; tokens de Chakra v3 (sin hex, `rgba` ni `px` sueltos); targets
   táctiles ≥ 44 px; `dvh` en vez de `100vh`; máximo 2 propiedades en `transition`. Detalle:
   `apps/web/DESIGN.md` §3.
+- **Skill `apple-design` (Emil Kowalski, instalada el 2026-12-19 solo en este proyecto):** la marca v2 y
+  `apps/web/DESIGN.md` mandan sobre ella. Úsela solo para movimiento, gestos y accesibilidad (movimiento y
+  transparencia reducidos); no para materiales de vidrio ni tipografía del sistema. No nombre ni describa
+  componentes con estilos de terceros ("Liquid Glass", "Apple"): el nombre dice lo que se ve.
 - **Logger:** `@/shared/utils/logger.ts`; nunca `console.log` en producción.
 - **Datos:** servicios, proyectos, tienda, pedidos y presupuestos se leen/escriben en Firestore desde el
   cliente (`shared/api`, repositorios en `entities/*/api`). `/admin` está protegido con `AdminRouteGuard`.

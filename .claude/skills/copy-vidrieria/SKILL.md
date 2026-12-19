@@ -6,7 +6,7 @@ description: Use al redactar o revisar textos de la web, presupuestos o docs de 
 # Copy de la vidriería
 
 - Trato de **usted**. Frases cortas, concretas, como habla un maestro de obra serio; nada robótico ni de publicidad inflada.
-- Nombre completo: "Glass & Aluminum Company S.A.C." (sin nombre corto). Datos de contacto solo de `companyData` (`@/shared/config/company-data`).
+- Nombre completo: "Glass & Aluminum Company S.A.C." (sin nombre corto). Datos de contacto solo de `companyData` (`@/shared/config/companyData`).
 - Ortografía: "antirruido" (doble r) y "vidrio y aluminio" (singular).
 - La empresa **no fabrica**: compra a proveedores, ensambla e instala. No digas "fabricamos" ni "producción propia".
 - Nunca nombres de proveedores ni "Vidriería Chalo Reyes" en nada visible al cliente.

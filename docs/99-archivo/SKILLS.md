@@ -10,13 +10,13 @@ Generado el 2026-11-02 a partir de `skills-lock.json`, `.agents/skills/` y `~/.c
 
 Están en `.agents/skills/` y el lock en `docs/99-archivo/skills-lock.json`. **Al clonar el repo ya vienen incluidas**; no hace falta instalarlas de nuevo.
 
-Total: **32 skills** en `.agents/skills/`. `apple-design` es una skill de usuario (`.claude/skills/`, ignorada por git) y se restaura aparte. Último cambio del lock: 2026-11-02.
+Total: **32 skills** en `.agents/skills/`. `apple-design` es una skill de usuario (`.claude/skills/apple-design/`, ignorada por git) y se restaura aparte. Último cambio del lock: 2026-11-02.
 
-`ui-ux-pro-max` también está copiada en `.claude/skills/ui-ux-pro-max/` (ignorada por git) para que Claude Code la cargue. Para restaurarla: `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -a claude-code`.
+`ui-ux-pro-max` también está copiada en `.claude/skills/ui-ux-pro-max/` (esta sí está versionada en git; verificado el 2026-12-19) para que Claude Code la cargue. Para restaurarla: `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -a claude-code`.
 
 | Skill | Origen (GitHub) | Ruta en el origen |
 |---|---|---|
-| apple-design | dickwu/apple-design-skill | SKILL.md (se instala en `.claude/skills/apple-design`, carpeta ignorada por git; restaurar con `npx skills add dickwu/apple-design-skill -a claude-code`) |
+| apple-design | emilkowalski/skills | skills/apple-design/SKILL.md (un solo archivo, MIT; instalada el 2026-12-19 en `.claude/skills/apple-design` con `npx skills@latest add emilkowalski/skills --skill apple-design -a claude-code`). Sustituye a la versión anterior `dickwu/apple-design-skill`, de donde probablemente venían las citas `maps.md` y `liquid-glass.md` de los componentes de ubicación. Alcance: solo movimiento, gestos y accesibilidad; la marca v2 manda (AGENTS.md §4). Su referencia a `../animation-performance/SKILL.md` no está instalada. `.gitignore` la ignora desde el 2026-12-19 (`.claude/skills/apple-design/`): se instala por usuario y no va en git |
 | extension-to-functions-codebase | firebase/agent-skills | skills/extension-to-functions-codebase |
 | find-skills | vercel-labs/skills | skills/find-skills |
 | firebase-ai-logic-basics | firebase/agent-skills | skills/firebase-ai-logic-basics |

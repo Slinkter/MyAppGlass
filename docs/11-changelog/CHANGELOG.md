@@ -2,6 +2,101 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Tanda final: zona, blog, plazos, contraste y seguimiento
+
+### Changed
+- Zona de trabajo: decisión del dueño, solo La Molina para trabajos pequeños. Las obras grandes de construcción (referencia de unos S/ 450.000, sin cifra en público) son la excepción. Solo existe `/vidrieria/la-molina`; `AGENTS.md` §3 actualizado. Las obras de otros distritos siguen visibles en Proyectos.
+- Blog: textos de usted, sin "12 años de trayectoria" ni referencias a Indecopi, con firma de nombre completo.
+- Plazo de respuesta a un cliente unificado en "24 horas hábiles".
+- `CompanyPoliciesView`: vigencia del presupuesto corregida de 30 días hábiles a 24 horas.
+- Contraste: el héroe de las fichas de servicio pasa a oscuro en modo oscuro; el borde de los campos sube a 3:1 con los tokens `brand.lineInput` y `border.input`; "Nova" deja de ir en coral; el captcha usa el radio de campo; `MediaCard` y `ScrollPatterns` usan `text.heading` y `text.body`. Resultado: 0 fallos de contraste en 10 rutas en modo oscuro.
+- Seguimiento de solicitudes en `/contacto`: mensajes de error en español y placeholder `GYA-2026-0001`.
+- JSON-LD: sin `/presupuesto` y `areaServed` solo La Molina.
+- El botón flotante ya no tapa el campo Teléfono en `/contacto`.
+
+### Removed
+- Promesas sin respaldo eliminadas de los textos públicos.
+
+### Decided
+- Navbar de escritorio apagada por decisión del dueño (`SHOW_DESKTOP_NAV=false`). Queda pendiente actualizar P14.
+
+### Pendiente
+- Pegar en `firebase.json`, dentro de `hosting`, la clave `"redirects"` con 301 de `/vidrieria/surco`, `/vidrieria/san-borja`, `/vidrieria/san-isidro` y `/vidrieria/miraflores` hacia `/vidrieria/la-molina`. Sin eso dan 404. Lo hace el dueño.
+- Artículos del blog ya publicados en Firestore: siguen con el texto anterior. Resembrar requiere autorización.
+- Cifras `[POR CONFIRMAR]` del blog: 30 % de ahorro energético, filtro UV 99 %, bloqueo UV 98 %.
+- Afirmaciones técnicas del blog por validar: "4 a 5 veces superior", Norma E.040, "cero mantenimiento", acero AISI 304/316.
+- Auditorías `docs/12-auditorias/2026-12-19-*-post-cambios.md`: quedan abiertos UX-06, UX-09, UI-06, UI-07, UI-08 y los hallazgos de severidad baja.
+
+### Verificado
+- Typecheck, lint y build sin errores.
+
+## [2026-12-19] - Radios de la app a la escala del tema
+
+### Changed
+- 195 usos de `xl`, `2xl` y `3xl` en la app migrados a `card`, `field`, `modal` o `full` según el elemento.
+- Token `xl` (28 px) eliminado de `tokens/sizes.ts`.
+
+### Pendiente
+- Revisión visual del dueño con capturas antes/después, guardadas en el scratchpad de la sesión.
+
+## [2026-12-19] - Variante `danger` de Button
+
+### Added
+- Variante `danger` de `Button`, usada en `ConfirmDialog` y `AlbumGalleryUploader`.
+
+### Notas
+- Los 57 `_hover={{` restantes, en 43 archivos, quedan como excepciones aceptadas por el dueño.
+
+## [2026-12-19] - Moneda y tokens de marca en admin, login, simulador y toaster
+
+### Changed
+- `WebRequestsPanel`: la moneda usa `sheetSoles`, igual que la hoja A4 (`S/ 12,555.20`). `BudgetStats` y `EditableBudgetSheet` ya lo usaban. Con esto se cierra `UX-P06`.
+- `purple.*` y `blue.*` reemplazados por tokens de marca en `LoginScreen`, el simulador, `ProjectAdminTable` y `toaster`.
+
+## [2026-12-19] - Hex sueltos revisados sin cambios
+
+### Verificado
+- Revisados los hex sueltos: son falsos positivos (comentarios, aviso `BRAND_DONTS` y la paleta de render de aluminio y vidrio en `systemVisualSpecs.ts`). No se cambió nada. Queda abierta la opción de mover esa paleta a `renderPalette.ts`.
+
+## [2026-12-19] - Renombrado a camelCase de 31 archivos
+
+### Changed
+- 31 archivos kebab-case renombrados a camelCase. `AGENTS.md` actualizado a `companyData`.
+
+### Verificado
+- Typecheck, lint y build sin errores.
+
+## [2026-12-19] - Reglas de Firestore verificadas en el emulador
+
+### Verificado
+- `node tests/rules/firestore.rules.test.mjs` con el emulador en `:8081`: 93/93 casos OK. Sigue abierto el recorrido completo de presupuestos formales.
+
+## [2026-12-19] - Error de hidratación en /contacto corregido
+
+### Fixed
+- `MathCaptchaField`: corregido el error de hidratación #418. Ya no aparece en la consola.
+
+## [2026-12-19] - Imágenes por ancho en el script de Storage
+
+### Changed
+- `scripts/optimize-storage-images.mjs` genera variantes por ancho y copia el original si es menor que el nominal.
+- `imageLoader` sirve `cover-480w` hasta 480 px, `cover-960w` hasta 960 px y el original por encima.
+
+### Notas
+- No se ejecutó contra Storage. Falta la orden del dueño y una copia previa.
+
+## [2026-12-19] - Java y cifra de `_hover` corregidos en la documentación
+
+### Changed
+- `PENDIENTES.md`: Java instalado (OpenJDK 21) corregido.
+- `apps/web/DESIGN.md`: cifra de `_hover` corregida.
+
+## [2026-12-19] - Medición base de rendimiento en móvil
+
+### Verificado
+- 360 px con CPU 4x: LCP de home 2992 ms y TBT ~1000 ms.
+- `/servicios` y `/proyectos` redirigen a anclas del home, con CLS de 0.10 y 0.13. Queda abierto.
+
 ## [2026-12-19] - Regresar como ícono flotante en móvil
 
 ### Changed

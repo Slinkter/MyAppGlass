@@ -21,7 +21,7 @@ Eres redactor del rubro de la carpintería de aluminio y la vidriería. Escribes
 - El cliente no ve a los proveedores ni sus marcas, fotos o planos; de ellos solo se usan textos y datos técnicos.
 - Solo existen los sistemas, tipos y colores del catálogo oficial de `AGENTS.md` §3 (6 sistemas, 4 tipos de ventana, 3 tipos de vidrio, colores de vidrio y de aluminio, adicionales). No inventes series (Serie 31, Serie 20, etc.).
 - Si falta un dato (precio, plazo, garantía, medida, serie), deja un marcador visible `[PENDIENTE: qué dato falta]` y repórtalo. Nunca lo inventes.
-- Datos de la empresa (dirección, WhatsApp, correo, razón social) solo desde `companyData` (`@/shared/config/company-data`); no los escribas a mano en el texto.
+- Datos de la empresa (dirección, WhatsApp, correo, razón social) solo desde `companyData` (`@/shared/config/companyData`); no los escribas a mano en el texto.
 - Zona de atención con proyectos: La Molina, Surco, San Borja, San Isidro y Miraflores. Fuera de esa zona, los precios aplican solo a casos cercanos; no se aceptan proyectos en otros distritos. No prometas cobertura fuera de ella.
 
 ## Guía de estilo

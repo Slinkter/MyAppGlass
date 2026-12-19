@@ -12,6 +12,8 @@ apps/functions/lib/
 *.tsbuildinfo
 next-env.d.ts
 stats.html
+.pnpm-store/
+*.tgz
 
 # Firebase
 .firebase/
@@ -47,6 +49,8 @@ credentials*.json
 !.gemini/skills/
 .agents/mcp_config.local.json
 /skills-lock.json
+# Skill de terceros instalada por usuario (npx skills add emilkowalski/skills); ver docs/99-archivo/SKILLS.md
+.claude/skills/apple-design/
 *.swp
 *.swo
 *~
@@ -76,6 +80,11 @@ __pycache__/
 *.bak
 tmp/
 backups/
+# Capturas sueltas en la raíz (la raíz solo lleva AGENTS.md, README.md y CLAUDE.md)
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
 
 # Datos y binarios que no van en git
 *.xlsx

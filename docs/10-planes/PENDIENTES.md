@@ -11,13 +11,14 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-12-17, rama `chore/migrate-ts7-oxlint-oxfmt`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+Última revisión: 2026-12-19 (tanda final, ver "Bloque en curso: tanda final"), rama `chore/migrate-ts7-oxlint-oxfmt`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
 ### Estado de la rama actual
 
 `chore/migrate-ts7-oxlint-oxfmt` se fusiona a `main` (autorizado por el dueño el 2026-12-17): migración a TS 7 / Next 16.5 / Oxlint / Oxfmt, `apps/functions` migrado a TypeScript (ADR 0012 Fase 2), Olas 1 y 2 de arquitectura, rediseño de home y panel, modo oscuro en negro neutro, React Doctor 92 y cierre UX/UI. Las ramas `feat/editor-hoja-a4`, `refactor/ai-first-docs-design-system` y `feat/dashboard-proveedores` ya no existen (salvo la última en local).
 
-- **Contradicción a resolver con el dueño:** el changelog registra modo oscuro en negro neutro (`#121212`/`#1E1E1E`) y navbar de escritorio retirado (`SHOW_DESKTOP_NAV`), mientras `AGENTS.md` §3 presenta el negro como retirado del color de marca y la barra de 4 enlaces (P14) como aprobada.
+- **Navbar de escritorio:** apagada por decisión del dueño (`SHOW_DESKTOP_NAV=false`, 2026-12-19). Falta actualizar P14, porque la barra de 4 enlaces que aprobó allí no se ve en escritorio.
+- **Contradicción a resolver con el dueño:** el changelog registra modo oscuro en negro neutro (`#121212`/`#1E1E1E`), mientras `AGENTS.md` §3 presenta el negro como retirado del color de marca.
 - **Specs nuevos (borrador para revisar):** `docs/06-presupuestos/especificaciones/` — `crm-admin-servicios-proyectos.md`, `cotizador-cliente.md` y `presupuestos-formales.md`, con historias de usuario (HU), reglas de negocio (RN) y criterios de aceptación (AC).
 - **Hecho:** fusión de `chore/migrate-ts7-oxlint-oxfmt` a `main` autorizada por el dueño el 2026-12-17. Ya está en `main`; se registra en el changelog.
 
@@ -25,36 +26,51 @@
 
 Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente, planos 2D arquitectónicos CAD (`F`, flechas, discontinuas, sin cotas para el cliente), hoja A4 editorial alineada a `DESIGN.md` (ADR 0009), anexo de croquis de 9 tarjetas por hoja, PDF sin hoja en blanco final, auditoría UX/UI cerrada (`docs/12-auditorias/2026-12-15-presupuesto-a4-ux-ui.md`) y PDF de functions rehecho con el diseño de Figma. El editor ya está en `main`. Abierto:
 
-- **Formato de moneda en tarjeta superior del detalle (`UX-P06`):** hoy muestra `S/ 12 555,20` frente a `S/ 12,555.20` en la hoja A4; unificar con `sheetSoles` (baja prioridad).
 - **Nota interna separada de "Notas para el cliente"** (baja prioridad).
 - **Confirmar con el dueño** (diseño de Figma, `docs/06-presupuestos/diseno-hoja-figma.md`): dirección de la empresa ("Av. Los Fresnos 1250" o "Mz H Lt 16"), cuentas BBVA y QR que se imprimen, y si copiar los hex exactos de Figma. Falta numerar "Hoja N de M" cuando la hoja 1 crece más de un A4 en la web.
 
 ### Bloque en curso: marca, contratos, design system y documentación
 
 - **Imágenes de servicios y proyectos (2026-12-19):**
-  - Variantes `cover-480w`/`cover-960w`: existen todas, pero miden el 30 % y el 60 % del original, no 480 y 960 px. Con originales chicos (p. ej. `projects/13`, 900 px → 270 px en "480w") la foto sale blanda en pantallas densas. Decidir si el script que las genera usa anchos fijos o si el loader elige la variante según su ancho real.
+  - Variantes `cover-480w`/`cover-960w` (opción A aprobada por el dueño): el script `scripts/optimize-storage-images.mjs` ya genera variantes por ancho (si el original es menor que el nominal, copia el original) e `imageLoader` sirve ≤480 px `cover-480w`, ≤960 px `cover-960w` o el original. **No se ha ejecutado contra Storage.** Falta: copia previa y orden del dueño, y correrlo con `gsutil` y `--skip-local`. Hasta entonces, las fotos chicas (p. ej. `projects/13`, 900 px) siguen blandas en pantallas densas.
   - Fotos reales de `espejos` y `frenos-hidraulicos` (hoy placeholders locales; el admin ya muestra "Sin foto real").
 - **Auditoría de `/design-system` (2026-12-19):**
-  - Radios: el catálogo `/design-system` ya usa solo `card`, `modal`, `field` y `pill` (quedan un indicador de 10 px con `xs` y 1 elemento de 8 px que viene de una receta del tema). Falta auditar los radios del resto de la app: `xl` del tema mide 28 px, fuera de la escala.
+  - Radios de la app: 195 usos de `xl`/`2xl`/`3xl` migrados a `card`, `field` y `modal`; el token `xl` (28 px) se eliminó de `tokens/sizes.ts`. Falta revisión visual del dueño con capturas antes/después (guardadas en el scratchpad de la sesión; hay que copiarlas a un lugar durable si se quieren conservar).
   - Pendiente de revisión visual: `SplitProjectRow` (cambio a `brand.primary`) y los radios nuevos de los prototipos de ubicación, con capturas a 360 y 1280 px.
+  - Paleta de render de aluminio y vidrio en `systemVisualSpecs.ts` (hex a propósito): abierta la opción de moverla a `renderPalette.ts`. Decide el dueño si se hace o se deja.
 
 Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Abierto:
 
 - **Acceso a `/presupuesto` (regla del dueño, 2026-12-15):** solo vendedor con sesión o administrador; el cliente aún no. En la web ya está restringido con `AdminRouteGuard`, `noindex`, `Disallow` y fuera del sitemap/footer/CTAs (`2b88ece8`, `75ccee58`). Falta decidir: (a) crear el rol/claim `vendedor` (hoy solo hay `admin` y `cliente`; toca functions, `AuthContext` y reglas, y no se hace sin orden) o mantenerlo solo para admin; (b) endurecer las reglas de Firestore de `presupuestos_solicitados` para que no permitan crear solicitudes sin sesión. Los hallazgos UX-01, 02, 07, 08, 09, 10 y UI-06, 10, 14 de las auditorías del 2026-12-15 asumían un cotizador público: quedan en pausa hasta que se abra al cliente.
-- **Conciliar el manual de marca v2 con AGENTS.md** (decide el dueño): el manual dice que la empresa "fabrica", "atiende solo en La Molina", constitución 26-ago-2020, RUC 20606432870 y nombre comercial "G&A Company"; AGENTS.md dice que no fabrica, zona de 5 distritos, fundada 2021, razón social sin nombre corto y RUC de SUNAT desactualizado. También: el manual pide solo Inter; el dueño decidió Lora para títulos.
+- **Conciliar el manual de marca v2 con AGENTS.md** (decide el dueño): el manual dice que la empresa "fabrica", "atiende solo en La Molina", constitución 26-ago-2020, RUC 20606432870 y nombre comercial "G&A Company"; AGENTS.md dice que no fabrica, fundada 2021, razón social sin nombre corto y RUC de SUNAT desactualizado. La zona ya quedó en AGENTS §3 (solo La Molina para trabajos pequeños; obras grandes de construcción son excepción), pero el manual no tiene esa excepción. También: el manual pide solo Inter; el dueño decidió Lora para títulos.
 - **Contratos de Gemini** (`tipos.ts`, `openapi.yaml`, SQLite): no están en este equipo. Con ellos se implementan los 17 estados (ADR 0007) y se escriben los ADR base. Hoy hay 4 estados.
 - **Motivo de cada cambio de estado:** requiere tocar las functions (`cambiarEstadoPresupuesto`); no se hizo sin pedido.
 - **Fase 5 por lotes:** migrar `TokensSection`/`BrandSection` de `/design-system` a la paleta v2; revisar páginas públicas con capturas a 360 y 1280 px antes de aprobarlas; fondo "blanco hielo" del manual (hoy blanco).
 
-- **`DESIGN.md`, sección "Deriva conocida":** las cifras (74 `_hover`, 19 variantes de `Badge`, `px` literales) son del 11/11, anteriores a la migración de botones a marca v2. Medir de nuevo y actualizar.
 - **Carpetas de otras herramientas** (`.agents/`, `.gemini/`, `.opencode/`, `.impeccable/`): se dejaron donde están; no se migraron skills a `.claude/`. Decidir si se conservan.
 - **Términos y condiciones, garantías, políticas:** solo con datos confirmados por el dueño.
+
+### Bloque en curso: tanda final (2026-12-19)
+
+Cambios verificados con typecheck, lint y build. Sin commit. Lo cerrado está en `docs/11-changelog/CHANGELOG.md`; el plan de la jornada, en `docs/10-planes/PLAN-TRABAJO-2026-12-19.md`. Abierto:
+
+- **Zona: redirects (pendiente del dueño):** `/vidrieria/surco`, `/vidrieria/san-borja`, `/vidrieria/san-isidro` y `/vidrieria/miraflores` dan 404 hasta que se pegue en `firebase.json`, dentro de `hosting`, la clave `"redirects"` con 301 hacia `/vidrieria/la-molina`. Claude no edita `firebase.json`. Solo existe `/vidrieria/la-molina`.
+- **Blog: artículos ya publicados** en Firestore siguen con el texto anterior (con "12 años", Indecopi y la firma con nombre corto). Resembrar requiere autorización del dueño.
+- **Blog: cifras `[POR CONFIRMAR]`:** 30 % de ahorro energético, filtro UV 99 % y bloqueo UV 98 %.
+- **Blog: afirmaciones técnicas sin respaldo, por validar:** "4 a 5 veces superior", Norma E.040, "cero mantenimiento" y acero AISI 304/316.
+- **Vigencia y plazos de instalación** de `CompanyPoliciesView`: por confirmar con el dueño (la vigencia del presupuesto ya es de 24 horas).
+- **Auditorías UX y UI del 2026-12-19** (`docs/12-auditorias/2026-12-19-ux-post-cambios.md` y `2026-12-19-ui-post-cambios.md`). Quedan abiertos:
+  - UX-06: el mapa muestra "Google Maps API Key no configurada" en localhost.
+  - UX-09: los campos del libro de reclamaciones no tienen `autocomplete` ni `inputmode`.
+  - UI-06, UI-07 y UI-08.
+  - Severidad baja: UX-12 a UX-17 y UI-09 a UI-12.
+- **Sigue abierto de jornadas anteriores:** cover contra Storage (requiere orden y copia previa), recorrido completo de presupuestos formales, LCP/TBT y CLS en móvil.
 
 ### Bloque en curso: CRM y presupuestos formales (ya en `main`)
 
 Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` escrito; las tarjetas "Cotizador de Presupuestos" y "Presupuestos formales" ya están en `AdminHubScreen`. Spec actualizado en `docs/06-presupuestos/especificaciones/presupuestos-formales.md`. Falta:
 
-- **Probar en el emulador:** la CLI de Firebase ya está instalada (`firebase.ps1`); falta **Java** (`C:\Program Files\Java` no existe). Recorrido: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
+- **Probar en el emulador:** **Java** ya está instalado (OpenJDK 21). Reglas de Firestore: 93/93 casos OK en el emulador local (2026-12-19). Falta el recorrido completo de presupuestos formales: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
 - **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos).
 - **Condiciones del PDF:** el rediseño ya está en la rama actual (functions en TypeScript, `presupuestos-formales` PDF con anticipo/finiquito, términos, QR y cuentas). Falta que el dueño confirme cuentas, QR, dirección y plazo (A4).
 - **IGV en `productos` (A1):** el código actual asume IGV incluido por línea; el plan original decía sin IGV. Decisión pendiente del dueño (bloqueante).
@@ -126,7 +142,6 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea. Solo los 3
 
 | Ítem                                                                                        | Estado                                                                                   |
 | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Lote 3: renombrar 19 archivos kebab-case a camelCase y `DesignSystem/components/motion.tsx` | Pendiente. Cambio amplio de imports; conviene una rama aparte.                           |
 | "Mis presupuestos" en `/mi-cuenta`                                                          | Pendiente. Debe leer el formato antiguo (`params`) y el nuevo (`{ version: 2, items }`). |
 
 ### Nivel 4. Grande
@@ -135,8 +150,9 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea. Solo los 3
 | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Lote 4: fusionar `field*`/`badge*` del tema | Pendiente. `theme/index.ts` ya quedó en 66 líneas. |
 | Optimización de 5 componentes: `FloatingPanel`, `ProjectCarousel`, `OrderDraftContext`, `PrototypeTimeline`, `ProjectDetail`      | Pendiente.                                                 |
-| Deriva de diseño en `apps/web/DESIGN.md` ("Deriva conocida")                                                                      | Pendiente, antes de los lotes de páginas.                  |
-| Movimiento cinematográfico en otras páginas                                                                                       | Aplicado en `78e1ed87` (P17). Pendiente: medir LCP y TBT.  |
+| Movimiento cinematográfico en otras páginas                                                                                       | Aplicado en `78e1ed87` (P17). Medido (ver rendimiento móvil más abajo).  |
+| Rendimiento móvil (base 2026-12-19, 360 px, CPU 4x): LCP de home 2992 ms y TBT ~1000 ms | Pendiente optimizar. |
+| CLS en `/servicios` y `/proyectos` (0,10 y 0,13): hoy redirigen a anclas del home | Pendiente. Medir y corregir antes de dar por cerrado el rendimiento. |
 | Tests de reglas de Firestore y de `storage.rules` en CI                                                                           | Pendiente. Requiere Java y firebase-tools en el runner.    |
 | Job de Playwright en CI                                                                                                           | Pendiente, opcional (nightly o manual).                    |
 | Validar curvas con el MCP `motion` y `nav-back` (Lote 2)                                                                          | Pendiente.                                                 |
@@ -223,6 +239,7 @@ _Ejemplo: "Sí, con cuenta bancaria en el pie y validez de 15 días."_
 **P14. ¿Apruebas la barra de escritorio con 4 enlaces (Inicio, Servicios, Proyectos, Ubicación) y Contacto, Mi cuenta y legal en el footer?**
 _Ejemplo: "Sí, la barra queda así; Mi cuenta solo en el footer."_
 **Respuesta:** Sí, la barra queda así; Mi cuenta solo en el footer.
+**Actualización 2026-12-19:** el dueño decidió dejar apagada la barra de escritorio (`SHOW_DESKTOP_NAV=false`). Esta respuesta queda pendiente de actualizar.
 
 **P15. ¿Apruebas cambiar el color del chip de `/contacto` para llegar a contraste 4,5:1 (hoy 2,77:1)?**
 _Ejemplo: "Sí, usar el color de texto más oscuro del tema."_
