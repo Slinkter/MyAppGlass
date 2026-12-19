@@ -7,6 +7,18 @@ import { TOUCH_MIN } from "@/shared/constants/layout";
 import { STORE_ID, type LocationProject } from "../useLocationData";
 import { Cover } from "./Cover";
 
+/** Respuesta al pulsar: 100 ms, instantánea; con movimiento reducido solo cambia el borde. */
+const PRESS_CSS = {
+  "&:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  "@media (hover: hover) and (pointer: fine)": {
+    "&:hover:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    transition: "background-color 200ms ease, border-color 200ms ease",
+    "&:active, &:hover:active": { transform: "none", borderColor: "var(--chakra-colors-border-strong)" },
+  },
+} as const;
+
 interface PillSharedProps {
   active: boolean;
 }
@@ -36,7 +48,13 @@ const itemStyle = ({ active }: PillSharedProps) =>
     borderRadius: "card",
     boxShadow: active ? "sm" : "none",
     transition: "border-color 0.2s ease, background-color 0.2s ease",
-    _hover: { bg: "bg.surface/70" },
+    css: {
+      ...PRESS_CSS,
+      "@media (hover: hover) and (pointer: fine)": {
+        ...PRESS_CSS["@media (hover: hover) and (pointer: fine)"],
+        "&:hover": { background: "color-mix(in srgb, var(--chakra-colors-bg-surface) 70%, transparent)" },
+      },
+    },
     _focusVisible: { outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" },
   }) as const;
 

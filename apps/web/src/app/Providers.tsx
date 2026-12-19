@@ -4,6 +4,7 @@ import { ChakraProvider } from "@chakra-ui/react";
 import { system } from "@/shared/providers/theme";
 import { ColorModeProvider } from "@/shared/ui/colorMode";
 import { Toaster } from "@/shared/ui/toaster";
+import { ErrorLogPanel } from "@/shared/components/debug/ErrorLogPanel";
 import * as React from "react";
 
 import { AuthProvider } from "@/features/auth/context/AuthContext";
@@ -20,6 +21,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
           </OrderDraftProvider>
         </AuthProvider>
         <Toaster />
+        {/* Solo visible con ?debug=1; para copiar errores de la consola rápido. */}
+        <ErrorLogPanel />
       </ChakraProvider>
     </ColorModeProvider>
   );

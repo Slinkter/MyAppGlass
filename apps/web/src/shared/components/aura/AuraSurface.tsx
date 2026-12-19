@@ -26,8 +26,6 @@ const AuraSurface = React.memo(React.forwardRef<HTMLDivElement, AuraSurfaceProps
     <Box
       ref={ref}
       bg={isStrong ? "bg.section" : isGlass ? "bg.surface" : "surface.card"}
-      backdropFilter={isGlass ? "blur(24px) saturate(180%)" : undefined}
-      css={isGlass ? { WebkitBackdropFilter: "blur(24px) saturate(180%)" } : undefined}
       borderWidth="1px"
       borderColor="border.default"
       borderRadius="card"

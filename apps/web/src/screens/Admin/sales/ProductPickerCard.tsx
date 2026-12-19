@@ -35,7 +35,6 @@ export const ProductPickerCard: React.FC<ProductPickerCardProps> = ({
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(16px)"
       boxShadow="md"
     >
       <VStack align="stretch" gap="4" mb="4">

@@ -45,7 +45,6 @@ export const ServiceAdminTable: React.FC<ServiceAdminTableProps> = ({
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(20px)"
       overflow="hidden"
       boxShadow="var(--chakra-shadows-admin-table)"
     >

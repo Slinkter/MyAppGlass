@@ -42,7 +42,6 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(20px)"
       overflow="hidden"
       boxShadow="var(--chakra-shadows-admin-table)"
     >

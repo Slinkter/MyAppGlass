@@ -29,12 +29,12 @@ const HomeView: React.FC<HomeViewProps> = React.memo(({ initialServices, initial
             </Box>
 
             {/* 3. Servicios */}
-            <Box id="servicios" as="section">
+            <Box id="servicios" as="section" scrollMarginTop={{ base: "20", md: "24" }}>
                 <ServiceList initialData={initialServices} headingAs="h2" motion="default" pageSize={13} />
             </Box>
 
             {/* 4. Proyectos (portafolio de obras) */}
-            <Box id="proyectos" as="section">
+            <Box id="proyectos" as="section" scrollMarginTop={{ base: "20", md: "24" }}>
                 <ProjectsList initialData={initialProjects} headingAs="h2" motion="cine" />
             </Box>
 

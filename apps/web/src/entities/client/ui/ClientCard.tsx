@@ -29,7 +29,6 @@ export const ClientCard: React.FC<ClientCardProps> = ({ client: c, onCreateSale,
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(16px)"
       boxShadow="md"
       display="flex"
       flexDirection="column"

@@ -47,7 +47,6 @@ const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose, trackingId
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="modalLg"
         borderRadius="modal"
         color="text.body"

@@ -39,7 +39,6 @@ export const ChatAssistant: React.FC<ChatAssistantProps> = ({ chatMessages, chat
       borderRadius="card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(16px)"
       h="full"
       display="flex"
       flexDirection="column"

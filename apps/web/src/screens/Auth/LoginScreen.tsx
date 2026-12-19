@@ -124,7 +124,6 @@ export const LoginScreen: React.FC = () => {
           p={{ base: "6", md: "8" }}
           border="1px solid"
           borderColor="border.default"
-          backdropFilter="blur(16px)"
           boxShadow="lg"
         >
           <VStack gap="6" align="center" textAlign="center">
@@ -227,7 +226,6 @@ export const LoginScreen: React.FC = () => {
         p={{ base: "6", md: "8" }}
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="lg"
       >
         <VStack gap="2" align="center" textAlign="center" mb="6">

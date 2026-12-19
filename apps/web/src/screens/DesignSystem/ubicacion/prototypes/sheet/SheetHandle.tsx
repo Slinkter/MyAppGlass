@@ -19,7 +19,7 @@ interface SheetHandleProps {
 const DRAG_THRESHOLD = 6;
 
 /**
- * Asa de la hoja (`sheets.md › Resizable sheets`: el grabber se toca para ciclar detents y funciona con lector de pantalla).
+ * Asa de la hoja: al tocarla cambia entre las alturas de la hoja y funciona con lector de pantalla.
  * Botón de ≥44px; Enter/Espacio alterna, flechas arriba/abajo cambian de posición, arrastre con pointer events.
  */
 export const SheetHandle: React.FC<SheetHandleProps> = ({

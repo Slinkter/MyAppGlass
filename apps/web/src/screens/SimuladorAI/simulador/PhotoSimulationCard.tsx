@@ -44,7 +44,6 @@ export const PhotoSimulationCard: React.FC<PhotoSimulationCardProps> = ({
       borderRadius="card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(16px)"
     >
       <Heading size="md" mb="4" display="flex" alignItems="center" gap="2">
         <UploadCloud size={20} color="var(--chakra-colors-status-info)" style={{ flexShrink: 0 }} /> 2. Sube la Foto de tu Espacio Real

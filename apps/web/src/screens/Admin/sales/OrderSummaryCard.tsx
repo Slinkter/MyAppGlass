@@ -45,7 +45,6 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(24px)"
       boxShadow="lg"
     >
       <HStack justify="space-between" mb="4">

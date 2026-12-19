@@ -43,7 +43,6 @@ export const ContactSuccessModal: React.FC<ContactSuccessModalProps> = ({
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="lg"
         borderRadius="modal"
         color="text.body"

@@ -13,6 +13,18 @@ import {
 import { useIsStoreOpen } from "@/entities/store/lib/useIsStoreOpen";
 import { floatingCardAnchor, floatingCardSurface } from "./floatingPanelStyles";
 
+/** Respuesta al pulsar: 100 ms, instantánea; con movimiento reducido solo cambia el borde. */
+const PRESS_CSS = {
+  "&:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  "@media (hover: hover) and (pointer: fine)": {
+    "&:hover:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    transition: "background-color 200ms ease, border-color 200ms ease",
+    "&:active, &:hover:active": { transform: "none", borderColor: "var(--chakra-colors-border-strong)" },
+  },
+} as const;
+
 export interface StorePanelProps {
   address: string;
   projectCount: number;
@@ -56,6 +68,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
             textAlign="left"
             borderRadius="card"
             cursor="pointer"
+            css={PRESS_CSS}
             _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
           >
             <Box minW={0} flex="1">
@@ -90,6 +103,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               minH={TOUCH_MIN}
               h={TOUCH_MIN}
               borderRadius="full"
+              css={PRESS_CSS}
             >
               <a
                 href={STORE_DIRECTIONS_URL}
@@ -146,6 +160,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
             textAlign="left"
             cursor="pointer"
             borderRadius="lg"
+            css={PRESS_CSS}
             _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
           >
             <Heading
@@ -182,6 +197,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
               minW={TOUCH_MIN}
               h={TOUCH_MIN}
               borderRadius="full"
+              css={PRESS_CSS}
             >
               <a
                 href={STORE_DIRECTIONS_URL}

@@ -24,7 +24,6 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="md"
       >
         <HStack justify="space-between" align="start">
@@ -51,7 +50,6 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="md"
       >
         <HStack justify="space-between" align="start">
@@ -78,7 +76,6 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="md"
       >
         <HStack justify="space-between" align="start">
@@ -105,7 +102,6 @@ export const ReportsMetrics: React.FC<ReportsMetricsProps> = ({ stats }) => {
         bg="surface.card"
         border="1px solid"
         borderColor="border.default"
-        backdropFilter="blur(16px)"
         boxShadow="md"
       >
         <HStack justify="space-between" align="start">

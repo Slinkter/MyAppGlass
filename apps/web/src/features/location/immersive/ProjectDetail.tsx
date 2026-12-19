@@ -16,6 +16,18 @@ import { type LocationProject } from "../useLocationData";
 import { Cover } from "./Cover";
 import { floatingCardAnchor, floatingCardSurface } from "./floatingPanelStyles";
 
+/** Respuesta al pulsar: 100 ms, instantánea; con movimiento reducido solo cambia el borde. */
+const PRESS_CSS = {
+  "&:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  "@media (hover: hover) and (pointer: fine)": {
+    "&:hover:active": { transform: "scale(0.97)", transition: "transform 100ms ease-out" },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    transition: "background-color 200ms ease, border-color 200ms ease",
+    "&:active, &:hover:active": { transform: "none", borderColor: "var(--chakra-colors-border-strong)" },
+  },
+} as const;
+
 export interface ProjectDetailProps {
   project: LocationProject;
   onClose: () => void;
@@ -75,6 +87,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             w={TOUCH_MIN}
             p="0"
             borderRadius="full"
+            css={PRESS_CSS}
           >
             <RouterLink
               href={href}
@@ -102,6 +115,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             w={TOUCH_MIN}
             p="0"
             borderRadius="full"
+            css={PRESS_CSS}
           >
             <X size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
           </Button>
@@ -111,7 +125,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
       {/* Vista completa en tablet y escritorio (md+) */}
       <Box display={{ base: "none", md: "block" }}>
         <Box position="relative" h="188px" bg="bg.subtle" overflow="hidden">
-          <Cover key={activePhoto} src={activePhoto} alt={`Foto de ${project.name}`} />
+          <Box key={activePhoto} position="absolute" inset={0} animation="fadeIn 200ms ease-out">
+            <Cover src={activePhoto} alt={`Foto de ${project.name}`} />
+          </Box>
 
           {/* Atenuación inferior del 35% sobre la foto para que los controles se lean */}
           <Box
@@ -142,6 +158,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
                 p="0"
                 borderRadius="full"
                 bg="bg.surface"
+                css={PRESS_CSS}
                 onClick={() => setPhotoIdx((i) => (i === 0 ? gallery.length - 1 : i - 1))}
                 aria-label="Foto anterior"
               >
@@ -162,6 +179,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
                 p="0"
                 borderRadius="full"
                 bg="bg.surface"
+                css={PRESS_CSS}
                 onClick={() => setPhotoIdx((i) => (i === gallery.length - 1 ? 0 : i + 1))}
                 aria-label="Siguiente foto"
               >
@@ -182,6 +200,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
               p="0"
               borderRadius="full"
               bg="bg.surface"
+              css={PRESS_CSS}
             >
               <X size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
             </Button>
@@ -227,7 +246,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             )}
           </Box>
 
-          <Button asChild variant="primary" size="sm" minH={TOUCH_MIN} minW={TOUCH_MIN} h={TOUCH_MIN} borderRadius="full" w="full">
+          <Button asChild variant="primary" size="sm" minH={TOUCH_MIN} minW={TOUCH_MIN} h={TOUCH_MIN} borderRadius="full" w="full" css={PRESS_CSS}>
             <RouterLink
               href={href}
               aria-label={`Ver detalles de la obra ${project.name}`}

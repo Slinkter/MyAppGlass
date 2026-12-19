@@ -57,7 +57,6 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             bg="surface.card"
             border="1px solid"
             borderColor="border.default"
-            backdropFilter="blur(20px)"
             boxShadow="var(--chakra-shadows-admin-nav)"
           >
             <HStack justify="space-between" wrap="wrap" gap="3">

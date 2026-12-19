@@ -18,7 +18,6 @@ export const ClientDataCard: React.FC<ClientDataCardProps> = ({ clientForm, onCh
       bg="surface.card"
       border="1px solid"
       borderColor="border.default"
-      backdropFilter="blur(16px)"
       boxShadow="md"
     >
       <HStack mb="4" gap="2.5">
