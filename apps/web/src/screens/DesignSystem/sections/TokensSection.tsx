@@ -154,7 +154,7 @@ const SwatchGrid: React.FC<SwatchGridProps> = ({ items, copiedToken, onCopy }) =
         >
           <Box
             h="10"
-            borderRadius="md"
+            borderRadius="field"
             bg={item.token}
             mb="2"
             borderWidth="1px"

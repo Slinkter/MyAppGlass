@@ -189,7 +189,7 @@ export const ComponentsExtraShowcase: React.FC = () => (
             <ScrollAreaContent p="4">
               <HStack align="stretch" gap="3" w="max-content">
                 {SCROLL_ITEMS.map((item, i) => (
-                  <Box key={item} w="44" flexShrink={0} p="3" borderWidth="1px" borderColor="border.subtle" borderRadius="lg" bg="bg.surface">
+                  <Box key={item} w="44" flexShrink={0} p="3" borderWidth="1px" borderColor="border.subtle" borderRadius="card" bg="bg.surface">
                     <Text fontSize="xs" fontWeight="700" color="accent.ink">{String(i + 1).padStart(2, "0")}</Text>
                     <Text fontSize="sm" color="text.body" mt="1">{item}</Text>
                   </Box>

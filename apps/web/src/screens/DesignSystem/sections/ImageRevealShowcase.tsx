@@ -183,7 +183,7 @@ export const ImageRevealShowcase: React.FC = () => {
               whiteSpace="pre-wrap"
               wordBreak="break-word"
               p={{ base: "3", md: "4" }}
-              borderRadius="lg"
+              borderRadius="card"
               fontSize="xs"
               maxW="100%"
             >

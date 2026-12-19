@@ -12,7 +12,7 @@ export const ShowcasePanel: React.FC<ShowcasePanelProps> = ({
 }) => (
   <Box
     p={{ base: "3", md: "5" }}
-    borderRadius="xl"
+    borderRadius="modal"
     borderWidth="1px"
     borderColor="border.subtle"
     bg={bg}

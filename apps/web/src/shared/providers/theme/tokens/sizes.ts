@@ -20,6 +20,7 @@ export const radii = {
   full: { value: "9999px" },
   card: { value: "16px" },
   modal: { value: "24px" },
+  field: { value: "12px" },
 };
 
 export const shadows = {

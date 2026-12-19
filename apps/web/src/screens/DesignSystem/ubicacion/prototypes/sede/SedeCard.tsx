@@ -44,7 +44,7 @@ export const SedeCard: React.FC = React.memo(() => (
     bg="bg.surface"
     border="1px solid"
     borderColor="border.default"
-    borderRadius="3xl"
+    borderRadius="modal"
     overflow="hidden"
     boxShadow="sm"
   >

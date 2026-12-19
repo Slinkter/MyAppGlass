@@ -17,7 +17,7 @@ import { SedeProjectCard } from "./sede/SedeProjectCard";
 const PAGE_SIZE = 6;
 
 const Stat: React.FC<{ value: string; label: string }> = ({ value, label }) => (
-  <VStack gap="0" p={{ base: "3", md: "5" }} bg="bg.subtle" borderRadius="2xl" minW={0} textAlign="center">
+  <VStack gap="0" p={{ base: "3", md: "5" }} bg="bg.subtle" borderRadius="card" minW={0} textAlign="center">
     <Text fontSize={{ base: "2xl", md: "4xl" }} fontWeight="700" color="text.accent" lineHeight="1.1">
       {value}
     </Text>
@@ -113,7 +113,7 @@ export const PrototypeSedeFirst: React.FC = () => {
         {isLoading ? (
           <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap="5" aria-busy="true">
             {Array.from({ length: 3 }, (_, i) => (
-              <Skeleton key={i} h="320px" borderRadius="2xl" />
+              <Skeleton key={i} h="320px" borderRadius="card" />
             ))}
           </SimpleGrid>
         ) : projects.length === 0 ? (
@@ -173,7 +173,7 @@ export const PrototypeSedeFirst: React.FC = () => {
             {mapOpen && (
               <Box
                 h={{ base: "360px", lg: "520px" }}
-                borderRadius="3xl"
+                borderRadius="modal"
                 overflow="hidden"
                 border="1px solid"
                 borderColor="border.default"

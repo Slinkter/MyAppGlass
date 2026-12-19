@@ -20,7 +20,7 @@ const rowProps = {
   minH: "11",
   p: "2",
   textAlign: "left",
-  borderRadius: "lg",
+  borderRadius: "card",
   border: "1px solid",
   transition: "background-color 0.2s ease, border-color 0.2s ease",
   _hover: { bg: "bg.subtle" },
@@ -65,7 +65,7 @@ const Row: React.FC<{ project: LocationProject; selected: boolean; onSelect: (id
         borderColor={selected ? "primary.500" : "transparent"}
         onClick={() => onSelect(project.id)}
       >
-        <Box position="relative" w="56px" h="56px" flexShrink={0} borderRadius="md" overflow="hidden" bg="bg.subtle" aria-hidden="true">
+        <Box position="relative" w="56px" h="56px" flexShrink={0} borderRadius="field" overflow="hidden" bg="bg.subtle" aria-hidden="true">
           <ImageRevealSkeleton loaded={loaded} />
           <Box position="absolute" inset="0" {...reveal}>
             {project.image && (
@@ -95,7 +95,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({ projects, store, selec
         borderColor={selectedId === STORE_ID ? "primary.500" : "transparent"}
         onClick={() => onSelect(STORE_ID)}
       >
-        <Flex w="56px" h="56px" flexShrink={0} borderRadius="md" bg="primary.500" color="white" align="center" justify="center">
+        <Flex w="56px" h="56px" flexShrink={0} borderRadius="field" bg="primary.500" color="white" align="center" justify="center">
           <Store size={24} style={{ flexShrink: 0 }} aria-hidden="true" />
         </Flex>
         <Box minW={0} flex="1">

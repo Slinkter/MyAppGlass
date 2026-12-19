@@ -67,8 +67,8 @@ export const PrototypeFilters: React.FC = () => {
   if (isLoading && projects.length === 0) {
     return (
       <Stack gap="3" aria-busy="true" aria-label="Cargando obras">
-        <Skeleton h="120px" borderRadius="2xl" />
-        <Skeleton h={{ base: "320px", lg: "560px" }} borderRadius="2xl" />
+        <Skeleton h="120px" borderRadius="card" />
+        <Skeleton h={{ base: "320px", lg: "560px" }} borderRadius="card" />
       </Stack>
     );
   }
@@ -90,7 +90,7 @@ export const PrototypeFilters: React.FC = () => {
       bg="bg.surface"
       border="1px solid"
       borderColor="border.default"
-      borderRadius="2xl"
+      borderRadius="card"
       overflow="hidden"
     >
       <FilterBar
@@ -175,7 +175,7 @@ export const PrototypeFilters: React.FC = () => {
             bg="bg.surface"
             borderColor="border.default"
             maxH={isMobile ? "85dvh" : undefined}
-            borderTopRadius={isMobile ? "2xl" : undefined}
+            borderTopRadius={isMobile ? "card" : undefined}
           >
             <DrawerHeader pe="14">
               <DrawerTitle color="text.heading" fontSize="lg">

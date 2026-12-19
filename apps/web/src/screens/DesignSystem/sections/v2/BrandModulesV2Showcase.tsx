@@ -234,7 +234,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
         description="Píldora normalizada con 5 segmentos discretos proporcionales a round(%/20) y cálculo de reducción certificada según apps/web/DESIGN.md."
         badge="Marca v2 §2.7"
       >
-        <ShowcasePanel p={{ base: "3", md: "6" }} borderRadius="xl">
+        <ShowcasePanel p={{ base: "3", md: "6" }} borderRadius="modal">
           <VStack align="stretch" gap={{ base: "4", md: "6" }}>
             <Box>
               <SubsectionLabel mb="2">
@@ -251,7 +251,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
                 <Box
                   key={item.name}
                   p="4"
-                  borderRadius="xl"
+                  borderRadius="modal"
                   borderWidth="1px"
                   borderColor="border.warmStrong"
                   bg="bg.section"
@@ -317,7 +317,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
         description="Selector de los 6 sistemas homologados, tipos de vidrio y acabados con visualización en vivo de la hoja de presupuesto canónica."
         badge="Presupuesto v2 §2.2 & §5.1"
       >
-        <ShowcasePanel p={{ base: "3", md: "6" }} borderRadius="xl">
+        <ShowcasePanel p={{ base: "3", md: "6" }} borderRadius="modal">
           <VStack align="stretch" gap={{ base: "5", md: "8" }}>
             {/* Barra selectora de Sistemas con touch target >= 44px (minH="11") */}
             <Box>
@@ -378,7 +378,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
                 bg="bg.section"
                 borderWidth="1px"
                 borderColor="border.warmStrong"
-                borderRadius="xl"
+                borderRadius="modal"
                 p={{ base: "4", md: "6" }}
               >
                 <VStack align="stretch" gap="5">
@@ -431,7 +431,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
                           key={type}
                           px="3"
                           py="1.5"
-                          borderRadius="md"
+                          borderRadius="field"
                           bg="bg.surface"
                           borderWidth="1px"
                           borderColor="border.warmStrong"
@@ -588,7 +588,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
                 bg="bg.tint"
                 borderWidth="1px"
                 borderColor="border.warmStrong"
-                borderRadius="xl"
+                borderRadius="modal"
                 p={{ base: "4", md: "6" }}
                 display="flex"
                 flexDirection="column"
@@ -649,7 +649,7 @@ export const BrandModulesV2Showcase: React.FC = () => {
                   <Box
                     bg="bg.section"
                     p="3"
-                    borderRadius="lg"
+                    borderRadius="card"
                     borderWidth="1px"
                     borderColor="border.warmStrong"
                     mt="2"

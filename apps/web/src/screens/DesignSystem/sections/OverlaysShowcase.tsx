@@ -83,7 +83,7 @@ export const OverlaysShowcase: React.FC = () => {
                       Este modal usa el componente <strong>Dialog</strong> de Chakra UI v3 con fondo oscurecido y cierre con la tecla Escape.
                     </Text>
                   </DialogDescription>
-                  <ShowcasePanel p={{ base: "3", md: "5" }} bg="surface.container" borderRadius="lg" w="full">
+                  <ShowcasePanel p={{ base: "3", md: "5" }} bg="surface.container" borderRadius="card" w="full">
                     <List.Root as="ul" gap="1" fontSize="xs" color="text.muted" listStyleType="disc" pl="4">
                       {specs.map((spec) => (
                         <List.Item key={spec}>{spec}</List.Item>

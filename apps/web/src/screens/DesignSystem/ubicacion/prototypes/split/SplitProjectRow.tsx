@@ -28,7 +28,7 @@ export const SplitProjectRow: React.FC<SplitProjectRowProps> = React.memo(({ pro
       as="li"
       listStyleType="none"
       data-project-id={String(project.id)}
-      borderRadius="xl"
+      borderRadius="modal"
       borderWidth="1px"
       borderColor={selected ? "brand.primary" : "border.default"}
       bg={selected ? "bg.subtle" : "bg.surface"}
@@ -47,7 +47,7 @@ export const SplitProjectRow: React.FC<SplitProjectRowProps> = React.memo(({ pro
         minW={0}
         textAlign="left"
         cursor="pointer"
-        borderRadius="xl"
+        borderRadius="modal"
         onClick={() => onSelect(project.id)}
         aria-current={selected ? "true" : undefined}
         aria-label={`Ver ${project.name} en el mapa`}
@@ -59,7 +59,7 @@ export const SplitProjectRow: React.FC<SplitProjectRowProps> = React.memo(({ pro
           flexShrink={0}
           w={{ base: "64px", lg: "72px" }}
           h={{ base: "64px", lg: "72px" }}
-          borderRadius="lg"
+          borderRadius="card"
           bg="bg.subtle"
           aria-hidden="true"
         >

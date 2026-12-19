@@ -30,7 +30,7 @@ export const BrandV2Section: React.FC = () => (
       <SimpleGrid columns={{ base: 2, md: 4, lg: 7 }} gap="3">
         {BRAND_SWATCHES.map((s) => (
           <VStack key={s.id} align="stretch" gap="1">
-            <Box h="14" borderRadius="md" bg={s.token} borderWidth="1px" borderColor="border.default" />
+            <Box h="14" borderRadius="field" bg={s.token} borderWidth="1px" borderColor="border.default" />
             <Text fontSize="sm" fontWeight="600" color="text.heading">{s.nombre}</Text>
             <Text fontSize="xs" color="text.muted">{s.hex}</Text>
           </VStack>

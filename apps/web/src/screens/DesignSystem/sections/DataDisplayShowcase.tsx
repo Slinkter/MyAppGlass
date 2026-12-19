@@ -50,7 +50,7 @@ export const DataDisplayShowcase: React.FC = () => {
         title="Tabla administrativa"
         description="Patrón de `/admin/servicios` y `/admin/proyectos` para gestionar colecciones. Cabecera discreta, filas con línea fina."
       >
-        <Box overflowX="auto" borderWidth="1px" borderColor="border.subtle" borderRadius="xl">
+        <Box overflowX="auto" borderWidth="1px" borderColor="border.subtle" borderRadius="modal">
           <Table.Root size={{ base: "sm", md: "md" }} minW="35rem">
             <Table.Caption captionSide="bottom" srOnly>
               Servicios publicados y en borrador, con su sistema principal y número de fotos
@@ -180,9 +180,9 @@ export const DataDisplayShowcase: React.FC = () => {
               Cargando los datos del catálogo…
             </Text>
             <VStack gap="2" align="stretch">
-              <Skeleton h="5" borderRadius="md" />
-              <Skeleton h="5" width="80%" borderRadius="md" />
-              <Skeleton h="5" width="60%" borderRadius="md" />
+              <Skeleton h="5" borderRadius="field" />
+              <Skeleton h="5" width="80%" borderRadius="field" />
+              <Skeleton h="5" width="60%" borderRadius="field" />
             </VStack>
           </Box>
         </ShowcaseStack>

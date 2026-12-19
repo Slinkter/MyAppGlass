@@ -21,7 +21,7 @@ interface SplitStorePanelProps {
 export const SplitStorePanel: React.FC<SplitStorePanelProps> = React.memo(({ store, selected, onSelect }) => (
   <Box
     p={{ base: "3", lg: "4" }}
-    borderRadius="2xl"
+    borderRadius="card"
     borderWidth="1px"
     borderColor={selected ? "primary.500" : "border.default"}
     bg={selected ? "bg.subtle" : "bg.surface"}
@@ -36,7 +36,7 @@ export const SplitStorePanel: React.FC<SplitStorePanelProps> = React.memo(({ sto
       w="full"
       minH={TOUCH_MIN}
       textAlign="left"
-      borderRadius="lg"
+      borderRadius="card"
       cursor="pointer"
       _focusVisible={{ outline: "2px solid", outlineColor: "primary.500", outlineOffset: "2px" }}
     >

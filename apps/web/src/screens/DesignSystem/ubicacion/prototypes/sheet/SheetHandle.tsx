@@ -98,7 +98,7 @@ export const SheetHandle: React.FC<SheetHandleProps> = ({
       cursor="grab"
       touchAction="none"
       userSelect="none"
-      borderTopRadius="2xl"
+      borderTopRadius="card"
       _active={{ cursor: "grabbing" }}
       _focusVisible={{ outline: "2px solid", outlineColor: "primary.500", outlineOffset: "-2px" }}
     >

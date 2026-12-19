@@ -55,7 +55,7 @@ const GalleryStage: React.FC<GalleryStageProps> = ({ images, onActiveImageChange
     w="full"
     minW="0"
     overflow="hidden"
-    borderRadius={{ base: "2xl", lg: "3xl" }}
+    borderRadius={{ base: "card", lg: "modal" }}
     borderWidth="1px"
     borderColor="border.default"
     role="region"
@@ -198,7 +198,7 @@ const ProductGallery: React.FC = () => (
       bg="bg.surface"
       borderWidth="1px"
       borderColor="border.default"
-      borderRadius={{ base: "2xl", lg: "3xl" }}
+      borderRadius={{ base: "card", lg: "modal" }}
     >
       <SubsectionLabel>Ficha técnica</SubsectionLabel>
       <Heading
@@ -250,7 +250,7 @@ const MosaicCell: React.FC<MosaicCellProps> = ({ item, ratio, large }) => (
     m="0"
     position="relative"
     overflow="hidden"
-    borderRadius="xl"
+    borderRadius="modal"
     bg="bg.subtle"
     aspectRatio={{ base: ratio, md: "auto" }}
     minH={{ md: "0" }}
@@ -276,7 +276,7 @@ const MosaicCell: React.FC<MosaicCellProps> = ({ item, ratio, large }) => (
       right={{ base: "2", md: "3" }}
       bottom={{ base: "2", md: "3" }}
       p={{ base: "2.5", md: "3" }}
-      borderRadius="lg"
+      borderRadius="card"
       bg="overlay.glass"
       backdropFilter="blur(0.5rem)"
       pointerEvents="none"
@@ -319,7 +319,7 @@ const CatalogGrid: React.FC = () => (
           bg="bg.surface"
           borderWidth="1px"
           borderColor="border.default"
-          borderRadius="xl"
+          borderRadius="modal"
           overflow="hidden"
           minW="0"
         >

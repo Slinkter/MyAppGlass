@@ -68,7 +68,7 @@ const SlidingTabs: React.FC = () => {
 const GridAccordion: React.FC = () => {
   const [open, setOpen] = React.useState(false);
   return (
-    <Box borderWidth="1px" borderColor="border.default" borderRadius="xl" overflow="hidden">
+    <Box borderWidth="1px" borderColor="border.default" borderRadius="modal" overflow="hidden">
       <Button
         variant="ghost"
         w="full"
@@ -321,7 +321,7 @@ const RevealDemo: React.FC = () => {
       <SimpleGrid key={run} columns={{ base: 1, sm: 3 }} gap="3">
         {["Medimos en tu casa", "Fabricamos en taller", "Instalamos con garantía"].map((t, i) => (
           <Reveal key={t} index={i}>
-            <Box bg="bg.surface" borderWidth="1px" borderColor="border.default" borderRadius="xl" p="4" minH="20">
+            <Box bg="bg.surface" borderWidth="1px" borderColor="border.default" borderRadius="modal" p="4" minH="20">
               <Text fontWeight="semibold" color="accent.ink">
                 {t}
               </Text>

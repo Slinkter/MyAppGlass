@@ -60,7 +60,7 @@ export const PrototypeSplit: React.FC = () => {
       <Box
         gridArea="map"
         h={{ base: "320px", md: "full" }}
-        borderRadius="2xl"
+        borderRadius="card"
         overflow="hidden"
         borderWidth="1px"
         borderColor="border.default"
@@ -95,7 +95,7 @@ export const PrototypeSplit: React.FC = () => {
           {isLoading ? (
             <VStack align="stretch" gap="2" aria-busy="true" aria-label="Cargando obras">
               {LOADING_ROWS.map((n) => (
-                <Skeleton key={n} h="84px" borderRadius="xl" />
+                <Skeleton key={n} h="84px" borderRadius="modal" />
               ))}
             </VStack>
           ) : count === 0 ? (

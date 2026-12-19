@@ -125,7 +125,7 @@ const IconBox: React.FC<{ icon: React.ElementType; active?: boolean }> = ({ icon
   <Box
     w="10"
     h="10"
-    borderRadius="lg"
+    borderRadius="card"
     flexShrink={0}
     display="flex"
     alignItems="center"

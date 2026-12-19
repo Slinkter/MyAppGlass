@@ -89,7 +89,7 @@ export const NavigationShowcase: React.FC = () => {
             <Tabs.Content
               value="sistemas"
               p="4"
-              borderRadius="xl"
+              borderRadius="modal"
               bg="bg.section"
               border="1px solid"
               borderColor="border.warm"
@@ -102,7 +102,7 @@ export const NavigationShowcase: React.FC = () => {
             <Tabs.Content
               value="fichas"
               p="4"
-              borderRadius="xl"
+              borderRadius="modal"
               bg="bg.section"
               border="1px solid"
               borderColor="border.warm"
@@ -115,7 +115,7 @@ export const NavigationShowcase: React.FC = () => {
             <Tabs.Content
               value="presupuesto"
               p="4"
-              borderRadius="xl"
+              borderRadius="modal"
               bg="bg.section"
               border="1px solid"
               borderColor="border.warm"
@@ -128,7 +128,7 @@ export const NavigationShowcase: React.FC = () => {
             <Tabs.Content
               value="instalacion"
               p="4"
-              borderRadius="xl"
+              borderRadius="modal"
               bg="bg.section"
               border="1px solid"
               borderColor="border.warm"

@@ -69,7 +69,7 @@ export const PrototypeSheet: React.FC = () => {
       overflow="hidden"
       h={{ base: "min(580px, 85dvh)", md: "620px", lg: "680px" }}
       minH={{ base: "420px", md: "0" }}
-      borderRadius="2xl"
+      borderRadius="card"
       borderWidth="1px"
       borderColor="border.default"
       bg="bg.subtle"
@@ -96,7 +96,7 @@ export const PrototypeSheet: React.FC = () => {
         h={{ base: "var(--sheet-h)", md: "auto" }}
         borderTopWidth={{ base: "1px", md: "1px" }}
         borderWidth={{ md: "1px" }}
-        borderTopRadius="2xl"
+        borderTopRadius="card"
         borderBottomRadius={{ base: "0", md: "2xl" }}
         boxShadow="xl"
         transition="height 0.25s ease"
@@ -144,7 +144,7 @@ export const PrototypeSheet: React.FC = () => {
             {isLoading ? (
               <VStack align="stretch" gap="2" aria-busy="true" aria-label="Cargando obras">
                 {LOADING_ROWS.map((n) => (
-                  <Skeleton key={n} h="84px" borderRadius="xl" />
+                  <Skeleton key={n} h="84px" borderRadius="modal" />
                 ))}
               </VStack>
             ) : count === 0 ? (

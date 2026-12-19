@@ -100,7 +100,7 @@ export const PrototypeTimeline: React.FC = () => {
         gridArea="map"
         display={{ base: mapOpen ? "block" : "none", md: "block" }}
         h={{ base: "260px", md: "full" }}
-        borderRadius="2xl"
+        borderRadius="card"
         overflow="hidden"
         borderWidth="1px"
         borderColor="border.default"
@@ -138,14 +138,14 @@ export const PrototypeTimeline: React.FC = () => {
           overscrollBehavior="contain"
           position="relative"
           bg="bg.surface"
-          borderRadius="xl"
+          borderRadius="modal"
           borderWidth="1px"
           borderColor="border.default"
         >
           {isLoading ? (
             <VStack align="stretch" gap="2" p="3" aria-busy="true" aria-label="Cargando obras">
               {LOADING_ROWS.map((n) => (
-                <Skeleton key={n} h="72px" borderRadius="xl" />
+                <Skeleton key={n} h="72px" borderRadius="modal" />
               ))}
             </VStack>
           ) : count === 0 ? (

@@ -25,7 +25,7 @@ export const SheetStoreCard: React.FC<SheetStoreCardProps> = React.memo(({ store
     <Box
       as="section"
       aria-label="Sede principal de GYA"
-      borderRadius="xl"
+      borderRadius="modal"
       borderWidth="1px"
       borderColor={selected ? "primary.500" : "border.default"}
       bg={selected ? "bg.subtle" : "bg.surface"}
@@ -40,7 +40,7 @@ export const SheetStoreCard: React.FC<SheetStoreCardProps> = React.memo(({ store
           textAlign="left"
           cursor="pointer"
           minH={TOUCH_MIN}
-          borderRadius="lg"
+          borderRadius="card"
           _focusVisible={{ outline: "2px solid", outlineColor: "primary.500", outlineOffset: "2px" }}
         >
           <HStack gap="2" role="status">

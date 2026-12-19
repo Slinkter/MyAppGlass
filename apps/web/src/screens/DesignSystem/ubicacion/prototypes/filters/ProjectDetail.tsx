@@ -28,7 +28,7 @@ const mapsUrl = ({ lat, lng }: { lat: number; lng: number }): string =>
 const HeroPhoto: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
   const { loaded, onLoad, reveal } = useImageReveal();
   return (
-    <Box position="relative" overflow="hidden" borderRadius="xl" bg="bg.subtle" h={{ base: "180px", md: "200px" }}>
+    <Box position="relative" overflow="hidden" borderRadius="modal" bg="bg.subtle" h={{ base: "180px", md: "200px" }}>
       <ImageRevealSkeleton loaded={loaded} />
       <Box position="absolute" inset={0} {...reveal}>
         <ResponsiveImage src={src} alt={alt} w="full" h="full" objectFit="cover" onLoad={onLoad} />
@@ -63,7 +63,7 @@ const Gallery: React.FC<{ project: LocationProject }> = ({ project }) => {
               flexShrink={0}
               w="56px"
               h="44px"
-              borderRadius="md"
+              borderRadius="field"
               overflow="hidden"
               border="2px solid"
               borderColor={i === active ? "primary.500" : "transparent"}

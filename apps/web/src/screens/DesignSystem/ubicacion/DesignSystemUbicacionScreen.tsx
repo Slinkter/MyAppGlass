@@ -194,7 +194,7 @@ export const DesignSystemUbicacionScreen: React.FC = () => (
           </NextLink>
         </VStack>
 
-        <HStack p="2" bg="bg.surface" borderWidth="1px" borderColor="border.subtle" borderRadius="xl">
+        <HStack p="2" bg="bg.surface" borderWidth="1px" borderColor="border.subtle" borderRadius="modal">
           <Text display={{ base: "none", sm: "block" }} fontSize="xs" fontWeight="medium" color="text.muted" px="2">
             Modo Claro / Oscuro:
           </Text>
