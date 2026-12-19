@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { toaster } from "@/shared/ui/toaster-instance";
+import { toaster } from "@/shared/ui/toasterInstance";
 import { submitContactAction, checkStatusAction } from "@features/contacto/actions";
 import { validateMathChallengeLocally } from "@/shared/utils/mathCaptcha";
 import { executeRecaptcha, preloadRecaptcha } from "@/shared/utils/recaptcha";
-import { contactFormSchema } from "@/shared/schemas/contact-schema";
+import { contactFormSchema } from "@/shared/schemas/contactSchema";
 
 interface ContactFormState {
   name: string;
@@ -130,16 +130,15 @@ export const useContactForm = () => {
     try {
       const result = await checkStatusAction(trackingId);
       if (result.success) {
-        setTrackingResult(result.data);
+        setTrackingResult(result.data as TrackingResult);
       } else {
-        throw new Error(result.error);
+        setTrackingError(result.error);
+        toaster.create({
+          title: result.notFound ? "Solicitud no encontrada" : "No se pudo consultar el estado",
+          description: result.error,
+          type: "error",
+        });
       }
-    } catch (error: unknown) {
-      toaster.create({
-        title: "No encontrado",
-        description: error instanceof Error ? error.message : "Error al buscar la solicitud",
-        type: "error",
-      });
     } finally {
       setIsTracking(false);
     }

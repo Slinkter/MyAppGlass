@@ -268,35 +268,48 @@ async function processStorageImages() {
       .webp({ quality: 75, effort: 6 })
       .toBuffer();
 
-    // 2) cover-960w.webp (max 960px inside, withoutEnlargement, quality 75, effort 6)
-    const buf960 = await sharp(originalBuf)
-      .resize({ width: 960, height: 960, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 75, effort: 6 })
-      .toBuffer();
-
-    // 3) cover-480w.webp (max 480px inside, withoutEnlargement, quality 74, effort 6)
-    const buf480 = await sharp(originalBuf)
-      .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 74, effort: 6 })
-      .toBuffer();
+    // 2) y 3) variantes por ancho: sin caja cuadrada (solo ancho) y sin ampliar.
+    // Si el original mide menos o igual al ancho nominal, no se redimensiona: se sube
+    // el original tal cual (ya es webp), para que el loader nunca reciba 404.
+    const origWidth = (await sharp(originalBuf).metadata()).width || 0;
+    const esCopia = (width) => origWidth <= width;
+    const makeVariant = async (width, quality) => {
+      if (esCopia(width)) return originalBuf;
+      return sharp(originalBuf)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality, effort: 6 })
+        .toBuffer();
+    };
+    const buf960 = await makeVariant(960, 75);
+    const buf480 = await makeVariant(480, 74);
+    const copias = [];
+    if (esCopia(960)) copias.push("960w");
+    if (esCopia(480)) copias.push("480w");
+    if (copias.length) {
+      console.log(
+        `[COPIA DEL ORIGINAL] ${objectName}: original ${origWidth}px <= ancho nominal; se sube sin redimensionar como ${copias.join(", ")}`
+      );
+    }
 
     // Destination object names
     const name960 = objectName.replace(/\/cover\.webp$/, "/cover-960w.webp");
     const name480 = objectName.replace(/\/cover\.webp$/, "/cover-480w.webp");
 
-    // Upload all 3
+    // Subir cover y las dos variantes (redimensionadas o copia del original)
     await uploadToStorage(objectName, buf1600, dlToken, token);
     await uploadToStorage(name960, buf960, dlToken, token);
     await uploadToStorage(name480, buf480, dlToken, token);
 
-    console.log(`✓ (1600w: ${formatKB(buf1600.length)}, 960w: ${formatKB(buf960.length)}, 480w: ${formatKB(buf480.length)})`);
+    console.log(
+      `✓ (1600w: ${formatKB(buf1600.length)}, 960w: ${formatKB(buf960.length)}${esCopia(960) ? " [copia]" : ""}, 480w: ${formatKB(buf480.length)}${esCopia(480) ? " [copia]" : ""})`
+    );
 
     storageReport.push({
       path: objectName,
       originalSize: formatKB(originalSizeBytes),
       newCoverSize: formatKB(buf1600.length),
-      size960w: formatKB(buf960.length),
-      size480w: formatKB(buf480.length),
+      size960w: `${formatKB(buf960.length)}${esCopia(960) ? " (copia)" : ""}`,
+      size480w: `${formatKB(buf480.length)}${esCopia(480) ? " (copia)" : ""}`,
       reduction: `${Math.round(((originalSizeBytes - buf1600.length) / originalSizeBytes) * 100)}%`,
     });
   }

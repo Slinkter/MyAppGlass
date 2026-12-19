@@ -22,7 +22,7 @@ const chooser = {
     title: "Visita técnica gratuita",
     description:
       "Un técnico va a su casa, toma las medidas y le explica qué ventana le conviene. Ideal si no está seguro de qué vidrio o sistema elegir.",
-    zone: "Atendemos en La Molina, Surco, San Borja, San Isidro y Miraflores.",
+    zone: "Solo La Molina.",
     button: "Agende su visita técnica",
   },
   quote: {
@@ -186,7 +186,7 @@ const status = {
 const visit = {
   title: (category: string, system: string) => `Visita técnica gratuita para: ${category} · ${system}`,
   lead: "Déjenos su nombre y su celular. Le escribiremos para coordinar el día y la hora.",
-  zone: "Atendemos en La Molina, Surco, San Borja, San Isidro y Miraflores.",
+  zone: "Solo La Molina.",
   name: { label: "Nombre", placeholder: "Su nombre y apellido" },
   phone: { label: "Celular", placeholder: "Su celular peruano" },
   button: "Pedir visita técnica",

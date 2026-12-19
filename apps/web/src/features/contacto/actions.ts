@@ -75,27 +75,46 @@ export async function submitContactAction(formData: ContactData) {
 /**
  * Checks the status of a submission using its tracking ID.
  */
-export async function checkStatusAction(id: string) {
+export const STATUS_NETWORK_ERROR =
+  "No pudimos consultar el estado. Revise su conexión e intente nuevamente.";
+export const STATUS_NOT_FOUND_ERROR = "No encontramos una solicitud con ese código. Revise que esté bien escrito.";
+
+export type CheckStatusResult =
+  | { success: true; data: unknown }
+  | { success: false; error: string; notFound: boolean };
+
+/**
+ * Checks the status of a submission using its tracking ID.
+ * Distingue tres casos: error de red (fetch falla), código inexistente (404)
+ * y cualquier otro fallo del servidor. Los mensajes siempre van en español.
+ */
+export async function checkStatusAction(id: string): Promise<CheckStatusResult> {
+  let response: Response;
   try {
-    const response = await fetch(`${env.NEXT_PUBLIC_STATUS_API_URL}?id=${id}`, {
+    response = await fetch(`${env.NEXT_PUBLIC_STATUS_API_URL}?id=${encodeURIComponent(id)}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
       },
     });
+  } catch (error: unknown) {
+    logger.error("checkStatusAction network error", error);
+    return { success: false, error: STATUS_NETWORK_ERROR, notFound: false };
+  }
 
+  if (response.status === 404) {
+    return { success: false, error: STATUS_NOT_FOUND_ERROR, notFound: true };
+  }
+
+  try {
     const result = await response.json();
-
     if (!response.ok || !result.success) {
-      throw new Error(result.message || "No se pudo encontrar la solicitud.");
+      logger.error("checkStatusAction server error", result);
+      return { success: false, error: STATUS_NETWORK_ERROR, notFound: false };
     }
-
     return { success: true, data: result.data };
   } catch (error: unknown) {
-    logger.error("checkStatusAction Error", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Error al consultar el estado."
-    };
+    logger.error("checkStatusAction parse error", error);
+    return { success: false, error: STATUS_NETWORK_ERROR, notFound: false };
   }
 }

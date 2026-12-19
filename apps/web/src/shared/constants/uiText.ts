@@ -28,7 +28,7 @@ export interface FeatureTexts {
 export const FEATURE_TEXTS: FeatureTexts = {
   PRESUPUESTO_ONLINE_HEADING: "Presupuesto por WhatsApp",
   PRESUPUESTO_ONLINE_DESCRIPTION:
-    "Reciba una estimación rápida y precisa a través de WhatsApp.",
+    "Pida su presupuesto por WhatsApp. Le respondemos en 24 horas hábiles.",
   VISITA_TECNICA_HEADING: "Visita Técnica",
   VISITA_TECNICA_DESCRIPTION:
     "Coordine una visita técnica sin costo adicional. Nuestro equipo evaluará sus necesidades en persona.",
@@ -49,5 +49,5 @@ export const FEATURE_TEXTS: FeatureTexts = {
     "Emitimos boletas y facturas electrónicas inmediatamente después de realizar el pago.",
   PROMOCIONES_HEADING: "Promociones",
   PROMOCIONES_DESCRIPTION:
-    "Conozca nuestras ofertas y promociones actualizadas cada mes en una variedad de productos y servicios.",
+    "Consulte por WhatsApp si tenemos una promoción vigente para su proyecto.",
 };

@@ -1,5 +1,5 @@
 /**
- * Migra los posts semilla de `apps/web/src/features/blog/data/blog-posts.ts` y los
+ * Migra los posts semilla de `apps/web/src/features/blog/data/blogPosts.ts` y los
  * artículos nuevos de `docs/09-seo-y-contenido/contenido/blog/articulos-nuevos.json` hacia Firestore
  * (colección `blogPosts`).
  *
@@ -27,7 +27,7 @@ import vm from "node:vm";
 const require = createRequire(import.meta.url);
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SEED_TS_PATH = path.join(ROOT_DIR, "apps", "web", "src", "features", "blog", "data", "blog-posts.ts");
+const SEED_TS_PATH = path.join(ROOT_DIR, "apps", "web", "src", "features", "blog", "data", "blogPosts.ts");
 const NEW_POSTS_JSON_PATH = path.join(ROOT_DIR, "docs", "09-seo-y-contenido", "contenido", "blog", "articulos-nuevos.json");
 const BACKUP_DIR = path.join(ROOT_DIR, "docs", "07-datos", "proveedores");
 

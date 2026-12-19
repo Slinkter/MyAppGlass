@@ -21,7 +21,7 @@ const BlogList: React.FC<BlogListProps> = ({ posts }) => {
     <ItemGridLayout
       motion="cine"
       title="Blog de Expertos en Vidriería y Aluminio"
-      subtitle="Explora las últimas noticias, tendencias y consejos expertos sobre el mundo de la vidriería y el aluminio."
+      subtitle="Conozca las novedades, tendencias y consejos sobre ventanas, mamparas y otros trabajos en vidrio y aluminio."
       columns={{ base: 1, md: 2, lg: 2 }} // Using 2 columns for a more focused reading experience
       gap="8"
       headingAs="h1"

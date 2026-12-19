@@ -1,17 +1,17 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import { Metadata } from "next";
 import { BlogView } from "@/screens/Blog";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
-import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from "@/shared/utils/seo-utils";
+import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from "@/shared/utils/seoUtils";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 import { getBuildBlogPosts } from "@/shared/api/firebase/publicRest";
 import type { BlogPost } from "@/shared/api/firebase/types";
-import BLOG_POSTS from "@/features/blog/data/blog-posts";
+import BLOG_POSTS from "@/features/blog/data/blogPosts";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Blog Técnico de Vidriería, Aluminio y Aislamiento Acústico",
   description:
-    "Artículos técnicos y guías sobre ventanas de aluminio, atenuación acústica, vidrio templado, laminado y carpintería de aluminio en Lima por especialistas de GYA Company.",
+    "Artículos técnicos y guías sobre ventanas de aluminio, atenuación acústica, vidrio templado, laminado y carpintería de aluminio en Lima por Glass & Aluminum Company S.A.C.",
   path: "/blog",
 });
 

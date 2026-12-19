@@ -16,7 +16,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
     shortDescription:
       "Espejo de vidrio flotado con recubrimiento de plata a medida en espesores [POR CONFIRMAR] en montaje flotante o con marco de aluminio.",
     fullDescription:
-      "Espejo a medida de vidrio flotado con recubrimiento de plata en espesores [POR CONFIRMAR], en montaje flotante directo o con marco de aluminio.\n\nIncluye corte exacto, cinta doble contacto de espuma acrílica de celda cerrada, silicona neutra antimancha, perfiles de marco opcionales e instalación en La Molina, Surco, San Borja, San Isidro y Miraflores. No incluye obra eléctrica ni nivelación de muro húmedo.",
+      "Espejo a medida de vidrio flotado con recubrimiento de plata en espesores [POR CONFIRMAR], en montaje flotante directo o con marco de aluminio.\n\nIncluye corte exacto, cinta doble contacto de espuma acrílica de celda cerrada, silicona neutra antimancha, perfiles de marco opcionales e instalación en La Molina. No incluye obra eléctrica ni nivelación de muro húmedo.",
     specs: [
       { grupo: "Material", label: "Sustrato", value: "Vidrio flotado con recubrimiento reflectante de plata" },
       { grupo: "Dimensiones", label: "Espesores", value: "Espesores [POR CONFIRMAR]" },
@@ -88,7 +88,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
     shortDescription:
       "Freno hidráulico de piso y bisagra aérea para puertas de vidrio templado: suministro, montaje, accesorios de sujeción y calibración.",
     fullDescription:
-      "Suministro, instalación y calibración de frenos hidráulicos de piso (con cierre en dos velocidades y retención a 90°) y bisagras aéreas hidráulicas (hasta 65 kg) para puertas de vidrio templado en edificios, oficinas y locales.\n\nIncluye caja hidráulica, pin, tapa, perno y herrajes superior e inferior según modelo, adecuación de alojamiento, nivelación de hoja y regulación de válvulas en La Molina, Surco, San Borja, San Isidro y Miraflores. No incluye reposición de vidrios rotos ni picado mayor de mármol.",
+      "Suministro, instalación y calibración de frenos hidráulicos de piso (con cierre en dos velocidades y retención a 90°) y bisagras aéreas hidráulicas (hasta 65 kg) para puertas de vidrio templado en edificios, oficinas y locales.\n\nIncluye caja hidráulica, pin, tapa, perno y herrajes superior e inferior según modelo, adecuación de alojamiento, nivelación de hoja y regulación de válvulas en La Molina. No incluye reposición de vidrios rotos ni picado mayor de mármol.",
     specs: [
       {
         grupo: "Freno de piso",
@@ -230,7 +230,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
     shortDescription:
       "Servicio técnico preventivo y correctivo para ventana, mampara, puerta y box de ducha: cambio de garruchas, felpas, burletes, brazos y sellado.",
     fullDescription:
-      "Mantenimiento preventivo (cada 12–18 meses) y correctivo para recuperar el deslizamiento, cierre y estanqueidad en ventanas, mamparas, puertas y boxes de ducha instalados.\n\nIncluye diagnóstico, limpieza técnica de rieles, lubricación, regulación y reposición de repuestos (garruchas, felpas F-10/F-15, burletes EPDM, guías plásticas, vinil sellador, brazos o seguros) en La Molina, Surco, San Borja, San Isidro y Miraflores. No repara cristales fisurados ni perfiles doblados.",
+      "Mantenimiento preventivo (cada 12–18 meses) y correctivo para recuperar el deslizamiento, cierre y estanqueidad en ventanas, mamparas, puertas y boxes de ducha instalados.\n\nIncluye diagnóstico, limpieza técnica de rieles, lubricación, regulación y reposición de repuestos (garruchas, felpas F-10/F-15, burletes EPDM, guías plásticas, vinil sellador, brazos o seguros) en La Molina. No repara cristales fisurados ni perfiles doblados.",
     specs: [
       {
         grupo: "Periodicidad",
@@ -273,7 +273,7 @@ export const APPROVED_NEW_SERVICES: readonly ApprovedNewServiceDefinition[] = [
           "Revisión mecánica, limpieza técnica, regulación de herrajes y reemplazo de piezas de desgaste.",
         specs: [
           { label: "Frecuencia recomendada", value: "Cada 12 a 18 meses" },
-          { label: "Cobertura", value: "La Molina, Surco, San Borja, San Isidro y Miraflores" },
+          { label: "Cobertura", value: "La Molina" },
           {
             label: "Accesorios incluidos",
             value: "Garruchas, guías plásticas, felpas F-10/F-15, burletes EPDM, vinil sellador, tornillería y sellado según diagnóstico",

@@ -9,7 +9,7 @@
 import React from "react";
 import { Box, Heading, Text, VStack, HStack, SimpleGrid } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import AuraContainer from "@shared/components/aura/AuraContainer";
 import AuraHeader from "@shared/components/aura/AuraHeader";
 import AuraSurface from "@shared/components/aura/AuraSurface";
@@ -51,7 +51,7 @@ const CompanyPoliciesView: React.FC = () => {
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={4} mb={2}>
           <AuraSurface p={{ base: "3", md: "5" }} variant="glass">
             <HStack gap="3">
-              <Box p="2.5" borderRadius="xl" bg="whiteAlpha.100" color="text.accent">
+              <Box p="2.5" borderRadius="card" bg="whiteAlpha.100" color="text.accent">
                 <UserCheck size={20} />
               </Box>
               <VStack align="flex-start" gap="0">
@@ -63,7 +63,7 @@ const CompanyPoliciesView: React.FC = () => {
 
           <AuraSurface p={{ base: "3", md: "5" }} variant="glass">
             <HStack gap="3">
-              <Box p="2.5" borderRadius="xl" bg="whiteAlpha.100" color="text.accent">
+              <Box p="2.5" borderRadius="card" bg="whiteAlpha.100" color="text.accent">
                 <Building2 size={20} />
               </Box>
               <VStack align="flex-start" gap="0">
@@ -75,7 +75,7 @@ const CompanyPoliciesView: React.FC = () => {
 
           <AuraSurface p={{ base: "3", md: "5" }} variant="glass">
             <HStack gap="3">
-              <Box p="2.5" borderRadius="xl" bg="whiteAlpha.100" color="text.accent">
+              <Box p="2.5" borderRadius="card" bg="whiteAlpha.100" color="text.accent">
                 <FileCheck size={20} />
               </Box>
               <VStack align="flex-start" gap="0">
@@ -165,7 +165,7 @@ const CompanyPoliciesView: React.FC = () => {
             <VStack gap={4} align="start" w="full" pt={2}>
               <PolicyPoint title="1. Validez de la Propuesta">
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed">
-                  Nuestra propuesta económica es válida por <Text as="span" fontWeight="bold" color="text.heading">30 días hábiles</Text> a partir de su emisión. Transcurrido este plazo, los precios unitarios podrán ser ajustados conforme a las fluctuaciones del mercado.
+                  Nuestra propuesta económica es válida por <Text as="span" fontWeight="bold" color="text.heading">24 horas</Text> a partir de su emisión. Transcurrido este plazo, los precios unitarios podrán ser ajustados conforme a las fluctuaciones del mercado.
                 </Text>
               </PolicyPoint>
 

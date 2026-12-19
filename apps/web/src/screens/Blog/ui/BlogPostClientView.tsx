@@ -17,7 +17,7 @@ export function BlogPostSkeleton() {
           <Skeleton h="5" w="48" borderRadius="md" />
           <Skeleton h="12" w="full" borderRadius="md" />
           <Skeleton h="5" w="72" borderRadius="md" />
-          <Skeleton h={{ base: "18.75rem", md: "31.25rem" }} w="full" borderRadius="3xl" />
+          <Skeleton h={{ base: "18.75rem", md: "31.25rem" }} w="full" borderRadius="modal" />
           <Skeleton h="40" w="full" borderRadius="md" />
         </VStack>
       </Container>
@@ -50,7 +50,7 @@ export function BlogPostClientView() {
         if (cancelled) return;
         setPost(found);
         if (found) {
-          document.title = `${found.title} | GYA Company`;
+          document.title = `${found.title} | Glass & Aluminum Company S.A.C.`;
         }
       })
       .catch(() => {

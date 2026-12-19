@@ -9,8 +9,8 @@ import type { Service as FirestoreService } from "@/shared/api/firebase/types";
 import type { GalleryItem } from "@/shared/types/gallery";
 import type { ServiceListItem, ServicePageData } from "../model";
 import { getServiceHref } from "../lib/getServiceHref";
-import { cleanSeoTitle } from "@/shared/utils/seo-utils";
-import { createGroupMap } from "@/shared/utils/algorithm-utils";
+import { cleanSeoTitle } from "@/shared/utils/seoUtils";
+import { createGroupMap } from "@/shared/utils/algorithmUtils";
 
 export type { ServiceListItem };
 export { getServiceHref };
@@ -30,7 +30,7 @@ export const SERVICE_SEO_FALLBACKS: Record<string, { title: string; description:
   mampara: {
     title: "Mampara de Aluminio y Vidrio | GYA",
     description:
-      "Mampara corrediza y batiente en aluminio y vidrio templado o laminado. Ensamblaje e instalación a medida en La Molina, Surco, San Borja, San Isidro y Miraflores.",
+      "Mampara corrediza y batiente en aluminio y vidrio templado o laminado. Ensamblaje e instalación a medida solo en La Molina.",
   },
   ducha: {
     title: "Box de Ducha en Vidrio Templado | GYA",

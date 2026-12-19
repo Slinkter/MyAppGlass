@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/shared/config/company-data";
+import { SITE_URL } from "@/shared/config/companyData";
 import type { Metadata, Viewport } from "next";
 import { Lora, Inter } from "next/font/google";
 import "../styles/global.css";
@@ -13,7 +13,7 @@ import { HideOnRoutes } from "@/shared/components/HideOnRoutes";
 import { RootShell } from "./RootShell";
 import { MotionCssVars } from "@/shared/components/motion/MotionCssVars";
 import GoogleMetricsProvider from "@/shared/components/Analytics/GoogleMetricsProvider";
-import { getCompanyJsonLd, serializeJsonLd } from "@/shared/utils/seo-utils";
+import { getCompanyJsonLd, serializeJsonLd } from "@/shared/utils/seoUtils";
 
 import { env } from "@/shared/config/env";
 
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
         template: "%s | Glass & Aluminum Company S.A.C.",
     },
     description:
-        "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina, Surco y Lima. ¡Cotiza a domicilio!",
+        "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina. ¡Cotiza a domicilio!",
     keywords: [
         "vidriería la molina",
         "vidrio y aluminio",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Vidriería en La Molina | Glass & Aluminum Company S.A.C.",
         description:
-            "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina, Surco y Lima. ¡Cotiza a domicilio!",
+            "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina. ¡Cotiza a domicilio!",
         url: SITE_URL,
         siteName: "Glass & Aluminum Company S.A.C.",
         locale: "es_PE",
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Vidriería en La Molina | Glass & Aluminum Company S.A.C.",
         description:
-            "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina, Surco y Lima. ¡Cotiza a domicilio!",
+            "Especialistas en vidriería, instalación de ventanas de aluminio, mamparas de vidrio templado y carpintería de aluminio en La Molina. ¡Cotiza a domicilio!",
         images: ["/logovcr.png"],
     },
 };

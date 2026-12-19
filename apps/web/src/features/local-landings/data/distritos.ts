@@ -13,39 +13,15 @@ export interface LocalLandingDistrito {
 
 export const LOCAL_LANDING_DISTRITOS: LocalLandingDistrito[] = [
   {
-    slug: "surco",
-    nombre: "Surco",
+    slug: "la-molina",
+    nombre: "La Molina",
     intro:
-      "Fabricamos e instalamos vidriería y carpintería de aluminio para viviendas y oficinas de Santiago de Surco, desde nuestra sede en La Molina.",
+      "Ensamblamos e instalamos vidriería y carpintería de aluminio para viviendas y locales de La Molina, desde nuestro taller en Av. Los Fresnos.",
     servicios: [
       "Ventanas corredizas y proyectantes",
-      "Mamparas de baño",
-      "Barandas y cerramientos",
+      "Mamparas de baño y de ducha",
+      "Puertas, barandas y cerramientos de vidrio",
       "Vidrio laminado y templado",
-    ],
-  },
-  {
-    slug: "san-borja",
-    nombre: "San Borja",
-    intro:
-      "Trabajamos en vidriería y aluminio para casas, departamentos y locales comerciales de San Borja, con atención directa desde nuestra sede en La Molina.",
-    servicios: [
-      "Ventanas de aluminio a medida",
-      "Mamparas y puertas de vidrio",
-      "Techos y cerramientos de vidrio",
-      "Vidrio laminado acústico",
-    ],
-  },
-  {
-    slug: "miraflores",
-    nombre: "Miraflores",
-    intro:
-      "Ofrecemos vidriería y aluminio a medida para viviendas, oficinas y espacios comerciales de Miraflores, con fabricación e instalación a cargo de nuestro equipo.",
-    servicios: [
-      "Ventanas batientes y corredizas",
-      "Mamparas de ducha",
-      "Barandas de vidrio",
-      "Diseño según cliente",
     ],
   },
 ];

@@ -14,7 +14,7 @@ import {
 } from "@chakra-ui/react";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
-import { companyData } from "@/shared/config/company-data";
+import { companyData } from "@/shared/config/companyData";
 import type { ServicePageData } from "@/entities/service/model";
 import ServiceHeader, { SystemSelector } from "./ServiceHeader";
 import { ServiceHeroStage } from "./ServiceHeroStage";
@@ -214,7 +214,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                     borderColor="border.subtle"
                   >
                     <Text fontSize="xs" color="text.muted">
-                      ¿Te interesa {activeSystemSheet.nombre}? Solicita medidas y cotización sin compromiso.
+                      ¿Le interesa {activeSystemSheet.nombre}? Solicite medidas y cotización sin compromiso.
                     </Text>
                     <Button
                       asChild
@@ -266,7 +266,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                 ¿Necesita asesoría técnica para su proyecto?
               </Heading>
               <Text fontSize="sm" color="whiteAlpha.900">
-                Atendemos obras en La Molina, Surco, San Borja, San Isidro y Miraflores.
+                Solo La Molina.
               </Text>
             </VStack>
             <Button
