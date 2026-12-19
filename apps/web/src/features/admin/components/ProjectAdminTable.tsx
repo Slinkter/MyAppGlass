@@ -13,7 +13,9 @@ import {
   XCircle,
   PlusCircle,
   Calendar,
+  AlertTriangle,
 } from "lucide-react";
+import { needsCoverPhoto } from "@/shared/utils/coverStatus";
 import type { Project } from "@/shared/api/firebase/types";
 import { AdminTableHead } from "./form/AdminTableHead";
 
@@ -244,6 +246,12 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
                       >
                         <XCircle size={12} style={{ flexShrink: 0, marginRight: 4 }} />
                         Borrador
+                      </Badge>
+                    )}
+                    {proj.published && needsCoverPhoto(proj.coverImage) && (
+                      <Badge size="sm" variant="warning" mt="1.5">
+                        <AlertTriangle size={12} style={{ flexShrink: 0, marginRight: 4 }} />
+                        Sin foto real
                       </Badge>
                     )}
                   </Box>

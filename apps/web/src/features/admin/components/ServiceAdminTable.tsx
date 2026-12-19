@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   XCircle,
   PlusCircle,
+  AlertTriangle,
 } from "lucide-react";
+import { needsCoverPhoto } from "@/shared/utils/coverStatus";
 import type { Service } from "@/shared/api/firebase/types";
 import { getServiceHref } from "@/entities/service/lib/getServiceHref";
 import { AdminTableHead } from "./form/AdminTableHead";
@@ -274,6 +276,12 @@ export const ServiceAdminTable: React.FC<ServiceAdminTableProps> = ({
                       >
                         <XCircle size={12} style={{ flexShrink: 0, marginRight: 4 }} />
                         Borrador
+                      </Badge>
+                    )}
+                    {item.published && needsCoverPhoto(item.coverImage) && (
+                      <Badge size="sm" variant="warning" mt="1.5">
+                        <AlertTriangle size={12} style={{ flexShrink: 0, marginRight: 4 }} />
+                        Sin foto real
                       </Badge>
                     )}
                   </Box>
