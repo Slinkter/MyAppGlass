@@ -9,6 +9,7 @@
 
 import React from "react";
 import { Box, Heading, Text, VStack, HStack, type BoxProps } from "@chakra-ui/react";
+import { ImageOff } from "lucide-react";
 import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
 import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
 import { useImageReveal } from "@shared/components/Image/useImageReveal";
@@ -47,7 +48,7 @@ const cardMotion = {
  */
 export const MediaCard: React.FC<MediaCardProps> = React.memo(
   ({ image, imageAlt, badge, title, description, actionIcon, loading = "lazy", isLCP = false, rootProps }) => {
-    const { loaded, onLoad: handleLoad, reveal } = useImageReveal();
+    const { loaded, onLoad: handleLoad, onError: handleError, reveal } = useImageReveal();
 
     return (
       <Box
@@ -85,6 +86,23 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
             // Grilla: 1 columna en móvil (ancho menos paddings), 2 desde md, 3 desde lg.
             sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
             onLoad={handleLoad}
+            onError={handleError}
+            // Foto que no carga: superficie de marca con icono neutro; el título sigue en la leyenda.
+            fallback={
+              <Box
+                position="absolute"
+                inset={0}
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
+                bg="brand.ink"
+                color="whiteAlpha.500"
+                role="img"
+                aria-label={`Foto no disponible: ${imageAlt}`}
+              >
+                <ImageOff size={32} aria-hidden="true" />
+              </Box>
+            }
             transition={`transform 0.55s ${EASE}`}
             _groupHover={{ transform: "scale(1.04)" }}
             _motionReduce={{ transition: "none", transform: "none" }}

@@ -21,7 +21,9 @@ const pulse = keyframes`
   100% { opacity: 0.6; }
 `;
 
-const imgF = "https://placehold.co/600x600?text=Imagen+no+disponible";
+/** Reserva neutra y local (SVG transparente): deja ver el fondo del contenedor, sin servicios externos. */
+const imgF =
+  "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 
 interface ImageWithFallbackProps extends BoxProps {
   src?: string;

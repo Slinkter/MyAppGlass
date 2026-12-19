@@ -2,15 +2,19 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BoxProps } from "@chakra-ui/react";
 
 /** Tiempo máximo esperando la foto: pasado este plazo se muestra la tarjeta igualmente. */
-export const IMAGE_REVEAL_TIMEOUT_MS = 4000;
+export const IMAGE_REVEAL_TIMEOUT_MS = 1500;
 
 export type RevealStyleProps = Pick<BoxProps, "opacity" | "transition" | "_motionReduce">;
 
 export interface UseImageRevealResult {
-  /** `true` cuando la imagen cargó (o venció el plazo máximo). */
+  /** `true` cuando la imagen cargó, falló o venció el plazo máximo. */
   loaded: boolean;
+  /** `true` si la foto no pudo cargarse (tras el reintento de `ResponsiveImage`). */
+  error: boolean;
   /** Pásalo a `onLoad` de `ResponsiveImage` / `<img>`. */
   onLoad: () => void;
+  /** Pásalo a `onError` de `ResponsiveImage`: muestra la tarjeta sin esperar el plazo. */
+  onError: () => void;
   /** Props de estilo (opacidad + transición de 1 propiedad) para foto, degradado y textos. */
   reveal: RevealStyleProps;
 }
@@ -21,7 +25,15 @@ export interface UseImageRevealResult {
  */
 export function useImageReveal(timeoutMs: number = IMAGE_REVEAL_TIMEOUT_MS): UseImageRevealResult {
   const [loaded, setLoaded] = useState(false);
-  const onLoad = useCallback(() => setLoaded(true), []);
+  const [error, setError] = useState(false);
+  const onLoad = useCallback(() => {
+    setError(false);
+    setLoaded(true);
+  }, []);
+  const onError = useCallback(() => {
+    setError(true);
+    setLoaded(true);
+  }, []);
 
   useEffect(() => {
     if (loaded) return;
@@ -38,5 +50,5 @@ export function useImageReveal(timeoutMs: number = IMAGE_REVEAL_TIMEOUT_MS): Use
     [loaded],
   );
 
-  return { loaded, onLoad, reveal };
+  return { loaded, error, onLoad, onError, reveal };
 }

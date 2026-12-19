@@ -101,7 +101,7 @@ const ServiceList: React.FC<ServiceListProps> = React.memo(({ initialData, headi
                                 plink={service.plink}
                                 index={index}
                                 isLCP={headingAs === "h1" && index === 0}
-                                loading={headingAs === "h1" && index === 0 ? "eager" : "lazy"}
+                                loading={headingAs === "h1" && index < 3 ? "eager" : "lazy"}
                             />
                         </ItemGridLayout.Item>
                     ))}
