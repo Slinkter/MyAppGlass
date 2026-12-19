@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Regresar como ícono flotante en móvil
+
+### Changed
+- `BackButton`: en móvil (menos de 768 px) pasa a ser un ícono circular flotante abajo a la izquierda, al mismo nivel y tamaño (56 px) que el botón flotante del menú, dentro de un `Portal` para que las animaciones `Reveal` no rompan el `position: fixed`. En escritorio sigue el botón de texto "Regresar".
+- `ServiceHeader` y `AuraHeader`: en móvil se oculta la fila del botón, con lo que la foto y el texto suben una fila. En `ProjectDetailView` el botón de escritorio ya no ocupa lugar en móvil.
+- `ServiceHeader`: en móvil el título `h1` se oculta visualmente (sigue en el DOM para lectores de pantalla y buscadores), porque el nombre ya aparece sobre la foto; la foto empieza ~33 px más arriba.
+
 ## [2026-12-19] - Catálogo de diseño: radios en escala y sin sección editorial
 
 ### Changed
