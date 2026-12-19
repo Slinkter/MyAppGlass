@@ -63,7 +63,7 @@ export const ComponentsExtraShowcase: React.FC = () => (
           <SubsectionLabel mb="3">Badge</SubsectionLabel>
           <HStack gap="3" wrap="wrap">
             {BADGES.map((b) => (
-              <Badge key={b.key} variant={b.key as never}>{b.label}</Badge>
+              <Badge key={b.key} variant={b.key}>{b.label}</Badge>
             ))}
           </HStack>
         </Box>
@@ -71,7 +71,7 @@ export const ComponentsExtraShowcase: React.FC = () => (
           <SubsectionLabel mb="3">Alert</SubsectionLabel>
           <SimpleGrid columns={{ base: 1, md: 2 }} gap="4">
             {ALERTS.map((a) => (
-              <Alert key={a.key} variant={a.key as never} status={a.status} title={a.title}>
+              <Alert key={a.key} variant={a.key} status={a.status} title={a.title}>
                 {a.body}
               </Alert>
             ))}

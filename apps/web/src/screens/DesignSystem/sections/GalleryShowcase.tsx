@@ -167,7 +167,7 @@ const CompositeGallery: React.FC = () => {
             </Heading>
           </Box>
           <HStack gap="2" flexShrink={0}>
-            <Badge variant={"" as never} size="sm">
+            <Badge size="sm">
               Vidriería & Aluminio
             </Badge>
           </HStack>

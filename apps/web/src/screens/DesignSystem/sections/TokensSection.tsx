@@ -495,7 +495,7 @@ export const TokensSection: React.FC = () => {
                   <Table.Cell fontWeight="600" color="text.heading">{row.name}</Table.Cell>
                   <Table.Cell color="text.muted">{row.criteria}</Table.Cell>
                   <Table.Cell>
-                    <Badge variant={(row.status === "Cumple" ? "chipSuccess" : "chipInfo") as never}>
+                    <Badge variant={row.status === "Cumple" ? "chipSuccess" : "chipInfo"}>
                       {row.status}
                     </Badge>
                   </Table.Cell>
