@@ -11,6 +11,24 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
+### Para terminar la jornada (2026-12-19): lo que falta para publicar
+
+Orden sugerido. Lo marcado **(dueño)** no lo puede hacer Claude.
+
+1. **(dueño) Corregir `firebase.json`:** mover el bloque `"redirects"` dentro de `"hosting"`. Hoy está en la raíz y no tiene efecto. Validar con `node -e "JSON.parse(require('fs').readFileSync('firebase.json','utf8'))"`.
+2. **(dueño) Restringir las claves por referente HTTP** en Google Cloud: Maps, Firebase y el dominio de reCAPTCHA (`gyacompany.com`, `localhost`).
+3. **(dueño) Verificar el mapa en local** con `?debug=1` tras reiniciar `pnpm run dev`. Si sigue el mensaje de clave, el panel no lo captura: hay que registrarlo en el hook.
+4. **(dueño) Deploy de hosting:** `pnpm run deploy:hosting`. Solo después del paso 1. Hasta entonces `gyacompany.com` sigue con la versión anterior (`/vidrieria/surco` responde 200).
+5. **(dueño) Merge** de `chore/jornada-2026-12-19` a `main` y `git push`. Están denegados para Claude por la configuración de permisos del proyecto.
+6. **(Claude, con autorización) Sitemap:** agregar `/servicios` y `/proyectos`, que ya son páginas propias y no están en `app/sitemap.ts`.
+7. **(Claude, con autorización de functions) Código sobrante:** quitar el token de descarga que `storageAdapter.uploadPdf` crea y no usa.
+8. **(dueño) `.env`:** dejar una sola línea de `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL` y `NEXT_PUBLIC_STATUS_API_URL` (repetidas con el mismo valor).
+9. **(dueño, con autorización) Blog en Firestore:** resembrar los artículos publicados, que aún tienen el texto anterior.
+10. **(dueño) Revisión en pantalla:** radios nuevos, tarjeta de proyecto, héroe oscuro, `/design-system` en modo oscuro y el card de obra del mapa (no se pudo abrir sin clave).
+11. **(dueño) Decisiones pendientes:** los paneles del mapa al 88 % y la navbar al 70 % (vidrio o sólido), y las demás decisiones de la Parte 2.
+
+Pendientes que no bloquean la publicación: rendimiento de la home (LCP ~3 s, TBT 1,0 a 1,3 s), hallazgos UX-12, UX-13, UX-14, UX-16 y UI-09 a UI-11, y el texto de `CompanyPoliciesView` sobre plazos de instalación.
+
 Última revisión: 2026-12-19 (cierre de la jornada, ver "Bloque en curso: tanda final"), rama `chore/jornada-2026-12-19`, último commit de código `0359f4ac`. La rama `chore/migrate-ts7-oxlint-oxfmt` ya está fusionada a `main`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
 ### Estado de la rama actual
