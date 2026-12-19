@@ -17,7 +17,7 @@ export const LogoIcon = React.forwardRef<SVGSVGElement, LogoIconProps>((props, r
     ref={ref}
     {...props}
   >
-    <title>Logo GYA Glass & Aluminum</title>
+    <title>Logo Glass & Aluminum Company S.A.C.</title>
     {/* Triángulo principal */}
     <path d="M 20 460 L 250 40 L 480 460 Z" fill="#FF5A5F" />
     

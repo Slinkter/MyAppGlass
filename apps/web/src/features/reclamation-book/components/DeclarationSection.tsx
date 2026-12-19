@@ -35,7 +35,7 @@ const DeclarationSection: React.FC = () => {
         </Box>
         <Heading
           as="h2"
-          size="sm"
+          size="lg"
           fontWeight="700"
           color="text.heading"
           letterSpacing="tight"
@@ -95,7 +95,7 @@ const DeclarationSection: React.FC = () => {
             <Text fontSize="xs" color="text.heading" fontWeight="500">
               Declaro bajo juramento que la información proporcionada es veraz y autorizo el tratamiento de mis datos personales según la{" "}
               <Text as="span" color="text.accent" textDecoration="underline">
-                <Link href="/politicas-empresa" target="_blank" rel="noopener noreferrer">
+                <Link href="/politicas-empresa" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px" }}>
                   Política de Privacidad (Ley N° 29733)
                 </Link>
               </Text>.

@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) {
     return {
-      title: "Proyecto | GYA Glass & Aluminum",
+      title: "Proyecto | Glass & Aluminum Company S.A.C.",
       robots: { index: false, follow: true },
     };
   }

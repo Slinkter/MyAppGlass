@@ -14,7 +14,7 @@ import { Button } from "@/shared/ui/button";
 import { TOUCH_MIN } from "@/shared/constants/layout";
 import { type LocationProject } from "../useLocationData";
 import { Cover } from "./Cover";
-import { liquidGlassRegular, placeCardAnchor } from "./floatingPanelStyles";
+import { floatingCardAnchor, floatingCardSurface } from "./floatingPanelStyles";
 
 export interface ProjectDetailProps {
   project: LocationProject;
@@ -22,8 +22,8 @@ export interface ProjectDetailProps {
 }
 
 /**
- * Place Card de obra seleccionada (`maps.md › Place cards`, `liquid-glass.md › Review checklist`).
- * - Evita apilar vidrio sobre vidrio: los controles sobre la foto usan capa de atenuación `overlay.dim` sin `backdrop-filter` anidado.
+ * Tarjeta flotante de la obra seleccionada sobre el mapa.
+ * - No apila desenfoque sobre desenfoque: los controles sobre la foto usan una capa de atenuación `overlay.dim` sin `backdrop-filter` anidado.
  */
 export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project, onClose }) => {
   const href = project.href ?? `/proyectos/ver?id=${project.id}`;
@@ -39,8 +39,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
     <Box
       as="section"
       aria-label={`Detalle de la obra ${project.name}`}
-      {...placeCardAnchor}
-      {...liquidGlassRegular}
+      {...floatingCardAnchor}
+      {...floatingCardSurface}
       overflow="hidden"
       p={{ base: "3", md: "0" }}
     >
@@ -108,12 +108,12 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
         </HStack>
       </HStack>
 
-      {/* Vista Place Card completa en tablet y escritorio (md+) */}
+      {/* Vista completa en tablet y escritorio (md+) */}
       <Box display={{ base: "none", md: "block" }}>
         <Box position="relative" h="188px" bg="bg.subtle" overflow="hidden">
           <Cover key={activePhoto} src={activePhoto} alt={`Foto de ${project.name}`} />
 
-          {/* Atenuación inferior del 35% sobre media brillante (`liquid-glass.md › Which variant`) */}
+          {/* Atenuación inferior del 35% sobre la foto para que los controles se lean */}
           <Box
             position="absolute"
             inset={0}
@@ -122,7 +122,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
             zIndex={1}
           />
 
-          {/* Controles de galería sin apilar blur sobre blur (`liquid-glass.md › Restraint`) */}
+          {/* Controles de galería sobre la foto, sin desenfoque anidado */}
           {gallery.length > 1 && (
             <Flex
               position="absolute"

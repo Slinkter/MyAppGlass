@@ -24,7 +24,7 @@ export const SheetStoreCard: React.FC<SheetStoreCardProps> = React.memo(({ store
   return (
     <Box
       as="section"
-      aria-label="Sede principal de GYA"
+      aria-label="Sede principal de Glass & Aluminum Company S.A.C."
       borderRadius="modal"
       borderWidth="1px"
       borderColor={selected ? "primary.500" : "border.default"}

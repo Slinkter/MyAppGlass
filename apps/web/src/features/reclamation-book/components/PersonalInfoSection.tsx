@@ -23,6 +23,8 @@ interface FormFieldProps {
   error?: string;
   required?: boolean;
   type?: string;
+  autoComplete?: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
 }
 
 const FormField: React.FC<FormFieldProps> = ({
@@ -33,6 +35,8 @@ const FormField: React.FC<FormFieldProps> = ({
   error,
   required = true,
   type = "text",
+  autoComplete,
+  inputMode,
 }) => (
   <Field 
     label={label} 
@@ -43,6 +47,8 @@ const FormField: React.FC<FormFieldProps> = ({
     <Input
       variant="outline"
       type={type}
+      autoComplete={autoComplete}
+      inputMode={inputMode}
       name={name}
       value={value}
       onChange={onChange}
@@ -112,7 +118,7 @@ const PersonalInfoSection: React.FC = () => {
         </Box>
         <Heading
           as="h2"
-          size="sm"
+          size="lg"
           fontWeight="700"
           color="text.heading"
           letterSpacing="tight"
@@ -124,6 +130,7 @@ const PersonalInfoSection: React.FC = () => {
       <FormField
         label="Nombre Completo"
         name="nombreCompleto"
+        autoComplete="name"
         value={formData.nombreCompleto}
         onChange={handleInputsChange}
         error={errors.nombreCompleto}
@@ -132,6 +139,7 @@ const PersonalInfoSection: React.FC = () => {
       <FormField
         label="Domicilio"
         name="domicilio"
+        autoComplete="street-address"
         value={formData.domicilio}
         onChange={handleInputsChange}
         error={errors.domicilio}
@@ -142,6 +150,7 @@ const PersonalInfoSection: React.FC = () => {
           label="Correo Electrónico"
           type="email"
           name="email"
+          autoComplete="email"
           value={formData.email}
           onChange={handleInputsChange}
           error={errors.email}
@@ -151,6 +160,7 @@ const PersonalInfoSection: React.FC = () => {
           label="Teléfono de Contacto"
           type="tel"
           name="telefono"
+          autoComplete="tel"
           value={formData.telefono}
           onChange={handleInputsChange}
           error={errors.telefono}
@@ -173,6 +183,7 @@ const PersonalInfoSection: React.FC = () => {
         <FormField
           label="Número de Documento"
           name="numeroDocumento"
+          autoComplete="off"
           value={formData.numeroDocumento}
           onChange={handleInputsChange}
           error={errors.numeroDocumento}
@@ -182,6 +193,7 @@ const PersonalInfoSection: React.FC = () => {
       <FormField
         label="Padre, Madre o Tutor (Obligatorio en caso de menores de edad)"
         name="nombrePadreMadre"
+        autoComplete="off"
         value={formData.nombrePadreMadre || ""}
         onChange={handleInputsChange}
         required={false}

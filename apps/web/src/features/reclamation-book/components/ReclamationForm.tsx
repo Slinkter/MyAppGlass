@@ -28,7 +28,7 @@ const ReclamationFormInner: React.FC = () => {
     >
       {/* Header del Libro de Reclamaciones */}
       <VStack gap={{ base: "2", sm: "3" }} align="center" textAlign="center" mb={{ base: "6", md: "8" }}>
-        <Image src="/logovcr.png" alt="GYA Glass & Aluminum" width={56} height={56} priority style={{ flexShrink: 0 }} />
+        <Image src="/logovcr.png" alt="Glass & Aluminum Company S.A.C." width={56} height={56} priority style={{ flexShrink: 0 }} />
         <HStack gap="2" flexWrap="wrap" justify="center">
           <Badge
             size="sm"
@@ -39,7 +39,7 @@ const ReclamationFormInner: React.FC = () => {
             fontWeight="700"
             letterSpacing="wider"
           >
-            INDECOPI COMPLIANT
+            CONFORME A INDECOPI
           </Badge>
           <Badge
             variant="neutral"

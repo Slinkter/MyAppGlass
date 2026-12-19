@@ -120,7 +120,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, store, hi
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Escribir por WhatsApp a GYA"
+              aria-label="Escribir por WhatsApp a Glass & Aluminum Company S.A.C."
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -138,7 +138,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, store, hi
               href={STORE_DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Cómo llegar a la sede de GYA"
+              aria-label="Cómo llegar a la sede de Glass & Aluminum Company S.A.C."
               style={{
                 display: "inline-flex",
                 alignItems: "center",

@@ -213,7 +213,7 @@ export default function ImagenGeneratorScreen() {
               <Text fontSize="sm" color="text.body" lineHeight="1.6">
                 Excelente para el escenario principal en salas, dormitorios y baños cuando aún no
                 hay fotografía de obra instalada en Lima. Debe llevar siempre la etiqueta discreta
-                “Render referencial” hasta reemplazarse por foto real de GYA.
+                “Render referencial” hasta reemplazarse por foto real de Glass & Aluminum Company S.A.C..
               </Text>
             </Box>
 
@@ -227,7 +227,7 @@ export default function ImagenGeneratorScreen() {
               <HStack gap="2" mb="2">
                 <Layers size={18} />
                 <Heading as="h2" fontSize="md" fontWeight="700" color="text.heading">
-                  Recomendación para GYA: Enfoque Híbrido
+                  Recomendación para Glass & Aluminum Company S.A.C.: Enfoque Híbrido
                 </Heading>
               </HStack>
               <Text fontSize="sm" color="text.body" lineHeight="1.6">

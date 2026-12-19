@@ -5,7 +5,7 @@ import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Artículo | Blog Técnico GYA",
+  title: "Artículo | Blog técnico de Glass & Aluminum Company S.A.C.",
   robots: { index: false, follow: true },
 };
 

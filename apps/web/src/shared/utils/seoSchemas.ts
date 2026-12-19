@@ -16,7 +16,6 @@ export const getCompanyJsonLd = () => ({
       "url": SITE_URL,
       "inLanguage": "es-PE",
       "name": "Glass & Aluminum Company S.A.C.",
-      "alternateName": "GYA Company",
       "publisher": { "@id": `${SITE_URL}/#organization` },
       "hasPart": [
         { "@type": "WebPage", "name": "Inicio", "url": `${SITE_URL}/` },
@@ -33,7 +32,6 @@ export const getCompanyJsonLd = () => ({
       "@id": `${SITE_URL}/#organization`,
       "name": "Glass & Aluminum Company S.A.C.",
       "legalName": "Glass & Aluminum Company S.A.C.",
-      "alternateName": "GYA Company",
       "image": `${SITE_URL}/images/branding-LogoCompanytrans.webp`,
       "logo": `${SITE_URL}/images/branding-LogoCompanytrans.webp`,
       "url": SITE_URL,
@@ -116,7 +114,7 @@ export const getCompanyJsonLd = () => ({
     {
       "@type": "ItemList",
       "@id": `${SITE_URL}/#sitelinks`,
-      "name": "Navegación Principal GYA Company",
+      "name": "Navegación Principal Glass & Aluminum Company S.A.C.",
       "itemListElement": [
         {
           "@type": "SiteNavigationElement",

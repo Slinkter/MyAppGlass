@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Box, Heading, Text, VStack, HStack, Input, SimpleGrid } from "@chakra-ui/react";
+import { Box, Heading, Text, VStack, HStack, Input, SimpleGrid, Stack } from "@chakra-ui/react";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Search, CheckCircle2, Clock, FileSearch, CheckCheck, AlertCircle } from "lucide-react";
@@ -82,7 +82,7 @@ export function TrackingSection({
           ¿Ya envió una cotización o reclamo? Ingrese su código de seguimiento para ver su avance en tiempo real.
         </Text>
         
-        <HStack w="full" as="form" onSubmit={handleTrackingSubmit}>
+        <Stack w="full" as="form" direction={{ base: "column", sm: "row" }} onSubmit={handleTrackingSubmit}>
           <Input
             id="tracking-code-input"
             name="trackingCode"
@@ -92,7 +92,9 @@ export function TrackingSection({
             aria-invalid={!!trackingError}
             aria-describedby={trackingError ? "tracking-code-error" : undefined}
             size="md" 
-            minH="11"
+            minH="12"
+            flex="1"
+            minW="0"
             fontSize={{ base: "16px", md: "sm" }}
             value={trackingId}
             onChange={handleTrackingChange}
@@ -122,7 +124,7 @@ export function TrackingSection({
           >
             BUSCAR
           </Button>
-        </HStack>
+        </Stack>
 
         {trackingError && (
           <HStack

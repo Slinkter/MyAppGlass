@@ -42,7 +42,7 @@ const CompanyPoliciesView: React.FC = () => {
         <AuraHeader
           title="Políticas de la Empresa"
           overline="Términos y Condiciones"
-          description="En GYA Company, nos comprometemos con la transparencia y la claridad en cada interacción. A continuación se detallan las políticas que rigen nuestros servicios residenciales, corporativos y el tratamiento de datos personales."
+          description="En Glass & Aluminum Company S.A.C., nos comprometemos con la transparencia y la claridad en cada interacción. A continuación se detallan las políticas que rigen nuestros servicios residenciales, corporativos y el tratamiento de datos personales."
           headingAs="h1"
           mb={0}
         />
@@ -171,7 +171,7 @@ const CompanyPoliciesView: React.FC = () => {
 
               <PolicyPoint title="2. Plazos de Ejecución y Exclusiones">
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed">
-                  El plazo de ejecución inicia tras la firma de la Orden de Compra y la recepción del anticipo. GYA Company no asume responsabilidad por retrasos ajenos a su gestión (demoras de otros gremios, restricciones de acceso o cambios de diseño en obra).
+                  El plazo de ejecución inicia tras la firma de la Orden de Compra y la recepción del anticipo. Glass & Aluminum Company S.A.C. no asume responsabilidad por retrasos ajenos a su gestión (demoras de otros gremios, restricciones de acceso o cambios de diseño en obra).
                 </Text>
               </PolicyPoint>
 

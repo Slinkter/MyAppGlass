@@ -122,7 +122,7 @@ const normalize = (value?: string) =>
     .toLowerCase();
 
 /**
- * Resuelve el arquetipo vectorial exacto para cualquier servicio y sistema de GYA.
+ * Resuelve el arquetipo vectorial exacto para cualquier servicio y sistema de Glass & Aluminum Company S.A.C..
  */
 export function resolveSystemSvgArchetype(
   serviceSlug?: string,

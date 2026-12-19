@@ -3,7 +3,7 @@ import { DesignSystemScreen } from "@/screens/DesignSystem";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 
 export const metadata: Metadata = {
-  title: "Aura Design System Showcase | GYA Company",
+  title: "Aura Design System Showcase | Glass & Aluminum Company S.A.C.",
   description: "Catálogo interactivo de componentes, tokens y variantes del Aura Design System.",
   robots: {
     index: false,

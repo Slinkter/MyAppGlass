@@ -26,7 +26,7 @@ const ClientsSection: React.FC = React.memo(() => {
             motion="cine"
             title="NUESTROS CLIENTES"
             subtitle="Confianza sólida en cada estructura"
-            seoTitle="Nuestros Clientes - GYA Company"
+            seoTitle="Nuestros Clientes - Glass & Aluminum Company S.A.C."
             seoDescription="Conozca por qué somos los líderes en vidriería y aluminio."
             seoCanonicalUrl={`${SITE_URL}/clientes`}
             containerProps={{ mt: 0, pt: 0 }}

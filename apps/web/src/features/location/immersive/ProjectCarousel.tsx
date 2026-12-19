@@ -12,8 +12,8 @@ interface PillSharedProps {
 }
 
 /**
- * Ítem interno del dock: sin `backdrop-filter` propio para no apilar vidrio sobre vidrio
- * ni sobrecargar la GPU sobre el mapa (`liquid-glass.md › Restraint` y `Tauri and Electron`).
+ * Ítem interno del dock: sin `backdrop-filter` propio para no apilar desenfoque sobre desenfoque
+ * ni sobrecargar el render sobre el mapa.
  */
 const itemStyle = ({ active }: PillSharedProps) =>
   ({
@@ -136,10 +136,10 @@ export interface ProjectCarouselProps {
 }
 
 /**
- * Contenedor único de Liquid Glass (`GlassEffectContainer`, `liquid-glass.md › Restraint`):
+ * Dock de obras entregadas, en una sola superficie:
  * - En móvil (`base`) vive en flujo normal bajo el mapa para evitar roces con el pie legal de Google Maps.
  * - En tablet y escritorio (`md+`) flota elevado sobre el borde inferior (`bottom: 9`, 36 px)
- *   dejando visibles el logo y los enlaces legales del mapa (`maps.md › Best practices`).
+ *   dejando visibles el logo y los enlaces legales del mapa.
  */
 export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, selectedId, onSelect }) => {
   const listRef = useRef<HTMLDivElement>(null);

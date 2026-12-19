@@ -42,7 +42,7 @@ export interface SystemArchitecturalSvgProps {
 }
 
 /**
- * Motor SVG arquitectónico parametrizado para los 13 servicios y 50 sistemas de GYA.
+ * Motor SVG arquitectónico parametrizado para los 13 servicios y 50 sistemas de Glass & Aluminum Company S.A.C..
  */
 export function SystemArchitecturalSvg({
   serviceSlug,

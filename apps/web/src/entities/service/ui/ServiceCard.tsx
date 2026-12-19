@@ -36,7 +36,7 @@ const ServiceCard: React.FC<ServiceCardProps> = React.memo(({
   >
     <MediaCard
       image={image}
-      imageAlt={`Servicio de ${name} - GYA Glass & Aluminum`}
+      imageAlt={`Servicio de ${name} - Glass & Aluminum Company S.A.C.`}
       title={name}
       description={description}
       actionIcon={ArrowUpRight}

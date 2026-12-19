@@ -13,7 +13,7 @@ export const center = { lat: -12.103252, lng: -76.942035 };
 
 export const mainStore: StoreLocation = {
   id: "store",
-  name: "GYA Glass & Aluminum",
+  name: "Glass & Aluminum Company S.A.C.",
   address: "Av. Los Fresnos 1250 - La Molina - Lima",
   type: "store",
   client: "Sede Principal",

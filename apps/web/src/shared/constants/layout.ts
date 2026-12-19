@@ -13,7 +13,7 @@ export const RESPONSIVE_GRIDS = {
 } as const;
 
 /**
- * Fallback de vidrio (Liquid Glass): con `prefers-reduced-transparency` o `prefers-contrast: more`
+ * Fallback de superficies translúcidas: con `prefers-reduced-transparency` o `prefers-contrast: more`
  * el `backdrop-filter` se desactiva y la superficie pasa a opaca.
  * Se aplica con `css={GLASS_FALLBACK_CSS}` junto al `backdropFilter` de cada superficie.
  */

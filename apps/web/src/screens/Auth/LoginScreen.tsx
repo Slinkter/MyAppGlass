@@ -232,7 +232,7 @@ export const LoginScreen: React.FC = () => {
       >
         <VStack gap="2" align="center" textAlign="center" mb="6">
           <Heading size="xl" color="brand.primary">
-            Portal Transaccional GYA
+            Portal Transaccional Glass & Aluminum Company S.A.C.
           </Heading>
           <Text fontSize="sm" color="text.muted">
             Accede a tu cuenta de cliente o panel de administración

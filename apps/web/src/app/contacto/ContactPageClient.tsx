@@ -22,9 +22,9 @@ export default function ContactPageClient() {
         {/* Header Section */}
         <Reveal motion="cine" index={0} mb={10}>
           <VStack gap={3} align="flex-start">
-            <Heading as="h1" size={{ base: "2xl", md: "4xl" }} fontWeight="700" letterSpacing="tighter">
+            <Heading as="h1" size={{ base: "2xl", md: "4xl" }} fontWeight="700" letterSpacing="tighter" color="text.heading">
               Cotice su Proyecto <br />
-              <Text as="span" color="text.accent">con Glass & Aluminum Company S.A.C.</Text>
+              <Text as="span">con Glass & Aluminum Company S.A.C.</Text>
             </Heading>
             <Text color="text.muted" fontSize="lg" maxW="2xl">
               Asesoría especializada en vidriería templada, mamparas, muros cortina y perfiles de aluminio a medida.

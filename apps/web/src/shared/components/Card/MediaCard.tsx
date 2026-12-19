@@ -34,14 +34,6 @@ export interface MediaCardProps {
   rootProps?: BoxProps;
 }
 
-/** Cambios de movimiento compartidos: un solo gesto en hover, sin rebotes. */
-const cardMotion = {
-  transition: `transform 0.35s ${EASE}, box-shadow 0.35s ${EASE}`,
-  _hover: { transform: "translateY(-4px) translateZ(0)", boxShadow: "cardLift" },
-  _active: { transform: "scale(0.98) translateZ(0)" },
-  _motionReduce: { transition: "none", transform: "none" },
-} as const;
-
 /**
  * @component MediaCard
  * @description Presentational card: la foto y los textos se revelan juntos al cargar la imagen.
@@ -68,13 +60,35 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
           containIntrinsicSize: "auto 260px",
           "@media (min-width: 30em)": { containIntrinsicSize: "auto 280px" },
           "@media (min-width: 48em)": { containIntrinsicSize: "auto 310px" },
+          // Elevación, zoom de la foto y relleno de la acción solo con puntero real: en táctil el hover queda "pegado".
+          "@media (hover: hover) and (pointer: fine)": {
+            "&:hover": { transform: "translateY(-4px) translateZ(0)", boxShadow: "var(--chakra-shadows-cardLift)" },
+            "&:hover [data-media-photo] img": { transform: "scale(1.04)" },
+            "&:hover [data-media-action]": { backgroundColor: "var(--chakra-colors-black-alpha-800)" },
+            // Con el puntero encima, pulsar debe ganar al hover (mayor especificidad que `&:hover`).
+            "&:hover:active": { transform: "scale(0.98) translateZ(0)", transition: "transform 100ms ease-out" },
+          },
+          // Respuesta al pulsar: instantánea (100 ms) y sin esperar a soltar (táctil y teclado).
+          "&:active": { transform: "scale(0.98) translateZ(0)", transition: "transform 100ms ease-out" },
+          // Movimiento reducido: sin desplazamientos ni zoom; el feedback pasa a un fundido de borde y sombra.
+          "@media (prefers-reduced-motion: reduce)": {
+            transition: "box-shadow 200ms ease",
+            "&:hover, &:active, &:hover:active": { transform: "translateZ(0)" },
+            "&:hover [data-media-photo] img": { transform: "none" },
+            "& [data-media-ring]": { transition: "border-color 200ms ease, opacity 200ms ease" },
+            "&:hover [data-media-ring], &:active [data-media-ring]": {
+              borderColor: "var(--chakra-colors-border-strong)",
+              opacity: 1,
+            },
+          },
         }}
-        {...cardMotion}
+        // Las transiciones parten del valor actual, así que se pueden interrumpir a mitad (hover → pulsar).
+        transition={`transform 0.35s ${EASE}, box-shadow 0.35s ${EASE}`}
         {...rootProps}
       >
         {/* Fotografía: recorte heredado del contenedor para que las esquinas nunca se vean */}
         <ImageRevealSkeleton loaded={loaded} />
-        <Box position="absolute" inset={0} zIndex={0} borderRadius="inherit" overflow="hidden" {...reveal}>
+        <Box data-media-photo="" position="absolute" inset={0} zIndex={0} borderRadius="inherit" overflow="hidden" {...reveal}>
           <ResponsiveImage
             src={image}
             alt={imageAlt}
@@ -104,13 +118,12 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
               </Box>
             }
             transition={`transform 0.55s ${EASE}`}
-            _groupHover={{ transform: "scale(1.04)" }}
-            _motionReduce={{ transition: "none", transform: "none" }}
           />
         </Box>
 
         {/* Anillo de borde: define el contorno y oculta cualquier fleco en las esquinas */}
         <Box
+          data-media-ring=""
           position="absolute"
           inset={0}
           zIndex={3}
@@ -177,6 +190,7 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
           {/* Acción: solo cambia el relleno en hover, sin giros */}
           {actionIcon && (
           <Box
+            data-media-action=""
             w="11"
             h="11"
             display="flex"
@@ -187,8 +201,6 @@ export const MediaCard: React.FC<MediaCardProps> = React.memo(
             bg="gray.900"
             flexShrink={0}
             transition={`background-color 0.4s ${EASE}`}
-            _groupHover={{ bg: "blackAlpha.800" }}
-            _motionReduce={{ transition: "none" }}
           >
             <Box as={actionIcon} boxSize={5} style={{ flexShrink: 0 }} />
           </Box>

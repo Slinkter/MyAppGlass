@@ -34,7 +34,7 @@ const FeaturesSection: React.FC = React.memo(() => {
       subtitle="Calidad, cumplimiento y respaldo en cada etapa de su proyecto."
       headingAs="h2"
       headingId="beneficios-titulo"
-      seoTitle="Nuestros Beneficios - GYA Company"
+      seoTitle="Nuestros Beneficios - Glass & Aluminum Company S.A.C."
       seoDescription="Conozca por qué somos los líderes en vidriería y aluminio. Calidad, garantía y puntualidad."
       seoCanonicalUrl={`${SITE_URL}/beneficios`}
       columns={{ base: 1, sm: 2, lg: 4 }}

@@ -23,67 +23,67 @@ export { getServiceHref };
  */
 export const SERVICE_SEO_FALLBACKS: Record<string, { title: string; description: string }> = {
   ventana: {
-    title: "Ventana de Aluminio y Vidrio | GYA",
+    title: "Ventana de Aluminio y Vidrio | Glass & Aluminum Company S.A.C.",
     description:
       "Ventana de aluminio 6063-T5 en Sistema Nova, Series 20, 25, 28, 29, 3825, 3831, 42 y 62 con vidrio crudo, laminado, templado o DVH en La Molina y Lima.",
   },
   mampara: {
-    title: "Mampara de Aluminio y Vidrio | GYA",
+    title: "Mampara de Aluminio y Vidrio | Glass & Aluminum Company S.A.C.",
     description:
       "Mampara corrediza y batiente en aluminio y vidrio templado o laminado. Ensamblaje e instalación a medida solo en La Molina.",
   },
   ducha: {
-    title: "Box de Ducha en Vidrio Templado | GYA",
+    title: "Box de Ducha en Vidrio Templado | Glass & Aluminum Company S.A.C.",
     description:
       "Box de ducha frontal y esquinero en vidrio templado de 6, 8 y 10 mm con herrajes cromados y sellado perimetral en La Molina y Lima.",
   },
   parapeto: {
-    title: "Parapeto de Vidrio y Muro Cortina | GYA",
+    title: "Parapeto de Vidrio y Muro Cortina | Glass & Aluminum Company S.A.C.",
     description:
       "Parapeto de vidrio templado o laminado y muro cortina Stick o Frame en aluminio 6063-T5/T6 para terrazas y fachadas en Lima.",
   },
   baranda: {
-    title: "Baranda de Vidrio y Acero | GYA",
+    title: "Baranda de Vidrio y Acero | Glass & Aluminum Company S.A.C.",
     description:
       "Baranda de vidrio templado o laminado con perfilería de aluminio o accesorios tubulares para escaleras, balcones y terrazas en La Molina y Lima.",
   },
   balcones: {
-    title: "Balcón en Vidrio y Aluminio | GYA",
+    title: "Balcón en Vidrio y Aluminio | Glass & Aluminum Company S.A.C.",
     description:
       "Cerramiento y baranda para balcón en vidrio laminado o templado y perfilería de aluminio con privacidad arenada y control solar en Lima.",
   },
   techo: {
-    title: "Techo de Policarbonato y Aluminio | GYA",
+    title: "Techo de Policarbonato y Aluminio | Glass & Aluminum Company S.A.C.",
     description:
       "Techo sol y sombra en estructura de aluminio 6063-T5 y policarbonato con capa UV, perfiles U, F, H y desagüe pluvial en La Molina y Lima.",
   },
   pvidrio: {
-    title: "Puerta de Vidrio Templado | GYA",
+    title: "Puerta de Vidrio Templado | Glass & Aluminum Company S.A.C.",
     description:
       "Puerta de vidrio templado de 8 y 10 mm con herrajes pivotantes o batientes, freno hidráulico, cerradura y jalador en La Molina y Lima.",
   },
   pserie: {
-    title: "Puerta de Aluminio en Serie | GYA",
+    title: "Puerta de Aluminio en Serie | Glass & Aluminum Company S.A.C.",
     description:
       "Puerta batiente de aluminio Serie 35 y Serie 36 con vidrio de 4 a 6 mm, bisagras, chapa, felpa y burlete EPDM en La Molina y Lima.",
   },
   celosias: {
-    title: "Celosía de Aluminio y Vidrio | GYA",
+    title: "Celosía de Aluminio y Vidrio | Glass & Aluminum Company S.A.C.",
     description:
       "Celosía fija o móvil en lamas de aluminio 6063-T5/T6 o paletas de vidrio con clips para control solar y ventilación en La Molina y Lima.",
   },
   espejos: {
-    title: "Espejo a Medida | GYA",
+    title: "Espejo a Medida | Glass & Aluminum Company S.A.C.",
     description:
       "Espejo de vidrio flotado con recubrimiento de plata a medida en 3, 4 y 6 mm con montaje flotante o marco de aluminio en La Molina y Lima.",
   },
   "frenos-hidraulicos": {
-    title: "Freno Hidráulico para Puerta de Vidrio | GYA",
+    title: "Freno Hidráulico para Puerta de Vidrio | Glass & Aluminum Company S.A.C.",
     description:
       "Freno hidráulico de piso y bisagra aérea para puertas de vidrio templado: suministro, instalación y calibración en La Molina y Lima.",
   },
   mantenimiento: {
-    title: "Mantenimiento de Vidrio y Aluminio | GYA",
+    title: "Mantenimiento de Vidrio y Aluminio | Glass & Aluminum Company S.A.C.",
     description:
       "Mantenimiento preventivo y correctivo para ventana, mampara, puerta y box de ducha: garruchas, felpas, burletes EPDM, brazos y sellado en Lima.",
   },

@@ -1,6 +1,6 @@
 /**
  * @file bank-accounts.ts
- * @description Static data representing the different bank accounts of GYA Company.
+ * @description Static data representing the different bank accounts of Glass & Aluminum Company S.A.C..
  * @module data
  */
 

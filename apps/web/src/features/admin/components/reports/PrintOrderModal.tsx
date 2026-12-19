@@ -49,7 +49,7 @@ export const PrintOrderModal: React.FC<PrintOrderModalProps> = ({ order, onPrint
             <Text><strong>Teléfono:</strong> {order.clientPhone || "N/A"}</Text>
           </VStack>
           <VStack align="start" gap="0.5">
-            <Text><strong>Dirección Entrega:</strong> {order.clientAddress || "Taller GYA"}</Text>
+            <Text><strong>Dirección Entrega:</strong> {order.clientAddress || "Glass & Aluminum Company S.A.C."}</Text>
             <Text><strong>Distrito:</strong> {order.clientDistrict || "La Molina"}</Text>
             <Text><strong>Método de Pago:</strong> {order.paymentMethod.replace(/_/g, " ")}</Text>
           </VStack>
@@ -102,7 +102,7 @@ export const PrintOrderModal: React.FC<PrintOrderModalProps> = ({ order, onPrint
           <VStack gap="1">
             <Box h="8" />
             <Box borderTop="1px solid" borderTopColor="brand.ink" w="80%" pt="1">
-              <Text fontWeight="bold">Despachado por (Taller GYA)</Text>
+              <Text fontWeight="bold">Despachado por (Glass & Aluminum Company S.A.C.)</Text>
               <Text color="text.muted">Firma y Sello Almacén</Text>
             </Box>
           </VStack>

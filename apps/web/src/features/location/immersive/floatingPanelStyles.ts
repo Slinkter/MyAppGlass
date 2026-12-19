@@ -3,11 +3,11 @@
 import { GLASS_FALLBACK_CSS } from "@/shared/constants/layout";
 
 /**
- * Superficie Liquid Glass Regular (`liquid-glass.md › Cross-platform translation`):
- * - `blur(24px) saturate(1.4)` con relleno translúcido y borde de 1px.
- * - Respeta `prefers-reduced-transparency` y `prefers-contrast: more` cayendo a superficie opaca.
+ * Superficie de tarjeta flotante sobre el mapa: casi opaca (`bg.surface` al 88 %).
+ * El desenfoque del fondo aparece solo desde `md`; en móvil la superficie es sólida.
+ * Con transparencia o contraste reducidos (`GLASS_FALLBACK_CSS`) queda opaca del todo.
  */
-export const liquidGlassRegular = {
+export const floatingCardSurface = {
   bg: { base: "bg.surface", md: "bg.surface/88" },
   backdropFilter: { base: "none", md: "blur(24px) saturate(1.4)" },
   borderWidth: { base: "0", md: "1px" },
@@ -23,8 +23,8 @@ export const liquidGlassRegular = {
   },
 } as const;
 
-/** Posicionamiento Place Card (`maps.md › Place cards` y `layout.md › Visual hierarchy`). */
-export const placeCardAnchor = {
+/** Posicionamiento de la tarjeta flotante: flujo normal en móvil, superpuesta sobre el mapa desde `md`. */
+export const floatingCardAnchor = {
   position: { base: "relative", md: "absolute" },
   top: { base: "auto", md: "3", lg: "5" },
   left: { base: "auto", md: "3", lg: "5" },

@@ -1,6 +1,6 @@
 /**
  * @file clients.ts
- * @description Static data representing the different client sectors served by GYA Company.
+ * @description Static data representing the different client sectors served by Glass & Aluminum Company S.A.C..
  * @module data
  */
 

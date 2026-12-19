@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "vidriería la molina",
     "Glass & Aluminum Company S.A.C.",
-    "GYA Company",
+    "Glass & Aluminum Company S.A.C.",
     "ventanas de aluminio la molina",
     "mamparas de vidrio templado",
     "aluminio la molina",

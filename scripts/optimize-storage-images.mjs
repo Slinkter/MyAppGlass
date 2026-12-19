@@ -183,7 +183,7 @@ async function uploadToStorage(objectName, buffer, dlToken, token) {
 /**
  * Step B: Reprocess Firebase Storage cover images
  */
-async function processStorageImages() {
+async function processStorageImages({ soloVariantes = false } = {}) {
   console.log("\n=======================================================");
   console.log(" Step B: Firebase Storage Covers Reprocessing");
   console.log("=======================================================");
@@ -295,8 +295,10 @@ async function processStorageImages() {
     const name960 = objectName.replace(/\/cover\.webp$/, "/cover-960w.webp");
     const name480 = objectName.replace(/\/cover\.webp$/, "/cover-480w.webp");
 
-    // Subir cover y las dos variantes (redimensionadas o copia del original)
-    await uploadToStorage(objectName, buf1600, dlToken, token);
+    // Subir cover y las dos variantes (redimensionadas o copia del original).
+    // Con --solo-variantes no se vuelve a subir cover.webp: recomprimir el original en cada corrida
+    // degrada la foto (la fuente ya es un webp comprimido).
+    if (!soloVariantes) await uploadToStorage(objectName, buf1600, dlToken, token);
     await uploadToStorage(name960, buf960, dlToken, token);
     await uploadToStorage(name480, buf480, dlToken, token);
 
@@ -323,12 +325,13 @@ async function main() {
   const args = process.argv.slice(2);
   const skipLocal = args.includes("--skip-local");
   const skipStorage = args.includes("--skip-storage");
+  const soloVariantes = args.includes("--solo-variantes");
 
   if (!skipLocal) {
     await processLocalImages();
   }
   if (!skipStorage) {
-    await processStorageImages();
+    await processStorageImages({ soloVariantes });
   }
 
   console.log("\nImage optimization complete!");

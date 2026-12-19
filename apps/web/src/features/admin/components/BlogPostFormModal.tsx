@@ -84,7 +84,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
   const [description, setDescription] = useState(post?.description ?? "");
   const [excerpt, setExcerpt] = useState(post?.excerpt ?? "");
   const [date, setDate] = useState(() => post?.date || getTodayIsoDate());
-  const [author, setAuthor] = useState(post?.author || "GYA Company");
+  const [author, setAuthor] = useState(post?.author || "Glass & Aluminum Company S.A.C.");
   const [image, setImage] = useState(post?.image ?? "");
   const [tagsText, setTagsText] = useState(() => (post?.tags ?? []).join(", "));
   const [content, setContent] = useState(post?.content ?? "");
@@ -234,7 +234,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
 
           <Field label="Autor" required>
             <Input
-              placeholder="GYA Company"
+              placeholder="Glass & Aluminum Company S.A.C."
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
               required

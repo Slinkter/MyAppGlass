@@ -3,7 +3,7 @@ import { NavbarLabScreen } from "@/screens/NavbarLab";
 import ComponentErrorBoundary from "@/shared/components/ComponentErrorBoundary";
 
 export const metadata: Metadata = {
-  title: "Prueba de navbar móvil 4 | GYA Company",
+  title: "Prueba de navbar móvil 4 | Glass & Aluminum Company S.A.C.",
   description: "Variante 4 de navbar móvil para revisión interna.",
   robots: {
     index: false,

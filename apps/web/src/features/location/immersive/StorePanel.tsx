@@ -11,7 +11,7 @@ import {
   STORE_SCHEDULE,
 } from "../useLocationData";
 import { useIsStoreOpen } from "@/entities/store/lib/useIsStoreOpen";
-import { liquidGlassRegular, placeCardAnchor } from "./floatingPanelStyles";
+import { floatingCardAnchor, floatingCardSurface } from "./floatingPanelStyles";
 
 export interface StorePanelProps {
   address: string;
@@ -21,9 +21,9 @@ export interface StorePanelProps {
 }
 
 /**
- * Place Card de la Sede Principal (`maps.md › Place cards`, `liquid-glass.md › Color on glass`).
+ * Tarjeta flotante de la Sede Principal sobre el mapa.
  * - Una sola acción prominente con relleno (`Cómo llegar`).
- * - Estado de apertura comunicado con texto + indicador visual (`accessibility.md › Vision`: nunca solo por color).
+ * - Estado de apertura comunicado con texto e indicador de color: nunca solo por color.
  */
 export const StorePanel: React.FC<StorePanelProps> = React.memo(
   ({ address, projectCount, selected, onSelectStore }) => {
@@ -33,9 +33,9 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
     return (
       <Box
         as="section"
-        aria-label="Sede principal de GYA"
-        {...placeCardAnchor}
-        {...liquidGlassRegular}
+        aria-label="Sede principal de Glass & Aluminum Company S.A.C."
+        {...floatingCardAnchor}
+        {...floatingCardSurface}
         p={{ base: "3", md: "5" }}
       >
         {/* Vista compacta en móvil (base): flujo normal arriba del mapa, ancho completo sin colisiones ni recortes */}
@@ -112,7 +112,7 @@ export const StorePanel: React.FC<StorePanelProps> = React.memo(
           </HStack>
         </VStack>
 
-        {/* Vista Place Card completa en tablet y escritorio (md+) */}
+        {/* Vista completa en tablet y escritorio (md+) */}
         <VStack align="stretch" gap="4" display={{ base: "none", md: "flex" }}>
           <HStack justify="space-between" align="center">
             <HStack gap="2" role="status">

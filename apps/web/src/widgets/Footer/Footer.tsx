@@ -291,7 +291,7 @@ const Footer = () => {
                         >
                             <Image
                                 src={logoGYA}
-                                alt="Logo GYA Glass & Aluminum"
+                                alt="Logo Glass & Aluminum Company S.A.C."
                                 unoptimized
                                 fill
                                 sizes="180px"

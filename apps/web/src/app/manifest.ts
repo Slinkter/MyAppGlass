@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Glass & Aluminum Company S.A.C.",
-    short_name: "GYA Company",
+    short_name: "Glass & Aluminum Company S.A.C.",
     description:
       "Especialistas en vidriería, ventanas de aluminio, mamparas de vidrio templado y estructuras de aluminio en La Molina, Lima.",
     start_url: "/",

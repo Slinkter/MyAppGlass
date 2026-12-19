@@ -44,7 +44,7 @@ const ClaimDetailSection: React.FC = () => {
         </Box>
         <Heading
           as="h2"
-          size="sm"
+          size="lg"
           fontWeight="700"
           color="text.heading"
           letterSpacing="tight"
