@@ -36,7 +36,6 @@ import { FormStatesSection } from "./sections/FormStatesSection";
 import { QuoteBuilderShowcase } from "./sections/QuoteBuilderShowcase";
 import { MobileUxSection } from "./sections/MobileUxSection";
 import { BrandV2Section } from "./sections/BrandV2Section";
-import DesignSystem2View from "./editorial/DesignSystem2View";
 import { DesignSystemUbicacionScreen } from "./ubicacion";
 
 export const DesignSystemScreen: React.FC = () => {
@@ -90,7 +89,6 @@ export const DesignSystemScreen: React.FC = () => {
             <Tabs.Trigger value="media" flexShrink={0} whiteSpace="nowrap" minH="11">Galería e imágenes</Tabs.Trigger>
             <Tabs.Trigger value="mobile-ux" flexShrink={0} whiteSpace="nowrap" minH="11">UX móvil</Tabs.Trigger>
             <Tabs.Trigger value="v2" flexShrink={0} whiteSpace="nowrap" minH="11">Modelos v2</Tabs.Trigger>
-            <Tabs.Trigger value="editorial" flexShrink={0} whiteSpace="nowrap" minH="11">Propuesta editorial</Tabs.Trigger>
             <Tabs.Trigger value="ubicacion" flexShrink={0} whiteSpace="nowrap" minH="11">Prototipos de ubicación</Tabs.Trigger>
             <Tabs.Indicator />
           </Tabs.List>
@@ -98,11 +96,6 @@ export const DesignSystemScreen: React.FC = () => {
           <Tabs.Content value="brand">
             <TabFade>
               <BrandV2Section />
-            </TabFade>
-          </Tabs.Content>
-          <Tabs.Content value="editorial">
-            <TabFade>
-              <DesignSystem2View />
             </TabFade>
           </Tabs.Content>
           <Tabs.Content value="ubicacion">
