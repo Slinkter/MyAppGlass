@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Limpieza de casts de tema y deriva de DESIGN.md
+
+### Changed
+- Quitados los 4 casts `as never` del catálogo de `/design-system` (`ComponentsExtraShowcase`, `GalleryShowcase`, `TokensSection`) tras regenerar los tipos con `typegen`.
+- `apps/web/DESIGN.md` (sección "Deriva conocida") con las cifras medidas hoy: 71 `_hover={{` en 50 archivos, 16 archivos con `px` en `DesignSystemUbicacion`, 6 archivos con `purple.*`/`blue.*`.
+
 ## [2026-12-16] - Propuestas de navbar y garantía
 
 ### Added

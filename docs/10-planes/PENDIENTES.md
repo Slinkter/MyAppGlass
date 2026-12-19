@@ -19,7 +19,7 @@
 
 - **Contradicción a resolver con el dueño:** el changelog registra modo oscuro en negro neutro (`#121212`/`#1E1E1E`) y navbar de escritorio retirado (`SHOW_DESKTOP_NAV`), mientras `AGENTS.md` §3 presenta el negro como retirado del color de marca y la barra de 4 enlaces (P14) como aprobada.
 - **Specs nuevos (borrador para revisar):** `docs/06-presupuestos/especificaciones/` — `crm-admin-servicios-proyectos.md`, `cotizador-cliente.md` y `presupuestos-formales.md`, con historias de usuario (HU), reglas de negocio (RN) y criterios de aceptación (AC).
-- **Hecho:** fusión de `chore/migrate-ts7-oxlint-oxfmt` a `main` autorizada por el dueño el 2026-12-17.
+- **Hecho:** fusión de `chore/migrate-ts7-oxlint-oxfmt` a `main` autorizada por el dueño el 2026-12-17. Ya está en `main`; se registra en el changelog.
 
 ### Bloque en curso: editor A4 de presupuestos y planos 2D
 
@@ -76,7 +76,7 @@ Rama `feat/dashboard-proveedores`; existen `entities/supplier` y `entities/syste
 - **Render 2D SVG Integrado:** Dibujo dinámico de marcos, hojas (2 vs 4), jaladores y división de cuerpos superiores/inferiores según medidas.
 - **Hoja Membretada Oficial A4 y PDF:** Con columna de dibujo 2D SVG y bloque de medios de pago autorizados (logos vectoriales SVG de Yape, Plin y BBVA).
 - **Mapeo de Proveedores a 13 Servicios:** 435 productos estructurados y 5 bases de conocimiento consolidadas en docs/07-datos/proveedores/ y catalogo-proveedores-servicios.ts.
-- **Navegación:** Enlace reubicado exclusivamente en el Footer (columna Servicios y Sitelinks).
+- **Acceso:** desde 2026-12-15 `/presupuesto` ya no es público: solo vendedor o admin (ver "Bloque en curso: marca, contratos…"). Lo de arriba describe la versión anterior.
 - **Pruebas y Build:** Typecheck, lint y build con exportación estática de 71 páginas aprobados al 100%.
 
 ### Decisiones del dueño ya registradas (2026-11-11)
@@ -135,8 +135,8 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea. Solo los 3
 | Validar curvas con el MCP `motion` y `nav-back` (Lote 2)                                                                          | Pendiente.                                                 |
 | Pedido de compra desde el dashboard                                                                                               | Fase posterior. Documento con proveedor, producto, medidas, cantidad y fecha de pedido. Sin precio de compra (decisión del dueño, spec del cotizador §11 pregunta 9). |
 | Otros sistemas de ventana y categorías en el cotizador                                                                            | Fase posterior, después del cotizador de ventana Nova.     |
-| `entities/quote` depende de `entities/window` (`SystemType`) y ciclo de tipos `lib` ↔ `model` | Pendiente. Mover los tipos a `entities/quote/model` o a `shared/types`. ESLint no lo detecta. |
-| Tipos del tema de Chakra (`chakra typegen`) | Pendiente. Sin ellos, `variant="field"` exige el cast `as never` en `WindowForm` y 9 archivos de `screens/DesignSystem`. |
+| `entities/quote` depende de `entities/window` (`SystemType`) | **Cerrado 2026-12-19.** Revisado: no hay ciclo `lib` ↔ `model`. La dependencia es solo de tipos y va en una sola dirección; no se mueve código. |
+| Tipos del tema de Chakra (`chakra typegen`) | **Resuelto 2026-12-19.** Los casts `as never` del catálogo se quitaron tras regenerar tipos. |
 | Tokens de ancho de borde en el tema y `surface.card` translúcido en modo oscuro | Pendiente, requiere aprobación: toca el tema de todo el sitio. Hallazgo de la auditoría MD3 del cotizador. |
 
 ### Nivel 5. Complejo (requiere aprobación explícita)
@@ -209,7 +209,7 @@ _Ejemplo: "Sí, en un lote aparte primero los botones y después los campos."_
 
 **P13. ¿Las cotizaciones en PDF deben llevar la marca (membrete, datos bancarios, plazo y validez)?**
 _Ejemplo: "Sí, con cuenta bancaria en el pie y validez de 15 días."_
-**Respuesta:** Sí, con cuenta bancaria en el pie y validez de 15 días.
+**Respuesta:** Sí, con cuenta bancaria en el pie. _Vigencia reemplazada: hoy son **24 horas** (ADR 0010, 2026-12-16; AGENTS.md §3)._
 
 ### Diseño y navegación
 

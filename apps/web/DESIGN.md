@@ -254,9 +254,9 @@ Marco de foto con proporción fija, cobertura total y leyenda flotante de vidrio
 Lo que el código todavía no cumple. Las variantes `pill`, `field` y `flat` existen en el tema pero solo se usan en `/design-system`; `chip*` ya se usa en contacto, blog admin y el generador de imágenes. El resto pasa a los componentes reales cuando el dueño apruebe el lote.
 - **Nombres de token:** `border.warm` y `border.warmStrong` conservan ese nombre (57 usos en 19 archivos, incluido el tema); falta renombrarlos a `line` y `line-strong`.
 - **Variantes antiguas:** `Badge` conserva 19 variantes (solo `studio*` y `chip*` cumplen la pastilla de 28 px); `Card` `studio` usa radio `3xl`; el botón `xs` mide 44 px igual que `sm`.
-- **Hover a mano:** quedan 74 `_hover={{` en 52 archivos, parte de ellos con varias propiedades (tarjetas del admin y de servicios, flechas de la galería).
-- **`px` literales:** en los prototipos de `DesignSystemUbicacion` (17 archivos).
-- **Colores crudos de paleta:** `purple.*` y `blue.*` en cinco archivos (Login, simulador y tabla de proyectos del admin).
+- **Hover a mano:** quedan 71 `_hover={{` en 50 archivos (medido el 2026-12-19), parte de ellos con varias propiedades (tarjetas del admin y de servicios, flechas de la galería).
+- **`px` literales:** en los prototipos de `DesignSystemUbicacion` (16 archivos, medido el 2026-12-19).
+- **Colores crudos de paleta:** `purple.*` y `blue.*` en seis archivos (Login, simulador, tabla de proyectos del admin y `shared/ui/toaster`; medido el 2026-12-19).
 - **`colorPalette` a mano:** en `WebRequestsPanel` y `shared/ui/color-mode.tsx`.
 - **Tarjetas:** `ClientCard` no tiene destino (no es enlace).
 - **Auditoría automática:** `scripts/audit-design-system.mjs` y `scripts/audit-landing.mjs` no se han corrido (falta `npx playwright install`).
