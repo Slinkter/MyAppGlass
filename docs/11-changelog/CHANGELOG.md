@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - TypeScript 7.1.2
+
+Rama `chore/typescript-7-1`. Verificado con typecheck, lint, build (81 páginas), `check-naming` y el bundle de functions.
+
+### Changed
+- TypeScript pasa de 7.0.2 a **7.1.2** (rango `^7.1.2`) en los cuatro `package.json` (raíz, `apps/web`, `apps/functions` y `packages/shared`). Es una subida menor dentro de TS 7. La 7.1.2 es la única 7.1 estable; no se usó el canal `next` (7.2.0-dev).
+- Según el anuncio oficial, los únicos cambios de comportamiento son los tipos DOM de `lib.d.ts` y los tipos condicionales distributivos. El repo no tiene tipos condicionales con genéricos y el typecheck pasa con 0 errores.
+- Efecto secundario en `pnpm-lock.yaml`: `@types/node` 25.6.0 se unificó con la 26.6.12 que ya usaba `apps/functions`, para `vite` y `vitest`.
+
+### Verified
+- `typecheck` sin errores en los tres paquetes: unos 1,5 s con caché incremental caliente y 5,7 s en frío (no hay medición en frío con 7.0.2 para comparar).
+
+### Pendiente
+- `pnpm audit --audit-level critical` reporta 44 hallazgos (1 crítico, en `vite` vía `vitest` y `@testing-library/jest-dom`). Es idéntico antes y después de esta actualización, así que no lo causó ni lo resuelve. CI corre ese `audit`.
+
 ## [2026-12-19] - Rendimiento, movimiento, superficies, registro de errores y entorno local
 
 Commit `0359f4ac` en la rama `chore/jornada-2026-12-19`. Verificado con typecheck, lint, build y Playwright.
