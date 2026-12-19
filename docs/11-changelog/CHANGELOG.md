@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Aviso de portada en el admin y PRODUCT.md con marca v2
+
+### Added
+- `/admin/servicios` y `/admin/proyectos`: las piezas publicadas sin portada o con foto de reserva muestran el aviso "Sin foto real" (`shared/utils/coverStatus.ts`).
+
+### Changed
+- `apps/web/PRODUCT.md`: la paleta de marca pasa a marino, coral y hielo; el negro `#111111` queda retirado.
+
+### Verificado
+- Home a 360 px: sin desbordes, sin objetivos táctiles menores de 44 px y sin texto menor de 12 px.
+- Los 86 `alt=""` del home son del mapa (miniaturas junto a su texto y teselas de Google Maps); ninguno está en un enlace sin nombre.
+
 ## [2026-12-19] - Fotos de servicios y proyectos que no cargan
 
 ### Changed

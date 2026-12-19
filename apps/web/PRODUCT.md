@@ -42,7 +42,7 @@ Visita técnica sin costo y presupuesto rápido por WhatsApp, respaldados por un
 
 - Nombre: Glass & Aluminum Company S.A.C. Línea superior "VIDRIERÍA & ALUMINIO".
 - Frase de marca: "Confianza sólida en cada estructura".
-- Color de marca: negro `#111111` (decisión vigente del 2026-11-09). Coral `#FF5A5F` como único acento: logo, una palabra destacada en un título grande y la palabra "PRESUPUESTO" del documento impreso. Solo en texto grande por contraste; nunca en texto pequeño, botones ni íconos (regla en `apps/web/DESIGN.md`, "The One Coral Rule").
+- Paleta de marca (v2, decidida por el dueño el 2026-12-14): marino `#0B1F4B`, coral `#FF5A5F` como único acento y azul hielo `#DCEBF5`. El negro `#111111` queda retirado como color de marca. El coral va una vez por bloque y solo en texto grande o elementos no textuales, por contraste; nunca en texto pequeño (regla en `apps/web/DESIGN.md`, "The One Coral Rule").
 - Fondo: blanco puro (respuesta del dueño; reemplaza el papel `#F7F6F3` del plan anterior).
 - Tipografía: Lora 700 para títulos, Inter para texto.
 - Modo oscuro: se conserva.
