@@ -23,7 +23,7 @@ Orden sugerido. Lo marcado **(dueño)** no lo puede hacer Claude.
 6. **(Claude, con autorización) Sitemap:** agregar `/servicios` y `/proyectos`, que ya son páginas propias y no están en `app/sitemap.ts`.
 7. **(Claude, con autorización de functions) Código sobrante:** quitar el token de descarga que `storageAdapter.uploadPdf` crea y no usa.
 8. **(dueño) `.env`:** dejar una sola línea de `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL` y `NEXT_PUBLIC_STATUS_API_URL` (repetidas con el mismo valor).
-9. **(dueño, con autorización) Blog en Firestore:** resembrar los artículos publicados, que aún tienen el texto anterior.
+9. **(dueño, con autorización) Blog en Firestore:** los artículos publicados en la colección `blogPosts` siguen con el texto anterior (tuteo, "12 años", Indecopi y cifras ya borradas de `blogPosts.ts`). `scripts/migrate-blog-to-firestore.mjs` no los actualiza: omite los slugs que ya existen. Opciones: (a) editarlos a mano desde `/admin/blog` (recomendada, no pisa cambios del panel); (b) agregar una opción `--actualizar` al script, con respaldo previo, que sobrescribe los artículos y borra cualquier cambio hecho en el panel después de la primera migración. Escribir en producción requiere autorización explícita.
 10. **(dueño) Revisión en pantalla:** radios nuevos, tarjeta de proyecto, héroe oscuro, `/design-system` en modo oscuro y el card de obra del mapa (no se pudo abrir sin clave).
 11. **(dueño) Decisiones pendientes:** los paneles del mapa al 88 % y la navbar al 70 % (vidrio o sólido), y las demás decisiones de la Parte 2.
 
