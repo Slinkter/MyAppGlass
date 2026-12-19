@@ -11,7 +11,7 @@
 
 ## PARTE 1: Trabajo técnico (Claude)
 
-Última revisión: 2026-12-19 (tanda final, ver "Bloque en curso: tanda final"), rama `chore/migrate-ts7-oxlint-oxfmt`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
+Última revisión: 2026-12-19 (cierre de la jornada, ver "Bloque en curso: tanda final"), rama `chore/jornada-2026-12-19`, último commit de código `0359f4ac`. La rama `chore/migrate-ts7-oxlint-oxfmt` ya está fusionada a `main`. Preguntas abiertas para el dueño: `docs/10-planes/PREGUNTAS-PENDIENTES.md`.
 
 ### Estado de la rama actual
 
@@ -32,7 +32,7 @@ Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente
 ### Bloque en curso: marca, contratos, design system y documentación
 
 - **Imágenes de servicios y proyectos (2026-12-19):**
-  - Variantes `cover-480w`/`cover-960w` (opción A aprobada por el dueño): el script `scripts/optimize-storage-images.mjs` ya genera variantes por ancho (si el original es menor que el nominal, copia el original) e `imageLoader` sirve ≤480 px `cover-480w`, ≤960 px `cover-960w` o el original. **No se ha ejecutado contra Storage.** Falta: copia previa y orden del dueño, y correrlo con `gsutil` y `--skip-local`. Hasta entonces, las fotos chicas (p. ej. `projects/13`, 900 px) siguen blandas en pantallas densas.
+  - Fotos chicas (p. ej. `projects/13`, 900 px) siguen blandas en pantallas densas: el original no tiene más resolución y no hay variante mayor. Requiere una foto de mayor tamaño.
   - Fotos reales de `espejos` y `frenos-hidraulicos` (hoy placeholders locales; el admin ya muestra "Sin foto real").
 - **Auditoría de `/design-system` (2026-12-19):**
   - Radios de la app: 195 usos de `xl`/`2xl`/`3xl` migrados a `card`, `field` y `modal`; el token `xl` (28 px) se eliminó de `tokens/sizes.ts`. Falta revisión visual del dueño con capturas antes/después (guardadas en el scratchpad de la sesión; hay que copiarlas a un lugar durable si se quieren conservar).
@@ -52,26 +52,24 @@ Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline`
 
 ### Bloque en curso: tanda final (2026-12-19)
 
-Cambios verificados con typecheck, lint y build. Sin commit. Lo cerrado está en `docs/11-changelog/CHANGELOG.md`; el plan de la jornada, en `docs/10-planes/PLAN-TRABAJO-2026-12-19.md`. Abierto:
+Cambios en los commits `93b830b7`, `a7cef057`, `988525db`, `980541fa` y `01758c0a` (rama `chore/jornada-2026-12-19`), verificados con typecheck, lint y build. Lo cerrado está en `docs/11-changelog/CHANGELOG.md`; el plan de la jornada, en `docs/10-planes/PLAN-TRABAJO-2026-12-19.md`. Abierto:
 
 - **Zona: redirects (pendiente del dueño):** `/vidrieria/surco`, `/vidrieria/san-borja`, `/vidrieria/san-isidro` y `/vidrieria/miraflores` dan 404 hasta que se pegue en `firebase.json`, dentro de `hosting`, la clave `"redirects"` con 301 hacia `/vidrieria/la-molina`. Claude no edita `firebase.json`. Solo existe `/vidrieria/la-molina`.
-- **Blog: artículos ya publicados** en Firestore siguen con el texto anterior (con "12 años", Indecopi y la firma con nombre corto). Resembrar requiere autorización del dueño.
-- **Blog: cifras `[POR CONFIRMAR]`:** 30 % de ahorro energético, filtro UV 99 % y bloqueo UV 98 %.
-- **Blog: afirmaciones técnicas sin respaldo, por validar:** "4 a 5 veces superior", Norma E.040, "cero mantenimiento" y acero AISI 304/316.
-- **Vigencia y plazos de instalación** de `CompanyPoliciesView`: por confirmar con el dueño (la vigencia del presupuesto ya es de 24 horas).
+- **Blog: artículos ya publicados** en Firestore siguen con el texto anterior (con "12 años", Indecopi y la firma con nombre corto). Las cifras y normas sin ficha de proveedor ya se borraron del código; falta resembrar Firestore, lo que requiere autorización del dueño.
+- **Vigencia y plazos de instalación** de `CompanyPoliciesView`: por confirmar con el dueño. La vigencia del presupuesto ya es de 24 horas; los plazos en el código son "5 días" y "4 a 15 días".
 - **Auditorías UX y UI del 2026-12-19** (`docs/12-auditorias/2026-12-19-ux-post-cambios.md` y `2026-12-19-ui-post-cambios.md`). Quedan abiertos:
-  - UX-06: el mapa muestra "Google Maps API Key no configurada" en localhost.
-  - UX-09: los campos del libro de reclamaciones no tienen `autocomplete` ni `inputmode`.
-  - UI-06, UI-07 y UI-08.
-  - Severidad baja: UX-12 a UX-17 y UI-09 a UI-12.
-- **Sigue abierto de jornadas anteriores:** cover contra Storage (requiere orden y copia previa), recorrido completo de presupuestos formales, LCP/TBT y CLS en móvil.
+  - UX-12 (tres listas de servicios), UX-13 (`Serie 3831`), UX-14 (hueco de 170 px en la galería de proyectos) y UX-16 (texto alternativo de las tarjetas).
+  - UX-17: cerrado en parte.
+  - UI-07: resta el input de archivo con radio 0 y el adorno "S/." con radio 8.
+  - UI-09, UI-10 y UI-11.
+- **Revisión en pantalla del dueño:** radios nuevos, tarjeta de proyectos, héroe oscuro y `/design-system` en modo oscuro (botones de ScrollPatterns). Capturas en el scratchpad de la sesión; hay que copiarlas a un lugar durable si se quieren conservar.
+- **Sigue abierto de jornadas anteriores:** LCP y TBT de la home en móvil (ver la tabla de Nivel 4).
 
 ### Bloque en curso: CRM y presupuestos formales (ya en `main`)
 
 Código de las Fases 0 a 7 de `docs/06-presupuestos/plan-crm-presupuestos.md` escrito; las tarjetas "Cotizador de Presupuestos" y "Presupuestos formales" ya están en `AdminHubScreen`. Spec actualizado en `docs/06-presupuestos/especificaciones/presupuestos-formales.md`. Falta:
 
-- **Probar en el emulador:** **Java** ya está instalado (OpenJDK 21). Reglas de Firestore: 93/93 casos OK en el emulador local (2026-12-19). Falta el recorrido completo de presupuestos formales: asignar el claim con `node scripts/set-admin-claim.mjs <correo> --apply`, crear producto, servicio y cliente, armar un presupuesto, enviarlo, aprobarlo y generar el PDF. Correr también `node tests/rules/firestore.rules.test.mjs`.
-- **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos).
+- **Comprobar la descarga del PDF** contra Storage real (el enlace sale de `getDownloadURL` con un token que la function escribe en los metadatos). Relacionado: `storageAdapter.uploadPdf` crea un token de descarga que no se usa; decidir si se quita o se documenta (toca `apps/functions`, sin pedido no se cambia).
 - **Condiciones del PDF:** el rediseño ya está en la rama actual (functions en TypeScript, `presupuestos-formales` PDF con anticipo/finiquito, términos, QR y cuentas). Falta que el dueño confirme cuentas, QR, dirección y plazo (A4).
 - **IGV en `productos` (A1):** el código actual asume IGV incluido por línea; el plan original decía sin IGV. Decisión pendiente del dueño (bloqueante).
 - **`costPrice` en `productos`** (lectura pública): mover a colección solo admin. Bloqueado por el dueño (A5).
@@ -151,8 +149,12 @@ Pedido del dueño (P7 y P10): editar servicios y proyectos en línea. Solo los 3
 | Lote 4: fusionar `field*`/`badge*` del tema | Pendiente. `theme/index.ts` ya quedó en 66 líneas. |
 | Optimización de 5 componentes: `FloatingPanel`, `ProjectCarousel`, `OrderDraftContext`, `PrototypeTimeline`, `ProjectDetail`      | Pendiente.                                                 |
 | Movimiento cinematográfico en otras páginas                                                                                       | Aplicado en `78e1ed87` (P17). Medido (ver rendimiento móvil más abajo).  |
-| Rendimiento móvil (base 2026-12-19, 360 px, CPU 4x): LCP de home 2992 ms y TBT ~1000 ms | Pendiente optimizar. |
-| CLS en `/servicios` y `/proyectos` (0,10 y 0,13): hoy redirigen a anclas del home | Pendiente. Medir y corregir antes de dar por cerrado el rendimiento. |
+| Optimización de la home (360 px, CPU 4x): LCP ~3 s y TBT 1,0-1,3 s | Pendiente: diferir secciones bajo el pliegue y fuentes. La animación del H1 del héroe requiere decisión del dueño. |
+| Superficies con desenfoque (`backdrop-filter`) | Pendiente de decisión: paneles del mapa al 88 %, navbar al 70 % y `glass.ts`. Toca el tema; no se cambia sin aprobación del dueño. |
+| Movimiento de la tarjeta de obra del mapa | Pendiente de verificar en navegador: sin API key de Google Maps no abre. |
+| Línea duplicada de `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` en el `.env` de la raíz | La borra el dueño. |
+| Restricción de claves por referente HTTP en Google Cloud | La hace el dueño: limitar la clave de Maps y la de Firebase a `gyacompany.com` y `localhost`. |
+| Etiquetas internas "ADMIN GYA" y "Administrador GYA" | Decide el dueño si se cambian por el nombre completo o se dejan. |
 | Tests de reglas de Firestore y de `storage.rules` en CI                                                                           | Pendiente. Requiere Java y firebase-tools en el runner.    |
 | Job de Playwright en CI                                                                                                           | Pendiente, opcional (nightly o manual).                    |
 | Validar curvas con el MCP `motion` y `nav-back` (Lote 2)                                                                          | Pendiente.                                                 |

@@ -2,6 +2,72 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Rendimiento, movimiento, superficies, registro de errores y entorno local
+
+Commit `0359f4ac` en la rama `chore/jornada-2026-12-19`. Verificado con typecheck, lint, build y Playwright.
+
+### Changed
+- `/servicios` y `/proyectos` renderizan su sección; ya no redirigen a anclas del home. Medido a 360 px con CPU 4x (mediana de 3 ejecuciones; medición ruidosa): CLS de `/servicios` de 0,10 a 0; CLS de `/proyectos` de 0,131 a 0,016; LCP de `/proyectos` de 5432 a 2708 ms. La home no cambió (LCP ~3 s, TBT 1,0-1,3 s).
+- Un solo `IntersectionObserver` compartido; `scroll-margin` en las anclas; `AnchorScrollFix` corrige el desplazamiento una sola vez.
+- Movimiento (escala al pulsar y movimiento reducido) en el card del mapa y en `MediaCard`. Verificado en navegador, salvo la tarjeta de obra del mapa (sin API key de Google Maps no abre).
+- Se quitó el desenfoque (`backdrop-filter`) invisible de 16 superficies opacas, donde no aportaba nada visible.
+
+### Added
+- Registro de errores del navegador: con `?debug=1` aparece el panel y con `?debug=0` se oculta. Incluye un botón para copiar los errores. Archivos: `shared/lib/debug/errorLog.ts` y `shared/components/debug/ErrorLogPanel.tsx`, montado en `app/Providers.tsx`.
+
+### Fixed
+- `next.config.mjs` carga los `.env` de la raíz del monorepo y pasa las `NEXT_PUBLIC_*` con `env`. En local, la clave de Google Maps y la de reCAPTCHA llegaban vacías: el mapa mostraba "Google Maps API Key no configurada" y las functions habrían rechazado los formularios. Producción no estaba afectada: se verificó que el sitio publicado tiene ambas claves.
+- UX-15 cerrado (el dueño decidió mostrar el nombre del cliente). UX-06 cerrado en local.
+
+### Verified
+- Recorrido completo de presupuestos formales en el emulador, sin bugs: correlativo, totales calculados en el servidor, estados, etapas, PDF en Storage y `permission-denied` sin claim de admin.
+- Typecheck, lint, build y Playwright sin errores en el commit `0359f4ac`.
+
+### Pendiente
+- `storageAdapter.uploadPdf` crea un token de descarga que no se usa (toca `apps/functions`).
+- Descarga del PDF contra Storage real, sin verificar.
+- Superficies con desenfoque: paneles del mapa al 88 %, navbar al 70 % y `glass.ts`, pendientes de decisión.
+- Home: LCP ~3 s y TBT 1,0-1,3 s; optimizar con aprobación (diferir secciones bajo el pliegue y fuentes; la animación del H1 requiere decisión del dueño).
+- Tarjeta de obra del mapa: verificar el movimiento con la API key configurada.
+- Línea duplicada de `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` en el `.env` de la raíz (la borra el dueño).
+- Restricción de claves por referente HTTP en Google Cloud (lo hace el dueño).
+- Etiquetas internas "ADMIN GYA" y "Administrador GYA" (decide el dueño).
+- UI-07: resta el input de archivo con radio 0 y el adorno "S/." con radio 8. UI-09 a UI-11 abiertos.
+- UX-12, UX-13, UX-14 y UX-16 abiertos.
+
+## [2026-12-19] - Nombre completo, cover en Storage y cierre de hallazgos UX/UI
+
+Commits `93b830b7`, `a7cef057`, `988525db`, `980541fa` y `01758c0a` en la rama `chore/jornada-2026-12-19`.
+
+### Changed
+- Nombre completo "Glass & Aluminum Company S.A.C." en todo el sitio, incluidos `manifest` (`name` y `short_name`) y JSON-LD, por decisión del dueño. Se quitó `alternateName` "GYA Company". Solo quedan etiquetas internas del panel ("ADMIN GYA", "Administrador GYA") y rutas de laboratorio.
+- Ubicación: nuevos nombres `floatingCardSurface` y `floatingCardAnchor`; comentarios sin citas a guías externas.
+- Blog: se borraron todas las cifras y normas técnicas sin ficha de proveedor, por decisión del dueño: 30 % de ahorro energético, filtro UV 99 %, bloqueo UV 98 %, "4 a 5 veces superior", Norma E.040, "cero mantenimiento" y acero AISI 304/316.
+- `MediaCard`: movimiento de la tarjeta de proyecto (hover solo con puntero, escala al pulsar y movimiento reducido).
+- Hallazgos de auditoría cerrados: UX-09 (autocompletado en el libro de reclamaciones), UI-06 (campo de seguimiento a todo el ancho), UI-07 (enlace de 44 px y H2 a tamaño `lg`) y UI-08 (H1 de contacto en un color). UX-17 cerrado en parte ("CONFORME A INDECOPI").
+
+### Added
+- `scripts/check-naming.mjs`: búsqueda automática que falla si aparecen "Liquid Glass", `GlassEffect`, citas "archivo.md ›" o "GYA Company". Documentada en `.claude/skills/qa-gates`.
+
+### Fixed
+- `scripts/firebase-token.cjs` encuentra firebase-tools cuando está instalado con pnpm.
+
+### Verified
+- Cover contra Storage ejecutado con autorización del dueño. Copia previa en `backups/covers-2026-12-19` (72 objetos, con `metadata.json`). Se corrió con `--solo-variantes` para no recomprimir `cover.webp`.
+- Resultado: 24 de 24 portadas intactas; 48 de 48 variantes `cover-480w`/`cover-960w` con el ancho correcto; ningún objeto sin token. Cierra el pendiente de variantes 480w/960w.
+- Typecheck, lint y build sin errores.
+
+### Decided
+- El nombre del cliente se muestra en las tarjetas de proyectos y en el card del mapa (por ejemplo, "GRUPO DYM CONSTRUCTORA S.A.C."), por decisión del dueño.
+- Nombre corto: no se usa. El nombre de `manifest` y del JSON-LD es el completo.
+
+### Pendiente
+- Pegar en `firebase.json`, dentro de `hosting`, la clave `"redirects"` con 301 de `/vidrieria/surco`, `/vidrieria/san-borja`, `/vidrieria/san-isidro` y `/vidrieria/miraflores` hacia `/vidrieria/la-molina`. Lo hace el dueño; Claude no edita `firebase.json`.
+- Resembrar en Firestore los artículos del blog ya publicados (siguen con el texto anterior). No autorizado.
+- Revisión en pantalla del dueño: radios nuevos, tarjeta de proyectos, héroe oscuro y `/design-system` en modo oscuro (botones de ScrollPatterns).
+- Auditorías abiertas: UX-06, UX-12 a UX-16 (UX-15 sin estado confirmado), UI-09 a UI-11 y el resto de UI-07.
+- En curso, sin cerrar: movimiento del card del mapa, arreglos de rendimiento de bajo riesgo, recorrido de presupuestos formales en emulador y análisis de superficies con desenfoque.
+
 ## [2026-12-19] - Tanda final: zona, blog, plazos, contraste y seguimiento
 
 ### Changed
