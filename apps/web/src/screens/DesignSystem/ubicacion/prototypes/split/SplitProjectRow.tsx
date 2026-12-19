@@ -30,11 +30,11 @@ export const SplitProjectRow: React.FC<SplitProjectRowProps> = React.memo(({ pro
       data-project-id={String(project.id)}
       borderRadius="xl"
       borderWidth="1px"
-      borderColor={selected ? "primary.500" : "border.default"}
+      borderColor={selected ? "brand.primary" : "border.default"}
       bg={selected ? "bg.subtle" : "bg.surface"}
       transition="border-color 0.2s ease, background-color 0.2s ease"
       _motionReduce={{ transition: "none" }}
-      _hover={{ borderColor: "primary.500" }}
+      _hover={{ borderColor: "brand.primary" }}
     >
       <chakra.button
         type="button"
