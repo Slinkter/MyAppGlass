@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-19] - Catálogo de diseño: radios en escala y sin sección editorial
+
+### Changed
+- `/design-system`: todos los radios pasan a la escala de `DESIGN.md` (`card` 16 px, `modal` 24 px, `field` 12 px, `pill`). Equivalencias: `lg` y `2xl` a `card`, `xl` y `3xl` a `modal`, `md` a `field`. Se conservan `TokensSection` (demostración de tokens), `NavbarVariants` (comparación de esquinas) y un indicador de 10 px.
+- Tema: nuevo token de radio `field` (12 px), que `DESIGN.md` ya declaraba y el tema no tenía.
+- `DESIGN.md`: la fuente monoespaciada también vale para identificadores técnicos del admin (slugs y rutas); cifra de `_hover` actualizada (61 en 45 archivos).
+
+### Removed
+- Pestaña "Propuesta editorial" de `/design-system` y todo `screens/DesignSystem/editorial/`: usaba la paleta anterior a la marca v2 (`#0B0C0E`, `#F3F2EE`) con hex, hovers y radios a mano.
+
 ## [2026-12-19] - Aviso de portada en el admin y PRODUCT.md con marca v2
 
 ### Added

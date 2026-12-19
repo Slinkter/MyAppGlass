@@ -35,10 +35,8 @@ Hecho: editor 100 % editable sobre la hoja A4 con 4 campos opcionales de cliente
   - Variantes `cover-480w`/`cover-960w`: existen todas, pero miden el 30 % y el 60 % del original, no 480 y 960 px. Con originales chicos (p. ej. `projects/13`, 900 px → 270 px en "480w") la foto sale blanda en pantallas densas. Decidir si el script que las genera usa anchos fijos o si el loader elige la variante según su ancho real.
   - Fotos reales de `espejos` y `frenos-hidraulicos` (hoy placeholders locales; el admin ya muestra "Sin foto real").
 - **Auditoría de `/design-system` (2026-12-19):**
-  - Radios fuera de la escala de `DESIGN.md` (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`): ~70 usos en el catálogo. Lote aparte; decide el dueño si se normalizan a `card`/`modal`/`field`/`pill`.
-  - Sección `editorial` con la paleta anterior a marca v2 (`#0B0C0E`, `#F3F2EE`, `#9BA1AB`, overlays `rgba`). Decide el dueño si se rediseña a marca v2 o se retira.
-  - Pendiente de revisión visual: `SplitProjectRow` (cambio a `brand.primary`) con capturas a 360 y 1280 px.
-  - Avisos de fuente `Mono` del hook en los badges de slug del admin: no es un código `GYA-AAAA-XXXX`; decidir si el slug puede usar la fuente monoespaciada.
+  - Radios: el catálogo `/design-system` ya usa solo `card`, `modal`, `field` y `pill` (quedan un indicador de 10 px con `xs` y 1 elemento de 8 px que viene de una receta del tema). Falta auditar los radios del resto de la app: `xl` del tema mide 28 px, fuera de la escala.
+  - Pendiente de revisión visual: `SplitProjectRow` (cambio a `brand.primary`) y los radios nuevos de los prototipos de ubicación, con capturas a 360 y 1280 px.
 
 Hecho: docs numerados, `.claude/`, tokens marino/coral/hielo, recetas `timeline` y `totals`, `/marca`, `/design-system` unificado y demo de presupuestos. Abierto:
 
