@@ -20,8 +20,8 @@ Orden sugerido. Lo marcado **(dueño)** no lo puede hacer Claude.
 3. **(dueño) Verificar el mapa en local** con `?debug=1` tras reiniciar `pnpm run dev`. Si sigue el mensaje de clave, el panel no lo captura: hay que registrarlo en el hook.
 4. **(dueño) Deploy de hosting:** `pnpm run deploy:hosting`. Solo después del paso 1. Hasta entonces `gyacompany.com` sigue con la versión anterior (`/vidrieria/surco` responde 200).
 5. **(dueño) Merge** de `chore/jornada-2026-12-19` a `main` y `git push`. Están denegados para Claude por la configuración de permisos del proyecto.
-6. **(Claude, con autorización) Sitemap:** agregar `/servicios` y `/proyectos`, que ya son páginas propias y no están en `app/sitemap.ts`.
-7. **(Claude, con autorización de functions) Código sobrante:** quitar el token de descarga que `storageAdapter.uploadPdf` crea y no usa.
+6. **Cerrado (2026-12-20):** `/servicios` y `/proyectos` agregados a `app/sitemap.ts`.
+7. **Cerrado (2026-12-20):** el token de `storageAdapter.uploadPdf` no sobra: el panel obtiene el enlace con `getDownloadURL` (`getBudgetPdfUrl`), que exige `firebaseStorageDownloadTokens` en los metadatos. Se deja como está.
 8. **(dueño) `.env`:** dejar una sola línea de `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL` y `NEXT_PUBLIC_STATUS_API_URL` (repetidas con el mismo valor).
 9. **(dueño, con autorización) Blog en Firestore:** los artículos publicados en la colección `blogPosts` siguen con el texto anterior (tuteo, "12 años", Indecopi y cifras ya borradas de `blogPosts.ts`). `scripts/migrate-blog-to-firestore.mjs` no los actualiza: omite los slugs que ya existen. Opciones: (a) editarlos a mano desde `/admin/blog` (recomendada, no pisa cambios del panel); (b) agregar una opción `--actualizar` al script, con respaldo previo, que sobrescribe los artículos y borra cualquier cambio hecho en el panel después de la primera migración. Escribir en producción requiere autorización explícita.
 10. **(dueño) Revisión en pantalla:** radios nuevos, tarjeta de proyecto, héroe oscuro, `/design-system` en modo oscuro y el card de obra del mapa (no se pudo abrir sin clave).
