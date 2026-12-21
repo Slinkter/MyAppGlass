@@ -26,12 +26,12 @@ const GLASS = [
 const finishColor = (id: string): string | undefined =>
   ALUMINUM_FINISHES.find((finish) => finish.id === id)?.frameMain;
 
-/* El natural no está en los acabados del plano: se muestra con un gris del tema. */
+/* Diferencia visual clara con tokens del tema: Natural (claro cepillado) vs Mate (anodizado medio). */
 const COLORS = [
   { name: "Negro", color: finishColor("negro") },
-  { name: "Natural", color: "gray.300" },
+  { name: "Natural", color: "hielo.200" },
   { name: "Madera", color: finishColor("madera") },
-  { name: "Mate", color: finishColor("mate") },
+  { name: "Mate", color: "brand.aluminio" },
 ];
 
 const ACCESSORIES = [
@@ -97,7 +97,7 @@ export const WindowVisualSpecs: React.FC<{ specs: ServiceSpec[] }> = ({ specs })
           <Tile
             key={item.name}
             name={item.name}
-            icon={<Box boxSize="12" borderRadius="full" borderWidth="1px" borderColor="text.muted" bg={item.color} aria-hidden="true" />}
+            icon={<Box boxSize="12" borderRadius="full" borderWidth="1.5px" borderColor="border.input" bg={item.color} aria-hidden="true" />}
           />
         ))}
       </SimpleGrid>
@@ -112,9 +112,29 @@ export const WindowVisualSpecs: React.FC<{ specs: ServiceSpec[] }> = ({ specs })
     </Group>
 
     <Group title="Servicio adicional">
-      <SimpleGrid columns={{ base: 1, sm: 3 }} gap="3">
-        <Tile icon={<FrostedGlassIcon />} name="Arenado" detail="Deja pasar la luz y cuida su privacidad." />
-      </SimpleGrid>
+      <Flex
+        direction="row"
+        align="center"
+        gap="4"
+        p={{ base: "4", md: "5" }}
+        borderRadius="card"
+        borderWidth="1px"
+        borderColor="border.default"
+        bg="bg.surface"
+        maxW={{ md: "lg" }}
+      >
+        <Box flexShrink={0}>
+          <FrostedGlassIcon />
+        </Box>
+        <Box>
+          <Text fontSize="sm" fontWeight="700" color="text.heading">
+            Arenado
+          </Text>
+          <Text fontSize="sm" color="text.muted">
+            Deja pasar la luz y cuida su privacidad
+          </Text>
+        </Box>
+      </Flex>
     </Group>
   </VStack>
 );

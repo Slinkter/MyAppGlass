@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { Box, Heading, Text, VStack, HStack, chakra } from "@chakra-ui/react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { Box, Heading, Text, VStack, chakra } from "@chakra-ui/react";
+import { ChevronDown } from "lucide-react";
 import type { ServiceFaq } from "@/entities/service/model";
 import { TRANSITIONS } from "@/shared/constants/motion";
 
@@ -31,12 +31,9 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
     <Box w="full">
       <VStack align="stretch" gap="4" w="full">
         <VStack align="flex-start" gap="1">
-          <HStack gap="2" color="text.muted">
-            <HelpCircle size={16} aria-hidden="true" />
-            <Text fontSize="xs" fontWeight="700" textTransform="uppercase" letterSpacing="label">
-              Preguntas frecuentes
-            </Text>
-          </HStack>
+          <Text fontSize="sm" fontWeight="600" color="text.muted">
+            Preguntas frecuentes
+          </Text>
           <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} lineHeight="headline" letterSpacing="headline" fontWeight="700" color="text.heading">
             Dudas comunes sobre {serviceTitle}
           </Heading>

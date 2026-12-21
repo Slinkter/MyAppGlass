@@ -173,6 +173,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         p="1"
         borderRadius="full"
         {...glassLightOnPhoto}
+        _dark={{ bg: "titanio.800/90", borderColor: "titanio.borderStrong" }}
       >
         {!isSvgActive && canExpandPhoto && (
           <HStack display={{ base: "none", md: "flex" }} gap="0.5">
@@ -245,6 +246,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           p="1"
           borderRadius="full"
           {...glassLightOnPhoto}
+          _dark={{ bg: "titanio.800/90", borderColor: "titanio.borderStrong" }}
         >
           <Button
             variant="ghost"
@@ -320,7 +322,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       minH={{ base: "auto", md: "20" }}
       w="full"
       maxW={{ md: STAGE_PHOTO_W }}
-      mx="auto"
+      mx="0"
     >
       <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
         {conciseSummary}
@@ -344,7 +346,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
             ? "minmax(0, min(46rem, 60vh * 4 / 3)) 6.5rem"
             : "minmax(0, min(46rem, 60vh * 4 / 3))",
         }}
-        justifyContent="center"
+        justifyContent="start"
         gap="3"
         alignItems="stretch"
         w="full"
@@ -353,7 +355,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           md: STAGE_PHOTO_W,
           lg: showThumbTrack ? STAGE_WITH_THUMBS_W : STAGE_PHOTO_W,
         }}
-        mx="auto"
+        mx="0"
       >
         {/* Escenario: tamaño 4:3 idéntico en todos los sistemas */}
         <Box

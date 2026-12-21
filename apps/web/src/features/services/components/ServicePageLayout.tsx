@@ -157,6 +157,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             borderRadius="card"
             bg="brand.ink"
             color="white"
+            _dark={{ bg: "titanio.800", borderWidth: "1px", borderColor: "titanio.borderStrong" }}
           >
             <VStack align="flex-start" gap="1">
               <Heading
@@ -170,8 +171,8 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
               >
                 ¿Necesita asesoría técnica para su proyecto?
               </Heading>
-              <Text fontSize="sm" color="whiteAlpha.900">
-                Solo La Molina.
+              <Text fontSize="sm" color="whiteAlpha.900" _dark={{ color: "titanio.textMuted" }}>
+                Solo La Molina
               </Text>
             </VStack>
             <Button
