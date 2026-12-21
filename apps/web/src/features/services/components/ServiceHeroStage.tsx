@@ -13,11 +13,8 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
-  Layers,
   Maximize2,
-  Palette,
-  ShieldCheck,
-  SlidersHorizontal,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import {
@@ -27,7 +24,7 @@ import {
   DialogRoot,
 } from "@/shared/ui/dialog";
 import ResponsiveImage from "@/shared/components/Image/ResponsiveImage";
-import { glassLightOnPhoto, glassSurface } from "@/shared/constants/glass";
+import { glassLightOnPhoto } from "@/shared/constants/glass";
 import { TRANSITIONS } from "@/shared/constants/motion";
 import type { ServiceSystemSheet } from "@/entities/service/model";
 import {
@@ -53,6 +50,7 @@ export interface ServiceHeroStageProps {
   coverImage?: string;
   activeSystemSheet?: ServiceSystemSheet;
   quoteHref: string | null;
+  ctaHref: string;
   totalSystems?: number;
   onPrevSystem?: () => void;
   onNextSystem?: () => void;
@@ -66,23 +64,6 @@ const truncateConcise = (text: string, maxLen = 148): string => {
   return `${(lastSpace > 80 ? slice.slice(0, lastSpace) : slice).trim()}…`;
 };
 
-const pickSpecValue = (
-  sheet: ServiceSystemSheet | undefined,
-  keywords: string[],
-): string | undefined => {
-  if (!sheet?.specs?.length) return undefined;
-  const match = sheet.specs.find((item) => {
-    const label = item.label.toLowerCase();
-    return keywords.some((kw) => label.includes(kw));
-  });
-  return match?.value;
-};
-
-/**
- * Escenario editorial adaptado de `Inicio · patrón B` para páginas de servicio:
- * combina foto real (o plano SVG arquitectónico en vivo), tarjeta de vidrio flotante,
- * barra inferior de 4 datos reales y cero solapamiento en móvil/escritorio.
- */
 export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   serviceSlug,
   serviceTitle,
@@ -96,6 +77,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   totalSystems = 1,
   onPrevSystem,
   onNextSystem,
+  ctaHref,
 }) => {
   const touchStartRef = React.useRef<{ x: number; y: number } | null>(null);
   const canSwitchSystems = totalSystems > 1 && Boolean(onPrevSystem && onNextSystem);
@@ -171,41 +153,6 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     }
     return truncateConcise(chosen, 220);
   }, [systemDescription, activeSystemSheet, shortDescription, fullDescription, systemLabel]);
-
-  // Separa la última palabra para mantenerla unida en una línea (el coral no se usa en texto)
-  const { leadingTitle, accentWord } = React.useMemo(() => {
-    const cleanSystem = systemLabel.trim();
-    const parts = cleanSystem.split(/\s+/);
-    if (parts.length <= 1) {
-      return { leadingTitle: `${serviceTitle} `, accentWord: cleanSystem };
-    }
-    const last = parts.pop() || cleanSystem;
-    return { leadingTitle: `${parts.join(" ")} `, accentWord: last };
-  }, [serviceTitle, systemLabel]);
-
-  // 4 hechos reales para el Dock inferior
-  const dockFacts = React.useMemo(() => {
-    const aperturaRaw =
-      pickSpecValue(activeSystemSheet, ["apertura", "sección", "tipo", "configuración"]) ||
-      systemLabel;
-    const apertura = aperturaRaw.split(",")[0]?.split("·")[0]?.trim() || aperturaRaw;
-    const vidrioRaw =
-      pickSpecValue(activeSystemSheet, ["vidrio", "espesor", "cristal", "cobertura"]) ||
-      "Crudo, laminado o templado";
-    const vidrio =
-      serviceSlug === "ventana"
-        ? "Vidrio de 6 mm"
-        : vidrioRaw.split("(")[0]?.split("·")[0]?.trim() || vidrioRaw;
-    const acabados = supportsAluminum
-      ? "5 tonos de aluminio"
-      : "3 acabados herraje";
-    return [
-      { icon: SlidersHorizontal, title: "Sistema", text: apertura },
-      { icon: Layers, title: "Vidrio", text: vidrio },
-      { icon: Palette, title: "Acabados", text: acabados },
-      { icon: ShieldCheck, title: "Cobertura", text: "Solo La Molina" },
-    ];
-  }, [activeSystemSheet, serviceSlug, systemLabel, supportsAluminum]);
 
   const isSvgActive = viewMode === "svg" || !activePhoto;
   const totalPhotos = hasOwnPhotos ? images.length : 1;
@@ -352,144 +299,32 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     </>
   );
 
-  const floatingPlaceCard = (
-    <Box
-      as="section"
+  // Va debajo de la foto: el nombre ya es el título de la página y el contador dice cuántas fotos hay.
+  const summary = (
+    <VStack
       className="service-stage-card"
-      aria-label={`Resumen de ${systemLabel}`}
-      position={{ base: "relative", md: "absolute" }}
-      top={{ md: "4", lg: "5" }}
-      left={{ md: "4", lg: "5" }}
-      w={{ base: "full", md: "17.5rem", lg: "26rem" }}
-      minH={{ base: "11.5rem", md: "auto" }}
-      zIndex={2}
-      p={{ base: "4", md: "5" }}
-      borderRadius={{ base: "none", md: "card" }}
-      {...glassLightOnPhoto}
+      align={{ base: "stretch", md: "center" }}
+      flexDirection={{ base: "column", md: "row" }}
+      justify="space-between"
+      gap="4"
+      px={{ base: "6", md: "0" }}
     >
-      <HStack justify="space-between" gap="3">
-        <HStack gap="1.5">
-          <Box
-            w="2"
-            h="2"
-            borderRadius="full"
-            bg="brand.ink"
-            flexShrink={0}
-            aria-hidden="true"
-          />
-          <Text
-            fontSize="xs"
-            fontWeight="700"
-            letterSpacing="label"
-            textTransform="uppercase"
-            color="text.muted"
-          >
-            {serviceTitle}
-          </Text>
-        </HStack>
-        <Text fontSize="xs" fontWeight="600" color="text.muted">
-          {hasOwnPhotos
-            ? `${images.length} ${images.length === 1 ? "foto real" : "fotos reales"}`
-            : isSvgActive
-              ? "Plano técnico"
-              : hasDedicatedRender
-                ? "Render referencial"
-                : "Foto referencial"}
-        </Text>
-      </HStack>
-
-      <Text
-        as="h2"
-        mt="2.5"
-        fontFamily="heading"
-        fontWeight="700"
-        fontSize={{ base: "2xl", md: "3xl" }}
-        lineHeight="1.15"
-        letterSpacing="-0.015em"
-        color="text.heading"
-      >
-        {leadingTitle}
-        <Box as="span" whiteSpace="nowrap">
-          {accentWord}
-        </Box>
-      </Text>
-
-      <Text mt="2" fontSize="sm" color="text.body" lineHeight="1.55">
+      <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
         {conciseSummary}
       </Text>
-
-      {/* Botones de acción removidos para mantener el hero limpio dentro del viewport */}
-    </Box>
-  );
-
-  const dockBar = (
-    <Box
-      className="service-stage-dock"
-      position={{ base: "relative", md: "absolute" }}
-      left={{ md: "4", lg: "5" }}
-      right={{ md: "4", lg: "5" }}
-      bottom={{ md: "4" }}
-      zIndex={2}
-      p={{ base: "3", md: "1.5" }}
-      borderRadius={{ base: "0", md: "card" }}
-      aria-label="Resumen técnico rápido"
-      {...glassSurface}
-    >
-      <Grid
-        templateColumns={{ base: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }}
-        gap={{ base: "2", lg: "1" }}
-      >
-        {dockFacts.map((fact) => {
-          const IconComp = fact.icon;
-          return (
-            <HStack
-              key={fact.title}
-              gap="2.5"
-              minH="11"
-              p="1.5"
-              pr={{ base: "1.5", md: "3" }}
-              minW={0}
-            >
-              <Box
-                w="9"
-                h="9"
-                borderRadius="lg"
-                flexShrink={0}
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                bg="bg.subtle"
-                color="text.heading"
-              >
-                <IconComp size={16} aria-hidden="true" />
-              </Box>
-              <VStack align="flex-start" gap="0.5" minW={0} flex="1">
-                <Text fontSize="xs" fontWeight="700" color="text.heading" lineHeight="1.2">
-                  {fact.title}
-                </Text>
-                <Text
-                  fontSize="xs"
-                  fontWeight="400"
-                  color="text.muted"
-                  lineHeight="1.35"
-                  maxW="full"
-                  minH={{ base: "2.25rem", md: "auto" }}
-                  lineClamp={{ base: 2, md: undefined }}
-                >
-                  {fact.text}
-                </Text>
-              </VStack>
-            </HStack>
-          );
-        })}
-      </Grid>
-    </Box>
+      <Button asChild variant="primary" flexShrink={0}>
+        <a href={ctaHref} target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={16} aria-hidden="true" />
+          Cotizar por WhatsApp
+        </a>
+      </Button>
+    </VStack>
   );
 
   const hasThumbnailStrip = !isSvgActive && hasOwnPhotos && images.length > 1;
 
   return (
-    <VStack align="stretch" gap="3" w="full">
+    <VStack className="service-swap" align="stretch" gap="3" w="full">
       <Grid
         templateColumns={{
           base: "1fr",
@@ -499,20 +334,20 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         alignItems="stretch"
         w="full"
       >
-        {/* Escenario Pattern B: ocupa todo el alto útil del viewport en md+ */}
+        {/* Escenario: deja ver el título y el resumen sin desplazarse en md+ */}
         <Box
           position="relative"
           overflow="hidden"
-          minH={{ base: "auto", md: "max(26rem, calc(100dvh - 10.75rem))" }}
-          h={{ md: "max(26rem, calc(100dvh - 10.75rem))" }}
-          borderRadius="modal"
-          borderWidth="1px"
+          minH={{ base: "auto", md: "max(20rem, calc(100dvh - 22rem))" }}
+          h={{ md: "max(20rem, calc(100dvh - 22rem))" }}
+          borderRadius={{ base: "none", md: "modal" }}
+          borderWidth={{ base: "0", md: "1px" }}
           borderColor="border.default"
           bg="bg.subtle"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-        {/* Escenario visual: fondo completo en md+, bloque superior 240px en base */}
+        {/* Escenario visual: fondo completo en md+, bloque de 248px en base */}
         <Box
           position={{ base: "relative", md: "absolute" }}
           inset={{ md: 0 }}
@@ -526,9 +361,9 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
               className="service-stage-photo"
               w="full"
               h="full"
-              pl={{ md: "24.5rem", lg: "28rem" }}
+              pl={{ md: "4" }}
               pt={{ md: "14" }}
-              pb={{ md: "5.25rem" }}
+              pb={{ md: "4" }}
               pr={{ md: "4" }}
               bg="bg.subtle"
             >
@@ -556,8 +391,6 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           )}
         </Box>
 
-        {floatingPlaceCard}
-        {dockBar}
       </Box>
 
         {/* Tira de miniaturas: oculta en móvil, columna vertical a la derecha en md+ */}
@@ -568,7 +401,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
             gap="2"
             overflowX={{ base: "auto", md: "hidden" }}
             overflowY={{ base: "hidden", md: "auto" }}
-            maxH={{ md: "max(26rem, calc(100dvh - 10.75rem))" }}
+            maxH={{ md: "max(20rem, calc(100dvh - 22rem))" }}
             w={{ base: "full", md: "6.5rem" }}
             py={{ base: "1", md: "0.5" }}
             pr={{ md: "0.5" }}
@@ -587,7 +420,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                   minW={{ base: "24", md: "full" }}
                   w={{ base: "24", md: "full" }}
                   h={{ base: "14", md: "14" }}
-                  borderRadius="lg"
+                  borderRadius="md"
                   overflow="hidden"
                   borderWidth="2px"
                   borderColor={isSelected ? "brand.ink" : "border.default"}
@@ -623,9 +456,12 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         )}
       </Grid>
 
+      {summary}
+
       {/* Selector rápido de acabado y vidrio cuando se visualiza el plano SVG */}
       {isSvgActive && (
         <Flex
+          mx={{ base: "6", md: "0" }}
           justify="space-between"
           align={{ base: "flex-start", lg: "center" }}
           direction={{ base: "column", lg: "row" }}

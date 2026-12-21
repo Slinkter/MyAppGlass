@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] - Página de servicio menos cargada
+
+Rama `feat/ux-servicio-ventana`, sin publicar; pendiente de revisión del dueño. Afecta a todas las páginas de servicio. Verificado con typecheck, lint, pruebas de servicios y navegador (`ventana` a 360 px: de 5866 a 4596 px; `mampara` sin desborde).
+
+### Changed
+- Una sola ficha del sistema: usos y especificaciones en tres grupos; sin las 4 tarjetas resumen ni los 4 datos bajo la foto.
+- WhatsApp: "Cotizar {sistema}" arriba y la banda final; se quitó "Cotizar estas medidas".
+- Cabecera sin repeticiones: un título "{servicio} {sistema}", selector sobre la foto, y descripción y "Cotizar por WhatsApp" debajo; la ficha se titula "Ficha técnica".
+- Fundido al cambiar de sistema (sin efecto con movimiento reducido) y precarga de la foto de los sistemas vecinos.
+- El plano de medidas ya no se muestra; queda guardado en `ServicePlanExplorer.tsx` (pedido del dueño, no borrar).
+- Ventana: vidrio, colores de aluminio, seguros, felpa, garrucha simple y arenado con íconos SVG, texto propio para el sistema Nova y detalle técnico plegado.
+- Foto a todo el ancho en celular, más separación entre secciones, títulos mayores, selector con `variant="pill"` y campos con `variant="field"`.
+
 ## [2026-12-21] - Depuración de pendientes
 
 Se retiran de `PENDIENTES.md` los ítems ya cerrados.

@@ -168,11 +168,10 @@ export const SystemSelector = React.memo(({ systems, activeIndex, onSelect }: Sy
                 data-index={index}
                 onClick={() => onSelect(index)}
                 size="sm"
-                minH="11"
-                variant={isActive ? "primary" : "ghost"}
+                variant="pill"
                 aria-pressed={isActive}
-                borderRadius="full"
                 px="4"
+                pr="4"
                 flexShrink={0}
                 fontWeight={isActive ? "700" : "500"}
                 transition={TRANSITIONS.interactive}
@@ -222,17 +221,9 @@ const ServiceHeader: React.FC<ServiceHeaderProps> = ({ title }) => {
           fontFamily="heading"
           fontWeight="700"
           fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
-          lineHeight="1.1"
-          letterSpacing="-0.02em"
+          lineHeight="headline"
+          letterSpacing="headline"
           color="text.heading"
-          // Móvil: el nombre ya aparece sobre la foto (etiqueta y título del sistema), así que el h1
-          // queda solo para lectores de pantalla y buscadores y la foto sube.
-          position={{ base: "absolute", md: "static" }}
-          w={{ base: "1px", md: "auto" }}
-          h={{ base: "1px", md: "auto" }}
-          overflow={{ base: "hidden", md: "visible" }}
-          clipPath={{ base: "inset(50%)", md: "none" }}
-          whiteSpace={{ base: "nowrap", md: "normal" }}
         >
           {title}
         </Heading>

@@ -28,7 +28,7 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
   if (!faqs || faqs.length === 0) return null;
 
   return (
-    <Box w="full" pt={{ base: "4", md: "6" }}>
+    <Box w="full">
       <VStack align="stretch" gap="4" w="full">
         <VStack align="flex-start" gap="1">
           <HStack gap="2" color="text.muted">
@@ -37,7 +37,7 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
               Preguntas frecuentes
             </Text>
           </HStack>
-          <Heading as="h2" fontFamily="heading" size={{ base: "xl", md: "2xl" }} fontWeight="700" color="text.heading">
+          <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} lineHeight="headline" letterSpacing="headline" fontWeight="700" color="text.heading">
             Dudas comunes sobre {serviceTitle}
           </Heading>
         </VStack>
@@ -59,7 +59,7 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
                   type="button"
                   w="full"
                   minH="11"
-                  px={{ base: "4", md: "5" }}
+                  px={{ base: "4", md: "6" }}
                   py="3.5"
                   display="flex"
                   alignItems="center"
@@ -80,7 +80,7 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
                   }}
                   _motionReduce={{ transition: "none" }}
                 >
-                  <Heading as="h3" fontSize={{ base: "sm", md: "md" }} fontWeight="700" color="text.heading">
+                  <Heading as="h3" fontSize="md" fontWeight="700" color="text.heading">
                     {faq.question}
                   </Heading>
                   <Box
@@ -98,7 +98,7 @@ const ServiceFaqSectionInner: React.FC<ServiceFaqSectionProps> = ({
                 {isOpen && (
                   <Box
                     id={panelId}
-                    px={{ base: "4", md: "5" }}
+                    px={{ base: "4", md: "6" }}
                     pb="4"
                     pt="2"
                     borderTopWidth="1px"

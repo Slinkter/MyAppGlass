@@ -11,6 +11,8 @@
 
 - **Producción sin actualizar:** `gyacompany.com/vidrieria/surco` responde 200 (2026-12-21); falta el deploy de hosting.
 
+- **Revisar en local la página de servicio** (rama `feat/ux-servicio-ventana`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
+
 ## 2. Para publicar (dueño)
 
 1. Restringir por referente HTTP en Google Cloud las claves de Maps, Firebase y reCAPTCHA (`gyacompany.com`, `localhost`).

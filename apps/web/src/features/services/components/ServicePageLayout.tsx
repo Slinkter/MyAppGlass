@@ -6,15 +6,14 @@ import {
   Box,
   Container,
   Flex,
-  Grid,
   Heading,
-  HStack,
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/companyData";
+import { getAssetUrl } from "@/shared/utils/assetUtils";
 import type { ServicePageData } from "@/entities/service/model";
 import ServiceHeader, { SystemSelector } from "./ServiceHeader";
 import { ServiceHeroStage } from "./ServiceHeroStage";
@@ -73,8 +72,22 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
     });
   }, []);
 
+  // Deja en caché la primera foto de los sistemas vecinos para que el cambio no muestre un hueco.
+  React.useEffect(() => {
+    const total = imageLists.length;
+    if (total < 2) return;
+    [1, total - 1].forEach((step) => {
+      const src = imageLists[(activeIndex + step) % total]?.[0]?.src;
+      if (src) new window.Image().src = getAssetUrl(src);
+    });
+  }, [activeIndex, imageLists]);
+
   const pageTitle = about.title || seo.title;
   const activeSystemLabel = activeSystem?.label || pageTitle;
+  // "Ventana Nova"; si el sistema ya nombra el servicio, no se repite.
+  const headingTitle = activeSystemLabel.toLowerCase().includes(pageTitle.toLowerCase())
+    ? activeSystemLabel
+    : `${pageTitle} ${activeSystemLabel}`;
   const ctaWhatsappUrl = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
     `Hola, quisiera asesoría y presupuesto para ${pageTitle} (${activeSystemLabel}).`,
   )}`;
@@ -82,14 +95,23 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
   return (
     <Box bg="bg.page">
       <Container
-        maxW="7xl"
-        px={{ base: "0", sm: "2", lg: "0" }}
-        pt={{ base: "2", md: "3" }}
-        pb={{ base: "12", lg: "10" }}
+        maxW="pageWide"
+        px="0"
+        pt={{ base: "6", md: "3" }}
+        pb={{ base: "16", lg: "24" }}
       >
-        <VStack gap={{ base: "4", md: "5" }} align="stretch">
-          <ServiceHeader title={pageTitle} />
+        <VStack gap={{ base: "12", md: "16" }} align="stretch">
+          <VStack gap={{ base: "4", md: "5" }} align="stretch">
+          <ServiceHeader title={headingTitle} />
 
+          <SystemSelector
+            systems={systems}
+            activeIndex={activeIndex}
+            onSelect={handleSelect}
+          />
+
+          {/* La foto va a todo el ancho en móvil: anula el margen lateral de RootShell. */}
+          <Box mx={{ base: "-6", md: "0" }}>
           <ServiceHeroStage
             key={activeSystemLabel}
             serviceSlug={serviceSlug}
@@ -102,145 +124,27 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             coverImage={coverImage}
             activeSystemSheet={activeSystemSheet}
             quoteHref={null}
+            ctaHref={ctaWhatsappUrl}
             totalSystems={systems.length}
             onPrevSystem={() =>
               handleSelect((activeIndex - 1 + systems.length) % systems.length)
             }
             onNextSystem={() => handleSelect((activeIndex + 1) % systems.length)}
           />
+          </Box>
 
-          <SystemSelector
-            systems={systems}
-            activeIndex={activeIndex}
-            onSelect={handleSelect}
-          />
 
-          {/* Ficha técnica del sistema activo: sin repetir el párrafo resumen ya mostrado arriba */}
-          {activeSystemSheet &&
-            ((activeSystemSheet.usos && activeSystemSheet.usos.length > 0) ||
-              (activeSystemSheet.specs && activeSystemSheet.specs.length > 0)) && (
-              <Box
-                id="ficha-sistema"
-                w="full"
-                p={{ base: "4", md: "6" }}
-                borderRadius="card"
-                borderWidth="1px"
-                borderColor="border.default"
-                bg="bg.page"
-              >
-                <VStack align="stretch" gap="5">
-                  {activeSystemSheet.usos && activeSystemSheet.usos.length > 0 && (
-                    <VStack align="flex-start" gap="2.5">
-                      <Heading
-                        as="h2"
-                        fontSize={{ base: "sm", md: "md" }}
-                        fontWeight="700"
-                        color="text.heading"
-                      >
-                        Usos recomendados de {activeSystemSheet.nombre}
-                      </Heading>
-                      <Grid
-                        templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)" }}
-                        gap="2"
-                        w="full"
-                      >
-                        {activeSystemSheet.usos.map((uso) => (
-                          <HStack key={uso} gap="2" align="flex-start">
-                            <Box
-                              as={CheckCircle2}
-                              color="text.heading"
-                              boxSize="4"
-                              mt="0.5"
-                              flexShrink={0}
-                              aria-hidden="true"
-                            />
-                            <Text fontSize="sm" color="text.body">
-                              {uso}
-                            </Text>
-                          </HStack>
-                        ))}
-                      </Grid>
-                    </VStack>
-                  )}
+          </VStack>
 
-                  {activeSystemSheet.specs && activeSystemSheet.specs.length > 0 && (
-                    <VStack align="flex-start" gap="2.5">
-                      <Heading
-                        as="h3"
-                        fontSize={{ base: "sm", md: "md" }}
-                        fontWeight="700"
-                        color="text.heading"
-                      >
-                        Especificaciones de {activeSystemSheet.nombre}
-                      </Heading>
-                      <Grid
-                        templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }}
-                        gap="2.5"
-                        w="full"
-                      >
-                        {activeSystemSheet.specs.map((item) => (
-                          <Box
-                            key={`${item.label}-${item.value}`}
-                            p="3.5"
-                            borderRadius="lg"
-                            borderWidth="1px"
-                            borderColor="border.subtle"
-                            bg="bg.subtle"
-                          >
-                            <Text fontSize="xs" fontWeight="700" color="text.heading">
-                              {item.label}
-                            </Text>
-                            <Text
-                              fontSize="sm"
-                              color="text.body"
-                              fontVariantNumeric="tabular-nums"
-                              mt="0.5"
-                            >
-                              {item.value}
-                            </Text>
-                          </Box>
-                        ))}
-                      </Grid>
-                    </VStack>
-                  )}
-
-                  <Flex
-                    direction={{ base: "column", sm: "row" }}
-                    justify="space-between"
-                    align={{ base: "flex-start", sm: "center" }}
-                    gap="3"
-                    pt="3"
-                    borderTopWidth="1px"
-                    borderColor="border.subtle"
-                  >
-                    <Text fontSize="xs" color="text.muted">
-                      ¿Le interesa {activeSystemSheet.nombre}? Solicite medidas y cotización sin compromiso.
-                    </Text>
-                    <Button
-                      asChild
-                      variant="primary"
-                      size="sm"
-                      minH="11"
-                      px="5"
-                      borderRadius="full"
-                      flexShrink={0}
-                    >
-                      <a href={ctaWhatsappUrl} target="_blank" rel="noopener noreferrer">
-                        <MessageCircle size={16} aria-hidden="true" />
-                        Cotizar {activeSystemSheet.nombre}
-                      </a>
-                    </Button>
-                  </Flex>
-                </VStack>
-              </Box>
-            )}
-
-          <ServiceSpecsSection
-            specs={specs}
-            serviceTitle={pageTitle}
-            serviceSlug={serviceSlug}
-            activeSystemName={activeSystemLabel}
-          />
+          <Box key={activeSystemLabel} className="service-swap">
+            <ServiceSpecsSection
+              specs={specs}
+              serviceTitle={pageTitle}
+              serviceSlug={serviceSlug}
+              activeSystemName={activeSystemLabel}
+              systemSheet={activeSystemSheet}
+            />
+          </Box>
 
           <ServiceFaqSection faqs={faqs} serviceTitle={pageTitle} />
 
@@ -250,7 +154,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             justify="space-between"
             align={{ base: "flex-start", md: "center" }}
             gap="4"
-            p={{ base: "5", md: "7" }}
+            p={{ base: "4", md: "6" }}
             borderRadius="card"
             bg="brand.ink"
             color="white"
@@ -260,7 +164,9 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                 as="h2"
                 fontFamily="heading"
                 fontWeight="700"
-                fontSize={{ base: "xl", md: "2xl" }}
+                fontSize={{ base: "2xl", md: "3xl" }}
+                lineHeight="headline"
+                letterSpacing="headline"
                 color="white"
               >
                 ¿Necesita asesoría técnica para su proyecto?

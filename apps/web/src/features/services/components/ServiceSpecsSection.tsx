@@ -6,347 +6,118 @@ import {
   Grid,
   Heading,
   HStack,
-  Input,
-  SimpleGrid,
   Text,
   VStack,
   chakra,
 } from "@chakra-ui/react";
-import { ChevronDown, ClipboardList, MessageCircle } from "lucide-react";
-import type { ServiceSpec } from "@/entities/service/model";
-import {
-  ALUMINUM_FINISHES,
-  GLASS_TINTS,
-  SystemArchitecturalSvg,
-  archetypeSupportsAluminumFinish,
-  resolveSystemSvgArchetype,
-  resolveSystemSvgTechSpec,
-  type AluminumFinishId,
-  type GlassTintId,
-} from "@/entities/system";
-import { companyData } from "@/shared/config/companyData";
+import { CheckCircle2, ChevronDown } from "lucide-react";
+import type { ServiceSpec, ServiceSystemSheet } from "@/entities/service/model";
 import { TRANSITIONS } from "@/shared/constants/motion";
-import { Button } from "@/shared/ui/button";
-import { Field } from "@/shared/ui/field";
 import { createGroupMap } from "@/shared/utils/algorithmUtils";
+import { WindowVisualSpecs } from "./WindowVisualSpecs";
 
 interface ServiceSpecsSectionProps {
   specs: ServiceSpec[];
   serviceTitle: string;
   serviceSlug?: string;
   activeSystemName?: string;
+  systemSheet?: ServiceSystemSheet;
 }
 
-const clampMeasure = (value: number, min: number, max: number): number =>
-  Math.max(min, Math.min(max, Math.round(value)));
+/** Tres grupos fijos: se decide por el nombre del grupo original y de la característica. */
+const SPEC_GROUPS = [
+  { name: "Materiales", pattern: /estructura|acabado|vidrio|perfil|aluminio|aleaci|cobertura|espesor/i },
+  { name: "Accesorios y sellado", pattern: /accesorio|herraje|sellado|felpa|silicona|cierre/i },
+  { name: "Funcionamiento y condiciones", pattern: /./ },
+] as const;
+
+const groupSpecs = (items: ServiceSpec[]): [string, ServiceSpec[]][] => {
+  const seen = new Set<string>();
+  const unique = items.filter((item) => {
+    const key = item.label.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const map = createGroupMap(
+    unique,
+    (spec) =>
+      SPEC_GROUPS.find((group) => group.pattern.test(`${spec.grupo ?? ""} ${spec.label}`))?.name ??
+      SPEC_GROUPS[2].name,
+  );
+  return SPEC_GROUPS.flatMap(({ name }) => {
+    const found = map.get(name);
+    return found ? [[name, found] as [string, ServiceSpec[]]] : [];
+  });
+};
 
 /**
- * Ficha técnica compacta en acordeón por grupo + plano SVG interactivo
- * para que el cliente personalice medidas, acabado de aluminio y tono de vidrio.
+ * Ficha única del sistema: usos, piezas con íconos (ventanas) y detalle técnico en tres grupos.
  */
 const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
   specs,
-  serviceTitle,
   serviceSlug,
   activeSystemName,
+  systemSheet,
 }) => {
-  const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(0);
-  const [widthCm, setWidthCm] = useState<number>(150);
-  const [heightCm, setHeightCm] = useState<number>(120);
-  const [widthDraft, setWidthDraft] = useState<string>("150");
-  const [heightDraft, setHeightDraft] = useState<string>("120");
-  const [finishId, setFinishId] = useState<AluminumFinishId>("champagne");
-  const [tintId, setTintId] = useState<GlassTintId>("incoloro");
-
-  const parsedWidth = Number(widthDraft);
-  const parsedHeight = Number(heightDraft);
-  const widthInvalid =
-    widthDraft === "" || Number.isNaN(parsedWidth) || parsedWidth < 40 || parsedWidth > 400;
-  const heightInvalid =
-    heightDraft === "" || Number.isNaN(parsedHeight) || parsedHeight < 40 || parsedHeight > 300;
-
-  const archetype = useMemo(
-    () => resolveSystemSvgArchetype(serviceSlug, activeSystemName),
-    [serviceSlug, activeSystemName],
+  const [openGroupIndex, setOpenGroupIndex] = useState<number | null>(null);
+  // Lo propio del sistema va primero: gana sobre el dato general con el mismo nombre.
+  const groupedSpecs = useMemo(
+    () => groupSpecs([...(systemSheet?.specs ?? []), ...(specs ?? [])]),
+    [specs, systemSheet],
   );
-  const techSpec = useMemo(
-    () => (activeSystemName ? resolveSystemSvgTechSpec(activeSystemName) : undefined),
-    [activeSystemName],
-  );
-  const supportsAluminum = archetypeSupportsAluminumFinish(archetype);
-  const activeFinish =
-    ALUMINUM_FINISHES.find((item) => item.id === finishId) ?? ALUMINUM_FINISHES[0];
-  const activeTint =
-    GLASS_TINTS.find((item) => item.id === tintId) ?? GLASS_TINTS[0];
-
-  const groupedSpecs = useMemo(() => {
-    if (!specs || specs.length === 0) return [];
-    const map = createGroupMap(specs, (spec) => spec.grupo?.trim() || "Especificaciones generales");
-    return Array.from(map.entries());
-  }, [specs]);
+  const usos = systemSheet?.usos ?? [];
+  const isWindow = serviceSlug === "ventana";
+  const isNovaWindow = isWindow && activeSystemName?.trim().toLowerCase() === "nova";
 
   const toggleGroup = useCallback((idx: number) => {
     setOpenGroupIndex((prev) => (prev === idx ? null : idx));
   }, []);
 
-  if (!specs || specs.length === 0) return null;
-
-  const customWhatsappUrl = `https://wa.me/${companyData.whatsappNumber}?text=${encodeURIComponent(
-    `Hola, quisiera cotizar ${serviceTitle} (${activeSystemName || "sistema"}) de ${widthCm} × ${heightCm} cm${supportsAluminum ? `, aluminio ${activeFinish.label}` : ""} y vidrio ${activeTint.label}.`,
-  )}`;
-
-  const summaryCards = [
-    { label: "Vidrio compatible", value: techSpec?.glass || "Crudo, laminado o templado" },
-    { label: "Capacidad por hoja", value: techSpec?.maxLeaf || "A medida según vano" },
-    { label: "Cierre y herraje", value: techSpec?.hardware.split("·")[0]?.trim() || "Accesorios de serie" },
-    {
-      label: "Configuración SVG",
-      value: `${widthCm} × ${heightCm} cm · ${supportsAluminum ? activeFinish.label : activeTint.label}`,
-    },
-  ];
+  if (groupedSpecs.length === 0 && usos.length === 0) return null;
 
   return (
-    <Box id="ficha-tecnica" w="full" pt={{ base: "2", md: "4" }}>
+    <Box id="ficha-tecnica" w="full">
       <VStack align="stretch" gap="4" w="full">
-        <VStack align="flex-start" gap="1">
-          <HStack gap="2" color="text.muted">
-            <ClipboardList size={16} aria-hidden="true" />
-            <Text fontSize="xs" fontWeight="700" textTransform="uppercase" letterSpacing="label">
-              Especificaciones generales del servicio
-            </Text>
-          </HStack>
-          <Heading as="h2" fontFamily="heading" size={{ base: "xl", md: "2xl" }} fontWeight="700" color="text.heading">
-            Detalles constructivos de {serviceTitle}
-          </Heading>
-        </VStack>
+        <Heading as="h2" fontFamily="heading" fontSize={{ base: "3xl", md: "4xl" }} lineHeight="headline" letterSpacing="headline" fontWeight="700" color="text.heading">
+          Ficha técnica
+        </Heading>
 
-        {activeSystemName && (
-          <Grid
-            templateColumns={{ base: "1fr", lg: "21.5rem 1fr" }}
-            gap={{ base: "3.5", md: "5" }}
-            alignItems="stretch"
-            w="full"
-          >
-            {/* Panel izquierdo tonal (M3 Surface Container): controles + acción directa */}
-            <VStack
-              align="stretch"
-              justify="space-between"
-              gap="4"
-              p={{ base: "4", md: "5" }}
-              borderRadius="card"
-              bg="bg.subtle"
-              borderWidth="1px"
-              borderColor="border.default"
-            >
-              <VStack align="stretch" gap="4">
-                <VStack align="flex-start" gap="0.5">
-                  <Text fontSize="xs" fontWeight="700" textTransform="uppercase" letterSpacing="label" color="text.muted">
-                    Plano técnico SVG · {activeSystemName}
-                  </Text>
-                  <Text fontSize="xs" color="text.muted" lineHeight="1.5">
-                    Ajusta medidas, aluminio y vidrio para actualizar el alzado técnico en vivo.
-                  </Text>
-                </VStack>
-
-                <Grid templateColumns="repeat(2, 1fr)" gap="3" w="full">
-                  <Field
-                    ids={{ control: "spec-width-cm" }}
-                    label="Ancho (cm)"
-                    invalid={widthInvalid}
-                    errorText={widthInvalid ? "40–400 cm" : undefined}
-                  >
-                    <Input
-                      inputMode="numeric"
-                      minH="12"
-                      borderRadius="md"
-                      bg="bg.page"
-                      borderColor="border.default"
-                      px="3.5"
-                      fontSize="md"
-                      fontWeight="600"
-                      fontVariantNumeric="tabular-nums"
-                      value={widthDraft}
-                      onChange={(e) => {
-                        const raw = e.target.value.replace(/[^\d]/g, "");
-                        setWidthDraft(raw);
-                        const num = Number(raw);
-                        if (raw && num >= 40 && num <= 400) {
-                          setWidthCm(num);
-                        }
-                      }}
-                      onBlur={() => {
-                        const safe = clampMeasure(Number(widthDraft) || 150, 40, 400);
-                        setWidthDraft(String(safe));
-                        setWidthCm(safe);
-                      }}
-                    />
-                  </Field>
-
-                  <Field
-                    ids={{ control: "spec-height-cm" }}
-                    label="Altura (cm)"
-                    invalid={heightInvalid}
-                    errorText={heightInvalid ? "40–300 cm" : undefined}
-                  >
-                    <Input
-                      inputMode="numeric"
-                      minH="12"
-                      borderRadius="md"
-                      bg="bg.page"
-                      borderColor="border.default"
-                      px="3.5"
-                      fontSize="md"
-                      fontWeight="600"
-                      fontVariantNumeric="tabular-nums"
-                      value={heightDraft}
-                      onChange={(e) => {
-                        const raw = e.target.value.replace(/[^\d]/g, "");
-                        setHeightDraft(raw);
-                        const num = Number(raw);
-                        if (raw && num >= 40 && num <= 300) {
-                          setHeightCm(num);
-                        }
-                      }}
-                      onBlur={() => {
-                        const safe = clampMeasure(Number(heightDraft) || 120, 40, 300);
-                        setHeightDraft(String(safe));
-                        setHeightCm(safe);
-                      }}
-                    />
-                  </Field>
-                </Grid>
-
-                {supportsAluminum && (
-                  <VStack align="flex-start" gap="1.5">
-                    <Text fontSize="xs" fontWeight="700" textTransform="uppercase" letterSpacing="label" color="text.muted">
-                      Acabado de aluminio ({activeFinish.label})
-                    </Text>
-                    <HStack gap="1.5" flexWrap="wrap">
-                      {ALUMINUM_FINISHES.map((item) => (
-                        <Button
-                          key={item.id}
-                          variant={finishId === item.id ? "primary" : "outline"}
-                          size="xs"
-                          minH="11"
-                          px="3"
-                          borderRadius="full"
-                          aria-pressed={finishId === item.id}
-                          onClick={() => setFinishId(item.id)}
-                        >
-                          <Box
-                            as="span"
-                            w="3"
-                            h="3"
-                            borderRadius="full"
-                            borderWidth="1px"
-                            borderColor="border.strong"
-                            bg={item.frameMain}
-                          />
-                          {item.label}
-                        </Button>
-                      ))}
-                    </HStack>
-                  </VStack>
-                )}
-
-                <VStack align="flex-start" gap="1.5">
-                  <Text fontSize="xs" fontWeight="700" textTransform="uppercase" letterSpacing="label" color="text.muted">
-                    Tono de vidrio ({activeTint.label})
-                  </Text>
-                  <HStack gap="1.5" flexWrap="wrap">
-                    {GLASS_TINTS.map((item) => (
-                      <Button
-                        key={item.id}
-                        variant={tintId === item.id ? "primary" : "outline"}
-                        size="xs"
-                        minH="11"
-                        px="3"
-                        borderRadius="full"
-                        aria-pressed={tintId === item.id}
-                        onClick={() => setTintId(item.id)}
-                      >
-                        {item.label}
-                      </Button>
-                    ))}
-                  </HStack>
-                </VStack>
-              </VStack>
-
-              <VStack align="stretch" gap="2.5" pt="2" borderTopWidth="1px" borderColor="border.default">
-                <Text fontSize="xs" color="text.muted" fontVariantNumeric="tabular-nums">
-                  {widthCm} × {heightCm} cm{supportsAluminum ? ` · Aluminio ${activeFinish.label}` : ""} · Vidrio {activeTint.label}
-                </Text>
-                <Button
-                  asChild
-                  variant="primary"
-                  size="md"
-                  minH="11"
-                  w="full"
-                  borderRadius="full"
-                >
-                  <a href={customWhatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle size={16} aria-hidden="true" />
-                    Cotizar estas medidas
-                  </a>
-                </Button>
-              </VStack>
-            </VStack>
-
-            {/* Tarjeta derecha limpia: Plano SVG 100% adaptable sin scroll horizontal ni doble marco */}
-            <Box
-              borderRadius="card"
-              borderWidth="1px"
-              borderColor="border.default"
-              bg="bg.page"
-              p={{ base: "2", md: "3" }}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <Box w="full" maxW="full" aspectRatio="16/10" borderRadius="md" overflow="hidden">
-                <SystemArchitecturalSvg
-                  serviceSlug={serviceSlug}
-                  systemName={activeSystemName}
-                  finishId={finishId}
-                  tintId={tintId}
-                  widthCm={widthCm}
-                  heightCm={heightCm}
-                />
-              </Box>
-            </Box>
-          </Grid>
+        {isNovaWindow && (
+          <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
+            Abrir la ventana sin mover un solo mueble. Para espacios interiores le recomendamos el{" "}
+            <Text as="span" fontWeight="700" color="text.heading">sistema Nova</Text>: sus hojas corren
+            sobre el riel y no invaden el ambiente, así usted aprovecha cada rincón de su dormitorio,
+            cocina o lavandería.
+          </Text>
         )}
 
-        {/* Resumen rápido M3 en tarjetas tonales escaneables encima del acordeón */}
-        <SimpleGrid columns={{ base: 2, lg: 4 }} gap="3" w="full">
-          {summaryCards.map((item) => (
-            <VStack
-              key={item.label}
-              align="flex-start"
-              gap="0.5"
-              p="3.5"
-              borderRadius="card"
-              bg="bg.subtle"
-              borderWidth="1px"
-              borderColor="border.subtle"
-            >
-              <Text fontSize="xs" fontWeight="700" color="text.muted">
-                {item.label}
-              </Text>
-              <Text
-                fontSize="sm"
-                fontWeight="600"
-                color="text.heading"
-                lineHeight="1.35"
-                fontVariantNumeric="tabular-nums"
-              >
-                {item.value}
-              </Text>
-            </VStack>
-          ))}
-        </SimpleGrid>
+        {!isNovaWindow && usos.length > 0 && (
+          <VStack align="flex-start" gap="3">
+            <Heading as="h3" fontFamily="heading" fontSize="xl" fontWeight="700" color="text.heading">
+              Usos recomendados
+            </Heading>
+            <Grid templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }} gap="2" w="full">
+              {usos.map((uso) => (
+                <HStack key={uso} gap="2" align="flex-start">
+                  <Box as={CheckCircle2} color="text.heading" boxSize="4" mt="0.5" flexShrink={0} aria-hidden="true" />
+                  <Text fontSize="sm" color="text.body">
+                    {uso}
+                  </Text>
+                </HStack>
+              ))}
+            </Grid>
+          </VStack>
+        )}
+
+        {isWindow && <WindowVisualSpecs specs={specs} />}
 
         <VStack gap="2.5" w="full" align="stretch">
+          {isWindow && groupedSpecs.length > 0 && (
+            <Heading as="h3" fontFamily="heading" fontSize="xl" fontWeight="700" color="text.heading">
+              Detalle técnico
+            </Heading>
+          )}
           {groupedSpecs.map(([groupName, items], groupIdx) => {
             const isOpen = openGroupIndex === groupIdx;
             const panelId = `spec-group-panel-${groupIdx}`;
@@ -364,7 +135,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                   type="button"
                   w="full"
                   minH="11"
-                  px={{ base: "4", md: "5" }}
+                  px={{ base: "4", md: "6" }}
                   py="3"
                   display="flex"
                   alignItems="center"
@@ -385,7 +156,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                   _motionReduce={{ transition: "none" }}
                 >
                   <HStack gap="2.5" minW={0}>
-                    <Heading as="h3" fontSize={{ base: "sm", md: "md" }} fontWeight="700" color="text.heading">
+                    <Heading as="h3" fontSize="md" fontWeight="700" color="text.heading">
                       {groupName}
                     </Heading>
                     <Text fontSize="xs" color="text.muted" flexShrink={0}>
@@ -418,7 +189,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                               <chakra.th
                                 scope="row"
                                 w={{ md: "16rem", lg: "18rem" }}
-                                px="5"
+                                px="6"
                                 py="3"
                                 textAlign="left"
                                 fontSize="sm"
@@ -429,7 +200,7 @@ const ServiceSpecsSectionInner: React.FC<ServiceSpecsSectionProps> = ({
                                 {spec.label}
                               </chakra.th>
                               <chakra.td
-                                px="5"
+                                px="6"
                                 py="3"
                                 fontSize="sm"
                                 color="text.body"
