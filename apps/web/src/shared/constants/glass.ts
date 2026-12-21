@@ -53,7 +53,7 @@ export const glassLightOnPhoto = {
       backdropFilter: "none",
       WebkitBackdropFilter: "none",
       background: "{colors.white}",
-      "[data-theme=dark] &": { background: "{colors.noche.800}" },
+      "[data-theme=dark] &": { background: "{colors.titanio.800}" },
     },
   },
 } as const;

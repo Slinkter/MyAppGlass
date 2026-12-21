@@ -300,8 +300,10 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   );
 
   const hasThumbnailStrip = viewMode === "photo" && hasOwnPhotos && images.length > 1;
-  // Ancho que da un alto de 60 % de pantalla en 4:3; en lg+ se suma la columna de miniaturas.
-  const frameMaxW = hasThumbnailStrip ? "calc(60dvh * 4 / 3 + 7.25rem)" : "calc(60dvh * 4 / 3)";
+  // Ancho estandarizado del card 4:3 en todos los sistemas (no cambia según cantidad de fotos).
+  const STAGE_PHOTO_W = "min(100%, 46rem, calc(60vh * 4 / 3))";
+  // En lg+ se reserva aparte la columna lateral de miniaturas (6.5rem + 0.75rem de gap).
+  const STAGE_WITH_THUMBS_W = "min(100%, calc(min(46rem, 60vh * 4 / 3) + 7.25rem))";
 
   // Va debajo de la foto: el nombre ya es el título de la página y el contador dice cuántas fotos hay.
   const summary = (
@@ -313,7 +315,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       gap="4"
       px={{ base: "6", md: "0" }}
       w="full"
-      maxW={{ md: frameMaxW }}
+      maxW={{ md: STAGE_PHOTO_W }}
       mx="auto"
     >
       <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
@@ -334,19 +336,27 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       <Grid
         templateColumns={{
           base: "1fr",
-          lg: hasThumbnailStrip ? "1fr 6.5rem" : "1fr",
+          lg: hasThumbnailStrip
+            ? "minmax(0, min(46rem, 60vh * 4 / 3)) 6.5rem"
+            : "minmax(0, min(46rem, 60vh * 4 / 3))",
         }}
+        justifyContent="center"
         gap="3"
         alignItems="stretch"
         w="full"
-        // Foto 4:3 con alto máximo de 60 % de la pantalla: el ancho sale de ese alto.
-        maxW={{ md: frameMaxW }}
+        maxW={{
+          base: "full",
+          md: STAGE_PHOTO_W,
+          lg: hasThumbnailStrip ? STAGE_WITH_THUMBS_W : STAGE_PHOTO_W,
+        }}
         mx="auto"
       >
-        {/* Escenario: deja ver el título y el resumen sin desplazarse en md+ */}
+        {/* Escenario: tamaño 4:3 idéntico en todos los sistemas */}
         <Box
           position="relative"
           overflow="hidden"
+          w="full"
+          minW="0"
           aspectRatio="4 / 3"
           alignSelf="start"
           borderRadius={{ base: "none", md: "modal" }}
@@ -440,7 +450,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                   type="button"
                   minW={{ base: "24", lg: "full" }}
                   w={{ base: "24", lg: "full" }}
-                  h={{ base: "14", md: "14" }}
+                  aspectRatio="4 / 3"
                   borderRadius="md"
                   overflow="hidden"
                   borderWidth="2px"
@@ -465,8 +475,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                     alt={img.title || `${systemLabel} foto ${idx + 1}`}
                     w="full"
                     h="full"
-                    objectFit="contain"
-                    bg="gray.800"
+                    objectFit="cover"
+                    bg="bg.subtle"
                     sizes="104px"
                     loading={idx < 10 ? "eager" : "lazy"}
                     decoding="async"
