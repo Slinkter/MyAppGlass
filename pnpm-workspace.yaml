@@ -15,3 +15,4 @@ overrides:
   websocket-driver@<0.8.0: ^0.8.0
   cross-spawn@<7.1.0: ^7.1.0
   source-map-js@<1.2.2: ^1.2.2
+  vite@>=8.0.0 <8.2.6: ^8.2.6

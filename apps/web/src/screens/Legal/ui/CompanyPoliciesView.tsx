@@ -56,7 +56,7 @@ const CompanyPoliciesView: React.FC = () => {
               </Box>
               <VStack align="flex-start" gap="0">
                 <Text fontSize="xs" fontWeight="700" color="text.heading">Servicios Residenciales</Text>
-                <Text fontSize="xs" color="text.muted">Presupuesto 5 días • Garantía 6 meses</Text>
+                <Text fontSize="xs" color="text.muted">Presupuesto 24 horas • Garantía 3 meses</Text>
               </VStack>
             </HStack>
           </AuraSurface>
@@ -68,7 +68,7 @@ const CompanyPoliciesView: React.FC = () => {
               </Box>
               <VStack align="flex-start" gap="0">
                 <Text fontSize="xs" fontWeight="700" color="text.heading">Proyectos y Empresas</Text>
-                <Text fontSize="xs" color="text.muted">Propuesta 30 días • Garantía 12 meses</Text>
+                <Text fontSize="xs" color="text.muted">Propuesta 24 horas • Garantía 3 meses</Text>
               </VStack>
             </HStack>
           </AuraSurface>
@@ -106,7 +106,7 @@ const CompanyPoliciesView: React.FC = () => {
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed">
                   Nuestros presupuestos para servicios residenciales tienen una validez de{" "}
                   <Text as="span" fontWeight="bold" color="text.heading">
-                    5 días hábiles
+                    24 horas
                   </Text>
                   , debido a la dinámica de nuestro stock. Le sugerimos confirmar su pedido dentro de este periodo para mantener el precio acordado.
                 </Text>
@@ -125,13 +125,13 @@ const CompanyPoliciesView: React.FC = () => {
 
               <PolicyPoint title="3. Tiempos de Instalación">
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed">
-                  El plazo estimado de instalación varía entre 4 y 15 días hábiles según la complejidad del producto. El cómputo se realiza en días hábiles (lunes a viernes, excluyendo feriados).
+                  El plazo estimado de instalación es de 12 días hábiles. El cómputo se realiza en días hábiles (lunes a viernes, excluyendo feriados).
                 </Text>
               </PolicyPoint>
 
-              <PolicyPoint title="4. Política de Garantía (6 Meses)">
+              <PolicyPoint title="4. Política de Garantía (3 Meses)">
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed" mb={2}>
-                  Ofrecemos una garantía de <Text as="span" fontWeight="bold" color="text.heading">6 meses</Text> que cubre defectos de fabricación del vidrio, aluminio y fallas de instalación.
+                  Ofrecemos una garantía de <Text as="span" fontWeight="bold" color="text.heading">3 meses</Text> que cubre defectos de fabricación del vidrio, aluminio y fallas de instalación.
                 </Text>
                 <Text fontSize="xs" color="text.muted">
                   * Exclusiones: No cubre roturas posteriores a la entrega, rayaduras por limpieza inadecuada o daños por uso indebido.
@@ -192,9 +192,9 @@ const CompanyPoliciesView: React.FC = () => {
                 </Text>
               </PolicyPoint>
 
-              <PolicyPoint title="5. Garantía Corporativa (12 Meses)">
+              <PolicyPoint title="5. Garantía Corporativa (3 Meses)">
                 <Text fontSize="sm" color="text.body" lineHeight="relaxed">
-                  Nuestros proyectos corporativos cuentan con una garantía de <Text as="span" fontWeight="bold" color="text.heading">12 meses</Text> contra defectos de fabricación e instalación.
+                  Nuestros proyectos corporativos cuentan con una garantía de <Text as="span" fontWeight="bold" color="text.heading">3 meses</Text> contra defectos de fabricación e instalación.
                 </Text>
               </PolicyPoint>
             </VStack>

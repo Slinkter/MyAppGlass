@@ -142,11 +142,13 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
 - **Si falta un dato (precio, plazo, garantía, medida, serie), deja un marcador visible y pregunta.**
   Prioridad de datos: proveedores > datos locales > suposiciones.
 
-**Acceso al cotizador `/presupuesto` (prototipo, decidido por el dueño el 2026-12-15):** lo usa **solo el vendedor con sesión iniciada o el administrador**. El cliente todavía **no** tiene acceso: estamos en prototipo, probando funciones. No lo promociones en la web pública (navegación, CTA, footer, sitemap, SEO) ni lo trates como flujo de captación hasta que el dueño lo abra. Hoy el rol `vendedor` no existe en el modelo (solo `admin` y `cliente`): ver `docs/10-planes/PENDIENTES.md`.
+**Acceso al cotizador `/presupuesto` (prototipo, decidido por el dueño el 2026-12-15):** lo usa **solo el administrador** (confirmado el 2026-12-21). El cliente todavía **no** tiene acceso: estamos en prototipo, probando funciones. No lo promociones en la web pública (navegación, CTA, footer, sitemap, SEO) ni lo trates como flujo de captación hasta que el dueño lo abra. No hay rol `vendedor` (solo `admin` y `cliente`).
 
 **Medidas en el presupuesto (decidido por el dueño el 2026-12-15):** lo que ve el cliente (hoja web, PDF, texto de WhatsApp) **no lleva medidas de los vanos**: un cliente que rechaza el precio podría cotizar con otra empresa usando esas medidas. La hoja 1 es solo texto de lo vendido o instalado; los dibujos van en una hoja aparte, sin cotas y con proporción nominal por apertura (`vanoEsquema`, `sinMedidas` en `packages/shared/src/lib/vano-dibujo.ts`). Las medidas se guardan y solo se ven al crear o reabrir el borrador en `/admin/presupuestos/editor`. No las reintroduzcas en ninguna salida para el cliente.
 
-**Garantía (decidido por el dueño el 2026-12-16):** **3 meses** en todo trabajo instalado, en la web, en el presupuesto y en los textos. No ofrezca otro plazo, aunque un presupuesto antiguo diga 6 o 12.
+**Plazo de instalación (decidido por el dueño el 2026-12-21):** **12 días hábiles**.
+
+**Garantía (decidido por el dueño el 2026-12-16):** **3 meses** en toda venta de productos o instalación (precisado el 2026-12-21), en la web, en el presupuesto y en los textos. No ofrezca otro plazo, aunque un presupuesto antiguo diga 6 o 12.
 
 **Vigencia y firma del presupuesto (decidido por el dueño el 2026-12-16, ADR 0010):** el presupuesto tiene **24 horas de vigencia** (`validezDias = 1`; no se escribe en cada presupuesto) y la hoja del cliente y el PDF llevan el **nombre de la empresa**, nunca el del dueño ni su cargo. El avance del servicio (visita técnica, instalación, entrega) va en la base de datos, no impreso en la hoja.
 

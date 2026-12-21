@@ -109,7 +109,7 @@ export const budgetSchema = z.object({
   igv: z.number().nonnegative(),
   total: z.number().positive(),
   status: z.enum(["BORRADOR", "EMITIDO", "ACEPTADO", "RECHAZADO"]).default("EMITIDO"),
-  notes: z.string().optional().default("Presupuesto válido por 15 días hábiles. Incluye garantía de fábrica."),
+  notes: z.string().optional().default("Presupuesto válido por 24 horas. Incluye garantía de 3 meses."),
   expiresAt: z.any().optional(),
   createdAt: z.any().optional(),
 });

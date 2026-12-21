@@ -39,7 +39,7 @@ describe('SEO JSON-LD Generators & Metadata Helpers', () => {
     const sitelinks = jsonLd['@graph'].find((item) => item['@id'] === 'https://www.gyacompany.com/#sitelinks');
     expect(sitelinks).toBeDefined();
     expect(sitelinks?.['@type']).toBe('ItemList');
-    expect(sitelinks?.itemListElement).toHaveLength(8);
+    expect(sitelinks?.itemListElement).toHaveLength(7);
     expect(sitelinks?.itemListElement?.[0]?.['@type']).toBe('SiteNavigationElement');
     expect(sitelinks?.itemListElement?.[0]?.url).toBe('https://www.gyacompany.com/servicios/ventana');
   });

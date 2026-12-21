@@ -142,7 +142,7 @@ export const NovaQuoteSheet: React.FC<NovaQuoteSheetProps> = ({
         </Box>
         <Box>
           <Text><strong>Celular:</strong> {customer.phone || "—"}</Text>
-          <Text><strong>Vigencia web:</strong> 24 horas (15 días calendario confirmada tras visita técnica)</Text>
+          <Text><strong>Vigencia web:</strong> 24 horas</Text>
         </Box>
       </SimpleGrid>
 

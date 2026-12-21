@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] - Depuración de pendientes
+
+Se retiran de `PENDIENTES.md` los ítems ya cerrados.
+
+### Cerrado
+- Redirects 301 de `/vidrieria/{surco,san-borja,san-isidro,miraflores}` en `firebase.json`, dentro de `hosting` (falta desplegar).
+- Rama `chore/jornada-2026-12-19` y migración a TS 7 / Next 16.5 / Oxlint ya en `main`.
+- `/servicios` y `/proyectos` en el sitemap; el token de `storageAdapter.uploadPdf` se queda.
+- Módulo de presupuestos formales probado en el emulador; modales del admin unificados; `entities/quote` → `entities/window` sin ciclo; casts `as never` retirados.
+- Archivos kebab-case de `apps/web/src` renombrados (queda `not-found.tsx`, nombre que exige Next.js).
+- Cotizador Ventana Nova, fases 0 a 7 (2026-11-12).
+
+## [2026-12-21] - Garantía, vigencia y plazo de instalación
+
+Decisiones del dueño. Verificado con typecheck, lint y build.
+
+### Changed
+- Políticas de la empresa: garantía de 3 meses (antes 6 y 12), validez de 24 horas (antes 5 días y 30 días) e instalación en 12 días hábiles (antes 4 a 15).
+- Hoja Nova y nota por defecto de `ecommerce-schemas.ts`: vigencia de 24 horas, sin "15 días".
+- Confirmado: los precios de `productos` incluyen IGV (ya era así en el código) y `/presupuesto` queda solo para admin.
+
+## [2026-12-21] - Aviso crítico de `vite`
+
+Verificado con typecheck, lint y build.
+
+### Security
+- `vite` pasa de 8.2.1 a 8.4.4 con un `override` en `pnpm-workspace.yaml`. `pnpm audit --audit-level critical` ya no reporta críticos (quedan 13 altos, 20 moderados y 4 bajos).
+
 ## [2026-12-19] - TypeScript 7.1.2
 
 Rama `chore/typescript-7-1`. Verificado con typecheck, lint, build (81 páginas), `check-naming` y el bundle de functions.
