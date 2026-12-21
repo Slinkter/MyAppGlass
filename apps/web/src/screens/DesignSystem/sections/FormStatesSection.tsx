@@ -21,7 +21,7 @@ import { DUR_CSS, EASE_SOFT } from "@/shared/constants/motion";
 import { ShowcaseCard, SubsectionLabel } from "../components";
 import { DockPill } from "../components/PatternB";
 
-const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;
+const ZONES = ["La Molina"] as const;
 
 /** Variantes propias del tema que el tipado de Chakra todavía no conoce. */
 const FIELD = "field";
@@ -46,7 +46,7 @@ const ButtonsBlock: React.FC = () => {
         </HStack>
       </VStack>
       <VStack align="stretch" gap="3">
-        <SubsectionLabel>Píldora seleccionable · borde negro cuando está activa (aria-pressed)</SubsectionLabel>
+        <SubsectionLabel>Píldora seleccionable · borde marino cuando está activa (aria-pressed)</SubsectionLabel>
         <HStack gap="1" wrap="wrap" p="1.5" borderWidth="1px" borderColor="border.subtle" borderRadius="card" alignSelf="flex-start">
           {pills.map((p, i) => (
             <DockPill key={p.title} icon={p.icon} title={p.title} text={p.text} pressed={active === i} onClick={() => setActive(i)} />
@@ -144,6 +144,7 @@ const FormBlock: React.FC = () => (
             <NativeSelectField defaultValue="">
               <option value="" disabled>Elija su distrito</option>
               {ZONES.map((d) => <option key={d} value={d}>{d}</option>)}
+              <option value="Otro distrito">Otro distrito (solo obras grandes)</option>
             </NativeSelectField>
           </NativeSelectRoot>
         </Field>

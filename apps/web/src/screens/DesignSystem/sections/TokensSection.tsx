@@ -27,42 +27,44 @@ interface ColorToken {
 
 /** Colores de marca. La muestra se pinta con el token, no con el valor escrito. */
 const BRAND_TOKENS: readonly ColorToken[] = [
-  { token: "brand.ink", value: "#111111", label: "Negro de marca: texto, botón primario y títulos" },
-  { token: "brand.inkHover", value: "#2A2A2A", label: "Hover del botón primario" },
-  { token: "brand.inkActive", value: "#000000", label: "Presionado del botón primario" },
-  { token: "brand.inkSoft", value: "#4A4A4A", label: "Etiquetas y texto secundario" },
+  { token: "brand.ink", value: "#0B1F4B", label: "Marino de marca: texto, títulos y botón primario" },
+  { token: "brand.inkHover", value: "#1A3068", label: "Hover del botón primario" },
+  { token: "brand.inkActive", value: "#07153A", label: "Presionado del botón primario" },
+  { token: "brand.inkSoft", value: "#3B4A66", label: "Etiquetas y texto secundario" },
+  { token: "brand.hielo", value: "#DCEBF5", label: "Azul hielo: bloques destacados y superficies suaves" },
   { token: "brand.coral", value: "#FF5A5F", label: "Único acento: logo y texto grande" },
+  { token: "accent.coralText", value: "#BA2A31 / #FF8A8E", label: "Coral accesible para texto normal (>= 4,5:1)" },
   { token: "brand.whatsappAccessible", value: "#15803D", label: "Botón y accesos a WhatsApp" },
   { token: "brand.whatsappAccessibleHover", value: "#166534", label: "Hover de WhatsApp" },
   { token: "brand.whatsappAccessibleActive", value: "#14532D", label: "Presionado de WhatsApp" },
 ];
 
 const SURFACE_TOKENS: readonly ColorToken[] = [
-  { token: "bg.page", value: "#FFFFFF / #09090B", label: "Fondo de página" },
-  { token: "bg.section", value: "#FFFFFF / #121215", label: "Fondo de sección" },
-  { token: "bg.surface", value: "#FFFFFF / negro 80 %", label: "Superficie de tarjeta" },
+  { token: "bg.page", value: "#FFFFFF / #0D0E11", label: "Fondo de página (claro / Titanio Oscuro)" },
+  { token: "bg.section", value: "#FFFFFF / #14161A", label: "Fondo de sección" },
+  { token: "bg.surface", value: "#FFFFFF / #1C1F24", label: "Superficie de tarjeta" },
   { token: "surface.card", value: "alias de bg.surface", label: "Tarjeta" },
-  { token: "surface.container", value: "#FFFFFF / blanco 4 %", label: "Contenedor y campos" },
-  { token: "bg.subtle", value: "negro 4 % / blanco 4 %", label: "Fondo tenue" },
-  { token: "bg.tint", value: "#F4F4F5 / blanco 6 %", label: "Bloque destacado neutro" },
+  { token: "surface.container", value: "#FFFFFF / #1C1F24", label: "Contenedor y campos" },
+  { token: "bg.subtle", value: "#EDF4F9 / #14161A", label: "Fondo tenue" },
+  { token: "bg.tint", value: "#DCEBF5 / #1C1F24", label: "Bloque destacado (azul hielo / titanio)" },
+  { token: "bg.hielo", value: "#DCEBF5 / #2B3038", label: "Superficie hielo / titanio 700" },
 ];
 
 const LINE_TOKENS: readonly ColorToken[] = [
-  { token: "border.default", value: "#E4E4E7 / blanco 8 %", label: "Borde base" },
-  { token: "border.subtle", value: "negro 6 % / blanco 8 %", label: "Borde tenue" },
-  { token: "border.strong", value: "#D4D4D8 / blanco 12 %", label: "Borde fuerte" },
-  { token: "border.warm", value: "#E6E3DE / blanco 8 %", label: "Línea cálida" },
-  { token: "border.warmStrong", value: "#D9D6D0 / blanco 14 %", label: "Línea cálida firme" },
-  { token: "ring.primary", value: "#3F3F46 / #D4D4D8", label: "Anillo de foco" },
+  { token: "border.default", value: "#D5E0EA / #2B3038", label: "Borde base" },
+  { token: "border.subtle", value: "#DCEBF5 / #2B3038", label: "Borde tenue" },
+  { token: "border.strong", value: "#B6C6D6 / #4A5260", label: "Borde fuerte" },
+  { token: "border.input", value: "#6B7F99 / #6B7787", label: "Borde de campos y casillas (>= 3:1)" },
+  { token: "ring.primary", value: "#12285A / #C3DAEA", label: "Anillo de foco" },
 ];
 
 const TEXT_TOKENS: readonly ColorToken[] = [
-  { token: "text.heading", value: "#18181B / blanco", label: "Títulos" },
-  { token: "text.body", value: "#27272A / #D4D4D8", label: "Cuerpo" },
-  { token: "text.muted", value: "#52525B / #A1A1AA", label: "Texto apagado" },
-  { token: "text.accent", value: "#52525B / #D4D4D8", label: "Texto de énfasis" },
-  { token: "accent.ink", value: "#111111 / blanco", label: "Tinta de acento" },
-  { token: "accent.inkContrast", value: "blanco / #111111", label: "Texto sobre tinta" },
+  { token: "text.heading", value: "#0B1F4B / #F3F5F7", label: "Títulos" },
+  { token: "text.body", value: "#3B4A66 / #DCEBF5", label: "Cuerpo" },
+  { token: "text.muted", value: "#5B6573 / #9BA3B0", label: "Texto apagado" },
+  { token: "text.accent", value: "#1A3068 / #C3DAEA", label: "Texto de énfasis" },
+  { token: "accent.ink", value: "#0B1F4B / #FFFFFF", label: "Tinta de acento" },
+  { token: "accent.onCoral", value: "#0B1F4B", label: "Texto sobre fondo coral (5,2:1)" },
 ];
 
 const STATUS_TOKENS: readonly ColorToken[] = [
@@ -77,10 +79,10 @@ const STATUS_TOKENS: readonly ColorToken[] = [
 ];
 
 const STATE_LAYER_TOKENS: readonly ColorToken[] = [
-  { token: "state.hover", value: "negro 8 % / blanco 8 %", label: "Capa de estado al posar el cursor (MD3)" },
-  { token: "state.focus", value: "negro 10 % / blanco 10 %", label: "Capa de estado al recibir foco (MD3)" },
-  { token: "state.pressed", value: "negro 10 % / blanco 10 %", label: "Capa de estado al presionar/clic (MD3)" },
-  { token: "state.drag", value: "negro 16 % / blanco 16 %", label: "Capa de estado en arrastre activo (MD3)" },
+  { token: "state.hover", value: "marino 8 % / blanco 8 %", label: "Capa de estado al posar el cursor (MD3)" },
+  { token: "state.focus", value: "marino 10 % / blanco 10 %", label: "Capa de estado al recibir foco (MD3)" },
+  { token: "state.pressed", value: "marino 10 % / blanco 10 %", label: "Capa de estado al presionar/clic (MD3)" },
+  { token: "state.drag", value: "marino 16 % / blanco 16 %", label: "Capa de estado en arrastre activo (MD3)" },
 ];
 
 const SHADOWS = [
@@ -279,14 +281,14 @@ export const TokensSection: React.FC = () => {
       {/* 2. Paleta de marca */}
       <ShowcaseCard
         title="Marca"
-        description="El negro de marca es el único color protagonista. El coral #FF5A5F es el único acento: logo, una palabra de un título grande y PRESUPUESTO. Haga clic en una muestra para copiar el token."
+        description="El marino #0B1F4B es el color protagonista, acompañado por azul hielo #DCEBF5 en claro y Titanio Oscuro (#0D0E11 / #14161A / #1C1F24) en oscuro. El coral #FF5A5F es el único acento: logo, una palabra de un título grande y PRESUPUESTO. Haga clic en una muestra para copiar el token."
       >
         <SwatchGrid items={BRAND_TOKENS} copiedToken={copiedToken} onCopy={copyToClipboard} />
       </ShowcaseCard>
 
       <ShowcaseCard
         title="Acento coral"
-        description="El coral es el único acento de la marca. Se permite en el logo, en una palabra de un título grande y en la palabra PRESUPUESTO. No se usa en texto corrido, etiquetas, botones ni íconos."
+        description="El coral es el único acento de la marca. Se permite en el logo, en una palabra de un título grande y en la palabra PRESUPUESTO. Sobre fondo azul hielo o en texto normal se usa accent.coralText (>= 4,5:1). Sobre fondo coral, el texto va en marino (accent.onCoral, 5,2:1)."
       >
         <VStack gap="5" align="stretch">
           <Box
@@ -320,7 +322,7 @@ export const TokensSection: React.FC = () => {
             <VStack align="start" gap="1">
               <Text fontWeight="700" color="text.heading">Una sola palabra por pantalla</Text>
               <Text fontSize="sm" color="text.muted">
-                Si el coral aparece dos veces en el mismo bloque, una sobra. El resto del texto va en negro.
+                Si el coral aparece dos veces en el mismo bloque, una sobra. El resto del texto va en marino (modo claro) o titanio claro (modo oscuro).
               </Text>
             </VStack>
           </HStack>
@@ -330,7 +332,7 @@ export const TokensSection: React.FC = () => {
       {/* 3. Superficies */}
       <ShowcaseCard
         title="Superficies"
-        description="Fondo blanco en modo claro. Las tarjetas son planas, con borde fino."
+        description="Fondo blanco en modo claro y Titanio Oscuro (#0D0E11 / #14161A / #1C1F24) en modo oscuro. Las tarjetas son planas, con borde fino."
       >
         <SwatchGrid items={SURFACE_TOKENS} copiedToken={copiedToken} onCopy={copyToClipboard} />
       </ShowcaseCard>

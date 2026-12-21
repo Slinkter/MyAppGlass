@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] - Auditoría y pulido de `/design-system` y Titanio Oscuro
+
+Rama `feat/dark-titanium-ux-polish`, sin publicar. Registro completo en `docs/12-auditorias/2026-12-21-design-system-audit.md`.
+
+### Fixed
+- `QuoteSheet.tsx` (componente real compartido): corregidos tres usos de `color="text.heading"` sobre papel blanco (`Heading`, encabezado de partida y `TOTAL`) a `sheet.navy` / `sheet.ink` para eliminar texto invisible en modo Titanio Oscuro.
+- `AuraDesktopNav.tsx` y `NavigationShowcase.tsx` / `NavbarVariants.tsx`: añadido fondo de respaldo SSR (`bg={isActive && !pill ? "text.heading" : undefined}`) y `overflowX="auto"` / `minW="0"` en contenedores de vista previa para eliminar desborde horizontal en 360 px.
+- `BrandModulesV2Showcase.tsx`: palabra `PRESUPUESTO` cambiada de `brand.coral` (`2,51:1` sobre azul hielo) a `accent.coralText` (`>= 4,5:1` en claro y oscuro).
+- `GalleryShowcase.tsx`: fondo `brand.ink` y velo `overlay.strong` en `MosaicCell` para contraste sólido de leyendas blancas sobre foto o carga inicial.
+
+### Changed
+- `TokensSection.tsx` y `BrandSection.tsx`: migración completa de la documentación v1 (`#111111`) a marca v2 (**Marino `#0B1F4B`**, **Azul hielo `#DCEBF5`**, **Coral `#FF5A5F`** con texto `accent.onCoral` `5,2:1`) y **Titanio Oscuro** (`#0D0E11` / `#14161A` / `#1C1F24` / `#2B3038` / `#6B7787`). Retirada la mención no confirmada `50 %` de ruido en `BrandSection`.
+- `NavSection.tsx`: razón social desde `companyData.razonSocial`, retirada la promoción pública de `"Cotizador de presupuestos"`, alineado `SitelinksFooter` a Titanio Oscuro y redacción actualizada a marino.
+- `ImageRevealShowcase.tsx`, `EditorialCardsShowcase.tsx`, `FormStatesSection.tsx`, `HeroSection.tsx`, `LandingsSection.tsx` y `MobileUxSection.tsx`: ejemplos de cobertura actualizados a **Solo La Molina** (obras reales entregadas como Palmer — Breña conservadas), plazo `12 días hábiles` y redacción de marca v2.
+
 ## [2026-12-21] - Fotos servidas desde el hosting
 
 Rama `feat/imagenes-locales`, sin publicar. No se borró ni modificó nada en Firebase.

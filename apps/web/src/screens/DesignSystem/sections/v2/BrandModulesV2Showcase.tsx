@@ -621,14 +621,14 @@ export const BrandModulesV2Showcase: React.FC = () => {
                       fontFamily="heading"
                       fontSize={{ base: "2xl", md: "3xl" }}
                       fontWeight="bold"
-                      color="brand.coral"
+                      color="accent.coralText"
                       letterSpacing="wider"
                       my="1"
                     >
                       PRESUPUESTO
                     </Text>
                     <Text fontSize="xs" color="text.muted" fontStyle="italic">
-                      Coral de marca reservado para la palabra &quot;PRESUPUESTO&quot; en tamaño grande.
+                      Coral accesible (accent.coralText) para mantener contraste &gt;= 4,5:1 sobre fondo azul hielo y modo oscuro.
                     </Text>
                   </Box>
 

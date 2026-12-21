@@ -15,8 +15,6 @@ import { glassSurface } from "@/shared/constants/glass";
 import { ShowcaseCard, SubsectionLabel } from "../components";
 import { Accent, Dock, DockFact, PlaceActions, PlaceCard, PlaceTitle, Stage, StatusLine } from "../components/PatternB";
 
-const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;
-
 const TRUST = [
   { icon: Ruler, title: "Visita técnica", text: "Medimos sin costo" },
   { icon: Store, title: "Taller y show room", text: "Vea el producto antes" },
@@ -39,13 +37,13 @@ const PROJECTS = [
 
 const HeroStage: React.FC = () => (
   <Stage image="/images/services-general-init01.webp" imageAlt="Ventana corrediza de aluminio con paño fijo superior, instalada en un departamento" objectPosition="center 45%">
-    <PlaceCard label="Glass & Aluminum Company">
+    <PlaceCard label="Glass & Aluminum Company S.A.C.">
       <StatusLine label="Vidriería y aluminio" meta="La Molina" />
       <PlaceTitle>
         Ventanas y mamparas <Accent>a su medida</Accent>
       </PlaceTitle>
       <Text mt="3" fontSize="sm" color="text.muted" lineHeight="body">
-        Medimos, ensamblamos en nuestro taller e instalamos en {ZONES.slice(0, -1).join(", ")} y {ZONES[ZONES.length - 1]}.
+        Medimos, ensamblamos en nuestro taller e instalamos en La Molina (y obras grandes en Lima, caso por caso).
       </Text>
       <PlaceActions>
         <Button variant="primary" flex="1">
@@ -90,7 +88,7 @@ export const HeroSection: React.FC = () => (
   <VStack align="stretch" gap={{ base: "8", md: "12" }}>
     <ShowcaseCard
       title="Inicio · patrón B"
-      description="La foto ocupa el escenario; una tarjeta de vidrio flota arriba a la izquierda con una acción principal negra y una barra inferior resume las pruebas. Es el mismo patrón del mapa inmersivo de ubicación."
+      description="La foto ocupa el escenario; una tarjeta de vidrio flota arriba a la izquierda con una acción principal marino y una barra inferior resume las pruebas. Es el mismo patrón del mapa inmersivo de ubicación."
     >
       <HeroStage />
     </ShowcaseCard>

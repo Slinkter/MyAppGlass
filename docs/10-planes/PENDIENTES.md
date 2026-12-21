@@ -40,7 +40,7 @@
 - **Menú móvil:** probar el botón atrás en un teléfono real.
 - **Optimizar 5 componentes:** `FloatingPanel`, `ProjectCarousel`, `OrderDraftContext`, `PrototypeTimeline`, `ProjectDetail`.
 - **Fusionar `field*`/`badge*`** del tema.
-- **Design system:** migrar `TokensSection`/`BrandSection` a la paleta v2 y validar curvas de movimiento con `nav-back`.
+- **Design system:** validar curvas de movimiento con `nav-back`. *(Migración de `TokensSection`/`BrandSection` a la paleta v2 y Titanio Oscuro cerrada en `feat/dark-titanium-ux-polish`).*
 - **CI:** pruebas de reglas de Firestore y Storage, y job opcional de Playwright.
 
 ## 4. Bloqueado por el dueño

@@ -97,6 +97,8 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
               alignItems="center"
               minH="11"
               px="5"
+              borderRadius="full"
+              bg={isActive && !pill ? "text.heading" : undefined}
               fontWeight="600"
               fontSize="sm"
               letterSpacing="nav"

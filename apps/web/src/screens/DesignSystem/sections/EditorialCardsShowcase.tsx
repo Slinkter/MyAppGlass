@@ -83,8 +83,8 @@ export const EditorialCardsShowcase: React.FC = () => {
               href="#proyectos"
             />
             <ProjectCardContent
-              residencial="Edificio Corporativo El Derby"
-              address="Surco, Lima"
+              residencial="Residencia Las Lagunas"
+              address="La Molina, Lima"
               year="2025"
               image="/images/home-img_t02.webp"
               href="#proyectos"

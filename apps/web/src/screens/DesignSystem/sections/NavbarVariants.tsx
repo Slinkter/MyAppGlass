@@ -113,7 +113,7 @@ export const NavbarVariants: React.FC = () => (
   >
     <VStack align="stretch" gap="6">
       {VARIANTS.map((v) => (
-        <Box key={v.id}>
+        <Box key={v.id} minW="0">
           <Text fontSize="sm" fontWeight="700" color="text.heading">
             {v.id} · {v.name}
           </Text>

@@ -21,7 +21,7 @@ const NAV_ITEMS = ["Inicio", "Servicios", "Proyectos", "Ubicación"] as const;
 const SITELINKS = [
   { title: "Explorar", links: ["Inicio", "Servicios", "Proyectos", "Ubicación", "Contacto", "Mi cuenta"] },
   { title: "Servicios", links: ["Ventanas antirruido", "Mamparas de vidrio templado", "Barandas de vidrio y acero", "Techos de policarbonato", "Boxes y puertas de ducha"] },
-  { title: "Herramientas", links: ["Cotizador de presupuestos", "Blog técnico", "Simulador visual"] },
+  { title: "Herramientas", links: ["Blog técnico", "Simulador visual"] },
   { title: "Corporativo", links: ["Políticas de la empresa", "Cuentas bancarias", "Libro de reclamaciones"] },
 ] as const;
 
@@ -35,7 +35,7 @@ const DesktopNav: React.FC = () => (
             Vidriería &amp; Aluminio
           </Text>
           <Text fontFamily="heading" fontWeight="700" fontSize="sm" color="text.heading">
-            Glass &amp; Aluminum Company
+            {companyData.razonSocial}
           </Text>
         </VStack>
       </HStack>
@@ -71,7 +71,13 @@ const DesktopNav: React.FC = () => (
 );
 
 const SitelinksFooter: React.FC = () => (
-  <Box bg="brand.ink" color="white" borderRadius="modal" p={{ base: "6", md: "10" }}>
+  <Box
+    bg="brand.ink"
+    _dark={{ bg: "titanio.800", borderWidth: "1px", borderColor: "titanio.borderStrong" }}
+    color="white"
+    borderRadius="modal"
+    p={{ base: "6", md: "10" }}
+  >
     <SimpleGrid columns={{ base: 1, sm: 2, lg: 5 }} gap="8">
       <VStack align="flex-start" gap="4" gridColumn={{ lg: "span 1" }}>
         <BrandLockup tone="white" onDark size="12" />
@@ -103,7 +109,7 @@ export const NavSection: React.FC = () => (
   <VStack align="stretch" gap={{ base: "8", md: "12" }}>
     <ShowcaseCard
       title="Barra de escritorio"
-      description="Píldora flotante de vidrio con solo cuatro enlaces: Inicio, Servicios, Proyectos y Ubicación. El item activo va en negro con aria-current. El botón de WhatsApp es la única acción; Contacto, Mi cuenta y lo demás se registran en los sitelinks del footer."
+      description="Píldora flotante de vidrio con solo cuatro enlaces: Inicio, Servicios, Proyectos y Ubicación. El ítem activo va en marino con aria-current. El botón de WhatsApp es la única acción; Contacto, Mi cuenta y lo demás se registran en los sitelinks del footer."
     >
       <VStack align="stretch" gap="3">
         <SubsectionLabel>Escritorio · glass, items de 44 px</SubsectionLabel>

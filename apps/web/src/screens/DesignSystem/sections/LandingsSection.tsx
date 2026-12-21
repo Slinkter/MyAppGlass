@@ -12,9 +12,8 @@ import { ArrowRight, Building2, CalendarDays, Check, Layers, MapPin, Phone, Rule
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/companyData";
 import { ShowcaseCard } from "../components";
-import { Accent, Dock, DockFact, DockPill, PlaceActions, PlaceCard, PlaceTitle, Stage, StatusLine } from "../components/PatternB";
+import { Accent, Dock, DockFact, PlaceActions, PlaceCard, PlaceTitle, Stage, StatusLine } from "../components/PatternB";
 
-const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;
 const PENDING = "[Por confirmar con el dueño]";
 
 const Eyebrow: React.FC<{ children: React.ReactNode; color?: string }> = ({ children, color = "text.muted" }) => (
@@ -35,6 +34,7 @@ const Panel: React.FC<{ label: string; children: React.ReactNode }> = ({ label, 
 const CtaBand: React.FC<{ title: string; text: string; action: string }> = ({ title, text, action }) => (
   <HStack
     bg="brand.ink"
+    _dark={{ bg: "titanio.800", borderWidth: "1px", borderColor: "titanio.borderStrong" }}
     color="white"
     borderRadius="modal"
     p={{ base: "6", md: "8" }}
@@ -61,9 +61,9 @@ const CtaBand: React.FC<{ title: string; text: string; action: string }> = ({ ti
 /* ---------- Landing de servicio ---------- */
 const FAQ = [
   ["¿Cuánto cuesta?", "Depende de la medida, el vidrio y el acabado. Medimos sin costo y le enviamos el presupuesto por WhatsApp. El precio que se muestra incluye IGV."],
-  ["¿Cuánto demora?", "El plazo de su obra se confirma en la visita técnica."],
+  ["¿Cuánto demora?", "12 días hábiles desde la confirmación de medidas."],
   ["¿Tienen garantía?", "Sí: 3 meses en todo lo instalado."],
-  ["¿Atienden en mi distrito?", `Atendemos en ${ZONES.slice(0, -1).join(", ")} y ${ZONES[ZONES.length - 1]}.`],
+  ["¿Atienden en mi distrito?", "Atendemos en La Molina; para obras grandes de construcción evaluamos otros distritos caso por caso."],
 ] as const;
 
 const ServiceLanding: React.FC = () => (
@@ -154,10 +154,10 @@ const ProjectLanding: React.FC = () => (
 const DistrictLanding: React.FC = () => (
   <VStack align="stretch" gap="8" p={{ base: "3", md: "5" }}>
     <Stage image="/images/services-products-01.Ventanas-nova-a10.webp" imageAlt="Ventana de aluminio instalada en un departamento">
-      <PlaceCard label="Atención en Surco">
-        <StatusLine label="Atención por distrito" meta="Surco" dot="brand.ink" />
+      <PlaceCard label="Atención en La Molina">
+        <StatusLine label="Atención por distrito" meta="La Molina" dot="brand.ink" />
         <PlaceTitle>
-            Vidriería y aluminio en <Accent>Surco</Accent>
+            Vidriería y aluminio en <Accent>La Molina</Accent>
           </PlaceTitle>
         <Text mt="3" fontSize="sm" color="text.muted" lineHeight="body">
           Medimos, ensamblamos en nuestro taller de La Molina e instalamos en su casa o en su obra.
@@ -170,21 +170,22 @@ const DistrictLanding: React.FC = () => (
           </Button>
         </PlaceActions>
       </PlaceCard>
-      <Dock label="Distritos de atención">
-        {ZONES.map((z) => (
-          <DockPill key={z} icon={MapPin} title={z} text="Atendemos aquí" pressed={z === "Surco"} />
-        ))}
+      <Dock label="Cobertura y servicio en La Molina">
+        <DockFact icon={Ruler} title="Visita técnica" text="Sin costo en La Molina" />
+        <DockFact icon={Layers} title="Taller propio" text="Ensamblaje e instalación" />
+        <DockFact icon={CalendarDays} title="Instalación" text="12 días hábiles" />
+        <DockFact icon={ShieldCheck} title="Garantía de 3 meses" text="En todo lo instalado" />
       </Dock>
     </Stage>
   </VStack>
 );
 
 export const LandingsSection: React.FC = () => (
-  <ShowcaseCard title="Landings" description="Plantillas con el patrón B: foto propia en el escenario, tarjeta de vidrio flotante y barra de datos. La de proyecto y la de distrito usan los datos reales de Palmer y de Surco; lo que falta va como marcador.">
+  <ShowcaseCard title="Landings" description="Plantillas con el patrón B: foto propia en el escenario, tarjeta de vidrio flotante y barra de datos. La de proyecto usa los datos reales de Palmer y la de distrito la cobertura en La Molina; lo que falta va como marcador.">
     <VStack align="stretch" gap="8">
       <Panel label="Landing de servicio · Mamparas"><ServiceLanding /></Panel>
       <Panel label="Landing de proyecto · Palmer"><ProjectLanding /></Panel>
-      <Panel label="Landing de distrito · Surco"><DistrictLanding /></Panel>
+      <Panel label="Landing de distrito · La Molina"><DistrictLanding /></Panel>
     </VStack>
   </ShowcaseCard>
 );

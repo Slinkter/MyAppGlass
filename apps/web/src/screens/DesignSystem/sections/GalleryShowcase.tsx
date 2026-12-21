@@ -251,7 +251,7 @@ const MosaicCell: React.FC<MosaicCellProps> = ({ item, ratio, large }) => (
     position="relative"
     overflow="hidden"
     borderRadius="modal"
-    bg="bg.subtle"
+    bg="brand.ink"
     aspectRatio={{ base: ratio, md: "auto" }}
     minH={{ md: "0" }}
     gridColumn={large ? { md: "span 2" } : undefined}
@@ -277,7 +277,7 @@ const MosaicCell: React.FC<MosaicCellProps> = ({ item, ratio, large }) => (
       bottom={{ base: "2", md: "3" }}
       p={{ base: "2.5", md: "3" }}
       borderRadius="card"
-      bg="overlay.glass"
+      bg="overlay.strong"
       backdropFilter="blur(0.5rem)"
       pointerEvents="none"
     >

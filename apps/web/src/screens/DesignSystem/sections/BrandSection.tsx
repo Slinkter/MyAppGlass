@@ -28,7 +28,7 @@ const LogoBlock: React.FC = () => (
       <SimpleGrid columns={{ base: 1, sm: 3 }} gap="4">
         {[
           { label: "Coral · versión principal", tone: "coral" as const, bg: "bg.page", border: true },
-          { label: "Negro · sellos, facturas, grabado", tone: "ink" as const, bg: "bg.page", border: true },
+          { label: "Marino · sellos, facturas, grabado", tone: "ink" as const, bg: "bg.page", border: true },
           { label: "Blanco · fondos oscuros", tone: "white" as const, bg: "brand.ink", border: false },
         ].map((v) => (
           <VStack key={v.label} align="stretch" gap="2">
@@ -94,15 +94,17 @@ const LogoBlock: React.FC = () => (
 
 /* ---------- Color ---------- */
 const SWATCHES = [
-  { name: "Negro de marca", token: "brand.ink", value: "#111111", use: "Texto, títulos y botón principal", on: "white" },
-  { name: "Blanco", token: "bg.page", value: "#FFFFFF", use: "Fondo de página y de tarjetas", on: "text.heading", line: true },
-  { name: "Coral", token: "brand.coral", value: "#FF5A5F", use: "Único acento: logo, una palabra de título y «PRESUPUESTO». Solo texto grande (3,0:1 sobre blanco)", on: "white" },
+  { name: "Marino de marca", token: "brand.ink", value: "#0B1F4B", use: "Texto, títulos y botón principal en modo claro", on: "white" },
+  { name: "Blanco", token: "bg.page", value: "#FFFFFF", use: "Fondo de página y de tarjetas en modo claro", on: "text.heading", line: true },
+  { name: "Azul hielo", token: "brand.hielo", value: "#DCEBF5", use: "Bloques destacados y superficies suaves", on: "brand.marino", line: true },
+  { name: "Titanio oscuro", token: "titanio.950", value: "#0D0E11", use: "Base del modo oscuro (escalas #0D0E11 / #14161A / #1C1F24)", on: "titanio.text", line: true },
+  { name: "Coral", token: "brand.coral", value: "#FF5A5F", use: "Único acento: logo, una palabra de título y «PRESUPUESTO». Texto sobre coral en marino (5,2:1)", on: "accent.onCoral" },
   { name: "Verde WhatsApp", token: "brand.whatsappAccessible", value: "#15803D", use: "Solo botones y accesos a WhatsApp (5:1 con texto blanco)", on: "white" },
 ] as const;
 
 const ColorBlock: React.FC = () => (
   <VStack align="stretch" gap="6">
-    <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap="4">
+    <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap="4">
       {SWATCHES.map((s) => (
         <VStack key={s.name} align="stretch" gap="2">
           <Box
@@ -134,7 +136,7 @@ const ColorBlock: React.FC = () => (
         <Check size={18} aria-hidden="true" />
       </Box>
       <Text fontSize="sm" color="text.muted" lineHeight="body">
-        Regla del acento: una sola palabra coral por pantalla, solo en títulos de 24 px o más en peso 700 (o 19 px o más en 700). Sobre negro el coral llega a 6,1:1. En texto pequeño, botones e íconos se usa negro.
+        Regla del acento: una sola palabra coral por pantalla, solo en títulos de 24 px o más en peso 700 (o 19 px o más en 700). Sobre fondo coral el texto va en marino (accent.onCoral, 5,2:1). Sobre azul hielo o en texto pequeño se usa accent.coralText; el texto normal va en marino (claro) o titanio claro (oscuro).
       </Text>
     </HStack>
   </VStack>
@@ -176,7 +178,7 @@ const TypeBlock: React.FC = () => (
 const VOICE = [
   ["Vamos a su obra, medimos sin costo y le enviamos el presupuesto por WhatsApp.", "¡¡Cotiza YA con los mejores!!"],
   ["Ventana corrediza Serie 25, aluminio negro, vidrio laminado de 6 mm.", "Ventanas de última generación con tecnología de punta."],
-  ["Reducción de ruido referencial: 50 %.", "Elimina el ruido por completo."],
+  ["Aislamiento acústico según el vidrio y el sellado del vano.", "Elimina el ruido por completo."],
   ["Ensamblamos en nuestro taller de La Molina.", "Fabricamos con los más altos estándares."],
 ] as const;
 
@@ -215,7 +217,7 @@ export const BrandSection: React.FC = () => (
     <ShowcaseCard title="Logo" description="Del manual §7.1 y el brand kit: lockup horizontal propuesto, versiones de color, área de respeto y usos prohibidos. El símbolo es el del archivo vectorial del dueño.">
       <LogoBlock />
     </ShowcaseCard>
-    <ShowcaseCard title="Color" description="Cuatro colores. El coral es el único acento y solo en texto grande; el negro es el protagonista.">
+    <ShowcaseCard title="Color" description="Paleta v2: marino #0B1F4B, azul hielo #DCEBF5, coral #FF5A5F como único acento, verde solo para WhatsApp y Titanio Oscuro en modo oscuro.">
       <ColorBlock />
     </ShowcaseCard>
     <ShowcaseCard title="Tipografía" description="Lora 700 para títulos e Inter para todo lo demás.">

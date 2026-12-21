@@ -27,7 +27,7 @@ const FIELD = "field";
 const CHIP = "chip";
 
 /** Zona de atención decidida por el dueño (AGENTS.md §3). */
-const ZONES = ["La Molina", "Surco", "San Borja", "San Isidro", "Miraflores"] as const;
+const ZONES = ["La Molina"] as const;
 /** Servicios que hoy muestra la home. */
 const SERVICES = ["Ventanas", "Mamparas", "Duchas", "Barandas", "Parapetos", "Balcones"] as const;
 
@@ -299,7 +299,7 @@ const ExpressQuote: React.FC = () => {
             </Field>
             {outOfZone && (
               <Alert variant="warning" title="Fuera de la zona de atención">
-                Por ahora solo atendemos proyectos en {ZONES.join(", ")}.
+                Para trabajos residenciales atendemos solo en La Molina; para obras grandes evaluamos caso por caso.
               </Alert>
             )}
             <Field label="Medidas aproximadas" optionalText="Opcional" helperText="Si no las tiene, las tomamos en la visita técnica">

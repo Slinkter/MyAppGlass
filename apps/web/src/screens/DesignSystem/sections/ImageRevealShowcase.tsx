@@ -19,7 +19,7 @@ const DEMO_IMAGE = "/images/services-products-01.Ventanas-nova-a10.webp";
 const rules = [
   {
     title: "Arquitectura no bloqueante",
-    body: "Los textos, badges y acciones son inmediatamente visibles sobre el fondo base negro de la marca (brand.ink). La interfaz nunca bloquea contenido aunque JS o la red sean lentos.",
+    body: "Los textos, badges y acciones son inmediatamente visibles sobre el fondo base marino de la marca (brand.ink). La interfaz nunca bloquea contenido aunque JS o la red sean lentos.",
   },
   {
     title: "Transición suave de imagen",

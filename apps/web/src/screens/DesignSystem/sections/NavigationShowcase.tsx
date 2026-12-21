@@ -31,7 +31,7 @@ export const NavigationShowcase: React.FC = () => {
         badge="Web Pública"
       >
         <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card" bg="bg.tint" borderColor="border.warm" minW="0">
-          <Box display="flex" justifyContent={{ base: "flex-start", md: "center" }} w="full" minW="0">
+          <Box display="flex" justifyContent={{ base: "flex-start", md: "center" }} w="full" minW="0" overflowX="auto" py="1">
             <AuraDesktopNav previewActive="inicio" />
           </Box>
         </ShowcasePanel>
@@ -48,6 +48,8 @@ export const NavigationShowcase: React.FC = () => {
         <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card" minW="0">
           <Box
             maxW="100%"
+            minW="0"
+            overflowX="auto"
             mb="-4"
           >
             <AdminNav />
@@ -64,8 +66,8 @@ export const NavigationShowcase: React.FC = () => {
         description="Pestañas accesibles con targets táctiles >= 44, foco visible (R7) y estado activo inequívoco (aria-selected)."
         badge="Navegación Interna"
       >
-        <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card">
-          <Tabs.Root defaultValue="sistemas" variant="line">
+        <ShowcasePanel p={{ base: "4", md: "8" }} borderRadius="card" minW="0">
+          <Tabs.Root defaultValue="sistemas" variant="line" minW="0">
             <Tabs.List overflowX="auto" maxW="full">
               <Tabs.Trigger value="sistemas" minH="11" minW="11" px="4">
                 <Layers size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
