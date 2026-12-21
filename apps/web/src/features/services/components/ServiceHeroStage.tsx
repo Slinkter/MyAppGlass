@@ -299,6 +299,10 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     </>
   );
 
+  const hasThumbnailStrip = viewMode === "photo" && hasOwnPhotos && images.length > 1;
+  // Ancho que da un alto de 60 % de pantalla en 4:3; en lg+ se suma la columna de miniaturas.
+  const frameMaxW = hasThumbnailStrip ? "calc(60dvh * 4 / 3 + 7.25rem)" : "calc(60dvh * 4 / 3)";
+
   // Va debajo de la foto: el nombre ya es el título de la página y el contador dice cuántas fotos hay.
   const summary = (
     <VStack
@@ -308,6 +312,9 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       justify="space-between"
       gap="4"
       px={{ base: "6", md: "0" }}
+      w="full"
+      maxW={{ md: frameMaxW }}
+      mx="auto"
     >
       <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
         {conciseSummary}
@@ -321,25 +328,27 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     </VStack>
   );
 
-  const hasThumbnailStrip = !isSvgActive && hasOwnPhotos && images.length > 1;
 
   return (
     <VStack className="service-swap" align="stretch" gap="3" w="full">
       <Grid
         templateColumns={{
           base: "1fr",
-          md: hasThumbnailStrip ? "1fr 6.5rem" : "1fr",
+          lg: hasThumbnailStrip ? "1fr 6.5rem" : "1fr",
         }}
         gap="3"
         alignItems="stretch"
         w="full"
+        // Foto 4:3 con alto máximo de 60 % de la pantalla: el ancho sale de ese alto.
+        maxW={{ md: frameMaxW }}
+        mx="auto"
       >
         {/* Escenario: deja ver el título y el resumen sin desplazarse en md+ */}
         <Box
           position="relative"
           overflow="hidden"
-          minH={{ base: "auto", md: "max(20rem, calc(100dvh - 22rem))" }}
-          h={{ md: "max(20rem, calc(100dvh - 22rem))" }}
+          aspectRatio="4 / 3"
+          alignSelf="start"
           borderRadius={{ base: "none", md: "modal" }}
           borderWidth={{ base: "0", md: "1px" }}
           borderColor="border.default"
@@ -347,13 +356,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-        {/* Escenario visual: fondo completo en md+, bloque de 248px en base */}
-        <Box
-          position={{ base: "relative", md: "absolute" }}
-          inset={{ md: 0 }}
-          h={{ base: "15.5rem", md: "auto" }}
-          w="full"
-        >
+        {/* La foto se muestra entera: las franjas sobrantes quedan con el fondo del marco. */}
+        <Box position="absolute" inset="0">
           {mediaControls}
 
           {isSvgActive ? (
@@ -376,14 +380,30 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
             </Box>
           ) : (
             activePhoto && (
-              <Box className="service-stage-photo" w="full" h="full">
+              <Box className="service-stage-photo" position="relative" w="full" h="full">
+                {/* Fondo: la misma foto desenfocada, para que las franjas no queden vacías. */}
+                <Box position="absolute" inset="0" aria-hidden="true">
+                  <ResponsiveImage
+                    src={activePhoto.src}
+                    w="full"
+                    h="full"
+                    objectFit="cover"
+                    filter="blur(24px) brightness(0.8)"
+                    transform="scale(1.15)"
+                    loading="eager"
+                    sizes="(min-width: 1280px) 1280px, 100vw"
+                  />
+                </Box>
                 <ResponsiveImage
+                  position="absolute"
+                  inset="0"
+                  bg="transparent"
                   src={activePhoto.src}
                   alt={activePhoto.title || `${serviceTitle} ${systemLabel}`}
                   isLCP
                   w="full"
                   h="full"
-                  objectFit="cover"
+                  objectFit="contain"
                   sizes="(min-width: 1280px) 1280px, 100vw"
                 />
               </Box>
@@ -393,17 +413,18 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
 
       </Box>
 
-        {/* Tira de miniaturas: oculta en móvil, columna vertical a la derecha en md+ */}
+        {/* Tira de miniaturas: oculta en móvil, fila abajo en tablet, columna a la derecha en lg+ */}
         {hasThumbnailStrip && (
           <Flex
             display={{ base: "none", md: "flex" }}
-            direction="column"
+            direction={{ base: "column", md: "row", lg: "column" }}
             gap="2"
-            overflowX={{ base: "auto", md: "hidden" }}
-            overflowY={{ base: "hidden", md: "auto" }}
-            maxH={{ md: "max(20rem, calc(100dvh - 22rem))" }}
-            w={{ base: "full", md: "6.5rem" }}
-            py={{ base: "1", md: "0.5" }}
+            overflowX={{ base: "auto", lg: "hidden" }}
+            overflowY={{ base: "hidden", lg: "auto" }}
+            h={{ lg: "0" }}
+            minH={{ lg: "full" }}
+            w={{ base: "full", lg: "6.5rem" }}
+            py={{ base: "1", lg: "0.5" }}
             pr={{ md: "0.5" }}
             aria-label="Galería de miniaturas"
             css={{
@@ -417,8 +438,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                 <chakra.button
                   key={img.id || img.src}
                   type="button"
-                  minW={{ base: "24", md: "full" }}
-                  w={{ base: "24", md: "full" }}
+                  minW={{ base: "24", lg: "full" }}
+                  w={{ base: "24", lg: "full" }}
                   h={{ base: "14", md: "14" }}
                   borderRadius="md"
                   overflow="hidden"
@@ -444,7 +465,8 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
                     alt={img.title || `${systemLabel} foto ${idx + 1}`}
                     w="full"
                     h="full"
-                    objectFit="cover"
+                    objectFit="contain"
+                    bg="gray.800"
                     sizes="104px"
                     loading={idx < 10 ? "eager" : "lazy"}
                     decoding="async"

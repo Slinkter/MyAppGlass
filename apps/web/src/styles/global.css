@@ -157,15 +157,11 @@ body.light-mode {
 .service-swap {
   animation: serviceSwap 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
-.service-stage-photo {
-  animation: heroSettle 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
 .service-stage-card {
   animation: serviceStageRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 @media (prefers-reduced-motion: reduce) {
   .service-swap,
-  .service-stage-photo,
   .service-stage-card {
     animation: none;
   }

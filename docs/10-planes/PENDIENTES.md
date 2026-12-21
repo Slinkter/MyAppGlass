@@ -13,6 +13,8 @@
 
 - **Revisar en local la página de servicio** (rama `feat/ux-servicio-ventana`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
 
+- **Fotos de la galería de ventana:** recortadas en todos los equipos. Inventario e instrucciones en `docs/09-seo-y-contenido/retoque-fotos-ventana/`; falta aprobar el marco 4:3, autorizar el retoque con IA y confirmar si las de Serie 20 y 3831 son reales.
+
 ## 2. Para publicar (dueño)
 
 1. Restringir por referente HTTP en Google Cloud las claves de Maps, Firebase y reCAPTCHA (`gyacompany.com`, `localhost`).

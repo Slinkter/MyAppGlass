@@ -11,6 +11,8 @@ Rama `feat/ux-servicio-ventana`, sin publicar; pendiente de revisión del dueño
 - WhatsApp: "Cotizar {sistema}" arriba y la banda final; se quitó "Cotizar estas medidas".
 - Cabecera sin repeticiones: un título "{servicio} {sistema}", selector sobre la foto, y descripción y "Cotizar por WhatsApp" debajo; la ficha se titula "Ficha técnica".
 - Fundido al cambiar de sistema (sin efecto con movimiento reducido) y precarga de la foto de los sistemas vecinos.
+- Las franjas de la galería usan la misma foto desenfocada; miniaturas enteras sobre fondo oscuro y sin zoom de entrada.
+- Galería en 4:3 con la foto entera (sin recorte); miniaturas debajo en tablet y a la derecha desde 1024 px.
 - El plano de medidas ya no se muestra; queda guardado en `ServicePlanExplorer.tsx` (pedido del dueño, no borrar).
 - Ventana: vidrio, colores de aluminio, seguros, felpa, garrucha simple y arenado con íconos SVG, texto propio para el sistema Nova y detalle técnico plegado.
 - Foto a todo el ancho en celular, más separación entre secciones, títulos mayores, selector con `variant="pill"` y campos con `variant="field"`.
