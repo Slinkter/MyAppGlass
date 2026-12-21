@@ -39,7 +39,12 @@ export const FileUploadDropzone = React.forwardRef<HTMLDivElement, FileUploadDro
   function FileUploadDropzone(props, ref) {
     const { children, label, description, ...rest } = props
     return (
-      <ChakraFileUpload.Dropzone ref={ref} {...rest}>
+      <ChakraFileUpload.Dropzone
+        ref={ref}
+        borderRadius="field"
+        borderColor="border.input"
+        {...rest}
+      >
         <Icon fontSize="xl" color="fg.muted">
           <Upload />
         </Icon>

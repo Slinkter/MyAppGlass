@@ -74,6 +74,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index: _index }) => {
                 h="full"
                 objectFit="cover"
                 loading="lazy"
+                sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
                 onLoad={onLoad}
                 transition="transform 0.5s ease"
                 _groupHover={{ transform: "scale(1.04)" }}
@@ -104,7 +105,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index: _index }) => {
               </HStack>
 
               <Heading
-                as="h3"
+                as="h2"
                 fontSize="xl"
                 color="text.heading"
                 lineHeight="1.4"

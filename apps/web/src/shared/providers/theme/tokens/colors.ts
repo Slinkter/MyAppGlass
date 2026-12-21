@@ -5,11 +5,24 @@
 
 export const colors = {
   /* Escalas de marca v2. 800 = color oficial. */
-  /* Modo oscuro: negro neutro (dueño, 2026-12-16). */
+  /* Modo oscuro anterior (se conserva por compatibilidad). */
   noche: {
     900: { value: "#121212" },
     800: { value: "#1E1E1E" },
     700: { value: "#2A2A2A" },
+  },
+  /* Modo oscuro vigente: Titanio Oscuro / Aluminio Anodizado (2026-12-21). */
+  titanio: {
+    950: { value: "#0D0E11" },
+    900: { value: "#14161A" },
+    800: { value: "#1C1F24" },
+    700: { value: "#2B3038" },
+    border: { value: "#2B3038" },
+    borderStrong: { value: "#4A5260" },
+    /* Borde accesible para inputs y casillas (3.63:1 sobre titanio.800, WCAG 1.4.11). */
+    borderInput: { value: "#6B7787" },
+    text: { value: "#F3F5F7" },
+    textMuted: { value: "#9BA3B0" },
   },
   marino: {
     50: { value: "#EEF2F8" },

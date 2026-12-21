@@ -88,22 +88,28 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
     <VStack align="stretch" gap={4} w="full" mt={4}>
       <HStack justify="space-between" align="center" flexWrap="wrap" gap={2}>
         <Heading
-          size="xs"
+          as="h2"
+          fontFamily="heading"
+          fontSize={{ base: "md", md: "lg" }}
           fontWeight="700"
-          color="text.accent"
-          textTransform="uppercase"
-          letterSpacing="0.25em"
+          color="text.heading"
+          letterSpacing="tight"
           display="flex"
           alignItems="center"
           gap={2.5}
         >
-          <Box w="16px" h="2px" bg="brand.coral" />
-          <Images size={16} />
+          <Box w="16px" h="2px" bg="brand.coral" flexShrink={0} />
+          <Images size={16} aria-hidden="true" />
           Álbum de Obra ({items.length})
         </Heading>
       </HStack>
 
-      <SimpleGrid columns={{ base: 2, sm: 3, lg: 4 }} gap={{ base: 3, md: 4 }} w="full">
+      <SimpleGrid
+        columns={{ base: 2, sm: 3, lg: 4 }}
+        gap={{ base: 3, md: 4 }}
+        w="full"
+        gridAutoFlow="dense"
+      >
         {visibleItems.map((item, idx) => {
           const isHero = idx === 0;
           return (
@@ -120,6 +126,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               border="1px solid"
               borderColor="border.default"
               aspectRatio={isHero ? { base: "16 / 10", lg: "auto" } : "4 / 3"}
+              h={isHero ? { lg: "full" } : undefined}
               minH="44px"
               cursor="pointer"
               transition="transform 0.2s ease"
@@ -130,6 +137,8 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               <Image
                 src={localImageUrl(item.thumbSrc, 800)}
                 alt={item.alt}
+                position={isHero ? { lg: "absolute" } : undefined}
+                inset={isHero ? { lg: 0 } : undefined}
                 w="full"
                 h="full"
                 objectFit="cover"

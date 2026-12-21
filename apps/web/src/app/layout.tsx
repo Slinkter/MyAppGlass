@@ -22,7 +22,7 @@ const CHROME_HIDDEN_PREFIXES = ["/navbarmobil", "/admin"] as const;
 
 const lora = Lora({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
+    weight: ["700"],
     variable: "--font-lora",
     display: "swap",
 });
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
     viewportFit: "cover",
     themeColor: [
         { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-        { media: "(prefers-color-scheme: dark)", color: "#121212" },
+        { media: "(prefers-color-scheme: dark)", color: "#0D0E11" },
     ],
 };
 

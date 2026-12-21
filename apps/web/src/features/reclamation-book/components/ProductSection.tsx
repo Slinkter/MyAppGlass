@@ -74,9 +74,20 @@ const ProductSection: React.FC = () => {
 
         <Field label="Monto Reclamado (S/.)">
           <Group attached w="full">
-            <InputAddon>S/.</InputAddon>
+            <InputAddon
+              borderStartRadius="field"
+              borderColor="border.input"
+              bg="bg.subtle"
+              color="text.heading"
+              fontWeight="600"
+              minH="12"
+            >
+              S/.
+            </InputAddon>
             <Input
-              variant="outline"
+              variant="field"
+              borderEndRadius="field"
+              minH="12"
               type="number"
               name="montoReclamado"
               value={formData.montoReclamado}

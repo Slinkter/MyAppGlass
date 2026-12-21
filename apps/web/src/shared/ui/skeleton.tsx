@@ -38,4 +38,22 @@ export const SkeletonText = React.forwardRef<HTMLDivElement, SkeletonTextProps>(
   },
 )
 
-export const Skeleton = ChakraSkeleton
+const DEFAULT_SKELETON_CSS = {
+  "--start-color": "{colors.hielo.100}",
+  "--end-color": "{colors.hielo.200}",
+  _dark: {
+    "--start-color": "{colors.titanio.900}",
+    "--end-color": "{colors.titanio.800}",
+  },
+} as const
+
+export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
+  function Skeleton({ css, ...rest }, ref) {
+    const mergedCss = css
+      ? Array.isArray(css)
+        ? [DEFAULT_SKELETON_CSS, ...css]
+        : [DEFAULT_SKELETON_CSS, css]
+      : DEFAULT_SKELETON_CSS
+    return <ChakraSkeleton ref={ref} css={mergedCss} {...rest} />
+  },
+)

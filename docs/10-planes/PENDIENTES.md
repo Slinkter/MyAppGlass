@@ -30,8 +30,8 @@
 
 ## 3. Trabajo técnico (Claude), sin decisiones previas
 
-- **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-12 (tres listas de servicios), UX-13 (`Serie 3831`), UX-14 (hueco de 170 px en la galería), UX-16 (texto alternativo), UX-17 (cerrado en parte), UI-07 (input de archivo y adorno "S/."), UI-09 a UI-11.
-- **Home en móvil (360 px, CPU 4x):** LCP ~3 s y TBT 1,0–1,3 s. Diferir secciones bajo el pliegue y fuentes (la animación del H1 requiere decisión del dueño).
+- **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-12 (tres listas de servicios), UX-13 (`Serie 3831`), UX-16 (texto alternativo). *(Cerrados en `feat/dark-titanium-ux-polish`: UX-14, UX-17 en `/blog`, UI-07 adorno `S/.` y dropzone, UI-09, UI-10, UI-11).*
+- **Home en móvil (360 px, CPU 4x):** LCP ~3 s y TBT 1,0–1,3 s. Diferir secciones bajo el pliegue (pesos de `Lora` recortados a `700` en `feat/dark-titanium-ux-polish`; la animación del H1 requiere decisión del dueño).
 - **Descarga del PDF** de presupuestos contra Storage real: sin verificar.
 - **Hoja web:** numerar "Hoja N de M" cuando la hoja 1 crece más de un A4.
 - **Nota interna** separada de "Notas para el cliente" (baja prioridad).
@@ -72,7 +72,6 @@
 ### Marca y diseño
 
 - **Manual v2 contra `AGENTS.md`:** "fabrica", zona sin la excepción de obras grandes, fecha de constitución, RUC, nombre comercial y tipografía.
-- **Negro en modo oscuro** (`#121212`/`#1E1E1E`) frente a `AGENTS.md` §3, que lo da por retirado.
 - **Tokens MD3 y variantes** (~83 archivos, P12, E2), escala de h1 y texto mínimo (P16, E1) y después la hoja A4 con la marca.
 - Fondo "blanco hielo" del manual (hoy blanco).
 - Paneles del mapa al 88 %, navbar al 70 % y `glass.ts`: vidrio o sólido.
@@ -98,6 +97,7 @@
 | P9 | Mostrar subtotal, IGV y total; 5 % adicional con tarjeta. |
 | A1 (2026-12-21) | Los precios de `productos` incluyen IGV. |
 | 2026-12-21 | Garantía de 3 meses (venta o instalación), presupuesto vigente 24 horas, instalación en 12 días hábiles y `/presupuesto` solo para admin. |
+| 2026-12-21 | Se mantiene el diseño v2 actual (`Lora` + `Inter`, radios v2); modo oscuro actualizado a **Titanio Oscuro** (`#0D0E11` / `#14161A` / `#1C1F24` / `#2B3038`, borde de input `#6B7787`). |
 | P18 | El menú móvil se queda como está. |
 | P25 / D3 | Realidad aumentada en pausa hasta tener modelos `.glb` y `.usdz`. |
 | D4 | Blog: revisar e informar lo incompleto; no publicar nada nuevo. |

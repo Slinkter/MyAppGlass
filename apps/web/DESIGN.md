@@ -21,8 +21,11 @@ colors:
   success-text: "#047857"
   warning-text: "#B45309"
   info-text: "#0369A1"
-  dark-page: "#09090B"
-  dark-section: "#121215"
+  dark-page: "#0D0E11"
+  dark-section: "#14161A"
+  dark-card: "#1C1F24"
+  dark-border: "#2B3038"
+  dark-input-border: "#6B7787"
 typography:
   display:
     fontFamily: "Lora, Georgia, serif"
@@ -133,7 +136,7 @@ Paleta: marino, blanco, azul hielo y grises fríos para líneas. Los colores de 
 - **Gris aluminio** (#8A94A0, 3,1:1): bordes e íconos; nunca texto.
 - **Línea** (#D5E0EA): separadores y bordes de tarjeta.
 - **Línea firme** (#B6C6D6): bordes con más presencia (campos en hover).
-- **Fondo Oscuro** (#09090B) y **Sección Oscura** (#121215): equivalentes en modo oscuro.
+- **Modo Oscuro — Titanio Oscuro (Aluminio Anodizado):** fondo `#0D0E11` (`titanio.950`), sección `#14161A` (`titanio.900`), tarjeta `#1C1F24` (`titanio.800`), borde hairline `#2B3038` (`titanio.border`), borde fuerte `#4A5260` (`titanio.borderStrong`), borde de campos `#6B7787` (`titanio.borderInput`, 3,63:1 sobre `#1C1F24`, WCAG 1.4.11), texto principal `#F3F5F7` (`titanio.text`, 15,1–17,7:1) y secundario `#9BA3B0` (`titanio.textMuted`, 6,5–7,6:1).
 
 ### Named Rules
 **The One Coral Rule.** El coral `#FF5A5F` es el único acento. Aparece como máximo una vez por bloque: el logo, una palabra de un título grande o la palabra "PRESUPUESTO". Si aparece dos veces, una sobra.

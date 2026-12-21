@@ -177,16 +177,17 @@ const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           <Reveal motion="cine" index={2}>
             <VStack align="flex-start" gap={4} w="full" mt={2}>
               <Heading
-                size="xs"
+                as="h2"
+                fontFamily="heading"
+                fontSize={{ base: "md", md: "lg" }}
                 fontWeight="700"
-                color="text.accent"
-                textTransform="uppercase"
-                letterSpacing="0.25em"
+                color="text.heading"
+                letterSpacing="tight"
                 display="flex"
                 alignItems="center"
                 gap={2.5}
               >
-                <Box w="16px" h="2px" bg="brand.coral" /> Ficha Técnica de la Obra
+                <Box w="16px" h="2px" bg="brand.coral" flexShrink={0} /> Ficha Técnica de la Obra
               </Heading>
 
               <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} gap={4} w="full">
