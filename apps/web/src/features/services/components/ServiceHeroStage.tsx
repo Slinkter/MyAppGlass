@@ -52,6 +52,7 @@ export interface ServiceHeroStageProps {
   quoteHref: string | null;
   ctaHref: string;
   totalSystems?: number;
+  reserveThumbColumn?: boolean;
   onPrevSystem?: () => void;
   onNextSystem?: () => void;
 }
@@ -75,6 +76,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   coverImage,
   activeSystemSheet,
   totalSystems = 1,
+  reserveThumbColumn = false,
   onPrevSystem,
   onNextSystem,
   ctaHref,
@@ -300,9 +302,10 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   );
 
   const hasThumbnailStrip = viewMode === "photo" && hasOwnPhotos && images.length > 1;
+  const showThumbTrack = hasThumbnailStrip || reserveThumbColumn;
   // Ancho estandarizado del card 4:3 en todos los sistemas (no cambia según cantidad de fotos).
   const STAGE_PHOTO_W = "min(100%, 46rem, calc(60vh * 4 / 3))";
-  // En lg+ se reserva aparte la columna lateral de miniaturas (6.5rem + 0.75rem de gap).
+  // En lg+ se reserva aparte la columna lateral de miniaturas (6.5rem + 0.75rem de gap) para evitar saltos horizontales.
   const STAGE_WITH_THUMBS_W = "min(100%, calc(min(46rem, 60vh * 4 / 3) + 7.25rem))";
 
   // Va debajo de la foto: el nombre ya es el título de la página y el contador dice cuántas fotos hay.
@@ -314,6 +317,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       justify="space-between"
       gap="4"
       px={{ base: "6", md: "0" }}
+      minH={{ base: "auto", md: "20" }}
       w="full"
       maxW={{ md: STAGE_PHOTO_W }}
       mx="auto"
@@ -336,7 +340,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
       <Grid
         templateColumns={{
           base: "1fr",
-          lg: hasThumbnailStrip
+          lg: showThumbTrack
             ? "minmax(0, min(46rem, 60vh * 4 / 3)) 6.5rem"
             : "minmax(0, min(46rem, 60vh * 4 / 3))",
         }}
@@ -347,7 +351,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         maxW={{
           base: "full",
           md: STAGE_PHOTO_W,
-          lg: hasThumbnailStrip ? STAGE_WITH_THUMBS_W : STAGE_PHOTO_W,
+          lg: showThumbTrack ? STAGE_WITH_THUMBS_W : STAGE_PHOTO_W,
         }}
         mx="auto"
       >
@@ -423,7 +427,10 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
 
       </Box>
 
-        {/* Tira de miniaturas: oculta en móvil, fila abajo en tablet, columna a la derecha en lg+ */}
+        {/* Tira de miniaturas: reserva espacio en lg+ cuando el servicio usa miniaturas para evitar saltos horizontales */}
+        {showThumbTrack && !hasThumbnailStrip && (
+          <Box display={{ base: "none", lg: "block" }} w="6.5rem" aria-hidden="true" />
+        )}
         {hasThumbnailStrip && (
           <Flex
             display={{ base: "none", md: "flex" }}

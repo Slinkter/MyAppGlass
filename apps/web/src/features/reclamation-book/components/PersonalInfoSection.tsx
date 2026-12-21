@@ -184,6 +184,7 @@ const PersonalInfoSection: React.FC = () => {
           label="Número de Documento"
           name="numeroDocumento"
           autoComplete="off"
+          inputMode={formData.tipoDocumento === "DNI" ? "numeric" : "text"}
           value={formData.numeroDocumento}
           onChange={handleInputsChange}
           error={errors.numeroDocumento}

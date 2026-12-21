@@ -75,6 +75,11 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
     });
   }, [activeIndex, imageLists]);
 
+  const hasAnyThumbnails = React.useMemo(
+    () => imageLists.some((list) => list.length > 1),
+    [imageLists],
+  );
+
   const pageTitle = about.title || seo.title;
   const activeSystemLabel = activeSystem?.label || pageTitle;
   // "Ventana Nova"; si el sistema ya nombra el servicio, no se repite.
@@ -119,6 +124,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             quoteHref={null}
             ctaHref={ctaWhatsappUrl}
             totalSystems={systems.length}
+            reserveThumbColumn={hasAnyThumbnails}
             onPrevSystem={() =>
               handleSelect((activeIndex - 1 + systems.length) % systems.length)
             }

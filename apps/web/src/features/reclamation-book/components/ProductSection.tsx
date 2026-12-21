@@ -4,8 +4,8 @@ import {
   SimpleGrid,
   Textarea,
   Heading,
-  Group,
-  InputAddon,
+  Flex,
+  Text,
   HStack,
   Box,
 } from "@chakra-ui/react";
@@ -73,28 +73,54 @@ const ProductSection: React.FC = () => {
         </Field>
 
         <Field label="Monto Reclamado (S/.)">
-          <Group attached w="full">
-            <InputAddon
-              borderStartRadius="field"
-              borderColor="border.input"
+          <Flex
+            w="full"
+            minH="12"
+            align="center"
+            borderRadius="field"
+            borderWidth="1px"
+            borderColor="border.input"
+            bg="bg.surface"
+            overflow="hidden"
+            _focusWithin={{
+              borderColor: "ring.primary",
+              outline: "2px solid",
+              outlineColor: "ring.primary",
+              outlineOffset: "0px",
+            }}
+          >
+            <Flex
+              px="3.5"
+              alignSelf="stretch"
+              align="center"
               bg="bg.subtle"
-              color="text.heading"
-              fontWeight="600"
-              minH="12"
+              borderRightWidth="1px"
+              borderColor="border.input"
+              flexShrink={0}
             >
-              S/.
-            </InputAddon>
+              <Text fontSize="sm" fontWeight="600" color="text.heading">
+                S/.
+              </Text>
+            </Flex>
             <Input
-              variant="field"
-              borderEndRadius="field"
+              unstyled
+              flex="1"
+              minW="0"
               minH="12"
+              px="3.5"
+              bg="transparent"
+              color="text.heading"
+              fontSize="md"
+              fontVariantNumeric="tabular-nums"
+              outline="none"
               type="number"
+              inputMode="decimal"
               name="montoReclamado"
               value={formData.montoReclamado}
               onChange={handleInputsChange}
               placeholder="0.00"
             />
-          </Group>
+          </Flex>
         </Field>
       </SimpleGrid>
 
