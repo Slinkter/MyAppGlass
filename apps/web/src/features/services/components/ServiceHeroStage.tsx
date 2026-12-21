@@ -13,8 +13,12 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
+  Clock,
+  FileText,
+  MapPin,
   Maximize2,
   MessageCircle,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import {
@@ -305,34 +309,85 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
 
   const hasThumbnailStrip = viewMode === "photo" && hasOwnPhotos && images.length > 1;
   const showThumbTrack = hasThumbnailStrip || reserveThumbColumn;
-  // Ancho estandarizado del card 4:3 en todos los sistemas (no cambia según cantidad de fotos).
-  const STAGE_PHOTO_W = "min(100%, 46rem, calc(60vh * 4 / 3))";
-  // En lg+ se reserva aparte la columna lateral de miniaturas (6.5rem + 0.75rem de gap) para evitar saltos horizontales.
-  const STAGE_WITH_THUMBS_W = "min(100%, calc(min(46rem, 60vh * 4 / 3) + 7.25rem))";
 
-  // Va debajo de la foto: el nombre ya es el título de la página y el contador dice cuántas fotos hay.
-  const summary = (
+  // Panel derecho en escritorio (lg+); en móvil y tablet se apila debajo del card de foto.
+  const summaryPanel = (
     <VStack
       className="service-stage-card"
-      align={{ base: "stretch", md: "center" }}
-      flexDirection={{ base: "column", md: "row" }}
+      align="stretch"
       justify="space-between"
-      gap="4"
-      px={{ base: "6", md: "0" }}
-      minH={{ base: "auto", md: "20" }}
-      w="full"
-      maxW={{ md: STAGE_PHOTO_W }}
-      mx="0"
+      gap="5"
+      p={{ base: "5", md: "6" }}
+      mx={{ base: "6", md: "0" }}
+      borderRadius="card"
+      borderWidth="1px"
+      borderColor="border.default"
+      bg="bg.surface"
+      h="full"
     >
-      <Text fontSize="md" color="text.body" lineHeight="body" maxW="2xl">
-        {conciseSummary}
-      </Text>
-      <Button asChild variant="primary" flexShrink={0}>
-        <a href={ctaHref} target="_blank" rel="noopener noreferrer">
-          <MessageCircle size={16} aria-hidden="true" />
-          Cotizar por WhatsApp
-        </a>
-      </Button>
+      <VStack align="stretch" gap="3">
+        <Text fontSize="xs" fontWeight="600" color="text.muted">
+          {systemLabel}
+        </Text>
+        <Text fontSize="md" color="text.body" lineHeight="body">
+          {conciseSummary}
+        </Text>
+      </VStack>
+
+      <VStack align="stretch" gap="5">
+        <VStack
+          align="stretch"
+          gap="2.5"
+          pt="4"
+          borderTopWidth="1px"
+          borderColor="border.subtle"
+          fontVariantNumeric="tabular-nums"
+        >
+          <HStack gap="2.5" color="text.body">
+            <Box color="text.muted" flexShrink={0} aria-hidden="true">
+              <Clock size={16} />
+            </Box>
+            <Text fontSize="sm">
+              <Text as="span" fontWeight="600" color="text.heading">Instalación:</Text>{" "}
+              12 días hábiles
+            </Text>
+          </HStack>
+          <HStack gap="2.5" color="text.body">
+            <Box color="text.muted" flexShrink={0} aria-hidden="true">
+              <ShieldCheck size={16} />
+            </Box>
+            <Text fontSize="sm">
+              <Text as="span" fontWeight="600" color="text.heading">Garantía:</Text>{" "}
+              3 meses
+            </Text>
+          </HStack>
+          <HStack gap="2.5" color="text.body" align="flex-start">
+            <Box color="text.muted" flexShrink={0} mt="0.5" aria-hidden="true">
+              <MapPin size={16} />
+            </Box>
+            <Text fontSize="sm">
+              <Text as="span" fontWeight="600" color="text.heading">Cobertura:</Text>{" "}
+              Solo La Molina
+            </Text>
+          </HStack>
+          <HStack gap="2.5" color="text.body">
+            <Box color="text.muted" flexShrink={0} aria-hidden="true">
+              <FileText size={16} />
+            </Box>
+            <Text fontSize="sm">
+              <Text as="span" fontWeight="600" color="text.heading">Comprobante:</Text>{" "}
+              Boleta o factura
+            </Text>
+          </HStack>
+        </VStack>
+
+        <Button asChild variant="primary" w="full" minH="12">
+          <a href={ctaHref} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={16} aria-hidden="true" />
+            Cotizar por WhatsApp
+          </a>
+        </Button>
+      </VStack>
     </VStack>
   );
 
@@ -343,19 +398,12 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
         templateColumns={{
           base: "1fr",
           lg: showThumbTrack
-            ? "minmax(0, min(46rem, 60vh * 4 / 3)) 6.5rem"
-            : "minmax(0, min(46rem, 60vh * 4 / 3))",
+            ? "minmax(0, 1fr) 6.5rem minmax(20rem, 23rem)"
+            : "minmax(0, 1.85fr) minmax(20rem, 23rem)",
         }}
-        justifyContent="start"
-        gap="3"
+        gap="4"
         alignItems="stretch"
         w="full"
-        maxW={{
-          base: "full",
-          md: STAGE_PHOTO_W,
-          lg: showThumbTrack ? STAGE_WITH_THUMBS_W : STAGE_PHOTO_W,
-        }}
-        mx="0"
       >
         {/* Escenario: tamaño 4:3 idéntico en todos los sistemas */}
         <Box
@@ -495,9 +543,9 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
             })}
           </Flex>
         )}
-      </Grid>
 
-      {summary}
+        {summaryPanel}
+      </Grid>
 
       {/* Selector rápido de acabado y vidrio cuando se visualiza el plano SVG */}
       {isSvgActive && (
