@@ -116,7 +116,6 @@ export default function RootLayout({
     return (
         <html lang="es" suppressHydrationWarning className={`${lora.variable} ${inter.variable}`} data-scroll-behavior="smooth">
             <head>
-                <link rel="preconnect" href="https://firebasestorage.googleapis.com" />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}

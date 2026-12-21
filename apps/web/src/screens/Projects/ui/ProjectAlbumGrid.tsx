@@ -1,5 +1,6 @@
 "use client";
 
+import { localImageUrl } from "@/shared/utils/localImages";
 import React, { useState, useMemo, useEffect, useEffectEvent, useCallback } from "react";
 import {
   Box,
@@ -127,7 +128,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               _focusVisible={{ outline: "2px solid", outlineColor: "brand.coral" }}
             >
               <Image
-                src={item.thumbSrc}
+                src={localImageUrl(item.thumbSrc, 800)}
                 alt={item.alt}
                 w="full"
                 h="full"
@@ -194,7 +195,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
             </HStack>
 
             <Image
-              src={activeItem.fullSrc}
+              src={localImageUrl(activeItem.fullSrc, 1600)}
               alt={activeItem.alt}
               maxH="72dvh"
               w="auto"

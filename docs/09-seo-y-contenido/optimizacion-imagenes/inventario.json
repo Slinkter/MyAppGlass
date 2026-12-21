@@ -1,0 +1,1842 @@
+[
+ {
+  "id": "clients-building",
+  "archivo": "originales/clients-building.webp",
+  "ancho": 869,
+  "alto": 1600,
+  "kb": 50,
+  "lote": "inicio",
+  "paginas": [
+   "/"
+  ],
+  "origen": "/images/clients-building.webp"
+ },
+ {
+  "id": "clients-sectorhogar",
+  "archivo": "originales/clients-sectorhogar.webp",
+  "ancho": 1272,
+  "alto": 1600,
+  "kb": 117,
+  "lote": "inicio",
+  "paginas": [
+   "/"
+  ],
+  "origen": "/images/clients-sectorhogar.webp"
+ },
+ {
+  "id": "clients-sectoroffices",
+  "archivo": "originales/clients-sectoroffices.webp",
+  "ancho": 1068,
+  "alto": 1600,
+  "kb": 80,
+  "lote": "inicio",
+  "paginas": [
+   "/"
+  ],
+  "origen": "/images/clients-sectoroffices.webp"
+ },
+ {
+  "id": "projects-1-cover",
+  "archivo": "originales/projects-1-cover.webp",
+  "ancho": 427,
+  "alto": 372,
+  "kb": 10,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/1",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/1/cover.webp"
+ },
+ {
+  "id": "projects-10-cover",
+  "archivo": "originales/projects-10-cover.webp",
+  "ancho": 1600,
+  "alto": 1524,
+  "kb": 83,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/10",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/10/cover.webp"
+ },
+ {
+  "id": "projects-11-cover",
+  "archivo": "originales/projects-11-cover.webp",
+  "ancho": 1600,
+  "alto": 1177,
+  "kb": 105,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/11",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/11/cover.webp"
+ },
+ {
+  "id": "projects-12-cover",
+  "archivo": "originales/projects-12-cover.webp",
+  "ancho": 1061,
+  "alto": 850,
+  "kb": 54,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/12",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/12/cover.webp"
+ },
+ {
+  "id": "projects-13-cover",
+  "archivo": "originales/projects-13-cover.webp",
+  "ancho": 900,
+  "alto": 1600,
+  "kb": 29,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/13",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/13/cover.webp"
+ },
+ {
+  "id": "projects-14-cover",
+  "archivo": "originales/projects-14-cover.webp",
+  "ancho": 1200,
+  "alto": 1600,
+  "kb": 128,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/14",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/14/cover.webp"
+ },
+ {
+  "id": "projects-2-cover",
+  "archivo": "originales/projects-2-cover.webp",
+  "ancho": 1499,
+  "alto": 1600,
+  "kb": 202,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/2",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/2/cover.webp"
+ },
+ {
+  "id": "projects-3-cover",
+  "archivo": "originales/projects-3-cover.webp",
+  "ancho": 418,
+  "alto": 369,
+  "kb": 9,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/3",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/3/cover.webp"
+ },
+ {
+  "id": "projects-4-cover",
+  "archivo": "originales/projects-4-cover.webp",
+  "ancho": 720,
+  "alto": 963,
+  "kb": 48,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/4",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/4/cover.webp"
+ },
+ {
+  "id": "projects-5-cover",
+  "archivo": "originales/projects-5-cover.webp",
+  "ancho": 768,
+  "alto": 1024,
+  "kb": 97,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/5",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/5/cover.webp"
+ },
+ {
+  "id": "projects-6-cover",
+  "archivo": "originales/projects-6-cover.webp",
+  "ancho": 451,
+  "alto": 410,
+  "kb": 16,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/6",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/6/cover.webp"
+ },
+ {
+  "id": "projects-7-cover",
+  "archivo": "originales/projects-7-cover.webp",
+  "ancho": 1396,
+  "alto": 1600,
+  "kb": 165,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/7",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/7/cover.webp"
+ },
+ {
+  "id": "projects-8-cover",
+  "archivo": "originales/projects-8-cover.webp",
+  "ancho": 1028,
+  "alto": 1280,
+  "kb": 55,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/8",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/8/cover.webp"
+ },
+ {
+  "id": "projects-9-cover",
+  "archivo": "originales/projects-9-cover.webp",
+  "ancho": 1280,
+  "alto": 1049,
+  "kb": 69,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/proyectos/9",
+   "/proyectos"
+  ],
+  "origen": "storage:projects/9/cover.webp"
+ },
+ {
+  "id": "services-balcones-cover",
+  "archivo": "originales/services-balcones-cover.webp",
+  "ancho": 1600,
+  "alto": 900,
+  "kb": 149,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/balcones",
+   "/servicios"
+  ],
+  "origen": "storage:services/balcones/cover.webp"
+ },
+ {
+  "id": "services-baranda-cover",
+  "archivo": "originales/services-baranda-cover.webp",
+  "ancho": 1056,
+  "alto": 1257,
+  "kb": 47,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/baranda",
+   "/servicios"
+  ],
+  "origen": "storage:services/baranda/cover.webp"
+ },
+ {
+  "id": "services-celosias-cover",
+  "archivo": "originales/services-celosias-cover.webp",
+  "ancho": 1600,
+  "alto": 1200,
+  "kb": 78,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/celosias",
+   "/servicios"
+  ],
+  "origen": "storage:services/celosias/cover.webp"
+ },
+ {
+  "id": "services-ducha-cover",
+  "archivo": "originales/services-ducha-cover.webp",
+  "ancho": 1483,
+  "alto": 1600,
+  "kb": 65,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/ducha",
+   "/servicios"
+  ],
+  "origen": "storage:services/ducha/cover.webp"
+ },
+ {
+  "id": "services-espejos-placeholder",
+  "archivo": "originales/services-espejos-placeholder.webp",
+  "ancho": 1200,
+  "alto": 800,
+  "kb": 6,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/espejos",
+   "/servicios"
+  ],
+  "origen": "/images/services/espejos-placeholder.webp"
+ },
+ {
+  "id": "services-frenos-hidraulicos-placeholder",
+  "archivo": "originales/services-frenos-hidraulicos-placeholder.webp",
+  "ancho": 1200,
+  "alto": 800,
+  "kb": 9,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/frenos-hidraulicos",
+   "/servicios"
+  ],
+  "origen": "/images/services/frenos-hidraulicos-placeholder.webp"
+ },
+ {
+  "id": "services-mampara-cover",
+  "archivo": "originales/services-mampara-cover.webp",
+  "ancho": 1343,
+  "alto": 1600,
+  "kb": 69,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/mampara",
+   "/servicios"
+  ],
+  "origen": "storage:services/mampara/cover.webp"
+ },
+ {
+  "id": "services-mantenimiento-placeholder",
+  "archivo": "originales/services-mantenimiento-placeholder.webp",
+  "ancho": 1200,
+  "alto": 800,
+  "kb": 9,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/mantenimiento",
+   "/servicios"
+  ],
+  "origen": "/images/services/mantenimiento-placeholder.webp"
+ },
+ {
+  "id": "services-parapeto-cover",
+  "archivo": "originales/services-parapeto-cover.webp",
+  "ancho": 1200,
+  "alto": 1600,
+  "kb": 113,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/parapeto",
+   "/servicios"
+  ],
+  "origen": "storage:services/parapeto/cover.webp"
+ },
+ {
+  "id": "services-pserie-cover",
+  "archivo": "originales/services-pserie-cover.webp",
+  "ancho": 1409,
+  "alto": 1600,
+  "kb": 23,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/pserie",
+   "/servicios"
+  ],
+  "origen": "storage:services/pserie/cover.webp"
+ },
+ {
+  "id": "services-pvidrio-cover",
+  "archivo": "originales/services-pvidrio-cover.webp",
+  "ancho": 1018,
+  "alto": 1600,
+  "kb": 56,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/pvidrio",
+   "/servicios"
+  ],
+  "origen": "storage:services/pvidrio/cover.webp"
+ },
+ {
+  "id": "services-techo-cover",
+  "archivo": "originales/services-techo-cover.webp",
+  "ancho": 1483,
+  "alto": 1600,
+  "kb": 74,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/techo",
+   "/servicios"
+  ],
+  "origen": "storage:services/techo/cover.webp"
+ },
+ {
+  "id": "services-ventana-cover",
+  "archivo": "originales/services-ventana-cover.webp",
+  "ancho": 1492,
+  "alto": 1600,
+  "kb": 89,
+  "lote": "inicio",
+  "paginas": [
+   "/",
+   "/servicios/ventana",
+   "/servicios"
+  ],
+  "origen": "storage:services/ventana/cover.webp"
+ },
+ {
+  "id": "home-img-t01",
+  "archivo": "originales/home-img-t01.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 135,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/tendencias-vidrio-templado-2026",
+   "/blog"
+  ],
+  "origen": "/images/home-img_t01.webp"
+ },
+ {
+  "id": "home-img-t05",
+  "archivo": "originales/home-img-t05.webp",
+  "ancho": 900,
+  "alto": 1600,
+  "kb": 118,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/ventajas-aluminio-minimalista",
+   "/blog"
+  ],
+  "origen": "/images/home-img_t05.webp"
+ },
+ {
+  "id": "services-balcones-gallery-services-products-07-balcones-img-0755",
+  "archivo": "originales/services-balcones-gallery-services-products-07-balcones-img-0755.webp",
+  "ancho": 1920,
+  "alto": 3413,
+  "kb": 612,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/balcones"
+  ],
+  "origen": "storage:services/balcones/gallery/services-products-07.Balcones-IMG_0755.webp"
+ },
+ {
+  "id": "services-balcones-gallery-services-products-07-balcones-img-0759",
+  "archivo": "originales/services-balcones-gallery-services-products-07-balcones-img-0759.webp",
+  "ancho": 1920,
+  "alto": 1080,
+  "kb": 301,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/balcones"
+  ],
+  "origen": "storage:services/balcones/gallery/services-products-07.Balcones-IMG_0759.webp"
+ },
+ {
+  "id": "services-balcones-gallery-services-products-07-balcones-img-2091",
+  "archivo": "originales/services-balcones-gallery-services-products-07-balcones-img-2091.webp",
+  "ancho": 1920,
+  "alto": 2260,
+  "kb": 168,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/balcones"
+  ],
+  "origen": "storage:services/balcones/gallery/services-products-07.Balcones-IMG_2091.webp"
+ },
+ {
+  "id": "services-balcones-gallery-services-products-07-balcones-img-2094",
+  "archivo": "originales/services-balcones-gallery-services-products-07-balcones-img-2094.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 333,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/balcones"
+  ],
+  "origen": "storage:services/balcones/gallery/services-products-07.Balcones-IMG_2094.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-baranda01",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-baranda01.webp",
+  "ancho": 1256,
+  "alto": 942,
+  "kb": 127,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-baranda01.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-baranda1",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-baranda1.webp",
+  "ancho": 1056,
+  "alto": 1408,
+  "kb": 55,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-baranda1.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-baranda4",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-baranda4.webp",
+  "ancho": 824,
+  "alto": 1055,
+  "kb": 31,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-baranda4.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-img-20221222-204253",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-img-20221222-204253.webp",
+  "ancho": 1920,
+  "alto": 1920,
+  "kb": 72,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-IMG_20221222_204253.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-img-2321",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-img-2321.webp",
+  "ancho": 1193,
+  "alto": 1896,
+  "kb": 428,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-IMG_2321.webp"
+ },
+ {
+  "id": "services-baranda-gallery-services-products-06-baranda-img-2741",
+  "archivo": "originales/services-baranda-gallery-services-products-06-baranda-img-2741.webp",
+  "ancho": 1920,
+  "alto": 1847,
+  "kb": 386,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/baranda"
+  ],
+  "origen": "storage:services/baranda/gallery/services-products-06.Baranda-IMG_2741.webp"
+ },
+ {
+  "id": "services-celosias-gallery-services-products-13-celosias-img-0761",
+  "archivo": "originales/services-celosias-gallery-services-products-13-celosias-img-0761.webp",
+  "ancho": 1404,
+  "alto": 2525,
+  "kb": 245,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/celosias"
+  ],
+  "origen": "storage:services/celosias/gallery/services-products-13.Celosias-IMG_0761.webp"
+ },
+ {
+  "id": "services-celosias-gallery-services-products-13-celosias-img-20201003-092422",
+  "archivo": "originales/services-celosias-gallery-services-products-13-celosias-img-20201003-092422.webp",
+  "ancho": 1920,
+  "alto": 1683,
+  "kb": 57,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/celosias"
+  ],
+  "origen": "storage:services/celosias/gallery/services-products-13.Celosias-IMG_20201003_092422.webp"
+ },
+ {
+  "id": "services-celosias-gallery-services-products-13-celosias-img-20201022-134255",
+  "archivo": "originales/services-celosias-gallery-services-products-13-celosias-img-20201022-134255.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 213,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/celosias"
+  ],
+  "origen": "storage:services/celosias/gallery/services-products-13.Celosias-IMG_20201022_134255.webp"
+ },
+ {
+  "id": "services-celosias-gallery-services-products-13-celosias-img-20210824-144928",
+  "archivo": "originales/services-celosias-gallery-services-products-13-celosias-img-20210824-144928.webp",
+  "ancho": 1800,
+  "alto": 4000,
+  "kb": 86,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/celosias"
+  ],
+  "origen": "storage:services/celosias/gallery/services-products-13.Celosias-IMG_20210824_144928.webp"
+ },
+ {
+  "id": "services-celosias-gallery-services-products-13-celosias-img-2172",
+  "archivo": "originales/services-celosias-gallery-services-products-13-celosias-img-2172.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 201,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/celosias"
+  ],
+  "origen": "storage:services/celosias/gallery/services-products-13.Celosias-IMG_2172.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha01",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha01.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 91,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha01.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha02",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha02.webp",
+  "ancho": 563,
+  "alto": 751,
+  "kb": 14,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha02.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha03",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha03.webp",
+  "ancho": 512,
+  "alto": 682,
+  "kb": 16,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha03.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha04",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha04.webp",
+  "ancho": 720,
+  "alto": 1280,
+  "kb": 42,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha04.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha05",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha05.webp",
+  "ancho": 480,
+  "alto": 640,
+  "kb": 14,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha05.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha06",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha06.webp",
+  "ancho": 1920,
+  "alto": 2195,
+  "kb": 121,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha06.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha07",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha07.webp",
+  "ancho": 1920,
+  "alto": 2472,
+  "kb": 238,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha07.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha08",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha08.webp",
+  "ancho": 564,
+  "alto": 752,
+  "kb": 11,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha08.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha09",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha09.webp",
+  "ancho": 1800,
+  "alto": 4000,
+  "kb": 108,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha09.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha10",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha10.webp",
+  "ancho": 481,
+  "alto": 750,
+  "kb": 16,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha10.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha11",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha11.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 147,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha11.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha12",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha12.webp",
+  "ancho": 1800,
+  "alto": 4000,
+  "kb": 54,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha12.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha13",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha13.webp",
+  "ancho": 1200,
+  "alto": 1600,
+  "kb": 91,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha13.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha14",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha14.webp",
+  "ancho": 899,
+  "alto": 1599,
+  "kb": 53,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha14.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha15",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha15.webp",
+  "ancho": 899,
+  "alto": 1599,
+  "kb": 42,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha15.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha16",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha16.webp",
+  "ancho": 720,
+  "alto": 1600,
+  "kb": 40,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha16.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha17",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha17.webp",
+  "ancho": 899,
+  "alto": 1599,
+  "kb": 90,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha17.webp"
+ },
+ {
+  "id": "services-ducha-gallery-services-products-03-ducha-ducha18",
+  "archivo": "originales/services-ducha-gallery-services-products-03-ducha-ducha18.webp",
+  "ancho": 1200,
+  "alto": 1600,
+  "kb": 88,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ducha"
+  ],
+  "origen": "storage:services/ducha/gallery/services-products-03.Ducha-ducha18.webp"
+ },
+ {
+  "id": "services-general-init01",
+  "archivo": "originales/services-general-init01.webp",
+  "ancho": 1492,
+  "alto": 1600,
+  "kb": 89,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/guia-ventanas-de-aluminio-lima",
+   "/blog/ventanas-antirruido-lima-guia-aislamiento-acustico",
+   "/blog/vidrieria-en-la-molina-guia",
+   "/blog"
+  ],
+  "origen": "/images/services-general-init01.webp"
+ },
+ {
+  "id": "services-general-init02a",
+  "archivo": "originales/services-general-init02a.webp",
+  "ancho": 1343,
+  "alto": 1600,
+  "kb": 69,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/mamparas-de-vidrio-templado-lima",
+   "/blog/vidrio-templado-vs-laminado-mamparas-terrazas",
+   "/blog"
+  ],
+  "origen": "/images/services-general-init02a.webp"
+ },
+ {
+  "id": "services-general-init03",
+  "archivo": "originales/services-general-init03.webp",
+  "ancho": 1483,
+  "alto": 1600,
+  "kb": 65,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/vidrio-templado-para-duchas-modernas",
+   "/blog"
+  ],
+  "origen": "/images/services-general-init03.webp"
+ },
+ {
+  "id": "services-general-init04",
+  "archivo": "originales/services-general-init04.webp",
+  "ancho": 1483,
+  "alto": 1600,
+  "kb": 74,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/techos-de-policarbonato-y-vidrio-terrazas",
+   "/blog"
+  ],
+  "origen": "/images/services-general-init04.webp"
+ },
+ {
+  "id": "services-general-init06",
+  "archivo": "originales/services-general-init06.webp",
+  "ancho": 1056,
+  "alto": 1257,
+  "kb": 60,
+  "lote": "servicios",
+  "paginas": [
+   "/blog/barandas-de-acero-y-vidrio-tendencias",
+   "/blog"
+  ],
+  "origen": "/images/services-general-init06.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-m-serie01",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-m-serie01.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 244,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-m_serie01.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-m-serie02",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-m-serie02.webp",
+  "ancho": 1920,
+  "alto": 2822,
+  "kb": 350,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-m_serie02.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-m-serie03",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-m-serie03.webp",
+  "ancho": 1920,
+  "alto": 3413,
+  "kb": 345,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-m_serie03.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-m-serie04",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-m-serie04.webp",
+  "ancho": 4032,
+  "alto": 3024,
+  "kb": 1011,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-m_serie04.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara12",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara12.webp",
+  "ancho": 1280,
+  "alto": 960,
+  "kb": 55,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara12.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara15",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara15.webp",
+  "ancho": 960,
+  "alto": 1280,
+  "kb": 76,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara15.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara18",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara18.webp",
+  "ancho": 1137,
+  "alto": 958,
+  "kb": 38,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara18.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara22",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara22.webp",
+  "ancho": 1182,
+  "alto": 665,
+  "kb": 57,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara22.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara23",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara23.webp",
+  "ancho": 1036,
+  "alto": 928,
+  "kb": 22,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara23.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara26",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara26.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 154,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara26.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara52",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara52.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 170,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara52.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara53",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara53.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 185,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara53.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara76",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara76.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 187,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara76.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara77",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara77.webp",
+  "ancho": 1920,
+  "alto": 1920,
+  "kb": 80,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara77.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara78",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara78.webp",
+  "ancho": 762,
+  "alto": 800,
+  "kb": 26,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara78.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara79",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara79.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 207,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara79.webp"
+ },
+ {
+  "id": "services-mampara-gallery-services-products-02-mampara-mampara85",
+  "archivo": "originales/services-mampara-gallery-services-products-02-mampara-mampara85.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 194,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/mampara"
+  ],
+  "origen": "storage:services/mampara/gallery/services-products-02.Mampara-mampara85.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-img-20250808-131220",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-img-20250808-131220.webp",
+  "ancho": 3000,
+  "alto": 4000,
+  "kb": 1002,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-IMG_20250808_131220.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-img-2728",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-img-2728.webp",
+  "ancho": 564,
+  "alto": 752,
+  "kb": 18,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-IMG_2728.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-img-2742",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-img-2742.webp",
+  "ancho": 461,
+  "alto": 251,
+  "kb": 10,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-IMG_2742.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-img-2744",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-img-2744.webp",
+  "ancho": 332,
+  "alto": 443,
+  "kb": 7,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-IMG_2744.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-parapeto03",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-parapeto03.webp",
+  "ancho": 310,
+  "alto": 233,
+  "kb": 5,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-parapeto03.webp"
+ },
+ {
+  "id": "services-parapeto-gallery-services-products-05-parapeto-parapeto04",
+  "archivo": "originales/services-parapeto-gallery-services-products-05-parapeto-parapeto04.webp",
+  "ancho": 438,
+  "alto": 333,
+  "kb": 7,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/parapeto"
+  ],
+  "origen": "storage:services/parapeto/gallery/services-products-05.Parapeto-parapeto04.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9734",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9734.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 66,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9734.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9735",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9735.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 53,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9735.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9736",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9736.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 68,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9736.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9737",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9737.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 57,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9737.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9738",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9738.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 48,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9738.webp"
+ },
+ {
+  "id": "services-pserie-gallery-services-products-12-puertas-img-9739",
+  "archivo": "originales/services-pserie-gallery-services-products-12-puertas-img-9739.webp",
+  "ancho": 364,
+  "alto": 403,
+  "kb": 9,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pserie"
+  ],
+  "origen": "storage:services/pserie/gallery/services-products-12.PuertaS-IMG_9739.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-img-1992",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-img-1992.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 158,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-IMG_1992.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-img-1999",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-img-1999.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 82,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-IMG_1999.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-img-2008",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-img-2008.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 71,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-IMG_2008.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-img-20220212-104555",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-img-20220212-104555.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 147,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-IMG_20220212_104555.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-img-4534",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-img-4534.webp",
+  "ancho": 1920,
+  "alto": 1940,
+  "kb": 83,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-IMG_4534.webp"
+ },
+ {
+  "id": "services-pvidrio-gallery-services-products-11-puertav-init11",
+  "archivo": "originales/services-pvidrio-gallery-services-products-11-puertav-init11.webp",
+  "ancho": 1077,
+  "alto": 1693,
+  "kb": 124,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/pvidrio"
+  ],
+  "origen": "storage:services/pvidrio/gallery/services-products-11.PuertaV-init11.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-img-0027",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-img-0027.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 212,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-IMG_0027.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-img-0029",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-img-0029.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 310,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-IMG_0029.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-img-0032",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-img-0032.webp",
+  "ancho": 1273,
+  "alto": 1151,
+  "kb": 81,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-IMG_0032.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-techo312",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-techo312.webp",
+  "ancho": 1058,
+  "alto": 680,
+  "kb": 23,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-techo312.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-techopoli01",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-techopoli01.webp",
+  "ancho": 625,
+  "alto": 383,
+  "kb": 7,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-techopoli01.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-techopoli05",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-techopoli05.webp",
+  "ancho": 256,
+  "alto": 162,
+  "kb": 2,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-techopoli05.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-techopolu07",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-techopolu07.webp",
+  "ancho": 1012,
+  "alto": 595,
+  "kb": 82,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-techopolu07.webp"
+ },
+ {
+  "id": "services-techo-gallery-services-products-04-techo-techopolu08",
+  "archivo": "originales/services-techo-gallery-services-products-04-techo-techopolu08.webp",
+  "ancho": 1024,
+  "alto": 590,
+  "kb": 85,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/techo"
+  ],
+  "origen": "storage:services/techo/gallery/services-products-04.Techo-techopolu08.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a10",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a10.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 202,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a10.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a11",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a11.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 289,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a11.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a12",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a12.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 346,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a12.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a13",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a13.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 268,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a13.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a16",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a16.webp",
+  "ancho": 1920,
+  "alto": 1440,
+  "kb": 124,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a16.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a2",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a2.webp",
+  "ancho": 1350,
+  "alto": 1800,
+  "kb": 74,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a2.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a3",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a3.webp",
+  "ancho": 967,
+  "alto": 1306,
+  "kb": 97,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a3.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a4",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a4.webp",
+  "ancho": 1920,
+  "alto": 1337,
+  "kb": 162,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a4.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a5",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a5.webp",
+  "ancho": 1775,
+  "alto": 1792,
+  "kb": 127,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a5.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a6",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a6.webp",
+  "ancho": 1920,
+  "alto": 1933,
+  "kb": 220,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a6.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a7",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a7.webp",
+  "ancho": 1920,
+  "alto": 1677,
+  "kb": 159,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a7.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a8",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a8.webp",
+  "ancho": 1920,
+  "alto": 2447,
+  "kb": 97,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a8.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-nova-a9",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-nova-a9.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 358,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-nova-a9.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0292",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0292.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 442,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0292.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0294",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0294.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 226,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0294.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0300",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0300.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 296,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0300.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0303",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0303.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 248,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0303.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0304",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0304.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 157,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0304.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-0799",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-0799.webp",
+  "ancho": 1920,
+  "alto": 1080,
+  "kb": 147,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_0799.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie-img-9209",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie-img-9209.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 104,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie-IMG_9209.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-110742",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-110742.webp",
+  "ancho": 1920,
+  "alto": 1572,
+  "kb": 85,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie31-IMG_20211026_110742.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-110803",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-110803.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 215,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie31-IMG_20211026_110803.webp"
+ },
+ {
+  "id": "services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-114159",
+  "archivo": "originales/services-ventana-gallery-services-products-01-ventanas-serie31-img-20211026-114159.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 220,
+  "lote": "servicios",
+  "paginas": [
+   "/servicios/ventana"
+  ],
+  "origen": "storage:services/ventana/gallery/services-products-01.Ventanas-serie31-IMG_20211026_114159.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer01",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer01.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 341,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER01.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer02",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer02.webp",
+  "ancho": 1383,
+  "alto": 3790,
+  "kb": 523,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER02.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer04",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer04.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 366,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER04.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer05",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer05.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 308,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER05.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer06",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer06.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 249,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER06.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer08",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer08.webp",
+  "ancho": 1800,
+  "alto": 4000,
+  "kb": 250,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER08.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer09",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer09.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 152,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER09.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer10",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer10.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 241,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER10.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer11",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer11.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 235,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER11.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer12",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer12.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 136,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER12.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer13",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer13.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 322,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER13.webp"
+ },
+ {
+  "id": "projects-14-gallery-projects-obrapalmer-palmer14",
+  "archivo": "originales/projects-14-gallery-projects-obrapalmer-palmer14.webp",
+  "ancho": 1920,
+  "alto": 2560,
+  "kb": 102,
+  "lote": "proyectos",
+  "paginas": [
+   "/proyectos/14"
+  ],
+  "origen": "storage:projects/14/gallery/projects-OBRAPALMER-PALMER14.webp"
+ }
+]

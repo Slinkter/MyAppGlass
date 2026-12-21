@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { preconnect, preload } from "react-dom";
 import {
   Box,
   Container,
@@ -13,7 +12,7 @@ import {
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/companyData";
-import { getAssetUrl } from "@/shared/utils/assetUtils";
+import { prefetchImageUrl } from "@/shared/utils/localImages";
 import type { ServicePageData } from "@/entities/service/model";
 import ServiceHeader, { SystemSelector } from "./ServiceHeader";
 import { ServiceHeroStage } from "./ServiceHeroStage";
@@ -60,12 +59,6 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
     );
   }, [activeSystem, systemSheets]);
 
-  const firstImageSrc = activeImageList[0]?.src || coverImage;
-  if (firstImageSrc) {
-    preconnect("https://firebasestorage.googleapis.com");
-    preload(firstImageSrc, { as: "image", fetchPriority: "high" });
-  }
-
   const handleSelect = React.useCallback((index: number) => {
     startTransition(() => {
       setActiveIndex(index);
@@ -78,7 +71,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
     if (total < 2) return;
     [1, total - 1].forEach((step) => {
       const src = imageLists[(activeIndex + step) % total]?.[0]?.src;
-      if (src) new window.Image().src = getAssetUrl(src);
+      if (src) new window.Image().src = prefetchImageUrl(src);
     });
   }, [activeIndex, imageLists]);
 

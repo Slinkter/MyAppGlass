@@ -2,6 +2,8 @@
  * Custom Next.js Image loader for MyAppGlass.
  * Handles responsive variants for Firebase Storage covers and local client images.
  */
+import { hasLocalImage, localImageUrl } from "./localImages";
+
 export default function gyaImageLoader({
   src,
   width,
@@ -12,6 +14,11 @@ export default function gyaImageLoader({
 }): string {
   if (!src || src.startsWith('data:') || src.endsWith('.svg')) {
     return src;
+  }
+
+  // Case 0: hay copia local de la foto (Storage o /images)
+  if (hasLocalImage(src)) {
+    return localImageUrl(src, width);
   }
 
   // Case 1: Firebase Storage covers
@@ -59,6 +66,9 @@ export default function gyaImageLoader({
 export function hasImageVariants(src: string): boolean {
   if (!src || src.startsWith("data:") || src.endsWith(".svg")) {
     return false;
+  }
+  if (hasLocalImage(src)) {
+    return true;
   }
   if (src.includes("firebasestorage.googleapis.com") && src.includes("cover.webp")) {
     return true;

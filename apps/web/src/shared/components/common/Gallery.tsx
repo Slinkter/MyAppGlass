@@ -6,6 +6,7 @@
 
 "use client";
 
+import { prefetchImageUrl } from "@/shared/utils/localImages";
 import { Box, Dialog as ChakraDialog } from "@chakra-ui/react";
 import {
     DialogBody,
@@ -121,7 +122,7 @@ const GalleryRoot: React.FC<{
         const preloadImage = (src: string) => {
             if (!src) return;
             const img = new window.Image();
-            img.src = src;
+            img.src = prefetchImageUrl(src);
         };
 
         const indicesToPreload = [

@@ -4,6 +4,7 @@
  * @module shared/hooks/ui
  */
 
+import { prefetchImageUrl } from "@/shared/utils/localImages";
 import { useEffect } from "react";
 
 /** URLs ya solicitadas en esta sesión (evita descargas duplicadas entre componentes). */
@@ -43,7 +44,7 @@ export function useImagePrefetch(urls: ReadonlyArray<string | undefined>): void 
         const img = new window.Image();
         img.decoding = "async";
         img.fetchPriority = "low";
-        img.src = url;
+        img.src = prefetchImageUrl(url);
         inflight.push(img);
       });
     });

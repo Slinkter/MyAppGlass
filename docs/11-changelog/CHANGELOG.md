@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] - Fotos servidas desde el hosting
+
+Rama `feat/imagenes-locales`, sin publicar. No se borró ni modificó nada en Firebase.
+
+### Changed
+- 148 fotos en `apps/web/public/images/opt` (miniatura, celular y escritorio en WebP, 18,6 MB), generadas por `scripts/imagenes-locales.mjs`.
+- El cargador de imágenes usa la copia local; si la foto es nueva o se volvió a subir (cambia el token), usa Storage.
+- Miniatura borrosa mientras carga, y precargas sin Storage.
+
+## [2026-12-21] - Preparación para optimizar imágenes
+
+Sin cambios en el sitio ni en Firebase.
+
+### Added
+- `docs/09-seo-y-contenido/optimizacion-imagenes/`: inventario de 148 imágenes en uso, copia local de originales (fuera de git) y encargo para `agy`.
+- `scripts/recortar-imagenes.mjs`: versiones de escritorio (4:3) y celular (4:5) en WebP sin cortar el producto y sin IA generativa.
+
 ## [2026-12-21] - Página de servicio menos cargada
 
 Rama `feat/ux-servicio-ventana`, sin publicar; pendiente de revisión del dueño. Afecta a todas las páginas de servicio. Verificado con typecheck, lint, pruebas de servicios y navegador (`ventana` a 360 px: de 5866 a 4596 px; `mampara` sin desborde).

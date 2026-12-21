@@ -15,6 +15,10 @@
 
 - **Fotos de la galería de ventana:** recortadas en todos los equipos. Inventario e instrucciones en `docs/09-seo-y-contenido/retoque-fotos-ventana/`; falta aprobar el marco 4:3, autorizar el retoque con IA y confirmar si las de Serie 20 y 3831 son reales.
 
+- **Optimizar imágenes del sitio** (`docs/09-seo-y-contenido/optimizacion-imagenes/`): en curso el lote de inicio; faltan servicios y proyectos, integrar las versiones y decidir sobre Firebase Storage (no borrarlo mientras Firestore y `/admin` lo usen).
+
+- **Fotos locales** (rama `feat/imagenes-locales`): revisar y publicar. Tras publicar fotos nuevas desde `/admin`, correr `pnpm run build && node scripts/imagenes-locales.mjs && pnpm run build`. `/admin` aún sube a Storage: decidir si se cambia.
+
 ## 2. Para publicar (dueño)
 
 1. Restringir por referente HTTP en Google Cloud las claves de Maps, Firebase y reCAPTCHA (`gyacompany.com`, `localhost`).

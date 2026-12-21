@@ -4,6 +4,7 @@
  * @module shared/hooks
  */
 
+import { prefetchImageUrl } from "@/shared/utils/localImages";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { GalleryItem } from "@shared/types/gallery";
 
@@ -75,7 +76,7 @@ export const useGallery = (images: GalleryItem[]): UseGalleryReturn => {
       const src = images[index]?.src;
       if (!src || src === "undefined") return;
       const img = new Image();
-      img.src = src;
+      img.src = prefetchImageUrl(src);
     };
 
     const nextIndex = (safeIndex + 1) % images.length;

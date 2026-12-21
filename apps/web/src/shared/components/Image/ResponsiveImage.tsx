@@ -14,6 +14,7 @@ import Image from "next/image";
 import { Box, BoxProps } from "@chakra-ui/react";
 import { getAssetUrl } from "@/shared/utils/assetUtils";
 import { hasImageVariants } from "@/shared/utils/imageLoader";
+import { blurFor } from "@/shared/utils/localImages";
 
 interface ResponsiveImageProps extends Omit<BoxProps, 'onLoad' | 'onError'> {
   src?: string;
@@ -82,6 +83,7 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = React.memo(
     if (!src) return null;
 
     const resolvedSrc = getAssetUrl(src);
+    const blur = blurFor(resolvedSrc);
     return (
       <Box position="relative" overflow="hidden" bg="bg.subtle" {...restProps}>
         {state.failed ? (
@@ -92,6 +94,8 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = React.memo(
             src={resolvedSrc}
             alt={alt}
             fill
+            placeholder={blur ? "blur" : "empty"}
+            blurDataURL={blur}
             priority={isLCP}
             sizes={sizes}
             style={{ objectFit }}
