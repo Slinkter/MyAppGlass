@@ -41,7 +41,7 @@ describe('MathCaptchaField Component', () => {
     expect(screen.getByText(/Verificación de Seguridad/i)).toBeInTheDocument();
     expect(screen.getByText('¿Cuánto es 7 + 3?')).toBeInTheDocument();
 
-    const input = screen.getByPlaceholderText('Tu respuesta');
+    const input = screen.getByPlaceholderText('Su respuesta');
     expect(input).toBeInTheDocument();
     expect(input).toHaveAttribute('id', 'math-captcha-input');
     expect(input).toHaveAttribute('name', 'mathCaptchaAnswer');
@@ -54,7 +54,7 @@ describe('MathCaptchaField Component', () => {
     expect(refreshBtn).toHaveAttribute('title', 'Cambiar operación');
   });
 
-  it('✅ debe llamar a onChange al montar con valor vacío y el token generado', () => {
+  it('✅ no debe llamar a onChange al montar', () => {
     vi.spyOn(mathCaptchaUtils, 'generateMathChallenge').mockReturnValue({
       numA: 5,
       numB: 4,
@@ -70,8 +70,7 @@ describe('MathCaptchaField Component', () => {
       />
     );
 
-    expect(defaultOnChange).toHaveBeenCalledTimes(1);
-    expect(defaultOnChange).toHaveBeenCalledWith('', 'initial-token-xyz');
+    expect(defaultOnChange).not.toHaveBeenCalled();
   });
 
   it('✅ debe actualizar el valor y emitir onChange con el nuevo valor y token al escribir', () => {
@@ -90,7 +89,7 @@ describe('MathCaptchaField Component', () => {
       />
     );
 
-    const input = screen.getByPlaceholderText('Tu respuesta');
+    const input = screen.getByPlaceholderText('Su respuesta');
     fireEvent.change(input, { target: { value: '6' } });
 
     expect(defaultOnChange).toHaveBeenLastCalledWith('6', 'token-typing-test');
@@ -124,7 +123,6 @@ describe('MathCaptchaField Component', () => {
     );
 
     expect(screen.getByText('¿Cuánto es 4 + 3?')).toBeInTheDocument();
-    expect(defaultOnChange).toHaveBeenCalledWith('', 'token-1');
 
     const refreshBtn = screen.getByRole('button', { name: /Generar nueva operación matemática/i });
     
@@ -165,7 +163,7 @@ describe('MathCaptchaField Component', () => {
       />
     );
 
-    const input = screen.getByPlaceholderText('Tu respuesta');
+    const input = screen.getByPlaceholderText('Su respuesta');
     expect(input).toHaveAttribute('id', 'custom-math-id');
   });
 });

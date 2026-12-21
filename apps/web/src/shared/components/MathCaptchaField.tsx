@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { Box, Flex, HStack, VStack, Text, Input, IconButton, chakra } from "@chakra-ui/react";
 import { RotateCcw, ShieldCheck, AlertCircle } from "lucide-react";
 import { generateMathChallenge, MathChallenge } from "@/shared/utils/mathCaptcha";
@@ -24,19 +24,10 @@ export const MathCaptchaField: React.FC<MathCaptchaFieldProps> = ({
   const [challenge, setChallenge] = useState<MathChallenge | null>(null);
   const [isRotating, setIsRotating] = useState(false);
 
-  // Última versión de value/onChange, para leerla en el efecto de montaje sin re-ejecutarlo.
-  const latestRef = useRef({ value, onChange });
+  // Genera el reto tras la hidratación. El token llega al padre junto con la respuesta
+  // (handleInputChange) o al cambiar de operación: sin respuesta no hay nada que validar.
   useEffect(() => {
-    latestRef.current = { value, onChange };
-  });
-
-  // Tras la hidratación genera el reto y emite su token al padre, para que el token
-  // nunca quede vacío mientras el campo ya muestra una pregunta.
-  useEffect(() => {
-    const first = generateMathChallenge();
-    setChallenge(first);
-    const { value: currentValue, onChange: emit } = latestRef.current;
-    emit(currentValue, first.token);
+    setChallenge(generateMathChallenge());
   }, []);
 
   const refreshChallenge = useCallback(() => {
