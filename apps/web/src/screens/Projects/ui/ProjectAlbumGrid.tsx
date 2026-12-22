@@ -85,7 +85,7 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
   if (items.length === 0) return null;
 
   return (
-    <VStack align="stretch" gap={4} w="full" mt={4}>
+    <VStack align="stretch" gap={4} w="full">
       <HStack justify="space-between" align="center" flexWrap="wrap" gap={2}>
         <Heading
           as="h2"
@@ -105,8 +105,8 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
       </HStack>
 
       <SimpleGrid
-        columns={{ base: 2, sm: 3, lg: 4 }}
-        gap={{ base: 3, md: 4 }}
+        columns={{ base: 2, sm: 3 }}
+        gap={{ base: 3, md: 3.5 }}
         w="full"
         gridAutoFlow="dense"
       >
@@ -117,16 +117,16 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               key={item.id}
               as="button"
               onClick={() => setSelectedIndex(idx)}
-              gridColumn={isHero ? { base: "span 2", lg: "span 2" } : undefined}
-              gridRow={isHero ? { lg: "span 2" } : undefined}
+              gridColumn={isHero ? { base: "span 2", sm: "span 2" } : undefined}
+              gridRow={isHero ? { sm: "span 2" } : undefined}
               position="relative"
               overflow="hidden"
               borderRadius="card"
               bg="bg.subtle"
               border="1px solid"
               borderColor="border.default"
-              aspectRatio={isHero ? { base: "16 / 10", lg: "auto" } : "4 / 3"}
-              h={isHero ? { lg: "full" } : undefined}
+              aspectRatio={isHero ? { base: "4 / 3", sm: "auto" } : "4 / 3"}
+              h={isHero ? { sm: "full" } : undefined}
               minH="44px"
               cursor="pointer"
               transition="transform 0.2s ease"
@@ -137,8 +137,8 @@ export const ProjectAlbumGrid: React.FC<ProjectAlbumGridProps> = ({
               <Image
                 src={localImageUrl(item.thumbSrc, 800)}
                 alt={item.alt}
-                position={isHero ? { lg: "absolute" } : undefined}
-                inset={isHero ? { lg: 0 } : undefined}
+                position={isHero ? { sm: "absolute" } : undefined}
+                inset={isHero ? { sm: 0 } : undefined}
                 w="full"
                 h="full"
                 objectFit="cover"
