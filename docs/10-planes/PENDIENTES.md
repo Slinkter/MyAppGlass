@@ -3,13 +3,14 @@
 > **Única lista de trabajo abierto.** Cuando se abre un trabajo, se anota aquí; cuando se termina, se borra de aquí y se registra en `11-changelog/CHANGELOG.md`.
 > Preguntas detalladas al dueño (con ayuda y ejemplos): `PREGUNTAS-PENDIENTES.md`.
 >
-> Última revisión: 2026-12-21, rama `feat/dark-titanium-ux-polish`.
+> Última revisión: 2026-12-22, rama `main`.
 
 ---
 
 ## 1. Urgente
 
-- **Producción sin actualizar:** `gyacompany.com/vidrieria/surco` responde 200 (2026-12-21); falta el deploy de hosting.
+- **Reglas de Firestore sin desplegar** (comprobado el 2026-12-22): producción aún permite crear `presupuestos_solicitados` y avanzar `contadores/presupuesto-{año}` sin sesión, y acepta como admin a quien tenga `users/{uid}.role == 'admin'`. El repo exige el claim `role: 'admin'`: asignar los claims en producción **antes** de desplegar las reglas, o el panel pierde el acceso.
+- **CI, job de reglas:** corregido en `ci.yml` (Java 25, Node 24, `firebase-tools@16.0.1`); falta commit, push y ver la corrida en verde.
 
 - **Revisar en local la página de servicio** (`feat/ux-servicio-ventana` ya en `main`, pulida en `feat/dark-titanium-ux-polish`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
 
@@ -25,13 +26,12 @@
 2. Verificar el mapa en local con `?debug=1` tras reiniciar `pnpm run dev`.
 3. Dejar una sola línea en `.env` para `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL` y `NEXT_PUBLIC_STATUS_API_URL` (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` ya tiene una sola).
 4. Revisar en pantalla: radios nuevos, tarjeta de proyecto, héroe oscuro, `SplitProjectRow`, prototipos de ubicación (360 y 1280 px), `/design-system` en modo oscuro y la tarjeta de obra del mapa.
-5. Deploy de hosting: `pnpm run deploy:hosting`.
-6. Actualizar los artículos del blog en Firestore (colección `blogPosts`): conservan el texto anterior ("12 años", Indecopi, cifras borradas). Opciones: editarlos desde `/admin/blog` (recomendada) o agregar `--actualizar` a `scripts/migrate-blog-to-firestore.mjs`, con respaldo previo. Escribir en producción requiere autorización.
+5. Actualizar los artículos del blog en Firestore (colección `blogPosts`): conservan el texto anterior ("12 años", Indecopi, cifras borradas). Opciones: editarlos desde `/admin/blog` (recomendada) o agregar `--actualizar` a `scripts/migrate-blog-to-firestore.mjs`, con respaldo previo. Escribir en producción requiere autorización.
 
 ## 3. Trabajo técnico (Claude), sin decisiones previas
 
 - **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-13 (`Serie 3831`, requiere confirmar si debe mostrarse). *(Cerrados en `feat/dark-titanium-ux-polish`: UX-12, UX-14, UX-16, UX-17 en `/blog`, UI-07 adorno `S/.` y dropzone, UI-09, UI-10, UI-11).*
-- **Home en móvil (360 px, CPU 4x):** secciones bajo el pliegue diferidas (`next/dynamic` + `content-visibility: auto`) y pesos de `Lora` recortados a `700`; medir de nuevo en Lighthouse/Playwright móvil (la animación del H1 requiere decisión del dueño).
+- **Home en móvil (360 px, CPU 4x):** (secciones diferidas y `Lora` 700 ya hechos) falta medir de nuevo en Lighthouse/Playwright móvil (la animación del H1 requiere decisión del dueño).
 - **Descarga del PDF** de presupuestos contra Storage real: sin verificar (requiere acceso a producción).
 - **Nota interna** separada de "Notas para el cliente" (baja prioridad; toca schema/callable en functions).
 - **404 de precarga:** comparar con `main` tras desplegar o en build local.
@@ -44,7 +44,7 @@
 - Recargo 5 % por tarjeta, anulación y vencimiento (A2, A3).
 - **PDF:** confirmar cuentas BBVA, QR, dirección ("Av. Los Fresnos 1250" o "Mz H Lt 16"), forma de pago, plazo y hex exactos de Figma (`docs/06-presupuestos/diseno-hoja-figma.md`).
 - **`costPrice`** es de lectura pública: moverlo a una colección solo admin (A5).
-- **Acceso a `/presupuesto`:** endurecer `presupuestos_solicitados` para que no se cree sin sesión. UX-01, 02, 07–10 y UI-06, 10, 14 (2026-12-15) esperan a que se abra al cliente.
+- **Acceso a `/presupuesto`:** `presupuestos_solicitados` ya está restringido a admin en el repo (falta desplegar las reglas, ver Urgente). UX-01, 02, 07–10 y UI-06, 10, 14 (2026-12-15) esperan a que se abra al cliente.
 - **Motivo de cada cambio de estado:** toca `cambiarEstadoPresupuesto` en functions.
 - **"Mis presupuestos" en `/mi-cuenta`** (B6): reglas nuevas, guardar el `uid` y leer el formato antiguo (`params`) y el v2.
 - **Despliegue del módulo**, con autorización y en este orden: functions → claims en producción (`--apply --prod`) → hosting → reglas.

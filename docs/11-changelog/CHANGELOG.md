@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-22] - Job de reglas en CI y revisión de pendientes
+
+### Fixed
+
+- `.github/workflows/ci.yml`, job `Firestore & Storage Rules`: fallaba porque `firebase-tools@latest` (16) exige Java 25 y se instalaba Java 21. Ahora usa Java 25, Node 24 y `firebase-tools@16.0.1` fijado. Las pruebas de reglas pasan en local (93/93 y smoke, con `firebase-tools` 15.38.1 y Java 21); falta verlo en GitHub.
+
+### Verified
+
+- Hosting desplegado: `/vidrieria/surco` y `/vidrieria/san-borja` responden 301 a `/vidrieria/la-molina`.
+
 ## [2026-12-21] - Cierre de pendientes técnicos pre-merge (`feat/dark-titanium-ux-polish`)
 
 Rama `feat/dark-titanium-ux-polish`, verificado con `typegen`, `typecheck`, `lint`, `vitest` (`budget-sheet-sin-medidas.test.ts`, 9/9) y `build` (81/81 páginas).
