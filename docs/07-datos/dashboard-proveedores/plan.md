@@ -2,7 +2,7 @@
 
 ## Contexto
 
-El cotizador (Fases 0 a 7) y el CRUD de servicios y proyectos ya están hechos. Lo que quedó abierto en `docs/10-planes/PENDIENTES.md` y `docs/10-planes/tareas.md` es conectar el panel con el backend de proveedores (proyecto aparte en WSL, `proveedor_info`, FastAPI en `localhost:8000`) para dos cosas: armar pedidos de compra sin salir del panel y crear los sistemas de cada servicio a partir de los catálogos.
+El cotizador (Fases 0 a 7) y el CRUD de servicios y proyectos ya están hechos. Lo que quedó abierto en `docs/10-planes/PENDIENTES.md` y `docs/99-archivo/planes-cerrados/tareas.md` es conectar el panel con el backend de proveedores (proyecto aparte en WSL, `proveedor_info`, FastAPI en `localhost:8000`) para dos cosas: armar pedidos de compra sin salir del panel y crear los sistemas de cada servicio a partir de los catálogos.
 
 Decisiones del dueño en esta sesión:
 
@@ -89,7 +89,7 @@ Leyenda: `H` Haiku, `S` Sonnet. `∥` indica que la tarea corre en paralelo con 
 ### Fase 2. Estudio de catálogos y sistemas en borrador (en paralelo con la Fase 1)
 
 - [ ] 2.1 `S` ∥ Estudio de **ventanas, mamparas y puertas de aluminio**: sistemas, alias por proveedor, perfiles y accesorios, con documento y página de origen. Entrega: `docs/07-datos/dashboard-proveedores/sistemas-aluminio.md`.
-- [ ] 2.2 `S` ∥ Estudio de **ducha, parapeto, baranda, puerta de vidrio y frenos** (Corrales y Favitem, más lo descrito en `docs/10-planes/tareas.md`). Entrega: `sistemas-templado-acero.md`.
+- [ ] 2.2 `S` ∥ Estudio de **ducha, parapeto, baranda, puerta de vidrio y frenos** (Corrales y Favitem, más lo descrito en `docs/99-archivo/planes-cerrados/tareas.md`). Entrega: `sistemas-templado-acero.md`.
 - [ ] 2.3 `H` ∥ Estudio de **techos, celosías, espejos y vidrios** (Eduhg y fichas de HPD Glass, documentos chicos). Entrega: `sistemas-otros.md`.
 - [ ] 2.4 `H` ∥ `entities/system/model/index.ts`: `serviceSlug`, `nombre`, `aliases: [{ proveedor, denominacion }]`, `tipoApertura`, `perfiles`, `accesorios: [{ proveedor, cod }]`, `vidrio`, `descripcion`, `fuente`, `estado: 'borrador' | 'publicado'`, `pricePending: true`. Más `api/systemsRepository.ts` y `api/useSystems.ts`.
 - [ ] 2.5 `H` `entities/system/api/seedSystems.ts` con los resultados de 2.1 a 2.3 (patrón: `entities/service/api/approvedNewServices.ts`): crea solo los que no existan, todos en `borrador`. Un archivo de datos por estudio para repartirlo entre 3 agentes.

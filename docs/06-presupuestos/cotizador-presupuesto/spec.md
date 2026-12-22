@@ -1,6 +1,6 @@
 # Spec: Cotizador de presupuesto (flujo servicio → `/presupuesto`)
 
-> Estado: **histórico (flujo público cerrado)** · Actualizado: 2026-12-17. Fuente: `docs/10-planes/tareas.md` + lectura del repo del 2026-11-11.
+> Estado: **histórico (flujo público cerrado)** · Actualizado: 2026-12-17. Fuente: `docs/99-archivo/planes-cerrados/tareas.md` + lectura del repo del 2026-11-11.
 > Spec vigente del cotizador del cliente (incluye el estado del prototipo y el bloqueo de acceso): [`../especificaciones/cotizador-cliente.md`](../especificaciones/cotizador-cliente.md). Las respuestas del dueño de §10 siguen siendo la referencia de precios y reglas del motor.
 > Convención: lo que el dueño no dijo queda como **[PENDIENTE]** y no se inventa (lista en §11).
 

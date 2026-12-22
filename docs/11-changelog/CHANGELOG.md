@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-22] - Reorganización de `docs/`
+
+### Changed
+
+- Planes ya ejecutados fuera de `10-planes/`, a `99-archivo/planes-cerrados/`: `tareas.md` (notas del dueño que dieron origen al cotizador), `plan-correcciones-ux-navegacion` (100 % completado), `plan-trabajo-crm-y-diseno-gemini` (CRUD de servicios y proyectos ya hecho), `informe-tecnico-cotizador-2026-11-12` (fases 0 a 7 completadas) y `reporte-estado-2026-11-11`.
+- `docs/gya/presupuestos/corpus.jsonl` movido a `06-presupuestos/corpus/`; se eliminó la carpeta `docs/gya/`, que era de antes de la reforma.
+- `07-datos/README-gya.md` pasó a `07-datos/README.md` con rutas y estado actuales (manual de marca v2).
+- `docs/README.md`: índice actualizado a las carpetas reales.
+- Referencias corregidas en `dashboard-proveedores/`, `cotizador-presupuesto/` y `.claude/agents/copy-vidrieria.md` (esta última apuntaba a `docs/claude/` y `docs/marca/`, que ya no existen).
+
 ## [2026-12-22] - Job de reglas en CI y revisión de pendientes
 
 ### Fixed

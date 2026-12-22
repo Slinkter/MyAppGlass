@@ -6,7 +6,7 @@ Fuentes:
 - Corrales (`docs/07-datos/proveedores/corporacion_corrales_base_conocimiento.md`, abreviado COR). Sección PDF "Kit box y accesorios para ducha" en líneas 22742-22800 y "Accesorios para cristales templados" y "Frenos hidráulicos" en 22130-22275. Listado SKU en 27590-28030.
 - API local `http://localhost:8000/productos?categoria=...`, categorías: "Kit Box - Accesorios" (13), "Frenos De Piso" (8), "Accesorios Para Templado" (18), "Bridas Y Canoplas" (33), "Jaladores Y Tiradores" (8), "Chapas Para Puertas Y Vitrinas" (12). Todos los resultados son de `corporacion_corrales`.
 - Favitem (`docs/07-datos/proveedores/favitem_base_conocimiento.md`, 202 líneas): solo menú web, sin SKU, sin fichas técnicas.
-- Contexto del dueño: `docs/10-planes/tareas.md` línea 1.
+- Contexto del dueño: `docs/99-archivo/planes-cerrados/tareas.md` línea 1.
 - Pista no fiable: `docs/07-datos/gemini-data/proveedores/catalogo-proveedores-servicios.ts`. No se usó como dato.
 
 Hallazgo general: los catálogos tienen accesorios sueltos, no sistemas armados. Ninguno nombra "sistema europeo", "sistema español", "parapeto", "baranda de acero", "spider" ni "zócalo" de puerta de vidrio (el único zócalo es de cerrojo). Favitem lista categorías (Accesorios para vidrio, Accesorios para baranda, Kit de puerta de ducha, Jaladores, Cerraduras, Freno hidraúlico) pero sin productos.

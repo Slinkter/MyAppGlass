@@ -92,5 +92,5 @@ El coordinador muestra al dueño el diff de `firestore.rules` y de `apps/functio
 ## Fuera de este plan
 
 - Otros sistemas (Serie 25, 35, 62, Acústica, PVC) y otras categorías: repiten las fases 3 a 5 con sus reglas.
-- Revisión que pide `docs/12-auditorias/REPORTE-CLAUDE-OPUS.md`.
+- Revisión que pide `docs/99-archivo/planes-cerrados/reporte-estado-2026-11-11.md`.
 - Push de `main` y deploy.
