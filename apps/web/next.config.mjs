@@ -51,6 +51,7 @@ const nextConfig = {
     optimizePackageImports: [
       '@chakra-ui/react',
       'lucide-react',
+      'motion',
       'next-themes',
       'zod',
     ],

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import * as m from "motion/react-m";
 import {
   Box,
   Container,
@@ -24,6 +25,8 @@ export interface ServicePageLayoutProps {
   /** Slug del servicio; decide si el CTA va al cotizador o a WhatsApp. */
   serviceSlug?: string;
 }
+
+const SERVICE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
   pageData,
@@ -100,15 +103,32 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
       >
         <VStack gap={{ base: "12", md: "16" }} align="stretch">
           <VStack gap={{ base: "4", md: "5" }} align="stretch">
-          <ServiceHeader title={headingTitle} />
+          <m.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: SERVICE_EASE }}
+          >
+            <ServiceHeader title={headingTitle} />
+          </m.div>
 
-          <SystemSelector
-            systems={systems}
-            activeIndex={activeIndex}
-            onSelect={handleSelect}
-          />
+          <m.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, delay: 0.05, ease: SERVICE_EASE }}
+          >
+            <SystemSelector
+              systems={systems}
+              activeIndex={activeIndex}
+              onSelect={handleSelect}
+            />
+          </m.div>
 
           {/* La foto va a todo el ancho en móvil: anula el margen lateral de RootShell. */}
+          <m.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.38, delay: 0.09, ease: SERVICE_EASE }}
+          >
           <Box mx={{ base: "-6", md: "0" }}>
           <ServiceHeroStage
             key={activeSystemLabel}
@@ -131,11 +151,17 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
             onNextSystem={() => handleSelect((activeIndex + 1) % systems.length)}
           />
           </Box>
+          </m.div>
 
 
           </VStack>
 
-          <Box key={activeSystemLabel} className="service-swap">
+          <m.div
+            key={activeSystemLabel}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.14, ease: SERVICE_EASE }}
+          >
             <ServiceSpecsSection
               specs={specs}
               serviceTitle={pageTitle}
@@ -143,7 +169,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
               activeSystemName={activeSystemLabel}
               systemSheet={activeSystemSheet}
             />
-          </Box>
+          </m.div>
 
           <ServiceFaqSection faqs={faqs} serviceTitle={pageTitle} />
 

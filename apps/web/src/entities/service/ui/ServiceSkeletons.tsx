@@ -4,15 +4,15 @@ import React from "react";
 import { Box, Container, Grid, GridItem, VStack } from "@chakra-ui/react";
 import { Skeleton, SkeletonText } from "@/shared/ui/skeleton";
 
-/** Tarjetas fantasma de la lista de servicios (misma altura que ServiceCard). */
+/** Tarjetas fantasma de la lista de servicios (misma proporción 4:5 que ServiceCard). */
 export const ServiceCardSkeletons: React.FC<{ count?: number }> = ({ count = 6 }) => (
   <>
     {Array.from({ length: count }).map((_, i) => (
       <Skeleton
         key={i}
         w="full"
-        h={{ base: "260px", sm: "280px", md: "310px" }}
-        borderRadius="modal"
+        aspectRatio="4 / 5"
+        borderRadius="card"
       />
     ))}
   </>

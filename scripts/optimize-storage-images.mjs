@@ -71,6 +71,7 @@ async function processLocalImages() {
     // If image > 120 KB, step down quality to meet the <= 120 KB requirement
     let quality = 75;
     let mainOptimized = await sharp(originalBuf)
+      .rotate()
       .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
       .webp({ quality, effort: 6 })
       .toBuffer();
@@ -78,6 +79,7 @@ async function processLocalImages() {
     while (mainOptimized.length > 120 * 1024 && quality > 50) {
       quality -= 3;
       mainOptimized = await sharp(originalBuf)
+        .rotate()
         .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
         .webp({ quality, effort: 6 })
         .toBuffer();
@@ -264,6 +266,7 @@ async function processStorageImages({ soloVariantes = false } = {}) {
 
     // 1) cover.webp (max 1600px inside, withoutEnlargement, quality 75, effort 6)
     const buf1600 = await sharp(originalBuf)
+      .rotate()
       .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 75, effort: 6 })
       .toBuffer();
@@ -276,6 +279,7 @@ async function processStorageImages({ soloVariantes = false } = {}) {
     const makeVariant = async (width, quality) => {
       if (esCopia(width)) return originalBuf;
       return sharp(originalBuf)
+        .rotate()
         .resize({ width, withoutEnlargement: true })
         .webp({ quality, effort: 6 })
         .toBuffer();

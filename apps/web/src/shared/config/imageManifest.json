@@ -1,31 +1,4 @@
 {
- "/images/clients-building.webp": {
-  "n": "clients-building-367727",
-  "w": [
-   240,
-   800,
-   869
-  ],
-  "b": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACwBACdASoQAB0APu1mq04ppaQiMAgBMB2JYwCsAagZnrt9kzJvv7b1a1+rZU4AAP7FW5w2VkbbaaV0Ci5rRPonYx55tS6K5JZmRkXAezeUFwK1o5J0P8n2oxpIiN1PGFM+Fx3PVVfJW4n8s4ALxgSanOvRKqpp/ZY/P+DqhOnrqjgOfiH4/wnGO/+A/ziO0LfP8078ZkM/UYMUY97h8F71sSEruMOAD+W0YWqVrxa8v27Sikgzlt1m2t9miss7Exr2d2LP+GwEwUAA"
- },
- "/images/clients-sectorhogar.webp": {
-  "n": "clients-sectorhogar-d3fca0",
-  "w": [
-   240,
-   800,
-   1272
-  ],
-  "b": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoQABQAPu1iqU2ppaQiMAgBMB2JYwBUQoeiMNIbFxJX6vDtBXYAAP7ThNZ9UTHBkl+P9HKbRngWQcxxE4p8A9+ozLq0MIGMLYUwMP+uQFnz0kzcTm8ul1i1Sb+VnwIOrkw+kLgTu4thraFy7aZEZ7wA"
- },
- "/images/clients-sectoroffices.webp": {
-  "n": "clients-sectoroffices-58b484",
-  "w": [
-   240,
-   800,
-   1068
-  ],
-  "b": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQAAJ9cuHAGqTyMYRgAD3sMieHgExD86AFTybnsBFqgeLGacqqDvdcAZauEDZ0fYrUkUZoUaVMiXesxN+Fm6v9UwzHyGykZILiwQKtKAubOOzf/xY+rO+z6So/Dbt0Sr7HKYLQuXJDT5NFueyicnCIuAAAA=="
- },
  "/images/home-img_t01.webp": {
   "n": "home-img-t01-6a8ee7",
   "w": [
@@ -904,45 +877,45 @@
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAwAA4BaJZACdH8AGAN5wtp/CZAA/rYVQJzvig1K+NyaJ01ske90knY9wONfHHukJq2IWhxX8wliXufUKJX6KfIrrnl81dYBOAAA"
+  "b": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoQABUAPu1kqU2ppaOiMAgBMB2JQBWD+ABV62QruJMAUn0AAPlzb11rf2B9n5pwBffW2gmTiSGuH9ZRo7WCoNiId4j4lVE8Ig81cKZaWEHoP4flMpWTXNmxWy7s5uw0uNwLUuS91DuXR+3BING7i4dax1oQCOk2AAA="
  },
  "services/pserie/gallery/services-products-12.PuertaS-IMG_9735.webp|8b785c27-da5f-41f9-ad6a-11f4c06196a9": {
   "n": "services-pserie-gallery-services-products-12-puertas-img-9735-751d7b",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAgCdASoQAAwAA4BaJZgCdH8AGBYOqoQiXQAA/phNRhs7PTUsbylbgwh6PGJpBPoYGePx/ukJq2H4L2B+TJS3fG6sXM37vflEI2ljN4CAAA=="
+  "b": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoQABUAPu1kqU2ppaQiMAgBMB2JQBWD+ABV4vbMLhnmBXGUQADie/O+pib5QWvGS3gK2UR6r1hWb2el1wMD3YkJh0GdJrbuYbeYSj49t0tK9IrLPzF6hexILMrPw99JHcaeGxLlB40O8utiynseO3FfP8t+OKcMAAA="
  },
  "services/pserie/gallery/services-products-12.PuertaS-IMG_9736.webp|1592ac89-7b39-4555-b9ad-8cc7fa9daecf": {
   "n": "services-pserie-gallery-services-products-12-puertas-img-9736-c3b243",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAwAA4BaJZACdAEPCCj6XJxAAP7TMOnz3YMbDYV9/m0/HxajHQy7G3fRV8BejentsIsImNWK2YYHjdjd4EzLjBwAAA=="
+  "b": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoQABUAPu1kqk4ppaQiMAgBMB2JQBOgBA/xV1uWXP/+7mAA/KGMCRdCDZTObIyHch+JFq9tTUaiHH8q2soGsGF3QqFDyW/ef6+QSjNHVu3F0rtXFPG/HaJ72dMhIAAA"
  },
  "services/pserie/gallery/services-products-12.PuertaS-IMG_9737.webp|32548c7b-0a5b-4a65-8db7-45b59024a144": {
   "n": "services-pserie-gallery-services-products-12-puertas-img-9737-fadc6d",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwAA4BaJYgCdAEK0Z9UAAD+sH3GL1PSC4P+oJoND5WB+ctAn5pSJSMWl7AB4+Z+biXDqzCT+IRF7V8yD374AAA="
+  "b": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgBA/xtyWcy00U6WWQAPgfMd0TvBVxxzZMbvsvjMg6f8utCEb6z1qGFf494m5VIUd1loweJFHBSZuAcbxbBT3jdnY99t0YVC4AAAA="
  },
  "services/pserie/gallery/services-products-12.PuertaS-IMG_9738.webp|84dd10cd-1691-4960-bb93-f067418dcc45": {
   "n": "services-pserie-gallery-services-products-12-puertas-img-9738-dadeb6",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwAA4BaJaACdAENZXcMo6AA/udjtSv49uP2zHShjrpdGGrZEH5i56Fxq5BeuuH/o/SJu86Q6/yAN9Yeby2PRZA1yD4J5QAAAA=="
+  "b": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABUAPu1kqk4ppaQiMAgBMB2JQBYdg8LVeFIp08kkAAD+xYO3oefGCQf+SpIcOCdwk/H4BQ9F9nEJJFMw/XTy3lZNCfnX9fNoOOezHYW4G8ufvsltJ0+hmWerSRgAAAA="
  },
  "services/pserie/gallery/services-products-12.PuertaS-IMG_9739.webp|0e3d4b35-b521-4837-ab53-e4d88ba92814": {
   "n": "services-pserie-gallery-services-products-12-puertas-img-9739-177242",
@@ -966,36 +939,36 @@
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwAA4BaJZwAApwfAjkw7gAA/uNBfmhAym3uGnqFW0D422Ve6VfxpueajW3ybWWl7L0ut8qGYnp43pTgcAAA"
+  "b": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoQABUAPu1kqU2ppaQiMAgBMB2JZwBTAAflydAX8tZJFu5uQgAAzJLalpQm1G1V+OkpaxDavncnGWbl0qtlYRCqvQxYfGvZWkPt/AFzEPHu9vLMpQfcqcH1ZO0hl3O0fO1NnIn4UU/vCAAA"
  },
  "services/pvidrio/gallery/services-products-11.PuertaV-IMG_1999.webp|70c7f548-0057-4318-ad7f-6ff79916a082": {
   "n": "services-pvidrio-gallery-services-products-11-puertav-img-1999-f02e72",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAwAA4BaJZwAAjrRjAbVyAD+1DutOIWHzd53ouP4SIibeM+oqDS2+MU+K4hBkAGkzn2A4OAgAA=="
+  "b": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoQABUAPu1kqU4ppaOiMAgBMB2JZwDMHCFMkNc6UJlPAEAA/q9xz9tZ5qxAQwyPCHpzTz56HPvToNwZza2f2v1c09Zi/dMsnuE294r8DzA/ExYJuaDtzCK5VOgAAA=="
  },
  "services/pvidrio/gallery/services-products-11.PuertaV-IMG_2008.webp|0187af99-b48f-44e1-85a0-ffaf444b1a7b": {
   "n": "services-pvidrio-gallery-services-products-11-puertav-img-2008-92ad09",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAwAA4BaJZwAAqpORAYyxoJAAP61q1wV8o73ZLAgLboc+Pe7d35IaocMFHKvGj7xC/v69g5CJZeAgAA="
+  "b": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoQABUAPu1iqk4ppaQiMAgBMB2JZwDG9CBTKqQLly8FRa4hbQAA/rPxBWKVYsBbVAy3d/WPXy+waxUL02Bnf76//r7dTg7eD9XBOCvat7RmcGYWh8oTosJgjoAAAA=="
  },
  "services/pvidrio/gallery/services-products-11.PuertaV-IMG_20220212_104555.webp|367e522d-b7fc-40d1-ba02-865e5a1a4d69": {
   "n": "services-pvidrio-gallery-services-products-11-puertav-img-20220212-104555-a2c0b0",
   "w": [
    240,
    800,
-   1600
+   1440
   ],
-  "b": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAwAA4BaJYwCdADu3qQi+gAA/SVWRkNBCyuF7FbUO5hb838Re3VZ5PzRYGzFcs3cTNUknAaWvQxEj1fuszYBICwAAA=="
+  "b": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwC7ABkN8nWd5WIoJAAAzCXV8haeeNHOEV3Ls5Vi5iWN/YNcjnv9rFK7+Fu0Hpkc1znB0i8u9GYLOrPfyQFKNh0bFGXS9uwYsUsAAAA="
  },
  "services/pvidrio/gallery/services-products-11.PuertaV-IMG_4534.webp|9a14ff01-fd89-45ff-9d36-c75261f2e3ff": {
   "n": "services-pvidrio-gallery-services-products-11-puertav-img-4534-5dc9b8",

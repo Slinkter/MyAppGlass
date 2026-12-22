@@ -4,14 +4,14 @@ import React from "react";
 import { Box, Container, VStack } from "@chakra-ui/react";
 import { Skeleton, SkeletonText } from "@/shared/ui/skeleton";
 
-/** Tarjetas fantasma de la lista de proyectos. */
+/** Tarjetas fantasma de la lista de proyectos (misma proporción 4:5 que ProjectCardContent). */
 export const ProjectCardSkeletons: React.FC<{ count?: number }> = ({ count = 6 }) => (
   <>
     {Array.from({ length: count }).map((_, i) => (
       <Skeleton
         key={i}
         w="full"
-        h="360px"
+        aspectRatio="4 / 5"
         borderRadius="card"
       />
     ))}
