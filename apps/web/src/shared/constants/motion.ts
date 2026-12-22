@@ -70,11 +70,11 @@ export const MOTION_BUDGET = {
  * "hacia adelante/atrás" marcada; el resto de navegaciones es un fundido sin movimiento.
  */
 export const VIEW_TRANSITION = {
-  exitMs: DUR_MS.fast,
-  enterMs: DUR_MS.toggle,
-  moveMs: MOTION_BUDGET.maxDurationMs,
-  slidePx: 30,
-  easeMove: EASE_SOFT,
+  exitMs: 160,
+  enterMs: 260,
+  moveMs: 320,
+  slidePx: 24,
+  easeMove: EASE_REVEAL,
 } as const;
 
 /** Variables CSS globales generadas desde las constantes de este archivo. */

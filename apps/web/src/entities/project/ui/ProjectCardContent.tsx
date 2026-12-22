@@ -94,6 +94,7 @@ const ProjectCardContent: React.FC<ProjectCardContentProps> = React.memo(
             hit-testing de pseudo-elementos (que fallaba al pulsar con la tarjeta en movimiento). */}
         <RouterLink
           href={href}
+          transitionTypes={["nav-forward"]}
           aria-label={`Ver la obra completa: ${residencial}${locationAndYear ? `, ${locationAndYear}` : ""}`}
           style={{ display: "block", color: "inherit", textDecoration: "none" }}
         >

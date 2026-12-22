@@ -52,6 +52,28 @@ export const CONTACT_NAV_ITEM: NavItem = {
 };
 
 /**
+ * Servicios destacados compartidos entre el menú móvil y el pie de página,
+ * siguiendo el mismo orden y nombres canónicos de `OFFICIAL_SERVICE_SLUGS`.
+ */
+export const FEATURED_SERVICE_SLUGS = [
+  "ventana",
+  "mampara",
+  "ducha",
+  "parapeto",
+  "baranda",
+  "techo",
+] as const;
+
+export const FEATURED_SERVICE_NAV_ITEMS: NavItem[] = [
+  { label: "Ventana", href: "/servicios/ventana" },
+  { label: "Mampara", href: "/servicios/mampara" },
+  { label: "Box de Ducha", href: "/servicios/ducha" },
+  { label: "Parapeto", href: "/servicios/parapeto" },
+  { label: "Baranda", href: "/servicios/baranda" },
+  { label: "Techo", href: "/servicios/techo" },
+];
+
+/**
  * Enlaces para la columna principal del footer: incluye las 4 secciones principales,
  * Contacto y Mi cuenta.
  */

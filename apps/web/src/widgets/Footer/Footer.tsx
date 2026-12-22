@@ -31,7 +31,7 @@ import LibroReclamacionesIcon from "@/assets/libro.svg";
 import logoGYA from "@/assets/branding/logosvg.svg";
 import React from "react";
 import type { ElementType, ReactNode } from "react";
-import { FOOTER_EXPLORE_ITEMS } from "@/shared/config/navItems";
+import { FEATURED_SERVICE_NAV_ITEMS, FOOTER_EXPLORE_ITEMS } from "@/shared/config/navItems";
 import { companyData } from "@/shared/config/companyData";
 
 import { WhatsAppIcon } from "@/shared/components/icons/WhatsAppIcon";
@@ -47,11 +47,8 @@ interface FooterRowProps {
 }
 
 const SITELINKS_ITEMS = [
-    { label: "Ventana", href: "/servicios/ventana" },
-    { label: "Mampara", href: "/servicios/mampara" },
-    { label: "Baranda", href: "/servicios/baranda" },
-    { label: "Techo", href: "/servicios/techo" },
-    { label: "Box de Ducha", href: "/servicios/ducha" },
+    ...FEATURED_SERVICE_NAV_ITEMS,
+    { label: "Ver todos los servicios", href: "/servicios" },
     { label: "Blog Técnico", href: "/blog" },
     { label: "Cotizaciones y Contacto", href: "/contacto" },
 ];

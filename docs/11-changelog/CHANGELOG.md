@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-21] - Cierre de pendientes técnicos pre-merge (`feat/dark-titanium-ux-polish`)
+
+Rama `feat/dark-titanium-ux-polish`, verificado con `typegen`, `typecheck`, `lint`, `vitest` (`budget-sheet-sin-medidas.test.ts`, 9/9) y `build` (81/81 páginas).
+
+### Changed
+- **UX-12 (listas de servicios unificadas):** fuente única `FEATURED_SERVICE_SLUGS` / `FEATURED_SERVICE_NAV_ITEMS` en `shared/config/navItems.ts` compartida por `ServicesAccordion.tsx` (menú móvil) y `Footer.tsx`, alineada al orden canónico de `OFFICIAL_SERVICE_SLUGS`.
+- **Home móvil (`HomeView.tsx`):** secciones bajo el pliegue (`ProjectsList`, `ClientsSection`, `StoreSection`) cargadas con `next/dynamic` (conservando SSR en export estático) y `content-visibility: auto` + `contain-intrinsic-size` en las secciones secundarias.
+- **Hoja web de presupuesto (`BudgetSheetPage1.tsx`, `SheetParts.tsx`):** `ResizeObserver` sobre Hoja 1 calcula cuántas páginas A4 ocupa (`Hoja 1–N de M` si excede 1 A4) y desplaza automáticamente la numeración de las hojas de anexo.
+- **Optimización de componentes:** `ProjectCarousel` (`React.memo` y estilos estáticos precalculados), `ProjectDetail` (galería deduplicada O(n) con `useMemo`/`Set` y callbacks estables), `OrderDraftContext` (totales en una sola pasada `useMemo` y callbacks `addItem`/`submitOrder` estables vía ref sincronizado en `useEffect`), y `PrototypeTimeline` (`React.memo`, agrupación O(P) con `Map` y `toggleMap` estable).
+- **Recetas del tema (`field.recipe.ts`, `badge.recipe.ts`):** retiradas variantes `studio*` sin uso y unificados los alias `state*` de `Badge` sobre las definiciones `chip*`.
+- **CI (`.github/workflows/ci.yml`):** añadidos el job `rules` (pruebas de reglas de Firestore y Storage con emuladores) y el job opcional `e2e` con Playwright (`workflow_dispatch` con `run_e2e: true`).
+
+### Verified
+- `UX-16` (`alt` en tarjetas de proyectos) y desglose de IGV en cotizador (`QuoteTotalsPanel.tsx` / `QuoteSummaryCard.tsx`) confirmados ya implementados.
+
 ## [2026-12-21] - Auditoría y pulido de `/design-system` y Titanio Oscuro
 
 Rama `feat/dark-titanium-ux-polish`, sin publicar. Registro completo en `docs/12-auditorias/2026-12-21-design-system-audit.md`.

@@ -18,8 +18,9 @@ import { SheetVanoDrawing } from "./SheetVanoDrawing";
 const LABEL = { fontSize: rem(12), fontWeight: "600", color: "sheet.soft", letterSpacing: rem(0.4) } as const;
 
 /** Hoja de papel A4 (794 px de diseño). La altura mínima es la de un A4; si el contenido crece, sigue en otra hoja al imprimir. */
-export const SheetPaper: React.FC<React.PropsWithChildren<{ label?: string }>> = ({ children, label }) => (
+export const SheetPaper: React.FC<React.PropsWithChildren<{ label?: string; paperRef?: React.Ref<HTMLDivElement> }>> = ({ children, label, paperRef }) => (
   <Box
+    ref={paperRef}
     className="budget-sheet-page"
     role="group"
     aria-label={label}
@@ -264,7 +265,7 @@ export const SheetSignatures: React.FC = () => (
   </HStack>
 );
 
-export const SheetFooter: React.FC<{ hoja: number; hojas: number }> = ({ hoja, hojas }) => (
+export const SheetFooter: React.FC<{ hoja: number | string; hojas: number }> = ({ hoja, hojas }) => (
   <>
     <Box flex="1" />
     <Box borderTop="1px solid" borderColor="sheet.line" pt={rem(12)} textAlign="right">

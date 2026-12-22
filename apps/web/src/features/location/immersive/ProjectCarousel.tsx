@@ -19,44 +19,50 @@ const PRESS_CSS = {
   },
 } as const;
 
-interface PillSharedProps {
-  active: boolean;
-}
-
 /**
  * Ítem interno del dock: sin `backdrop-filter` propio para no apilar desenfoque sobre desenfoque
- * ni sobrecargar el render sobre el mapa.
+ * ni sobrecargar el render sobre el mapa. Precalculado para evitar objetos nuevos en cada render.
  */
-const itemStyle = ({ active }: PillSharedProps) =>
-  ({
-    flexShrink: 0,
-    minH: TOUCH_MIN,
-    scrollSnapAlign: "center",
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
-    gap: "2.5",
-    p: "1.5",
-    pr: "3",
-    textAlign: "left",
-    overflow: "hidden",
-    cursor: "pointer",
-    bg: active ? "bg.surface" : "transparent",
-    borderWidth: "1px",
-    borderStyle: "solid",
-    borderColor: active ? "brand.primary" : "transparent",
-    borderRadius: "card",
-    boxShadow: active ? "sm" : "none",
-    transition: "border-color 0.2s ease, background-color 0.2s ease",
-    css: {
-      ...PRESS_CSS,
-      "@media (hover: hover) and (pointer: fine)": {
-        ...PRESS_CSS["@media (hover: hover) and (pointer: fine)"],
-        "&:hover": { background: "color-mix(in srgb, var(--chakra-colors-bg-surface) 70%, transparent)" },
-      },
+const ITEM_STYLE_BASE = {
+  flexShrink: 0,
+  minH: TOUCH_MIN,
+  scrollSnapAlign: "center",
+  display: "flex",
+  flexDirection: "row",
+  alignItems: "center",
+  gap: "2.5",
+  p: "1.5",
+  pr: "3",
+  textAlign: "left",
+  overflow: "hidden",
+  cursor: "pointer",
+  borderWidth: "1px",
+  borderStyle: "solid",
+  borderRadius: "card",
+  transition: "border-color 0.2s ease, background-color 0.2s ease",
+  css: {
+    ...PRESS_CSS,
+    "@media (hover: hover) and (pointer: fine)": {
+      ...PRESS_CSS["@media (hover: hover) and (pointer: fine)"],
+      "&:hover": { background: "color-mix(in srgb, var(--chakra-colors-bg-surface) 70%, transparent)" },
     },
-    _focusVisible: { outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" },
-  }) as const;
+  },
+  _focusVisible: { outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" },
+} as const;
+
+const ITEM_STYLE_ACTIVE = {
+  ...ITEM_STYLE_BASE,
+  bg: "bg.surface",
+  borderColor: "brand.primary",
+  boxShadow: "sm",
+} as const;
+
+const ITEM_STYLE_INACTIVE = {
+  ...ITEM_STYLE_BASE,
+  bg: "transparent",
+  borderColor: "transparent",
+  boxShadow: "none",
+} as const;
 
 interface StorePillProps {
   active: boolean;
@@ -74,7 +80,7 @@ const StorePill = React.memo(({ active, onSelectStore }: StorePillProps) => (
     w="auto"
     minW={{ base: "178px", md: "192px" }}
     maxW={{ base: "240px", md: "260px" }}
-    {...itemStyle({ active })}
+    {...(active ? ITEM_STYLE_ACTIVE : ITEM_STYLE_INACTIVE)}
   >
     <Flex
       w="40px"
@@ -121,7 +127,7 @@ const ProjectCard = React.memo(({ project, active, onSelect }: CardProps) => (
     w="auto"
     minW={{ base: "205px", md: "225px" }}
     maxW={{ base: "280px", md: "340px" }}
-    {...itemStyle({ active })}
+    {...(active ? ITEM_STYLE_ACTIVE : ITEM_STYLE_INACTIVE)}
   >
     <Box
       position="relative"
@@ -159,7 +165,7 @@ export interface ProjectCarouselProps {
  * - En tablet y escritorio (`md+`) flota elevado sobre el borde inferior (`bottom: 9`, 36 px)
  *   dejando visibles el logo y los enlaces legales del mapa.
  */
-export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, selectedId, onSelect }) => {
+export const ProjectCarousel: React.FC<ProjectCarouselProps> = React.memo(({ projects, selectedId, onSelect }) => {
   const listRef = useRef<HTMLDivElement>(null);
 
   // Centra la cápsula activa DENTRO del dock sin mover la página.
@@ -235,6 +241,8 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects, sele
       </Box>
     </Box>
   );
-};
+});
+
+ProjectCarousel.displayName = "ProjectCarousel";
 
 export default ProjectCarousel;

@@ -108,7 +108,7 @@ La Ficha RUC de SUNAT (2022) está desactualizada: no la uses como fuente.
   grandes de construcción, caso por caso. No escriba el monto de referencia en textos públicos; el texto
   público dice simplemente "Solo La Molina". Las obras entregadas en otros distritos siguen visibles en
   Proyectos (son obras reales). Solo existe la landing `/vidrieria/la-molina`; Surco, San Borja, San Isidro
-  y Miraflores se retiraron (redirect 301 pendiente en `firebase.json`).
+  y Miraflores se retiraron (redirects 301 ya configurados en `firebase.json`; falta desplegar hosting).
 - La empresa **no fabrica** perfiles ni vidrio: compra a proveedores y ensambla/instala. El cliente no
   ve proveedores, sus fotos ni sus planos.
 

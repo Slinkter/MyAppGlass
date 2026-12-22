@@ -18,7 +18,7 @@ const GROUPS: { variant: BadgeVariant; label: string }[] = [
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <VStack align="stretch" gap="3" borderWidth="1px" borderColor="border.default" borderRadius="card" p="5" bg="bg.surface">
-    <Heading as="h3" fontFamily="heading" fontSize="xl" color="text.heading">{title}</Heading>
+    <Heading as="h2" fontFamily="heading" fontSize="xl" color="text.heading">{title}</Heading>
     {children}
   </VStack>
 );

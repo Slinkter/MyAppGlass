@@ -15,20 +15,12 @@ import RouterLink from "next/link";
 import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import { ArrowUpRight } from "lucide-react";
 import { DUR_CSS, EASE_TEXT, EASE_SOFT } from "@/shared/constants/motion";
+import { FEATURED_SERVICE_SLUGS } from "@/shared/config/navItems";
 import { OFFICIAL_SERVICE_SLUGS } from "./officialServices";
 
 export type { ServiceItemDef } from "./officialServices";
 
-/** Servicios destacados en el menú móvil (el resto vive en /servicios/ver). */
-const FEATURED_SERVICE_SLUGS = [
-  "ventana",
-  "mampara",
-  "ducha",
-  "pvidrio",
-  "pserie",
-  "parapeto",
-] as const;
-
+/** Servicios destacados en el menú móvil (misma lista y orden canónico que el pie de página). */
 const FEATURED_SERVICES = OFFICIAL_SERVICE_SLUGS.filter((svc) =>
   FEATURED_SERVICE_SLUGS.some((slug) => slug === svc.slug)
 );

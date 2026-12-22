@@ -23,20 +23,34 @@ const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
  * Obras agrupadas por año (reciente a antiguo) con encabezados pegajosos; un único `selectedId`
  * gobierna lista y mapa. Móvil: mapa plegable arriba; tablet/escritorio: columna + mapa.
  */
-export const PrototypeTimeline: React.FC = () => {
+export const PrototypeTimeline: React.FC = React.memo(() => {
   const { projects, years, isLoading } = useLocationData();
   const [selectedId, setSelectedId] = useState<SelectedId>(null);
   const [mapOpen, setMapOpen] = useState(true);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   const groups = useMemo<YearGroup[]>(() => {
-    const result: YearGroup[] = years
-      .map((y) => ({ key: String(y), label: String(y), projects: projects.filter((p) => p.yearNumber === y) }))
-      .filter((g) => g.projects.length > 0);
-    const undated = projects.filter((p) => p.yearNumber === null);
+    const byYear = new Map<number, typeof projects>();
+    const undated: typeof projects = [];
+    for (const p of projects) {
+      if (p.yearNumber === null) {
+        undated.push(p);
+      } else {
+        const list = byYear.get(p.yearNumber);
+        if (list) list.push(p);
+        else byYear.set(p.yearNumber, [p]);
+      }
+    }
+    const result: YearGroup[] = [];
+    for (const y of years) {
+      const list = byYear.get(y);
+      if (list && list.length > 0) result.push({ key: String(y), label: String(y), projects: list });
+    }
     if (undated.length > 0) result.push({ key: NO_YEAR, label: "Sin año", projects: undated });
     return result;
   }, [projects, years]);
+
+  const toggleMap = useCallback(() => setMapOpen((open) => !open), []);
 
   const scrollerTo = useCallback((top: number) => {
     scrollerRef.current?.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
@@ -83,7 +97,7 @@ export const PrototypeTimeline: React.FC = () => {
         variant="outline"
         minH={TOUCH_MIN}
         w="full"
-        onClick={() => setMapOpen((open) => !open)}
+        onClick={toggleMap}
         aria-expanded={mapOpen}
         aria-controls="timeline-map"
       >
@@ -163,6 +177,8 @@ export const PrototypeTimeline: React.FC = () => {
       </VStack>
     </Grid>
   );
-};
+});
+
+PrototypeTimeline.displayName = "PrototypeTimeline";
 
 export default PrototypeTimeline;

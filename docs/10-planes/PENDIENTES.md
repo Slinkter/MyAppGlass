@@ -3,7 +3,7 @@
 > **Única lista de trabajo abierto.** Cuando se abre un trabajo, se anota aquí; cuando se termina, se borra de aquí y se registra en `11-changelog/CHANGELOG.md`.
 > Preguntas detalladas al dueño (con ayuda y ejemplos): `PREGUNTAS-PENDIENTES.md`.
 >
-> Última revisión: 2026-12-21, rama `chore/typescript-7-1`.
+> Última revisión: 2026-12-21, rama `feat/dark-titanium-ux-polish`.
 
 ---
 
@@ -11,37 +11,31 @@
 
 - **Producción sin actualizar:** `gyacompany.com/vidrieria/surco` responde 200 (2026-12-21); falta el deploy de hosting.
 
-- **Revisar en local la página de servicio** (rama `feat/ux-servicio-ventana`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
+- **Revisar en local la página de servicio** (`feat/ux-servicio-ventana` ya en `main`, pulida en `feat/dark-titanium-ux-polish`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
 
 - **Fotos de la galería de ventana:** recortadas en todos los equipos. Inventario e instrucciones en `docs/09-seo-y-contenido/retoque-fotos-ventana/`; falta aprobar el marco 4:3, autorizar el retoque con IA y confirmar si las de Serie 20 y 3831 son reales.
 
 - **Optimizar imágenes del sitio** (`docs/09-seo-y-contenido/optimizacion-imagenes/`): en curso el lote de inicio; faltan servicios y proyectos, integrar las versiones y decidir sobre Firebase Storage (no borrarlo mientras Firestore y `/admin` lo usen).
 
-- **Fotos locales** (rama `feat/imagenes-locales`): revisar y publicar. Tras publicar fotos nuevas desde `/admin`, correr `pnpm run build && node scripts/imagenes-locales.mjs && pnpm run build`. `/admin` aún sube a Storage: decidir si se cambia.
+- **Fotos locales** (`feat/imagenes-locales` ya en `main`): revisar y publicar. Tras publicar fotos nuevas desde `/admin`, correr `pnpm run build && node scripts/imagenes-locales.mjs && pnpm run build`. `/admin` aún sube a Storage: decidir si se cambia.
 
 ## 2. Para publicar (dueño)
 
 1. Restringir por referente HTTP en Google Cloud las claves de Maps, Firebase y reCAPTCHA (`gyacompany.com`, `localhost`).
 2. Verificar el mapa en local con `?debug=1` tras reiniciar `pnpm run dev`.
-3. Dejar una sola línea en `.env` para `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL`, `NEXT_PUBLIC_STATUS_API_URL` y `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`.
+3. Dejar una sola línea en `.env` para `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CONTACT_API_URL` y `NEXT_PUBLIC_STATUS_API_URL` (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` ya tiene una sola).
 4. Revisar en pantalla: radios nuevos, tarjeta de proyecto, héroe oscuro, `SplitProjectRow`, prototipos de ubicación (360 y 1280 px), `/design-system` en modo oscuro y la tarjeta de obra del mapa.
 5. Deploy de hosting: `pnpm run deploy:hosting`.
 6. Actualizar los artículos del blog en Firestore (colección `blogPosts`): conservan el texto anterior ("12 años", Indecopi, cifras borradas). Opciones: editarlos desde `/admin/blog` (recomendada) o agregar `--actualizar` a `scripts/migrate-blog-to-firestore.mjs`, con respaldo previo. Escribir en producción requiere autorización.
 
 ## 3. Trabajo técnico (Claude), sin decisiones previas
 
-- **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-12 (tres listas de servicios), UX-13 (`Serie 3831`), UX-16 (texto alternativo). *(Cerrados en `feat/dark-titanium-ux-polish`: UX-14, UX-17 en `/blog`, UI-07 adorno `S/.` y dropzone, UI-09, UI-10, UI-11).*
-- **Home en móvil (360 px, CPU 4x):** LCP ~3 s y TBT 1,0–1,3 s. Diferir secciones bajo el pliegue (pesos de `Lora` recortados a `700` en `feat/dark-titanium-ux-polish`; la animación del H1 requiere decisión del dueño).
-- **Descarga del PDF** de presupuestos contra Storage real: sin verificar.
-- **Hoja web:** numerar "Hoja N de M" cuando la hoja 1 crece más de un A4.
-- **Nota interna** separada de "Notas para el cliente" (baja prioridad).
-- **IGV en pantalla del cotizador:** `quoteTotals` ya calcula subtotal, IGV y total; falta mostrarlo.
-- **404 de precarga:** comparar con `main` para saber si ya existían.
+- **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-13 (`Serie 3831`, requiere confirmar si debe mostrarse). *(Cerrados en `feat/dark-titanium-ux-polish`: UX-12, UX-14, UX-16, UX-17 en `/blog`, UI-07 adorno `S/.` y dropzone, UI-09, UI-10, UI-11).*
+- **Home en móvil (360 px, CPU 4x):** secciones bajo el pliegue diferidas (`next/dynamic` + `content-visibility: auto`) y pesos de `Lora` recortados a `700`; medir de nuevo en Lighthouse/Playwright móvil (la animación del H1 requiere decisión del dueño).
+- **Descarga del PDF** de presupuestos contra Storage real: sin verificar (requiere acceso a producción).
+- **Nota interna** separada de "Notas para el cliente" (baja prioridad; toca schema/callable en functions).
+- **404 de precarga:** comparar con `main` tras desplegar o en build local.
 - **Menú móvil:** probar el botón atrás en un teléfono real.
-- **Optimizar 5 componentes:** `FloatingPanel`, `ProjectCarousel`, `OrderDraftContext`, `PrototypeTimeline`, `ProjectDetail`.
-- **Fusionar `field*`/`badge*`** del tema.
-- **Design system:** validar curvas de movimiento con `nav-back`. *(Migración de `TokensSection`/`BrandSection` a la paleta v2 y Titanio Oscuro cerrada en `feat/dark-titanium-ux-polish`).*
-- **CI:** pruebas de reglas de Firestore y Storage, y job opcional de Playwright.
 
 ## 4. Bloqueado por el dueño
 

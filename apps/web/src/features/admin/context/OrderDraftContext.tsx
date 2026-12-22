@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
+import React, { createContext, useContext, useState, useMemo, useCallback, useRef, useEffect } from "react";
 import type { OrderItem, Product } from "@/shared/schemas/ecommerceSchemas";
 
 export interface OrderClientData {
@@ -49,30 +49,36 @@ export const OrderDraftProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [notes, setNotes] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const subtotal = useMemo(() => {
-    const raw = items.reduce((acc, item) => acc + item.totalPrice, 0);
-    return Math.round(raw * 100) / 100;
+  const { subtotal, igv, total, totalUnits } = useMemo(() => {
+    let rawSubtotal = 0;
+    let units = 0;
+    for (const item of items) {
+      rawSubtotal += item.totalPrice;
+      units += item.quantity;
+    }
+    const sub = Math.round(rawSubtotal * 100) / 100;
+    const tax = Math.round(sub * 0.18 * 100) / 100;
+    return {
+      subtotal: sub,
+      igv: tax,
+      total: Math.round((sub + tax) * 100) / 100,
+      totalUnits: units,
+    };
   }, [items]);
 
-  const igv = useMemo(() => {
-    return Math.round(subtotal * 0.18 * 100) / 100;
-  }, [subtotal]);
-
-  const total = useMemo(() => {
-    return Math.round((subtotal + igv) * 100) / 100;
-  }, [subtotal, igv]);
-
-  const totalUnits = useMemo(() => {
-    return items.reduce((acc, item) => acc + item.quantity, 0);
-  }, [items]);
+  const draftRef = useRef({ client, items, subtotal, igv, total, paymentMethod, notes });
+  useEffect(() => {
+    draftRef.current = { client, items, subtotal, igv, total, paymentMethod, notes };
+  }, [client, items, subtotal, igv, total, paymentMethod, notes]);
 
   const addItem = useCallback(
     (product: Product, quantity: number) => {
       if (!product.id) return { success: false, message: "Producto no identificado" };
       if (quantity <= 0) return { success: false, message: "La cantidad debe ser mayor a 0" };
 
-      const existingIndex = items.findIndex((i) => i.productId === product.id);
-      const currentQtyInDraft = existingIndex >= 0 ? items[existingIndex].quantity : 0;
+      const currentItems = draftRef.current.items;
+      const existingIndex = currentItems.findIndex((i) => i.productId === product.id);
+      const currentQtyInDraft = existingIndex >= 0 ? currentItems[existingIndex].quantity : 0;
       const newTotalQty = currentQtyInDraft + quantity;
 
       if (newTotalQty > product.stock) {
@@ -82,32 +88,34 @@ export const OrderDraftProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         };
       }
 
-      if (existingIndex >= 0) {
-        const updated = [...items];
-        const newQty = updated[existingIndex].quantity + quantity;
-        updated[existingIndex] = {
-          ...updated[existingIndex],
-          quantity: newQty,
-          totalPrice: Math.round(newQty * updated[existingIndex].unitPrice * 100) / 100,
-        };
-        setItems(updated);
-      } else {
+      setItems((prev) => {
+        const idx = prev.findIndex((i) => i.productId === product.id);
+        if (idx >= 0) {
+          const updated = [...prev];
+          const newQty = updated[idx].quantity + quantity;
+          updated[idx] = {
+            ...updated[idx],
+            quantity: newQty,
+            totalPrice: Math.round(newQty * updated[idx].unitPrice * 100) / 100,
+          };
+          return updated;
+        }
         const newItem: OrderItem = {
-          productId: product.id,
+          productId: product.id!,
           sku: product.sku,
           name: product.name,
           category: product.category,
           unit: product.unit,
           unitPrice: product.unitPrice,
-          quantity: quantity,
+          quantity,
           totalPrice: Math.round(quantity * product.unitPrice * 100) / 100,
         };
-        setItems([...items, newItem]);
-      }
+        return [...prev, newItem];
+      });
 
       return { success: true };
     },
-    [items],
+    [],
   );
 
   const removeItem = useCallback(
@@ -156,10 +164,11 @@ export const OrderDraftProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const submitOrder = useCallback(
     async (adminUid: string, adminName: string) => {
-      if (!client) {
+      const snap = draftRef.current;
+      if (!snap.client) {
         return { success: false, error: "Debe seleccionar o registrar un cliente para emitir la orden" };
       }
-      if (items.length === 0) {
+      if (snap.items.length === 0) {
         return { success: false, error: "La orden debe contener al menos un producto" };
       }
 
@@ -169,18 +178,18 @@ export const OrderDraftProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         const orderId = await orderService.saveOrderAndDecreaseStock({
           adminUid,
           adminName,
-          clientId: client.id,
-          clientName: client.name,
-          clientDniRuc: client.dniRuc,
-          clientPhone: client.phone,
-          clientAddress: client.address,
-          clientDistrict: client.district,
-          items,
-          subtotal,
-          igv,
-          total,
-          paymentMethod,
-          notes,
+          clientId: snap.client.id,
+          clientName: snap.client.name,
+          clientDniRuc: snap.client.dniRuc,
+          clientPhone: snap.client.phone,
+          clientAddress: snap.client.address,
+          clientDistrict: snap.client.district,
+          items: snap.items,
+          subtotal: snap.subtotal,
+          igv: snap.igv,
+          total: snap.total,
+          paymentMethod: snap.paymentMethod,
+          notes: snap.notes,
         });
 
         setClient(null);
@@ -195,7 +204,7 @@ export const OrderDraftProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         setIsSubmitting(false);
       }
     },
-    [client, items, subtotal, igv, total, paymentMethod, notes],
+    [],
   );
 
   const contextValue = useMemo(

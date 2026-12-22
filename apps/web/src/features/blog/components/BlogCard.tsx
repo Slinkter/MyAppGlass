@@ -47,7 +47,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index: _index }) => {
       borderRadius="card"
       _focusVisible={{ outline: "2px solid", outlineColor: "ring.primary", outlineOffset: "2px" }}
     >
-      <Link href={`/blog/${post.slug}`}>
+      <Link href={`/blog/${post.slug}`} transitionTypes={["nav-forward"]}>
         <Box
           role="group"
           w="full"

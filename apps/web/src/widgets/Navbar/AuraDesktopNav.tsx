@@ -82,7 +82,6 @@ const AuraDesktopNav: React.FC<AuraDesktopNavProps> = ({ previewActive }) => {
             key={item.href}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            transitionTypes={["nav-forward"]}
             onClick={(e) => {
               if (item.href === "/") scrollHome(e);
               if (itemKey) selectSection(itemKey);

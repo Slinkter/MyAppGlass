@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Box, Flex, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import RouterLink from "next/link";
 import {
@@ -39,13 +39,38 @@ export interface ProjectDetailProps {
  */
 export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project, onClose }) => {
   const href = project.href ?? `/proyectos/ver?id=${project.id}`;
-  const gallery = [
-    project.image,
-    ...(project.photosObra ?? []).map((p) => p.image),
-  ].filter((src, idx, arr): src is string => Boolean(src) && arr.indexOf(src) === idx);
+  const gallery = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const src of [project.image, ...(project.photosObra ?? []).map((p) => p.image)]) {
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        list.push(src);
+      }
+    }
+    return list;
+  }, [project.image, project.photosObra]);
 
-  const [photoIdx, setPhotoIdx] = useState(0);
+  const [photoState, setPhotoState] = useState<{ id: LocationProject["id"]; idx: number }>({
+    id: project.id,
+    idx: 0,
+  });
+  const photoIdx = photoState.id === project.id ? photoState.idx : 0;
   const activePhoto = gallery[Math.min(photoIdx, Math.max(0, gallery.length - 1))] ?? project.image;
+
+  const handlePrevPhoto = useCallback(() => {
+    setPhotoState((prev) => {
+      const curr = prev.id === project.id ? prev.idx : 0;
+      return { id: project.id, idx: curr === 0 ? gallery.length - 1 : curr - 1 };
+    });
+  }, [project.id, gallery.length]);
+
+  const handleNextPhoto = useCallback(() => {
+    setPhotoState((prev) => {
+      const curr = prev.id === project.id ? prev.idx : 0;
+      return { id: project.id, idx: curr === gallery.length - 1 ? 0 : curr + 1 };
+    });
+  }, [project.id, gallery.length]);
 
   return (
     <Box
@@ -91,6 +116,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
           >
             <RouterLink
               href={href}
+              transitionTypes={["nav-forward"]}
               aria-label={`Ver la obra ${project.name}`}
               style={{
                 display: "inline-flex",
@@ -159,7 +185,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
                 borderRadius="full"
                 bg="bg.surface"
                 css={PRESS_CSS}
-                onClick={() => setPhotoIdx((i) => (i === 0 ? gallery.length - 1 : i - 1))}
+                onClick={handlePrevPhoto}
                 aria-label="Foto anterior"
               >
                 <ChevronLeft size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -180,7 +206,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
                 borderRadius="full"
                 bg="bg.surface"
                 css={PRESS_CSS}
-                onClick={() => setPhotoIdx((i) => (i === gallery.length - 1 ? 0 : i + 1))}
+                onClick={handleNextPhoto}
                 aria-label="Siguiente foto"
               >
                 <ChevronRight size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -249,6 +275,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = React.memo(({ project
           <Button asChild variant="primary" size="sm" minH={TOUCH_MIN} minW={TOUCH_MIN} h={TOUCH_MIN} borderRadius="full" w="full" css={PRESS_CSS}>
             <RouterLink
               href={href}
+              transitionTypes={["nav-forward"]}
               aria-label={`Ver detalles de la obra ${project.name}`}
               style={{
                 display: "inline-flex",
