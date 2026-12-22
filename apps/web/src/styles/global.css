@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
     min-height: 100%;
     margin: 0;
     padding: 0;
@@ -21,7 +22,8 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html, body {
+    html,
+    body {
         transition: none;
     }
 }
@@ -40,183 +42,259 @@ body.light-mode {
 
 /* Keyframes globales de utilidad */
 @keyframes slideUp {
-  0% { transform: translateY(20px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 @keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 @keyframes scaleIn {
-  0% { transform: scale(0.95); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 /* View Transitions API. Valores en variables --vt-* (las publica MotionCssVars desde shared/constants/motion.ts).
    Solo opacity y translate, sin blur (presupuesto de movimiento). */
 @keyframes vtFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes vtSlide {
-  from { translate: var(--vt-offset); }
-  to { translate: 0; }
+    from {
+        translate: var(--vt-offset);
+    }
+    to {
+        translate: 0;
+    }
 }
 
 /* Navegación sin dirección (enlaces normales, botón "atrás" del navegador): fundido sin movimiento. */
 ::view-transition-old(.page-fade) {
-  animation: var(--vt-exit) ease-in both vtFade reverse;
+    animation: var(--vt-exit) ease-in both vtFade reverse;
 }
 ::view-transition-new(.page-fade) {
-  animation: var(--vt-enter) ease-out var(--vt-exit) both vtFade;
+    animation: var(--vt-enter) ease-out var(--vt-exit) both vtFade;
 }
 
 /* Navegación marcada con transitionTypes: deslizamiento leve en la dirección indicada. */
 ::view-transition-old(.nav-forward) {
-  --vt-offset: calc(var(--vt-slide) * -1);
-  animation:
-    var(--vt-exit) ease-in both vtFade reverse,
-    var(--vt-move) var(--vt-ease) both vtSlide reverse;
+    --vt-offset: calc(var(--vt-slide) * -1);
+    animation:
+        var(--vt-exit) ease-in both vtFade reverse,
+        var(--vt-move) var(--vt-ease) both vtSlide reverse;
 }
 ::view-transition-new(.nav-forward) {
-  --vt-offset: var(--vt-slide);
-  animation:
-    var(--vt-enter) ease-out var(--vt-exit) both vtFade,
-    var(--vt-move) var(--vt-ease) both vtSlide;
+    --vt-offset: var(--vt-slide);
+    animation:
+        var(--vt-enter) ease-out var(--vt-exit) both vtFade,
+        var(--vt-move) var(--vt-ease) both vtSlide;
 }
 
 ::view-transition-old(.nav-back) {
-  --vt-offset: var(--vt-slide);
-  animation:
-    var(--vt-exit) ease-in both vtFade reverse,
-    var(--vt-move) var(--vt-ease) both vtSlide reverse;
+    --vt-offset: var(--vt-slide);
+    animation:
+        var(--vt-exit) ease-in both vtFade reverse,
+        var(--vt-move) var(--vt-ease) both vtSlide reverse;
 }
 ::view-transition-new(.nav-back) {
-  --vt-offset: calc(var(--vt-slide) * -1);
-  animation:
-    var(--vt-enter) ease-out var(--vt-exit) both vtFade,
-    var(--vt-move) var(--vt-ease) both vtSlide;
+    --vt-offset: calc(var(--vt-slide) * -1);
+    animation:
+        var(--vt-enter) ease-out var(--vt-exit) both vtFade,
+        var(--vt-move) var(--vt-ease) both vtSlide;
 }
 
 /* Opción 3: Cortina de vidrio (Glass Wipe) para #servicios <-> /servicios/[slug].
    Solo transform y opacity (presupuesto de movimiento); sin clip-path. */
 @keyframes glassWipeIn {
-  from {
-    opacity: 0.92;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+    from {
+        opacity: 0.92;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 @keyframes glassWipeBack {
-  from {
-    opacity: 0.92;
-    transform: translateX(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+    from {
+        opacity: 0.92;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 ::view-transition-old(.glass-wipe) {
-  animation: 0.24s ease-in both vtFade reverse;
+    animation: 0.24s ease-in both vtFade reverse;
 }
 ::view-transition-new(.glass-wipe) {
-  animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both glassWipeIn;
+    animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both glassWipeIn;
 }
 ::view-transition-old(.glass-wipe-back) {
-  animation: 0.24s ease-in both vtFade reverse;
+    animation: 0.24s ease-in both vtFade reverse;
 }
 ::view-transition-new(.glass-wipe-back) {
-  animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both glassWipeBack;
+    animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both glassWipeBack;
 }
 
 /* Cascada arquitectónica al entrar en /servicios/[slug] (solo transform y opacity). */
 @keyframes serviceStageRise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 /* Cambio de sistema en /servicios/[slug]: fundido, sin mover la maqueta. */
 @keyframes serviceSwap {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 .service-swap {
-  animation: serviceSwap 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation: serviceSwap 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .service-stage-card {
-  animation: serviceStageRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+    animation: serviceStageRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-swap,
-  .service-stage-card {
-    animation: none;
-  }
+    .service-swap,
+    .service-stage-card {
+        animation: none;
+    }
 }
 
 /* Los clics pasan a la página viva mientras dura la transición. */
 ::view-transition {
-  pointer-events: none;
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    ::view-transition-group(*) {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+    }
 }
 
 /* Hero cinematográfico: solo transform y opacity, una sola vez, con fill-mode both (corre sin esperar a JS). */
-@keyframes heroMask { from { transform: translateY(105%); } to { transform: translateY(0); } }
-@keyframes heroSettle { from { transform: scale(1.05); } to { transform: scale(1); } }
-@keyframes heroLogo { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
-@keyframes heroRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes heroLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heroMask {
+    from {
+        transform: translateY(105%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+@keyframes heroSettle {
+    from {
+        transform: scale(1.05);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+@keyframes heroLogo {
+    from {
+        opacity: 0;
+        transform: scale(0.82);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes heroRise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes heroLine {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+@keyframes heroFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
 
 /* Reglas de impresión para el cotizador y hoja formal A4 */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 10mm;
-  }
-  @page budget-sheet {
-    size: A4 portrait;
-    margin: 0;
-  }
-  body, html {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-  html:has(.budget-sheet-print),
-  body:has(.budget-sheet-print) {
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    page: budget-sheet;
-  }
-  .no-print, header, footer, nav, .floating-actions, .chakra-portal {
-    display: none !important;
-  }
-  .print-only {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    @page budget-sheet {
+        size: A4 portrait;
+        margin: 0;
+    }
+    body,
+    html {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    html:has(.budget-sheet-print),
+    body:has(.budget-sheet-print) {
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page: budget-sheet;
+    }
+    .no-print,
+    header,
+    footer,
+    nav,
+    .floating-actions,
+    .chakra-portal {
+        display: none !important;
+    }
+    .print-only {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
 }
