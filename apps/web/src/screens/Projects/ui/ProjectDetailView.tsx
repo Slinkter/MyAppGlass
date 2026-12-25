@@ -9,6 +9,7 @@
  */
 
 import React, { useCallback, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useParams, usePathname } from "next/navigation";
 import * as m from "motion/react-m";
 import { Box, Container, Flex, Heading, HStack, SimpleGrid, Text, VStack } from "@chakra-ui/react";
@@ -19,12 +20,19 @@ import type { Project as FirestoreProject } from "@/shared/api/firebase/types";
 import { BUILD_SENTINEL } from "@/shared/config/buildSentinel";
 import { useProject } from "@/entities/project/api/useProjects";
 import { ProjectDetailSkeleton } from "@/entities/project/ui/ProjectSkeletons";
-import VisualViewer from "@/entities/project/ui/modal/VisualViewer";
 import BackButton from "@shared/components/navigation/BackButton";
 import ErrorPage from "@/shared/components/ErrorView";
 import { normalizeProjectPhotos } from "./detail/projectPhotos";
 import { ProjectGalleryStage } from "./detail/ProjectGalleryStage";
-import { ProjectLightboxModal } from "./detail/ProjectLightboxModal";
+
+const VisualViewer = dynamic(() => import("@/entities/project/ui/modal/VisualViewer"), {
+  ssr: false,
+});
+
+const ProjectLightboxModal = dynamic(
+  () => import("./detail/ProjectLightboxModal").then((m) => m.ProjectLightboxModal),
+  { ssr: false },
+);
 
 const DETAIL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
