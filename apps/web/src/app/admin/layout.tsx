@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { AdminRouteGuard } from "@/features/auth/components/AdminRouteGuard";
 import { OrderDraftProvider } from "@/features/admin/context/OrderDraftContext";
 
@@ -21,8 +22,10 @@ export default function AdminRootLayout({
   children: ReactNode;
 }) {
   return (
-    <AdminRouteGuard>
-      <OrderDraftProvider>{children}</OrderDraftProvider>
-    </AdminRouteGuard>
+    <AuthProvider>
+      <AdminRouteGuard>
+        <OrderDraftProvider>{children}</OrderDraftProvider>
+      </AdminRouteGuard>
+    </AuthProvider>
   );
 }

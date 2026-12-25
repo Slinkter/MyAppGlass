@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { LoginScreen } from "@/screens/Auth/LoginScreen";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
 
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
 export default function AuthPage() {
   return (
     <PageTransition>
-      <LoginScreen />
+      <AuthProvider>
+        <LoginScreen />
+      </AuthProvider>
     </PageTransition>
   );
 }

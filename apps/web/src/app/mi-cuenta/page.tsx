@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { LoginScreen } from "@/screens/Auth/LoginScreen";
 import { AccountRouteGuard } from "@/features/auth/components/AccountRouteGuard";
 import { PageTransition } from "@/shared/components/motion/PageTransition";
@@ -11,9 +12,11 @@ export const metadata: Metadata = {
 export default function MiCuentaPage() {
   return (
     <PageTransition>
-      <AccountRouteGuard>
-        <LoginScreen />
-      </AccountRouteGuard>
+      <AuthProvider>
+        <AccountRouteGuard>
+          <LoginScreen />
+        </AccountRouteGuard>
+      </AuthProvider>
     </PageTransition>
   );
 }
