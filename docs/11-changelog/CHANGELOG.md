@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-22] - Functions y reglas de Firestore en producción
+
+### Deployed
+
+- El dueño desplegó functions y reglas de Firestore. Comprobado: las reglas publicadas exigen el claim `role: 'admin'` y solo el admin puede crear `presupuestos_solicitados` y avanzar su contador. La cuenta admin ya tenía el claim.
+- CI en verde en `7b61ce8b`, incluido el job de reglas.
+
 ## [2026-12-22] - Reorganización de `docs/`
 
 ### Changed

@@ -9,8 +9,8 @@
 
 ## 1. Urgente
 
-- **Reglas de Firestore sin desplegar** (comprobado el 2026-12-22): producción aún permite crear `presupuestos_solicitados` y avanzar `contadores/presupuesto-{año}` sin sesión, y acepta como admin a quien tenga `users/{uid}.role == 'admin'`. El repo exige el claim `role: 'admin'`: asignar los claims en producción **antes** de desplegar las reglas, o el panel pierde el acceso.
-- **CI, job de reglas:** corregido en `ci.yml` (Java 25, Node 24, `firebase-tools@16.0.1`); falta commit, push y ver la corrida en verde.
+- **Probar `/admin` en producción:** guardar un producto ya funciona (2026-12-22); falta crear un presupuesto y generar su PDF.
+- **Inventario en producción:** las fotos de producto apuntan a `/images/products/`, que no existe (404), y el modal «Editar producto» se desborda a 1568×737: la foto y los botones salen fuera del recuadro.
 
 - **Revisar en local la página de servicio** (`feat/ux-servicio-ventana` ya en `main`, pulida en `feat/dark-titanium-ux-polish`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
 
@@ -44,10 +44,9 @@
 - Recargo 5 % por tarjeta, anulación y vencimiento (A2, A3).
 - **PDF:** confirmar cuentas BBVA, QR, dirección ("Av. Los Fresnos 1250" o "Mz H Lt 16"), forma de pago, plazo y hex exactos de Figma (`docs/06-presupuestos/diseno-hoja-figma.md`).
 - **`costPrice`** es de lectura pública: moverlo a una colección solo admin (A5).
-- **Acceso a `/presupuesto`:** `presupuestos_solicitados` ya está restringido a admin en el repo (falta desplegar las reglas, ver Urgente). UX-01, 02, 07–10 y UI-06, 10, 14 (2026-12-15) esperan a que se abra al cliente.
+- **Acceso a `/presupuesto`:** `presupuestos_solicitados` ya está restringido a admin, en el repo y en producción. UX-01, 02, 07–10 y UI-06, 10, 14 (2026-12-15) esperan a que se abra al cliente.
 - **Motivo de cada cambio de estado:** toca `cambiarEstadoPresupuesto` en functions.
 - **"Mis presupuestos" en `/mi-cuenta`** (B6): reglas nuevas, guardar el `uid` y leer el formato antiguo (`params`) y el v2.
-- **Despliegue del módulo**, con autorización y en este orden: functions → claims en producción (`--apply --prod`) → hosting → reglas.
 
 ### Servicios, blog y proveedores
 
