@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - **Inventario `/admin` — fotos 404 en `/images/products/`:** limpiadas las 6 rutas locales inexistentes en `initialProducts.ts`, añadido saneamiento en lectura (`parseProductDoc` en `productService.ts`) para ignorar rutas heredadas `/images/products/...` ya sembradas en Firestore, y fallback con `onError` en `ImageUploadPreview.tsx`.
 - **Modal «Editar producto» desbordado a `1568×737`:** `AdminDialog.tsx` ahora usa `scrollBehavior="inside"`, `maxH="calc(100dvh - var(--chakra-spacing-8))"`, `overflow="hidden"` y scroll interno en `DialogBody` (incluido el wrapper `<form>`), y `CreateProductModal.tsx` acota `ImageUploadZone` con `maxH="56"`.
+- **Warning de motor Node en `pnpm` (`apps/functions/package.json`):** `engines.node` actualizado de `"22"` a `">=22"` para eliminar `[WARN] Unsupported engine` en Node 26 local sin alterar el runtime de despliegue (`firebase.json` fija `"runtime": "nodejs22"` y `esbuild` usa `--target=node22`).
 
 ### Changed
 
