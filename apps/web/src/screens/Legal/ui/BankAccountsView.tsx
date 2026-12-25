@@ -1,253 +1,125 @@
 "use client";
+
 /**
  * @file BankAccountsView.tsx
- * @description Informational view displaying company fiscal data and bank account details.
+ * @description Vista oficial de `/cuentas-bancarias` basada en la Variante 11 (Editorial Bento Marino):
+ * identificación fiscal copiable, billeteras QR (Yape/Plin) y tarjetas (Visa/Mastercard) en igualdad
+ * de jerarquía, cuentas bancarias (BBVA Perú y Banco de la Nación) en igualdad de jerarquía y
+ * políticas comerciales vigentes de Glass & Aluminum Company S.A.C.
  */
 
 import React from "react";
-import { Box, Heading, Text, VStack, Stack, SimpleGrid, HStack, Image, Flex } from "@chakra-ui/react";
-import { Badge } from "@/shared/ui/badge";
-import { Toaster } from "@/shared/ui/toaster";
-import {
-    Building,
-    Contact,
-    MapPin,
-    Mail,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Box, Flex, Heading, HStack, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { MessageCircle } from "lucide-react";
+import { Button } from "@/shared/ui/button";
 import { companyData } from "@/shared/config/companyData";
-import { bankAccountsData } from "@/shared/data/bankAccounts";
-import AuraContainer from "@shared/components/aura/AuraContainer";
-import AuraHeader from "@shared/components/aura/AuraHeader";
-import { InfoItem } from "@/shared/components/InfoItem";
+import { FISCAL_FIELDS, WHATSAPP_PAYMENT_CONFIRM_URL } from "@/shared/data/bankAccounts";
+import AuraContainer from "@/shared/components/aura/AuraContainer";
+import AuraHeader from "@/shared/components/aura/AuraHeader";
 import { CopyButton } from "@/shared/components/CopyButton";
-import { BankAccountCard } from "../components/BankAccountCard";
-
-const fiscalData: Array<{
-    icon: LucideIcon;
-    label: string;
-    value: string;
-    copyable?: boolean;
-}> = [
-    {
-        icon: Building,
-        label: "Razón Social",
-        value: companyData.razonSocial,
-        copyable: true,
-    },
-    {
-        icon: Contact,
-        label: "R.U.C",
-        value: companyData.ruc,
-        copyable: true,
-    },
-    {
-        icon: MapPin,
-        label: "Dirección Fiscal",
-        value: companyData.direccion,
-    },
-    {
-        icon: Mail,
-        label: "Facturación",
-        value: companyData.contactEmail,
-        copyable: true,
-    },
-];
+import { AllPaymentMarksStrip } from "@/shared/components/payment/PaymentBrandIcons";
+import {
+  BankAccountsGrid,
+  InstantPaymentCards,
+  PaymentPoliciesSection,
+} from "../components/BankPaymentSections";
 
 const BankAccountsView: React.FC = () => {
-    return (
-        <>
-            <Toaster />
+  return (
+    <AuraContainer>
+      <VStack gap={{ base: "8", md: "10" }} align="stretch">
+        {/* Cabecera Editorial + Tira de medios autorizados */}
+        <VStack align="stretch" gap="4">
+          <AuraHeader
+            title="Cuentas Bancarias y Medios de Pago"
+            overline="Información Bancaria Oficial"
+            description={`Encuentre a continuación nuestros datos fiscales, medios de pago autorizados y políticas comerciales de ${companyData.razonSocial}.`}
+            headingAs="h1"
+            mb={0}
+          />
+          <AllPaymentMarksStrip size="sm" showLabels />
+        </VStack>
 
-            <AuraContainer>
-                <VStack gap="10" align="stretch">
-                    <AuraHeader
-                        title="Cuentas Bancarias y Facturación"
-                        overline="Información Bancaria"
-                        description="Encuentre a continuación nuestros datos fiscales y bancarios para gestionar sus pagos con seguridad y confianza."
-                        headingAs="h1"
-                        mb={0}
-                    />
-
-                    {/* Identificación Fiscal */}
-                    <Box>
-                        <Heading
-                            as="h2"
-                            size="lg"
-                            mb="4"
-                            color="text.heading"
-                            fontWeight="700"
-                        >
-                            Identificación Fiscal
-                        </Heading>
-                        <SimpleGrid columns={{ base: 1, md: 2 }} gap="4">
-                            {fiscalData.map((item) => (
-                                <InfoItem key={item.label} {...item} />
-                            ))}
-                        </SimpleGrid>
-                    </Box>
-
-                    {/* Billeteras Digitales Aplanado */}
-                    <Box>
-                        <Heading
-                            as="h2"
-                            size="lg"
-                            mb="4"
-                            color="text.heading"
-                            fontWeight="700"
-                        >
-                            Billeteras Digitales
-                        </Heading>
-
-                        <Box
-                            p={{ base: "5", md: "8" }}
-                            borderColor="border.default"
-                            bg="bg.subtle"
-                            borderRadius="card"
-                            borderWidth="1px"
-                        >
-                            <Flex
-                                direction={{ base: "column", md: "row" }}
-                                alignItems="center"
-                                gap={{ base: "6", md: "10" }}
-                                w="full"
-                            >
-                                <Box
-                                    w={{ base: "full", md: "240px" }}
-                                    p="3"
-                                    bg="white"
-                                    borderRadius="card"
-                                    boxShadow="md"
-                                    position="relative"
-                                    overflow="hidden"
-                                    flexShrink={0}
-                                >
-                                    <Image
-                                        src={"/images/glassqr2026.webp"}
-                                        alt="QR Transferencias"
-                                        w="full"
-                                        h="auto"
-                                        borderRadius="card"
-                                    />
-                                </Box>
-
-                                <VStack align="flex-start" flex="1" gap="4">
-                                    <HStack gap="3">
-                                        <Badge
-                                            size="md"
-                                            variant="neutral"
-                                            px={3}
-                                            borderRadius="full"
-                                        >
-                                            YAPE
-                                        </Badge>
-                                        <Badge
-                                            size="md"
-                                            variant="info"
-                                            px={3}
-                                            borderRadius="full"
-                                        >
-                                            PLIN
-                                        </Badge>
-                                    </HStack>
-
-                                    <Box>
-                                        <Heading
-                                            size="md"
-                                            color="text.heading"
-                                            fontWeight="700"
-                                        >
-                                            Pago con Billetera Digital
-                                        </Heading>
-                                        <Text
-                                            mt={1}
-                                            color="text.muted"
-                                            fontSize="xs"
-                                            lineHeight="relaxed"
-                                        >
-                                            Escanee el código QR desde su aplicación preferida para un depósito directo y seguro sin necesidad de números de cuenta complejos.
-                                        </Text>
-                                    </Box>
-
-                                    <HStack
-                                        w="full"
-                                        p="3.5"
-                                        bg="surface.card"
-                                        borderRadius="card"
-                                        border="1px solid"
-                                        borderColor="border.default"
-                                        justify="space-between"
-                                    >
-                                        <VStack align="flex-start" gap={0} flex="1" minW="0">
-                                            <Text
-                                                fontWeight="700"
-                                                fontSize="sm"
-                                                color="text.heading"
-                                                wordBreak="break-word"
-                                            >
-                                                {companyData.razonSocial}
-                                            </Text>
-                                            <Text
-                                                fontSize="xs"
-                                                color="text.muted"
-                                            >
-                                                RUC: {companyData.ruc}
-                                            </Text>
-                                        </VStack>
-                                        <Box flexShrink={0}>
-                                            <CopyButton
-                                                value={companyData.ruc}
-                                                label="RUC"
-                                            />
-                                        </Box>
-                                    </HStack>
-                                </VStack>
-                            </Flex>
-                        </Box>
-                    </Box>
-
-                    {/* Cuentas Bancarias */}
-                    <Box>
-                        <Heading
-                            as="h2"
-                            size="lg"
-                            mb="4"
-                            color="text.heading"
-                            fontWeight="700"
-                        >
-                            Cuentas Bancarias
-                        </Heading>
-                        <Stack gap="4">
-                            {bankAccountsData.map((bankAccount) => (
-                                <BankAccountCard key={bankAccount.bankName} {...bankAccount} />
-                            ))}
-                        </Stack>
-                    </Box>
-
-                    {/* Banner de Contacto */}
-                    <Box
-                        p={{ base: "4", md: "6" }}
-                        textAlign="center"
-                        borderColor="border.default"
-                        borderWidth="1px"
-                        bg="bg.subtle"
-                        borderRadius="card"
-                    >
-                        <Text fontSize="sm" color="text.muted">
-                            ¿Necesita confirmar un pago o requiere asistencia adicional?{" "}
-                            <Text
-                                as="span"
-                                fontWeight="700"
-                                color="text.accent"
-                            >
-                                Contacte a: {companyData.contactEmail}
-                            </Text>
-                        </Text>
-                    </Box>
+        {/* Identificación Fiscal */}
+        <Box as="section" aria-labelledby="fiscal-heading">
+          <Heading as="h2" id="fiscal-heading" fontFamily="heading" size="lg" mb="4" color="text.heading">
+            Identificación Fiscal
+          </Heading>
+          <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} gap="3">
+            {FISCAL_FIELDS.map((field) => (
+              <HStack
+                key={field.label}
+                p="4"
+                bg="surface.card"
+                borderWidth="1px"
+                borderColor="border.default"
+                borderRadius="card"
+                justify="space-between"
+                align="center"
+                gap="2"
+              >
+                <VStack align="start" gap="0.5" minW="0">
+                  <Text fontSize="2xs" fontWeight="semibold" color="text.muted">
+                    {field.label}
+                  </Text>
+                  <Text fontSize="xs" fontWeight="700" color="text.heading" wordBreak="break-word">
+                    {field.value}
+                  </Text>
                 </VStack>
-            </AuraContainer>
-        </>
-    );
+                {field.copyable && <CopyButton value={field.value} label={field.label} />}
+              </HStack>
+            ))}
+          </SimpleGrid>
+        </Box>
+
+        {/* Fila 1: Billeteras QR y Pago con Tarjeta (misma jerarquía 50/50) */}
+        <Box as="section" aria-labelledby="medios-instantaneos-heading">
+          <Heading as="h2" id="medios-instantaneos-heading" fontFamily="heading" size="lg" mb="4" color="text.heading">
+            Billeteras Digitales y Tarjetas
+          </Heading>
+          <InstantPaymentCards />
+        </Box>
+
+        {/* Fila 2: Cuentas Bancarias BBVA y Banco de la Nación (misma jerarquía 50/50) */}
+        <Box as="section" aria-labelledby="cuentas-bancarias-heading">
+          <Heading as="h2" id="cuentas-bancarias-heading" fontFamily="heading" size="lg" mb="4" color="text.heading">
+            Cuentas Bancarias
+          </Heading>
+          <BankAccountsGrid />
+        </Box>
+
+        {/* Políticas comerciales y de pago */}
+        <PaymentPoliciesSection />
+
+        {/* Banner de confirmación */}
+        <Flex
+          direction={{ base: "column", sm: "row" }}
+          justify="space-between"
+          align="center"
+          gap="4"
+          p={{ base: "5", md: "6" }}
+          borderColor="border.default"
+          borderWidth="1px"
+          bg="bg.tint"
+          borderRadius="card"
+        >
+          <Text fontSize="sm" color="text.body" textAlign={{ base: "center", sm: "left" }}>
+            ¿Necesita confirmar un pago o requiere asistencia adicional? Escríbanos a{" "}
+            <Text as="span" fontWeight="700" color="text.heading">
+              {companyData.contactEmail}
+            </Text>{" "}
+            o envíe su constancia por WhatsApp.
+          </Text>
+          <Button asChild variant="whatsapp" size="sm" minH="11" flexShrink={0}>
+            <a href={WHATSAPP_PAYMENT_CONFIRM_URL} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={15} aria-hidden="true" style={{ marginRight: 6 }} />
+              Enviar constancia
+            </a>
+          </Button>
+        </Flex>
+      </VStack>
+    </AuraContainer>
+  );
 };
 
 export default BankAccountsView;
