@@ -16,18 +16,34 @@ const SUPPLIER_ORDER: readonly SupplierId[] = ["corporacion_corrales", "eduhg", 
  * Solo incluye los proveedores que tienen líneas. El subtotal es null si alguna línea no tiene precio.
  */
 export function groupBySupplier(lineas: PurchaseLine[]): PurchaseGroup[] {
+  const acc = new Map<
+    SupplierId,
+    { lineas: PurchaseLine[]; sinPrecio: boolean; sum: number }
+  >();
+
+  for (const linea of lineas) {
+    let bucket = acc.get(linea.proveedor);
+    if (!bucket) {
+      bucket = { lineas: [], sinPrecio: false, sum: 0 };
+      acc.set(linea.proveedor, bucket);
+    }
+    bucket.lineas.push(linea);
+    if (linea.precio === null) {
+      bucket.sinPrecio = true;
+    } else {
+      bucket.sum += linea.precio * linea.cantidad;
+    }
+  }
+
   const groups: PurchaseGroup[] = [];
-
   for (const proveedor of SUPPLIER_ORDER) {
-    const lineasDelProveedor = lineas.filter((linea) => linea.proveedor === proveedor);
-    if (lineasDelProveedor.length === 0) continue;
-
-    const sinPrecio = lineasDelProveedor.some((linea) => linea.precio === null);
-    const subtotal = sinPrecio
-      ? null
-      : round2(lineasDelProveedor.reduce((acc, linea) => acc + (linea.precio ?? 0) * linea.cantidad, 0));
-
-    groups.push({ proveedor, lineas: lineasDelProveedor, subtotal });
+    const bucket = acc.get(proveedor);
+    if (!bucket) continue;
+    groups.push({
+      proveedor,
+      lineas: bucket.lineas,
+      subtotal: bucket.sinPrecio ? null : round2(bucket.sum),
+    });
   }
 
   return groups;

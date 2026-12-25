@@ -23,15 +23,25 @@ function generateCode(kind, { now = new Date(), randomInt = crypto.randomInt } =
   return `GYA-${kind}-${limaYear(now)}-${suffix}`;
 }
 
-function isAlreadyExists(error: any) {
-  return Boolean(error) && (error.code === 6 || error.code === "already-exists");
+function isAlreadyExists(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const code = (error as { code?: unknown }).code;
+  return code === 6 || code === "already-exists";
+}
+
+interface UniqueCodeDbLike {
+  collection: (name: string) => {
+    doc: (id: string) => {
+      create: (data: Record<string, unknown>) => Promise<unknown>;
+    };
+  };
 }
 
 interface CreateWithUniqueCodeOptions {
-  db: any;
+  db: UniqueCodeDbLike;
   collection: string;
   kind: "REC" | "CON";
-  buildData: (code: string) => any;
+  buildData: (code: string) => Record<string, unknown>;
   now?: Date;
   randomInt?: (max: number) => number;
   maxAttempts?: number;

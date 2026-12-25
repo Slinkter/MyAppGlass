@@ -17,6 +17,11 @@ All notable changes to this project will be documented in this file.
   - Repositorios Firestore (`blogService.ts`, `usePublishedSystems.ts`) cargados vía `import()` dinámico e imports directos de `@/entities/system` en vistas de servicios (**−673 KB** en `/servicios/[slug]` y **−629 KB** en `/blog/[slug]`).
   - Mapa y lightbox de proyecto diferidos en `ProjectDetailView.tsx` y `fetchPriority="high"` + `decoding="async"` en `ProjectGalleryStage.tsx`.
 - **Calidad y dependencias (`b651852c`, `e3512b27`):** refactorización de complejidad y duplicación según `react-doctor` (`ServiceHeroStage`, `BudgetDetailScreen`, `BlogPostFormModal`, `ImageUploadZone`, `ProjectDetailView`) y actualización de paquetes seguros + Vitest 5.
+- **SOLID, Clean Code y eficiencia `O(n)`:**
+  - `QuoteSheet.tsx`, `budgetStats.ts` y `groupBySupplier.ts` optimizados a una sola pasada (`O(n)` con `Map` / offsets precalculados).
+  - `BudgetActionsCard.tsx` simplificado (subcomponentes `BudgetStatusTransitionButtons` y `BudgetServerPdfSection`; `react-doctor --scope changed`: 0 avisos).
+  - Limpiados los 25 avisos de Oxlint (`no-explicit-any` y `no-unused-vars`) en `apps/functions` (`idGenerator`, `storageAdapter`, `errorMapper`, `presupuestoService`, `presupuestoPdf`, `captcha`): **0 errores y 0 avisos** en todo el monorepo.
+- **CI (`.github/workflows/`):** job `rules` separado a `rules.yml` con filtro por rutas (`firestore.rules`, `storage.rules`, `tests/rules/**`, `firebase.json`), `pnpm audit` informativo y todos los workflows alineados a Node 24 LTS.
 
 ### Verified
 

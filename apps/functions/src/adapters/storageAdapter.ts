@@ -16,6 +16,31 @@ function buildDownloadUrl(bucketName: string, filePath: string, token: string) {
   return `https://firebasestorage.googleapis.com/v0/b/${encodedBucket}/o/${encodedPath}?alt=media&token=${encodedToken}`;
 }
 
+interface StorageBucketLike {
+  name?: string;
+  file: (path: string) => {
+    save: (
+      content: Buffer | string,
+      options: {
+        resumable: boolean;
+        contentType: string;
+        metadata: Record<string, unknown>;
+      },
+    ) => Promise<unknown>;
+  };
+}
+
+interface StorageAdapterOptions {
+  generateToken?: () => string;
+}
+
+interface UploadPdfOptions {
+  path: string;
+  content: Buffer | string;
+  filename?: string;
+  cacheControl?: string;
+}
+
 /**
  * Crea el adaptador de Storage sobre un bucket de Firebase Admin.
  * @param {object} bucket admin.storage().bucket()
@@ -23,12 +48,17 @@ function buildDownloadUrl(bucketName: string, filePath: string, token: string) {
  * @return {{ uploadPdf: Function, buildDownloadUrl: Function }}
  */
 function createStorageAdapter(
-  bucket: any,
-  { generateToken = () => crypto.randomUUID() }: any = {},
+  bucket: StorageBucketLike,
+  { generateToken = () => crypto.randomUUID() }: StorageAdapterOptions = {},
 ) {
-  async function uploadPdf({ path, content, filename, cacheControl = "private, max-age=0" }: any) {
+  async function uploadPdf({
+    path,
+    content,
+    filename,
+    cacheControl = "private, max-age=0",
+  }: UploadPdfOptions) {
     const token = generateToken();
-    const metadata: Record<string, any> = {
+    const metadata: Record<string, unknown> = {
       cacheControl,
       // Token de descarga: permite que el panel obtenga el enlace con getDownloadURL.
       metadata: { firebaseStorageDownloadTokens: token },
@@ -43,7 +73,7 @@ function createStorageAdapter(
       metadata,
     });
 
-    const downloadUrl = buildDownloadUrl(bucket && bucket.name, path, token);
+    const downloadUrl = buildDownloadUrl(bucket?.name ?? "", path, token);
     return { path, token, downloadUrl };
   }
 

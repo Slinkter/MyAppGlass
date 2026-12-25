@@ -69,7 +69,7 @@ function createPresupuestoService({ presupuestoRepo }) {
 
     return presupuestoRepo.runInTransaction(async (txRepo) => {
       // --- Lecturas (todas antes de escribir) ---
-      let cliente: any = {};
+      let cliente: Record<string, unknown> = {};
       if (datos.clienteId) {
         const clienteDoc = await txRepo.getCliente(datos.clienteId);
         if (!clienteDoc) {
@@ -110,7 +110,7 @@ function createPresupuestoService({ presupuestoRepo }) {
             ? "servicio"
             : "producto"
           : item.tipo || "producto";
-        const linea: Record<string, any> = {
+        const linea: Record<string, unknown> = {
           descripcion: item.descripcion,
           tipo,
           unidad: item.unidad,
@@ -211,12 +211,15 @@ function createPresupuestoService({ presupuestoRepo }) {
         );
       }
 
-      const cambios: Record<string, any> = {
+      const cambios: Record<string, unknown> = {
         estado: datos.estado,
         actualizadoPor: actor.uid,
         updatedAt: ahora,
       };
-      const salida: Record<string, any> = { numero: datos.numero, estado: datos.estado };
+      const salida: { numero: string; estado: string; venceEl?: string } = {
+        numero: datos.numero,
+        estado: datos.estado,
+      };
       if (datos.estado === "enviado") {
         const venceEl = new Date(ahora.getTime() + Number(actual.validezDias || 0) * DIA_MS);
         cambios.enviadoEl = ahora;

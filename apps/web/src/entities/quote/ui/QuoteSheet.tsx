@@ -134,8 +134,11 @@ export const QuoteSheet: React.FC<QuoteSheetProps> = ({ customer, quote, formatt
             </tr>
           </thead>
           <tbody>
-            {quote.lines.map((result, lineIdx) => {
-              const offset = quote.lines.slice(0, lineIdx).reduce((acc, r) => acc + r.items.length, 0);
+            {quote.lines.reduce<number[]>((acc, result, idx) => {
+              acc.push(idx === 0 ? 0 : acc[idx - 1] + quote.lines[idx - 1].items.length);
+              return acc;
+            }, []).map((offset, lineIdx) => {
+              const result = quote.lines[lineIdx];
               const title = [result.line.ambiente.trim(), QUOTE_PRICING.systems[result.line.systemType].label]
                 .filter(Boolean)
                 .join(" — ");

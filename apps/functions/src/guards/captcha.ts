@@ -71,7 +71,7 @@ function validateMathCaptcha(answer, token) {
     }
 
     return { valid: true };
-  } catch (err) {
+  } catch (_err) {
     return { valid: false, message: "Error al procesar el reto de seguridad matemática." };
   }
 }

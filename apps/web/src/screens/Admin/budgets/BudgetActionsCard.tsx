@@ -31,6 +31,117 @@ export interface BudgetActionsCardProps {
   onDownloadPdf: () => void;
 }
 
+const MESSAGE_STYLE = {
+  success: {
+    role: "status" as const,
+    bg: "status.successSoft",
+    color: "status.successText",
+    borderColor: "status.successBorder",
+  },
+  error: {
+    role: "alert" as const,
+    bg: "status.dangerSoft",
+    color: "status.dangerText",
+    borderColor: "status.dangerBorder",
+  },
+};
+
+const BudgetStatusTransitionButtons: React.FC<{
+  estado: Presupuesto["estado"];
+  disabled: boolean;
+  onRequestStatus: (nextStatus: BudgetNextStatus) => void;
+}> = ({ estado, disabled, onRequestStatus }) => {
+  if (estado === "borrador") {
+    return (
+      <Button
+        variant="primary"
+        minH="12"
+        disabled={disabled}
+        onClick={() => onRequestStatus("enviado")}
+      >
+        <Send size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+        Marcar como enviado
+      </Button>
+    );
+  }
+  if (estado === "enviado") {
+    return (
+      <HStack gap="2">
+        <Button
+          variant="primary"
+          flex="1"
+          minH="12"
+          disabled={disabled}
+          onClick={() => onRequestStatus("aprobado")}
+        >
+          <Check size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+          Aprobado
+        </Button>
+        <Button
+          variant="outline"
+          flex="1"
+          minH="12"
+          disabled={disabled}
+          onClick={() => onRequestStatus("rechazado")}
+        >
+          <X size={16} style={{ flexShrink: 0, marginRight: 6 }} />
+          Rechazado
+        </Button>
+      </HStack>
+    );
+  }
+  return null;
+};
+
+const BudgetServerPdfSection: React.FC<{
+  budget: Presupuesto;
+  busy: BudgetBusyAction;
+  onGeneratePdf: () => void;
+  onDownloadPdf: () => void;
+}> = ({ budget, busy, onGeneratePdf, onDownloadPdf }) => {
+  if (IS_DEMO) return null;
+
+  const pdfDate = toDate(budget.pdf?.generadoEl);
+  const updatedDate = toDate(budget.updatedAt);
+  const pdfOutdated = Boolean(pdfDate && updatedDate && updatedDate.getTime() > pdfDate.getTime());
+
+  return (
+    <>
+      <Button
+        variant="outline"
+        minH="12"
+        loading={busy === "pdf"}
+        disabled={busy !== null}
+        onClick={onGeneratePdf}
+      >
+        <FileText size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+        {budget.pdf ? "Volver a generar el PDF archivado" : "Archivar PDF en el servidor"}
+      </Button>
+      {budget.pdf && (
+        <>
+          <Button
+            variant="outline"
+            minH="12"
+            loading={busy === "download"}
+            disabled={busy !== null}
+            onClick={onDownloadPdf}
+          >
+            <Download size={16} style={{ flexShrink: 0, marginRight: 8 }} />
+            Abrir PDF (versión {budget.pdf.version})
+          </Button>
+          <Text fontSize="xs" color="text.muted">
+            Generado el {formatBudgetDate(budget.pdf.generadoEl)}.
+            {budget.estado === "borrador" ? " Un PDF de borrador lleva la marca «BORRADOR»." : ""}
+            {pdfOutdated
+              ? " El presupuesto cambió después: vuelva a generarlo antes de entregarlo."
+              : ""}
+          </Text>
+        </>
+      )}
+    </>
+  );
+};
+
 export const BudgetActionsCard: React.FC<BudgetActionsCardProps> = ({
   budget,
   busy,
@@ -42,9 +153,7 @@ export const BudgetActionsCard: React.FC<BudgetActionsCardProps> = ({
   onGeneratePdf,
   onDownloadPdf,
 }) => {
-  const pdfDate = toDate(budget.pdf?.generadoEl);
-  const updatedDate = toDate(budget.updatedAt);
-  const pdfOutdated = Boolean(pdfDate && updatedDate && updatedDate.getTime() > pdfDate.getTime());
+  const msgStyle = message ? MESSAGE_STYLE[message.type] : null;
 
   return (
     <Box
@@ -83,18 +192,16 @@ export const BudgetActionsCard: React.FC<BudgetActionsCardProps> = ({
           onChangeStage={onChangeStage}
         />
 
-        {message && (
+        {message && msgStyle && (
           <Box
-            role={message.type === "error" ? "alert" : "status"}
+            role={msgStyle.role}
             p="3"
             borderRadius="md"
             fontSize="sm"
             border="1px solid"
-            bg={message.type === "success" ? "status.successSoft" : "status.dangerSoft"}
-            color={message.type === "success" ? "status.successText" : "status.dangerText"}
-            borderColor={
-              message.type === "success" ? "status.successBorder" : "status.dangerBorder"
-            }
+            bg={msgStyle.bg}
+            color={msgStyle.color}
+            borderColor={msgStyle.borderColor}
           >
             {message.text}
           </Box>
@@ -121,41 +228,11 @@ export const BudgetActionsCard: React.FC<BudgetActionsCardProps> = ({
           </Box>
         )}
 
-        {budget.estado === "borrador" && (
-          <Button
-            variant="primary"
-            minH="12"
-            disabled={busy !== null}
-            onClick={() => onRequestStatus("enviado")}
-          >
-            <Send size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-            Marcar como enviado
-          </Button>
-        )}
-        {budget.estado === "enviado" && (
-          <HStack gap="2">
-            <Button
-              variant="primary"
-              flex="1"
-              minH="12"
-              disabled={busy !== null}
-              onClick={() => onRequestStatus("aprobado")}
-            >
-              <Check size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-              Aprobado
-            </Button>
-            <Button
-              variant="outline"
-              flex="1"
-              minH="12"
-              disabled={busy !== null}
-              onClick={() => onRequestStatus("rechazado")}
-            >
-              <X size={16} style={{ flexShrink: 0, marginRight: 6 }} />
-              Rechazado
-            </Button>
-          </HStack>
-        )}
+        <BudgetStatusTransitionButtons
+          estado={budget.estado}
+          disabled={busy !== null}
+          onRequestStatus={onRequestStatus}
+        />
 
         <VStack align="stretch" gap="2" pt="2" borderTop="1px solid" borderColor="border.default">
           <Button variant="whatsapp" minH="12" onClick={onCopyWhatsapp}>
@@ -166,39 +243,12 @@ export const BudgetActionsCard: React.FC<BudgetActionsCardProps> = ({
             <Printer size={16} style={{ flexShrink: 0, marginRight: 8 }} />
             Imprimir / Guardar PDF
           </Button>
-          {!IS_DEMO && (
-            <Button
-              variant="outline"
-              minH="12"
-              loading={busy === "pdf"}
-              disabled={busy !== null}
-              onClick={onGeneratePdf}
-            >
-              <FileText size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-              {budget.pdf ? "Volver a generar el PDF archivado" : "Archivar PDF en el servidor"}
-            </Button>
-          )}
-          {!IS_DEMO && budget.pdf && (
-            <>
-              <Button
-                variant="outline"
-                minH="12"
-                loading={busy === "download"}
-                disabled={busy !== null}
-                onClick={onDownloadPdf}
-              >
-                <Download size={16} style={{ flexShrink: 0, marginRight: 8 }} />
-                Abrir PDF (versión {budget.pdf.version})
-              </Button>
-              <Text fontSize="xs" color="text.muted">
-                Generado el {formatBudgetDate(budget.pdf.generadoEl)}.
-                {budget.estado === "borrador" ? " Un PDF de borrador lleva la marca «BORRADOR»." : ""}
-                {pdfOutdated
-                  ? " El presupuesto cambió después: vuelva a generarlo antes de entregarlo."
-                  : ""}
-              </Text>
-            </>
-          )}
+          <BudgetServerPdfSection
+            budget={budget}
+            busy={busy}
+            onGeneratePdf={onGeneratePdf}
+            onDownloadPdf={onDownloadPdf}
+          />
         </VStack>
       </VStack>
     </Box>

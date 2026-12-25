@@ -130,7 +130,23 @@ const cantidadTexto = (item) => {
     : `${n} ${UNIDAD_LABELS[item.unidad] || item.unidad}`;
 };
 
-const caja = (doc: any, x: any, y: any, w: any, h: any, fill: any, radio = 0, borde?: any) => {
+interface TextoOpts {
+  font?: string;
+  size?: number;
+  color?: string;
+  o?: PDFKit.Mixins.TextOptions;
+}
+
+const caja = (
+  doc: PDFKit.PDFDocument,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill: string | null,
+  radio = 0,
+  borde?: string,
+) => {
   if (radio) doc.roundedRect(x, y, w, h, radio);
   else doc.rect(x, y, w, h);
   if (fill && borde) doc.lineWidth(0.75).fillAndStroke(fill, borde);
@@ -138,7 +154,7 @@ const caja = (doc: any, x: any, y: any, w: any, h: any, fill: any, radio = 0, bo
   else if (borde) doc.lineWidth(0.75).stroke(borde);
 };
 
-const texto = (doc: any, s: any, x: any, y: any, opts: any = {}) => {
+const texto = (doc: PDFKit.PDFDocument, s: string, x: number, y: number, opts: TextoOpts = {}) => {
   doc
     .font(opts.font || "Helvetica")
     .fontSize(opts.size || 8)

@@ -24,10 +24,16 @@ const ESTADOS: EstadoPresupuesto[] = ["borrador", "enviado", "aprobado", "rechaz
 const monthFmt = new Intl.DateTimeFormat("es-PE", { month: "short", year: "numeric", timeZone: "America/Lima" });
 
 export function statsByStatus(budgets: Presupuesto[]): StatusStat[] {
-  return ESTADOS.map((estado) => {
-    const rows = budgets.filter((b) => b.estado === estado);
-    return { estado, cantidad: rows.length, total: rows.reduce((s, b) => s + b.total, 0) };
-  });
+  const map = new Map<EstadoPresupuesto, StatusStat>(
+    ESTADOS.map((estado) => [estado, { estado, cantidad: 0, total: 0 }]),
+  );
+  for (const b of budgets) {
+    const stat = map.get(b.estado);
+    if (!stat) continue;
+    stat.cantidad += 1;
+    stat.total += b.total;
+  }
+  return ESTADOS.map((estado) => map.get(estado)!);
 }
 
 /** Últimos `months` meses con datos, del más antiguo al más reciente. */

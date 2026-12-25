@@ -46,7 +46,7 @@ function mapCallableError(
   error: unknown,
   options: {
     nombre?: string;
-    logger?: { error: (...args: any[]) => void };
+    logger?: { error: (...args: unknown[]) => void };
     internalMessage?: string;
   } = {},
 ) {
