@@ -226,27 +226,19 @@ export const ProjectAdminTable: React.FC<ProjectAdminTableProps> = ({
 
                   {/* Estado Publicado */}
                   <Box as="td" p="4">
-                    {proj.published ? (
-                      <Badge
-                        size="sm"
-                        variant="success"
-                        cursor={onTogglePublish ? "pointer" : "default"}
-                        onClick={() => onTogglePublish?.(proj)}
-                      >
+                    <Badge
+                      size="sm"
+                      variant={proj.published ? "success" : "neutral"}
+                      cursor={onTogglePublish ? "pointer" : "default"}
+                      onClick={() => onTogglePublish?.(proj)}
+                    >
+                      {proj.published ? (
                         <CheckCircle2 size={12} style={{ flexShrink: 0, marginRight: 4 }} />
-                        Publicado
-                      </Badge>
-                    ) : (
-                      <Badge
-                        size="sm"
-                        variant="neutral"
-                        cursor={onTogglePublish ? "pointer" : "default"}
-                        onClick={() => onTogglePublish?.(proj)}
-                      >
+                      ) : (
                         <XCircle size={12} style={{ flexShrink: 0, marginRight: 4 }} />
-                        Borrador
-                      </Badge>
-                    )}
+                      )}
+                      {proj.published ? "Publicado" : "Borrador"}
+                    </Badge>
                     {proj.published && needsCoverPhoto(proj.coverImage) && (
                       <Badge size="sm" variant="warning" mt="1.5">
                         <AlertTriangle size={12} style={{ flexShrink: 0, marginRight: 4 }} />

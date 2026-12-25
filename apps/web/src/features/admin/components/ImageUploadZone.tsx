@@ -6,12 +6,11 @@ import { Badge } from "@/shared/ui/badge";
 import {
   UploadCloud,
   Image as ImageIcon,
-  Trash2,
-  ExternalLink,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
 import { uploadFile, type StorageEntity } from "@/shared/api/firebase/storageService";
+import { ImageUploadPreview } from "./form/ImageUploadPreview";
 
 export interface ImageUploadZoneProps {
   value?: string;
@@ -26,6 +25,23 @@ export interface ImageUploadZoneProps {
   maxSizeMB?: number;
   disabled?: boolean;
 }
+
+const getZoneStyleState = (
+  hasError: boolean,
+  isDragging: boolean,
+  hasValue: boolean,
+): { borderColor: string; bg: string } => {
+  if (hasError) {
+    return { borderColor: "status.dangerBorder", bg: isDragging ? "bg.tint" : hasValue ? "bg.subtle" : "surface.card" };
+  }
+  if (isDragging) {
+    return { borderColor: "brand.primary", bg: "bg.tint" };
+  }
+  if (hasValue) {
+    return { borderColor: "border.default", bg: "bg.subtle" };
+  }
+  return { borderColor: "border.subtle", bg: "surface.card" };
+};
 
 export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
   value,
@@ -49,13 +65,11 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
   const handleFileProcess = async (file: File) => {
     setErrorMessage(null);
 
-    // Validación de tipo
     if (!file.type.startsWith("image/")) {
       setErrorMessage("El archivo debe ser una imagen válida (JPG, PNG, WebP)");
       return;
     }
 
-    // Validación de tamaño
     if (file.size > maxSizeMB * 1024 * 1024) {
       setErrorMessage(`El archivo no debe exceder los ${maxSizeMB} MB`);
       return;
@@ -88,9 +102,12 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
     }
   };
 
+  const isLocked = disabled || uploading;
+  const zoneColors = getZoneStyleState(Boolean(errorMessage), isDragging, Boolean(value));
+
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    if (disabled || uploading) return;
+    if (isLocked) return;
     setIsDragging(true);
   };
 
@@ -102,17 +119,15 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
   const handleDrop = async (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    if (disabled || uploading) return;
+    if (isLocked) return;
 
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const file = e.dataTransfer.files[0];
-      await handleFileProcess(file);
-    }
+    const file = e.dataTransfer.files?.[0];
+    if (file) await handleFileProcess(file);
   };
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const file = e.target.files[0];
+    const file = e.target.files?.[0];
+    if (file) {
       await handleFileProcess(file);
       e.target.value = "";
     }
@@ -124,7 +139,7 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
   };
 
   const handleZoneClick = () => {
-    if (disabled || uploading) return;
+    if (isLocked) return;
     fileInputRef.current?.click();
   };
 
@@ -150,7 +165,7 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
         accept="image/png,image/jpeg,image/webp,image/avif"
         style={{ display: "none" }}
         onChange={handleFileChange}
-        disabled={disabled || uploading}
+        disabled={isLocked}
       />
 
       <Box
@@ -158,24 +173,10 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
         w="full"
         borderRadius="card"
         border="2px dashed"
-        borderColor={
-          errorMessage
-            ? "status.dangerBorder"
-            : isDragging
-            ? "brand.primary"
-            : value
-            ? "border.default"
-            : "border.subtle"
-        }
-        bg={
-          isDragging
-            ? "bg.tint"
-            : value
-            ? "bg.subtle"
-            : "surface.card"
-        }
+        borderColor={zoneColors.borderColor}
+        bg={zoneColors.bg}
         p="4"
-        cursor={disabled || uploading ? "not-allowed" : "pointer"}
+        cursor={isLocked ? "not-allowed" : "pointer"}
         transition="border-color 0.2s ease, background-color 0.2s ease"
         onClick={handleZoneClick}
         onDragOver={handleDragOver}
@@ -185,70 +186,8 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
         style={{ aspectRatio }}
       >
         {value ? (
-          // Vista previa de imagen
-          <Box position="relative" w="full" h="full" borderRadius="lg" overflow="hidden">
-            {/* Imagen de fondo / preview */}
-            <Box
-              w="full"
-              h="full"
-              position="relative"
-            >
-              <img
-                src={value}
-                alt="Preview"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-            </Box>
-
-            {/* Overlay al hacer hover o siempre en mobile */}
-            <Box
-              position="absolute"
-              inset="0"
-              bg="blackAlpha.600"
-              opacity="0"
-              _hover={{ opacity: 1 }}
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              justifyContent="center"
-              gap="3"
-              transition="opacity 0.2s ease"
-              backdropFilter="blur(3px)"
-            >
-              <Text fontSize="xs" color="white" fontWeight="medium">
-                Haz clic para cambiar la imagen
-              </Text>
-
-              <HStack gap="2">
-                <Button
-                  size="xs"
-                  variant="outline"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    window.open(value, "_blank", "noopener,noreferrer");
-                  }}
-                >
-                  <ExternalLink size={14} style={{ flexShrink: 0 }} />
-                  Ver original
-                </Button>
-                <Button
-                  color="red.500"
-                  size="xs"
-                  variant="outline"
-                  onClick={handleRemove}
-                >
-                  <Trash2 size={14} style={{ flexShrink: 0 }} />
-                  Eliminar
-                </Button>
-              </HStack>
-            </Box>
-          </Box>
+          <ImageUploadPreview src={value} onRemove={handleRemove} />
         ) : (
-          // Zona vacía lista para subir
           <VStack
             w="full"
             h="full"

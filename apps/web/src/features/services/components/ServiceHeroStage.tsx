@@ -1,26 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  Box,
-  Flex,
-  Grid,
-  HStack,
-  Text,
-  VStack,
-  chakra,
-} from "@chakra-ui/react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  FileText,
-  MapPin,
-  Maximize2,
-  MessageCircle,
-  ShieldCheck,
-} from "lucide-react";
-import { Button } from "@/shared/ui/button";
+import { Box, Flex, Grid, VStack, chakra } from "@chakra-ui/react";
 import {
   DialogBody,
   DialogCloseTrigger,
@@ -28,12 +9,9 @@ import {
   DialogRoot,
 } from "@/shared/ui/dialog";
 import ResponsiveImage from "@/shared/components/Image/ResponsiveImage";
-import { glassLightOnPhoto } from "@/shared/constants/glass";
 import { TRANSITIONS } from "@/shared/constants/motion";
 import type { ServiceSystemSheet } from "@/entities/service/model";
 import {
-  ALUMINUM_FINISHES,
-  GLASS_TINTS,
   SystemArchitecturalSvg,
   archetypeSupportsAluminumFinish,
   resolveSystemRenderUrl,
@@ -42,6 +20,9 @@ import {
   type GlassTintId,
 } from "@/entities/system";
 import type { GalleryItem } from "@/shared/types/gallery";
+import { ServiceHeroMediaControls } from "./hero/ServiceHeroMediaControls";
+import { ServiceHeroSummaryPanel } from "./hero/ServiceHeroSummaryPanel";
+import { ServiceHeroSvgSwatches } from "./hero/ServiceHeroSvgSwatches";
 
 export interface ServiceHeroStageProps {
   serviceSlug?: string;
@@ -67,6 +48,29 @@ const truncateConcise = (text: string, maxLen = 148): string => {
   const slice = clean.slice(0, maxLen);
   const lastSpace = slice.lastIndexOf(" ");
   return `${(lastSpace > 80 ? slice.slice(0, lastSpace) : slice).trim()}…`;
+};
+
+const pickConciseSummary = (
+  systemLabel: string,
+  fullDescription: string,
+  systemDescription?: string,
+  activeSystemSheet?: ServiceSystemSheet,
+  shortDescription?: string,
+): string => {
+  const firstSentence = fullDescription.split(".")[0] || fullDescription;
+  const normTitle = systemLabel.trim().toLowerCase();
+  const candidates = [
+    systemDescription?.trim(),
+    activeSystemSheet?.resumen?.trim(),
+    shortDescription?.trim(),
+    firstSentence.trim(),
+  ].filter((val): val is string => Boolean(val && val.toLowerCase() !== normTitle));
+  const chosen = candidates[0] || firstSentence;
+  const completeSentence = chosen.split(".")[0]?.trim();
+  if (completeSentence && completeSentence.length >= 40 && completeSentence.length <= 220) {
+    return `${completeSentence}.`;
+  }
+  return truncateConcise(chosen, 220);
 };
 
 export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
@@ -109,6 +113,7 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
     },
     [canSwitchSystems, onNextSystem, onPrevSystem],
   );
+
   const dedicatedRender = React.useMemo(
     () => (serviceSlug ? resolveSystemRenderUrl(serviceSlug, systemLabel) : undefined),
     [serviceSlug, systemLabel],
@@ -142,255 +147,29 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
   const archetype = resolveSystemSvgArchetype(serviceSlug, systemLabel);
   const supportsAluminum = archetypeSupportsAluminumFinish(archetype);
 
-  // Descripción única y breve sin truncar a mitad de frase con puntos suspensivos
-  const conciseSummary = React.useMemo(() => {
-    const firstSentence = fullDescription.split(".")[0] || fullDescription;
-    const normTitle = systemLabel.trim().toLowerCase();
-    const candidates = [
-      systemDescription?.trim(),
-      activeSystemSheet?.resumen?.trim(),
-      shortDescription?.trim(),
-      firstSentence.trim(),
-    ].filter((val): val is string => Boolean(val && val.toLowerCase() !== normTitle));
-    const chosen = candidates[0] || firstSentence;
-    const completeSentence = chosen.split(".")[0]?.trim();
-    if (completeSentence && completeSentence.length >= 40 && completeSentence.length <= 220) {
-      return `${completeSentence}.`;
-    }
-    return truncateConcise(chosen, 220);
-  }, [systemDescription, activeSystemSheet, shortDescription, fullDescription, systemLabel]);
+  const conciseSummary = React.useMemo(
+    () =>
+      pickConciseSummary(
+        systemLabel,
+        fullDescription,
+        systemDescription,
+        activeSystemSheet,
+        shortDescription,
+      ),
+    [systemLabel, fullDescription, systemDescription, activeSystemSheet, shortDescription],
+  );
 
   const isSvgActive = viewMode === "svg" || !activePhoto;
   const totalPhotos = hasOwnPhotos ? images.length : 1;
   const currentPhotoNumber = hasOwnPhotos ? Math.min(photoIndex + 1, totalPhotos) : 1;
   const canNavigatePhotos = hasOwnPhotos && totalPhotos > 1;
-
-  const mediaControls = (
-    <>
-      <HStack
-        display={{ base: "none", md: !isSvgActive && canExpandPhoto ? "flex" : "none" }}
-        position="absolute"
-        top={{ base: "2", md: "3" }}
-        right={{ base: "2", md: "3" }}
-        zIndex={3}
-        gap="1"
-        p="1"
-        borderRadius="full"
-        {...glassLightOnPhoto}
-        _dark={{ bg: "titanio.800/90", borderColor: "titanio.borderStrong" }}
-      >
-        {!isSvgActive && canExpandPhoto && (
-          <HStack display={{ base: "none", md: "flex" }} gap="0.5">
-            <Button
-              variant="ghost"
-              size="xs"
-              minW="11"
-              minH="11"
-              px="0"
-              borderRadius="full"
-              aria-label="Foto anterior"
-              disabled={!canNavigatePhotos}
-              onClick={() =>
-                setPhotoIndex((prev) => (prev - 1 + images.length) % images.length)
-              }
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </Button>
-            <Text
-              fontSize="xs"
-              fontWeight="700"
-              color="text.heading"
-              minW="10"
-              textAlign="center"
-              fontVariantNumeric="tabular-nums"
-            >
-              {currentPhotoNumber}/{totalPhotos}
-            </Text>
-            <Button
-              variant="ghost"
-              size="xs"
-              minW="11"
-              minH="11"
-              px="0"
-              borderRadius="full"
-              aria-label="Siguiente foto"
-              disabled={!canNavigatePhotos}
-              onClick={() => setPhotoIndex((prev) => (prev + 1) % images.length)}
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </Button>
-          </HStack>
-        )}
-
-        {!isSvgActive && canExpandPhoto && (
-          <Button
-            display={{ base: "none", md: "inline-flex" }}
-            variant="ghost"
-            size="xs"
-            minW="11"
-            minH="11"
-            px="0"
-            borderRadius="full"
-            aria-label="Ampliar imagen en pantalla completa"
-            onClick={() => setIsLightboxOpen(true)}
-          >
-            <Maximize2 size={15} aria-hidden="true" />
-          </Button>
-        )}
-      </HStack>
-
-      {!isSvgActive && canExpandPhoto && (
-        <HStack
-          display={{ base: "flex", md: "none" }}
-          position="absolute"
-          bottom="2"
-          right="2"
-          zIndex={3}
-          gap="0.5"
-          p="1"
-          borderRadius="full"
-          {...glassLightOnPhoto}
-          _dark={{ bg: "titanio.800/90", borderColor: "titanio.borderStrong" }}
-        >
-          <Button
-            variant="ghost"
-            size="xs"
-            minW="11"
-            minH="11"
-            px="0"
-            borderRadius="full"
-            aria-label="Foto anterior"
-            disabled={!canNavigatePhotos}
-            onClick={() =>
-              setPhotoIndex((prev) => (prev - 1 + images.length) % images.length)
-            }
-          >
-            <ChevronLeft size={16} aria-hidden="true" />
-          </Button>
-          <Text
-            fontSize="xs"
-            fontWeight="700"
-            color="text.heading"
-            minW="10"
-            textAlign="center"
-            fontVariantNumeric="tabular-nums"
-          >
-            {currentPhotoNumber}/{totalPhotos}
-          </Text>
-          <Button
-            variant="ghost"
-            size="xs"
-            minW="11"
-            minH="11"
-            px="0"
-            borderRadius="full"
-            aria-label="Siguiente foto"
-            disabled={!canNavigatePhotos}
-            onClick={() => setPhotoIndex((prev) => (prev + 1) % images.length)}
-          >
-            <ChevronRight size={16} aria-hidden="true" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="xs"
-            minW="11"
-            minH="11"
-            px="0"
-            borderRadius="full"
-            aria-label="Ampliar imagen en pantalla completa"
-            onClick={() => setIsLightboxOpen(true)}
-          >
-            <Maximize2 size={15} aria-hidden="true" />
-          </Button>
-        </HStack>
-      )}
-    </>
-  );
-
+  const showPhotoControls = !isSvgActive && canExpandPhoto;
   const hasThumbnailStrip = viewMode === "photo" && hasOwnPhotos && images.length > 1;
   const showThumbTrack = hasThumbnailStrip || reserveThumbColumn;
 
-  // Panel derecho en escritorio (lg+); en móvil y tablet se apila debajo del card de foto.
-  const summaryPanel = (
-    <VStack
-      className="service-stage-card"
-      align="stretch"
-      justify="space-between"
-      gap="5"
-      p={{ base: "5", md: "6" }}
-      mx={{ base: "6", md: "0" }}
-      borderRadius="card"
-      borderWidth="1px"
-      borderColor="border.default"
-      bg="bg.surface"
-      h="full"
-    >
-      <VStack align="stretch" gap="3">
-        <Text fontSize="xs" fontWeight="600" color="text.muted">
-          {systemLabel}
-        </Text>
-        <Text fontSize="md" color="text.body" lineHeight="body">
-          {conciseSummary}
-        </Text>
-      </VStack>
-
-      <VStack align="stretch" gap="5">
-        <VStack
-          align="stretch"
-          gap="2.5"
-          pt="4"
-          borderTopWidth="1px"
-          borderColor="border.subtle"
-          fontVariantNumeric="tabular-nums"
-        >
-          <HStack gap="2.5" color="text.body">
-            <Box color="text.muted" flexShrink={0} aria-hidden="true">
-              <Clock size={16} />
-            </Box>
-            <Text fontSize="sm">
-              <Text as="span" fontWeight="600" color="text.heading">Instalación:</Text>{" "}
-              12 días hábiles
-            </Text>
-          </HStack>
-          <HStack gap="2.5" color="text.body">
-            <Box color="text.muted" flexShrink={0} aria-hidden="true">
-              <ShieldCheck size={16} />
-            </Box>
-            <Text fontSize="sm">
-              <Text as="span" fontWeight="600" color="text.heading">Garantía:</Text>{" "}
-              3 meses
-            </Text>
-          </HStack>
-          <HStack gap="2.5" color="text.body" align="flex-start">
-            <Box color="text.muted" flexShrink={0} mt="0.5" aria-hidden="true">
-              <MapPin size={16} />
-            </Box>
-            <Text fontSize="sm">
-              <Text as="span" fontWeight="600" color="text.heading">Cobertura:</Text>{" "}
-              Solo La Molina
-            </Text>
-          </HStack>
-          <HStack gap="2.5" color="text.body">
-            <Box color="text.muted" flexShrink={0} aria-hidden="true">
-              <FileText size={16} />
-            </Box>
-            <Text fontSize="sm">
-              <Text as="span" fontWeight="600" color="text.heading">Comprobante:</Text>{" "}
-              Boleta o factura
-            </Text>
-          </HStack>
-        </VStack>
-
-        <Button asChild variant="primary" w="full" minH="12">
-          <a href={ctaHref} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={16} aria-hidden="true" />
-            Cotizar por WhatsApp
-          </a>
-        </Button>
-      </VStack>
-    </VStack>
-  );
-
+  const handlePrevPhoto = () =>
+    setPhotoIndex((prev) => (prev - 1 + images.length) % images.length);
+  const handleNextPhoto = () => setPhotoIndex((prev) => (prev + 1) % images.length);
 
   return (
     <VStack className="service-swap" align="stretch" gap="3" w="full">
@@ -420,62 +199,82 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-        {/* La foto se muestra entera: las franjas sobrantes quedan con el fondo del marco. */}
-        <Box position="absolute" inset="0">
-          {mediaControls}
+          {/* La foto se muestra entera: las franjas sobrantes quedan con el fondo del marco. */}
+          <Box position="absolute" inset="0">
+            {showPhotoControls && (
+              <>
+                <ServiceHeroMediaControls
+                  mode="desktop"
+                  currentPhotoNumber={currentPhotoNumber}
+                  totalPhotos={totalPhotos}
+                  canNavigatePhotos={canNavigatePhotos}
+                  onPrevPhoto={handlePrevPhoto}
+                  onNextPhoto={handleNextPhoto}
+                  onExpand={() => setIsLightboxOpen(true)}
+                />
+                <ServiceHeroMediaControls
+                  mode="mobile"
+                  currentPhotoNumber={currentPhotoNumber}
+                  totalPhotos={totalPhotos}
+                  canNavigatePhotos={canNavigatePhotos}
+                  onPrevPhoto={handlePrevPhoto}
+                  onNextPhoto={handleNextPhoto}
+                  onExpand={() => setIsLightboxOpen(true)}
+                />
+              </>
+            )}
 
-          {isSvgActive ? (
-            <Box
-              className="service-stage-photo"
-              w="full"
-              h="full"
-              pl={{ md: "4" }}
-              pt={{ md: "14" }}
-              pb={{ md: "4" }}
-              pr={{ md: "4" }}
-              bg="bg.subtle"
-            >
-              <SystemArchitecturalSvg
-                serviceSlug={serviceSlug}
-                systemName={systemLabel}
-                finishId={finishId}
-                tintId={tintId}
-              />
-            </Box>
-          ) : (
-            activePhoto && (
-              <Box className="service-stage-photo" position="relative" w="full" h="full">
-                {/* Fondo: la misma foto desenfocada, para que las franjas no queden vacías. */}
-                <Box position="absolute" inset="0" aria-hidden="true">
+            {isSvgActive ? (
+              <Box
+                className="service-stage-photo"
+                w="full"
+                h="full"
+                pl={{ md: "4" }}
+                pt={{ md: "14" }}
+                pb={{ md: "4" }}
+                pr={{ md: "4" }}
+                bg="bg.subtle"
+              >
+                <SystemArchitecturalSvg
+                  serviceSlug={serviceSlug}
+                  systemName={systemLabel}
+                  finishId={finishId}
+                  tintId={tintId}
+                />
+              </Box>
+            ) : (
+              activePhoto && (
+                <Box className="service-stage-photo" position="relative" w="full" h="full">
+                  {/* Fondo: la misma foto desenfocada, para que las franjas no queden vacías. */}
+                  <Box position="absolute" inset="0" aria-hidden="true">
+                    <ResponsiveImage
+                      src={activePhoto.src}
+                      w="full"
+                      h="full"
+                      objectFit="cover"
+                      filter="blur(24px) brightness(0.8)"
+                      transform="scale(1.15)"
+                      loading="eager"
+                      sizes="(min-width: 1280px) 1280px, 100vw"
+                    />
+                  </Box>
                   <ResponsiveImage
+                    position="absolute"
+                    inset="0"
+                    bg="transparent"
                     src={activePhoto.src}
+                    alt={activePhoto.title || `${serviceTitle} ${systemLabel}`}
+                    isLCP
                     w="full"
                     h="full"
-                    objectFit="cover"
-                    filter="blur(24px) brightness(0.8)"
-                    transform="scale(1.15)"
-                    loading="eager"
+                    objectFit="contain"
                     sizes="(min-width: 1280px) 1280px, 100vw"
                   />
                 </Box>
-                <ResponsiveImage
-                  position="absolute"
-                  inset="0"
-                  bg="transparent"
-                  src={activePhoto.src}
-                  alt={activePhoto.title || `${serviceTitle} ${systemLabel}`}
-                  isLCP
-                  w="full"
-                  h="full"
-                  objectFit="contain"
-                  sizes="(min-width: 1280px) 1280px, 100vw"
-                />
-              </Box>
-            )
-          )}
+              )
+            )}
+          </Box>
         </Box>
-
-      </Box>
 
         {/* Tira de miniaturas: reserva espacio en lg+ cuando el servicio usa miniaturas para evitar saltos horizontales */}
         {showThumbTrack && !hasThumbnailStrip && (
@@ -544,73 +343,21 @@ export const ServiceHeroStage: React.FC<ServiceHeroStageProps> = ({
           </Flex>
         )}
 
-        {summaryPanel}
+        <ServiceHeroSummaryPanel
+          systemLabel={systemLabel}
+          conciseSummary={conciseSummary}
+          ctaHref={ctaHref}
+        />
       </Grid>
 
-      {/* Selector rápido de acabado y vidrio cuando se visualiza el plano SVG */}
       {isSvgActive && (
-        <Flex
-          mx={{ base: "6", md: "0" }}
-          justify="space-between"
-          align={{ base: "flex-start", lg: "center" }}
-          direction={{ base: "column", lg: "row" }}
-          gap="3"
-          px="4"
-          py="3"
-          borderRadius="card"
-          borderWidth="1px"
-          borderColor="border.default"
-          bg="bg.page"
-        >
-          {supportsAluminum && (
-            <HStack gap="1.5" flexWrap="wrap">
-              <Text fontSize="xs" fontWeight="700" color="text.muted" mr="1">
-                Aluminio:
-              </Text>
-              {ALUMINUM_FINISHES.map((item) => (
-                <Button
-                  key={item.id}
-                  variant={finishId === item.id ? "primary" : "outline"}
-                  size="xs"
-                  minH="11"
-                  borderRadius="full"
-                  aria-pressed={finishId === item.id}
-                  onClick={() => setFinishId(item.id)}
-                >
-                  <Box
-                    as="span"
-                    w="3"
-                    h="3"
-                    borderRadius="full"
-                    borderWidth="1px"
-                    borderColor="border.strong"
-                    style={{ backgroundColor: item.frameMain }}
-                  />
-                  {item.label}
-                </Button>
-              ))}
-            </HStack>
-          )}
-
-          <HStack gap="1.5" flexWrap="wrap">
-            <Text fontSize="xs" fontWeight="700" color="text.muted" mr="1">
-              Vidrio:
-            </Text>
-            {GLASS_TINTS.map((item) => (
-              <Button
-                key={item.id}
-                variant={tintId === item.id ? "primary" : "outline"}
-                size="xs"
-                minH="11"
-                borderRadius="full"
-                aria-pressed={tintId === item.id}
-                onClick={() => setTintId(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </HStack>
-        </Flex>
+        <ServiceHeroSvgSwatches
+          supportsAluminum={supportsAluminum}
+          finishId={finishId}
+          tintId={tintId}
+          onFinishChange={setFinishId}
+          onTintChange={setTintId}
+        />
       )}
 
       {/* Visor ampliado fullscreen (dvh seguro) */}

@@ -1,26 +1,23 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import {
-  Box,
-  HStack,
-  Input,
-  SimpleGrid,
-  Text,
-  Textarea,
-  VStack,
-  chakra,
-} from "@chakra-ui/react";
-import { Code2, Eye, X } from "lucide-react";
+import { Box, HStack, Input, SimpleGrid, Text, Textarea, VStack, chakra } from "@chakra-ui/react";
+import { X } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { Badge } from "@/shared/ui/badge";
 import { Field } from "@/shared/ui/field";
 import { AdminDialog } from "./form/AdminDialog";
 import { TitleSlugFields } from "./form/TitleSlugFields";
 import { PublishedCheckbox } from "./form/PublishedCheckbox";
+import { BlogContentEditor } from "./form/BlogContentEditor";
+import {
+  getDescriptionStatus,
+  getTodayIsoDate,
+  parseTagsInput,
+  validateAndNormalizeBlogPost,
+} from "./form/blogPostValidation";
 import { ImageUploadZone } from "./ImageUploadZone";
 import { useAutoSlug } from "../hooks/useAutoSlug";
-import { sanitizeBlogHtml } from "../lib/sanitizeBlogHtml";
 
 export interface BlogPostFormValues {
   title: string;
@@ -47,27 +44,6 @@ export interface BlogPostFormModalProps {
   loading?: boolean;
 }
 
-const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-
-const getTodayIsoDate = (): string => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-const parseTagsInput = (raw: string): string[] =>
-  Array.from(
-    new Set(
-      raw
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-    )
-  );
-
 export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
   isOpen,
   onClose,
@@ -89,23 +65,10 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
   const [tagsText, setTagsText] = useState(() => (post?.tags ?? []).join(", "));
   const [content, setContent] = useState(post?.content ?? "");
   const [published, setPublished] = useState(post?.published ?? true);
-  const [contentMode, setContentMode] = useState<"edit" | "preview">("edit");
   const [formError, setFormError] = useState<string | null>(null);
 
   const parsedTags = useMemo(() => parseTagsInput(tagsText), [tagsText]);
-  // La vista previa se sanitiza en el handler (no durante el render): sanitizeBlogHtml usa
-  // DOMParser/`typeof window` y en SSR devolvería un HTML distinto al del cliente.
-  const [previewHtml, setPreviewHtml] = useState("");
-
-  const descriptionLength = description.trim().length;
-  const descriptionStatus =
-    descriptionLength === 0
-      ? { label: "Recomendado: 120–160 caracteres", color: "text.muted" }
-      : descriptionLength < 120
-        ? { label: `${descriptionLength}/160 caracteres (muy corta, ideal 120–160)`, color: "status.warning" }
-        : descriptionLength <= 160
-          ? { label: `${descriptionLength}/160 caracteres (longitud óptima SEO)`, color: "status.success" }
-          : { label: `${descriptionLength}/160 caracteres (excede 160)`, color: "status.danger" };
+  const descriptionStatus = getDescriptionStatus(description.trim().length);
 
   if (!isOpen) return null;
 
@@ -115,73 +78,35 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
   };
 
   const handleRemoveTag = (tagToRemove: string) => {
-    const remaining = parsedTags.filter((tag) => tag !== tagToRemove);
-    setTagsText(remaining.join(", "));
+    setTagsText(parsedTags.filter((tag) => tag !== tagToRemove).join(", "));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
-    const trimmedTitle = title.trim();
-    const trimmedSlug = slug.trim();
-    const trimmedDescription = description.trim();
-    const trimmedExcerpt = excerpt.trim();
-    const trimmedDate = date.trim();
-    const trimmedAuthor = author.trim();
-    const trimmedImage = image.trim();
-    const sanitizedContent = sanitizeBlogHtml(content);
+    const validation = validateAndNormalizeBlogPost({
+      title,
+      slug,
+      description,
+      excerpt,
+      date,
+      author,
+      image,
+      tags: parsedTags,
+      content,
+      published,
+    });
 
-    if (!trimmedTitle) {
-      setFormError("El título del artículo es obligatorio.");
-      return;
-    }
-    if (!trimmedSlug || !SLUG_REGEX.test(trimmedSlug)) {
-      setFormError("El slug es obligatorio y solo puede contener minúsculas, números y guiones.");
-      return;
-    }
-    if (!trimmedDescription) {
-      setFormError("La meta descripción es obligatoria.");
-      return;
-    }
-    if (!trimmedExcerpt) {
-      setFormError("El extracto del artículo es obligatorio.");
-      return;
-    }
-    if (!DATE_REGEX.test(trimmedDate)) {
-      setFormError("La fecha debe tener formato YYYY-MM-DD.");
-      return;
-    }
-    if (!trimmedAuthor) {
-      setFormError("El autor es obligatorio.");
-      return;
-    }
-    if (!trimmedImage) {
-      setFormError("Debes subir una portada o ingresar una URL de imagen.");
-      return;
-    }
-    if (!sanitizedContent) {
-      setFormError("El contenido HTML del artículo es obligatorio.");
+    if (!validation.ok) {
+      setFormError(validation.error);
       return;
     }
 
     try {
-      await onSubmit({
-        title: trimmedTitle,
-        slug: trimmedSlug,
-        description: trimmedDescription,
-        excerpt: trimmedExcerpt,
-        date: trimmedDate,
-        author: trimmedAuthor,
-        image: trimmedImage,
-        tags: parsedTags,
-        content: sanitizedContent,
-        published,
-      });
+      await onSubmit(validation.data);
     } catch (err: unknown) {
-      setFormError(
-        err instanceof Error ? err.message : "Error al guardar el artículo."
-      );
+      setFormError(err instanceof Error ? err.message : "Error al guardar el artículo.");
     }
   };
 
@@ -336,122 +261,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
           </VStack>
         </Field>
 
-        <VStack align="stretch" gap="2">
-          <HStack justify="space-between" wrap="wrap" gap="2">
-            <Text fontSize="sm" fontWeight="semibold" color="text.heading">
-              Contenido HTML *
-            </Text>
-            <HStack gap="2" role="tablist" aria-label="Modo de edición de contenido">
-              <Button
-                type="button"
-                size="sm"
-                minH="11"
-                variant={contentMode === "edit" ? "primary" : "outline"}
-                onClick={() => setContentMode("edit")}
-                aria-selected={contentMode === "edit"}
-                role="tab"
-              >
-                <Code2 size={15} aria-hidden />
-                Editar HTML
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                minH="11"
-                variant={contentMode === "preview" ? "primary" : "outline"}
-                onClick={() => {
-                  setPreviewHtml(sanitizeBlogHtml(content));
-                  setContentMode("preview");
-                }}
-                aria-selected={contentMode === "preview"}
-                role="tab"
-              >
-                <Eye size={15} aria-hidden />
-                Vista previa
-              </Button>
-            </HStack>
-          </HStack>
-
-          {contentMode === "edit" ? (
-            <Field
-              helperText="Se permiten etiquetas seguras (h2, h3, p, ul, ol, li, blockquote, a, img, strong, em, code, table). Al guardar se elimina cualquier etiqueta, atributo o enlace no permitido."
-            >
-              <Textarea
-                placeholder="<h2>Subtítulo</h2>&#10;<p>Contenido del artículo...</p>"
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                rows={12}
-                fontFamily="mono"
-                fontSize="sm"
-              />
-            </Field>
-          ) : (
-            <Box
-              p={{ base: "4", md: "6" }}
-              borderRadius="card"
-              bg="surface.card"
-              border="1px solid"
-              borderColor="border.default"
-              minH="64"
-              maxH="96"
-              overflowY="auto"
-            >
-              {previewHtml ? (
-                <Box
-                  color="text.body"
-                  fontSize="md"
-                  lineHeight="tall"
-                  css={{
-                    "& h2": {
-                      fontFamily: "var(--chakra-fonts-heading)",
-                      fontSize: "var(--chakra-font-sizes-2xl)",
-                      fontWeight: 700,
-                      color: "var(--chakra-colors-text-heading)",
-                      marginTop: "var(--chakra-spacing-6)",
-                      marginBottom: "var(--chakra-spacing-3)",
-                    },
-                    "& h3": {
-                      fontFamily: "var(--chakra-fonts-heading)",
-                      fontSize: "var(--chakra-font-sizes-xl)",
-                      fontWeight: 700,
-                      color: "var(--chakra-colors-text-heading)",
-                      marginTop: "var(--chakra-spacing-5)",
-                      marginBottom: "var(--chakra-spacing-2)",
-                    },
-                    "& p": {
-                      marginBottom: "var(--chakra-spacing-4)",
-                    },
-                    "& ul, & ol": {
-                      paddingLeft: "var(--chakra-spacing-6)",
-                      marginBottom: "var(--chakra-spacing-4)",
-                    },
-                    "& li": {
-                      marginBottom: "var(--chakra-spacing-1)",
-                    },
-                    "& blockquote": {
-                      borderLeftWidth: "3px",
-                      borderLeftStyle: "solid",
-                      borderLeftColor: "var(--chakra-colors-border-strong)",
-                      paddingLeft: "var(--chakra-spacing-4)",
-                      fontStyle: "italic",
-                      color: "var(--chakra-colors-text-muted)",
-                      marginY: "var(--chakra-spacing-4)",
-                    },
-                    "& a": {
-                      textDecoration: "underline",
-                      color: "var(--chakra-colors-text-heading)",
-                    },
-                  }}
-                  dangerouslySetInnerHTML={{ __html: previewHtml }}
-                />
-              ) : (
-                <Text fontSize="sm" color="text.muted">
-                  Escribe contenido HTML en la pestaña &ldquo;Editar HTML&rdquo; para ver la vista previa sanitizada.
-                </Text>
-              )}
-            </Box>
-          )}
-        </VStack>
+        <BlogContentEditor value={content} onChange={setContent} />
 
         <Box
           p="4"
@@ -469,13 +279,7 @@ export const BlogPostFormModal: React.FC<BlogPostFormModalProps> = ({
         </Box>
 
         <HStack justify="flex-end" gap="3" pt="2">
-          <Button
-            type="button"
-            variant="outline"
-            minH="11"
-            onClick={onClose}
-            disabled={loading}
-          >
+          <Button type="button" variant="outline" minH="11" onClick={onClose} disabled={loading}>
             Cancelar
           </Button>
           <Button type="submit" minH="11" loading={loading}>
