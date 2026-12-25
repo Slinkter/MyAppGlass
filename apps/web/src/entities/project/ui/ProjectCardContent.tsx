@@ -12,8 +12,6 @@ import * as m from "motion/react-m";
 import { Box, Flex, Heading, Text, VStack } from "@chakra-ui/react";
 import { ArrowUpRight, ImageOff } from "lucide-react";
 import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
-import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
-import { useImageReveal } from "@shared/components/Image/useImageReveal";
 
 const CARD_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const PHOTO_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -39,7 +37,6 @@ interface ProjectCardContentProps {
  */
 const ProjectCardContent: React.FC<ProjectCardContentProps> = React.memo(
   ({ image = "", residencial, address, year, client, href, isLCP, loading, fetchPriority }) => {
-    const { loaded, onLoad, onError, reveal } = useImageReveal();
     const locationAndYear = [address, year].filter(Boolean).join(" · ");
     const showClient = Boolean(client) && client !== residencial;
 
@@ -84,38 +81,33 @@ const ProjectCardContent: React.FC<ProjectCardContentProps> = React.memo(
           >
             {/* Foto a sangre */}
             <Box data-project-photo="" position="relative" w="full" h="full">
-              <ImageRevealSkeleton loaded={loaded} />
-              <Box position="absolute" inset="0" {...reveal}>
-                <ResponsiveImage
-                  src={image}
-                  alt={`Proyecto ${residencial}`}
-                  w="full"
-                  h="full"
-                  objectFit="cover"
-                  loading={loading || (isLCP ? "eager" : "lazy")}
-                  isLCP={isLCP}
-                  fetchPriority={fetchPriority}
-                  sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
-                  onLoad={onLoad}
-                  onError={onError}
-                  fallback={
-                    <Box
-                      position="absolute"
-                      inset="0"
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="center"
-                      bg="brand.ink"
-                      color="whiteAlpha.700"
-                      role="img"
-                      aria-label={`Foto no disponible: ${residencial}`}
-                    >
-                      <ImageOff size={32} aria-hidden="true" />
-                    </Box>
-                  }
-                  transition={`transform 500ms ${PHOTO_EASE}`}
-                />
-              </Box>
+              <ResponsiveImage
+                src={image}
+                alt={`Proyecto ${residencial}`}
+                w="full"
+                h="full"
+                objectFit="cover"
+                loading={loading || (isLCP ? "eager" : "lazy")}
+                isLCP={isLCP}
+                fetchPriority={fetchPriority}
+                sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
+                fallback={
+                  <Box
+                    position="absolute"
+                    inset="0"
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="center"
+                    bg="brand.ink"
+                    color="whiteAlpha.700"
+                    role="img"
+                    aria-label={`Foto no disponible: ${residencial}`}
+                  >
+                    <ImageOff size={32} aria-hidden="true" />
+                  </Box>
+                }
+                transition={`transform 500ms ${PHOTO_EASE}`}
+              />
             </Box>
 
             {/* Velo inferior para contraste sólido del texto blanco sobre cualquier fachada */}

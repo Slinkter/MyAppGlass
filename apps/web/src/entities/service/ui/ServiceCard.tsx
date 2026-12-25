@@ -6,8 +6,6 @@ import * as m from "motion/react-m";
 import { Box, Flex, Heading, Text, VStack } from "@chakra-ui/react";
 import { ArrowUpRight, ImageOff } from "lucide-react";
 import ResponsiveImage from "@shared/components/Image/ResponsiveImage";
-import { ImageRevealSkeleton } from "@shared/components/Image/ImageReveal";
-import { useImageReveal } from "@shared/components/Image/useImageReveal";
 
 export interface ServiceCardProps {
   image: string;
@@ -38,13 +36,6 @@ const ServiceCard: React.FC<ServiceCardProps> = React.memo(({
   loading = "lazy",
   isLCP = false,
 }) => {
-  const { loaded, onLoad, onError, reveal } = useImageReveal();
-
-  const handleLoad = React.useCallback(() => {
-    onLoad();
-    onLoadComplete?.();
-  }, [onLoad, onLoadComplete]);
-
   return (
     <m.article
       whileHover={{ y: -4 }}
@@ -85,38 +76,34 @@ const ServiceCard: React.FC<ServiceCardProps> = React.memo(({
           style={{ display: "block", width: "100%", height: "100%", textDecoration: "none" }}
         >
           <Box data-service-photo="" position="relative" w="full" h="full">
-            <ImageRevealSkeleton loaded={loaded} />
-            <Box position="absolute" inset="0" {...reveal}>
-              <ResponsiveImage
-                src={image}
-                alt={`Servicio de ${name} - Glass & Aluminum Company S.A.C.`}
-                w="full"
-                h="full"
-                objectFit="cover"
-                loading={isLCP ? "eager" : loading}
-                isLCP={isLCP}
-                fetchPriority={isLCP ? "high" : "auto"}
-                sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
-                onLoad={handleLoad}
-                onError={onError}
-                fallback={
-                  <Box
-                    position="absolute"
-                    inset="0"
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    bg="brand.ink"
-                    color="whiteAlpha.700"
-                    role="img"
-                    aria-label={`Foto no disponible: ${name}`}
-                  >
-                    <ImageOff size={32} aria-hidden="true" />
-                  </Box>
-                }
-                transition={`transform 500ms ${PHOTO_EASE}`}
-              />
-            </Box>
+            <ResponsiveImage
+              src={image}
+              alt={`Servicio de ${name} - Glass & Aluminum Company S.A.C.`}
+              w="full"
+              h="full"
+              objectFit="cover"
+              loading={isLCP ? "eager" : loading}
+              isLCP={isLCP}
+              fetchPriority={isLCP ? "high" : "auto"}
+              sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
+              onLoad={onLoadComplete}
+              fallback={
+                <Box
+                  position="absolute"
+                  inset="0"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  bg="brand.ink"
+                  color="whiteAlpha.700"
+                  role="img"
+                  aria-label={`Foto no disponible: ${name}`}
+                >
+                  <ImageOff size={32} aria-hidden="true" />
+                </Box>
+              }
+              transition={`transform 500ms ${PHOTO_EASE}`}
+            />
           </Box>
 
           {/* Velo inferior para contraste sólido del texto blanco sobre cualquier foto */}
