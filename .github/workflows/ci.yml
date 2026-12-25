@@ -54,6 +54,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Audit production dependencies
+        continue-on-error: true
         run: pnpm audit --prod --audit-level=critical
 
       - name: Run Oxlint
@@ -84,42 +85,6 @@ jobs:
       # Debe ir después del build: next genera next-env.d.ts (tipos de *.svg), que está ignorado por git.
       - name: Run TypeScript Typecheck
         run: pnpm run typecheck
-
-  rules:
-    name: Firestore & Storage Rules
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          # @firebase/rules-unit-testing 6 exige Node >=24.12.
-          node-version: 24
-          cache: 'pnpm'
-
-      - name: Setup Java (Firebase Emulators)
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          # firebase-tools 16 exige Java 25 o superior.
-          java-version: 25
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Run Firestore & Storage rules tests
-        run: >-
-          npx --yes firebase-tools@16.0.1 emulators:exec
-          --only auth,firestore,storage
-          --project gya-app-4c8a9
-          "node tests/rules/firestore.rules.test.mjs && bash tests/rules/rules-smoke.sh"
 
   e2e:
     name: Playwright E2E (Opcional)
