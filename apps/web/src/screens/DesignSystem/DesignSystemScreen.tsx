@@ -37,6 +37,8 @@ import { QuoteBuilderShowcase } from "./sections/QuoteBuilderShowcase";
 import { MobileUxSection } from "./sections/MobileUxSection";
 import { BrandV2Section } from "./sections/BrandV2Section";
 import { DesignSystemUbicacionScreen } from "./ubicacion";
+import { BankAccountsLabScreen } from "./bankAccounts";
+import { ThemeToggleLabScreen } from "./themeToggle";
 
 export const DesignSystemScreen: React.FC = () => {
   return (
@@ -90,6 +92,8 @@ export const DesignSystemScreen: React.FC = () => {
             <Tabs.Trigger value="mobile-ux" flexShrink={0} whiteSpace="nowrap" minH="11">UX móvil</Tabs.Trigger>
             <Tabs.Trigger value="v2" flexShrink={0} whiteSpace="nowrap" minH="11">Modelos v2</Tabs.Trigger>
             <Tabs.Trigger value="ubicacion" flexShrink={0} whiteSpace="nowrap" minH="11">Prototipos de ubicación</Tabs.Trigger>
+            <Tabs.Trigger value="cuentas-bancarias" flexShrink={0} whiteSpace="nowrap" minH="11">Cuentas bancarias</Tabs.Trigger>
+            <Tabs.Trigger value="theme-toggle" flexShrink={0} whiteSpace="nowrap" minH="11">Selector de tema</Tabs.Trigger>
             <Tabs.Indicator />
           </Tabs.List>
 
@@ -101,6 +105,16 @@ export const DesignSystemScreen: React.FC = () => {
           <Tabs.Content value="ubicacion">
             <TabFade>
               <DesignSystemUbicacionScreen />
+            </TabFade>
+          </Tabs.Content>
+          <Tabs.Content value="cuentas-bancarias">
+            <TabFade>
+              <BankAccountsLabScreen embedded />
+            </TabFade>
+          </Tabs.Content>
+          <Tabs.Content value="theme-toggle">
+            <TabFade>
+              <ThemeToggleLabScreen embedded />
             </TabFade>
           </Tabs.Content>
 
