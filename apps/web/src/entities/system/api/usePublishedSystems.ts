@@ -8,7 +8,6 @@
  */
 import { useEffect, useState } from "react";
 import type { PublicSystem } from "../model";
-import { getPublishedByService } from "./systemsRepository";
 
 export function usePublishedSystems(serviceSlug: string | undefined): PublicSystem[] {
   const [systems, setSystems] = useState<PublicSystem[]>([]);
@@ -16,7 +15,8 @@ export function usePublishedSystems(serviceSlug: string | undefined): PublicSyst
   useEffect(() => {
     let cancelled = false;
     if (!serviceSlug) return;
-    getPublishedByService(serviceSlug)
+    import("./systemsRepository")
+      .then(({ getPublishedByService }) => getPublishedByService(serviceSlug))
       .then((list) => {
         if (!cancelled) setSystems(list);
       })

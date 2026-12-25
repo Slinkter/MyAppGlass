@@ -8,15 +8,15 @@
 
 import React, { useMemo, useState } from "react";
 import { Box, Grid, HStack, Input, Text, VStack } from "@chakra-ui/react";
+import { SystemArchitecturalSvg } from "@/entities/system/ui/SystemArchitecturalSvg";
 import {
   ALUMINUM_FINISHES,
   GLASS_TINTS,
-  SystemArchitecturalSvg,
   archetypeSupportsAluminumFinish,
   resolveSystemSvgArchetype,
   type AluminumFinishId,
   type GlassTintId,
-} from "@/entities/system";
+} from "@/entities/system/ui/svgPresets";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
 

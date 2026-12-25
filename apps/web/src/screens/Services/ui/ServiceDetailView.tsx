@@ -10,7 +10,7 @@ import { ServiceDetailSkeleton } from "@/entities/service/ui/ServiceSkeletons";
 import { useService } from "@/entities/service/api/useServices";
 import type { ServicePageData } from "@/entities/service/model";
 import { sortServiceSystemsAndImages } from "@/entities/service";
-import { usePublishedSystems } from "@/entities/system";
+import { usePublishedSystems } from "@/entities/system/api/usePublishedSystems";
 import { ChevronRight } from "lucide-react";
 import ErrorPage from "@/shared/components/ErrorView";
 

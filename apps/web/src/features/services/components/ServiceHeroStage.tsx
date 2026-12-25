@@ -11,14 +11,14 @@ import {
 import ResponsiveImage from "@/shared/components/Image/ResponsiveImage";
 import { TRANSITIONS } from "@/shared/constants/motion";
 import type { ServiceSystemSheet } from "@/entities/service/model";
+import { SystemArchitecturalSvg } from "@/entities/system/ui/SystemArchitecturalSvg";
+import { resolveSystemRenderUrl } from "@/entities/system/ui/systemRenders";
 import {
-  SystemArchitecturalSvg,
   archetypeSupportsAluminumFinish,
-  resolveSystemRenderUrl,
   resolveSystemSvgArchetype,
   type AluminumFinishId,
   type GlassTintId,
-} from "@/entities/system";
+} from "@/entities/system/ui/svgPresets";
 import type { GalleryItem } from "@/shared/types/gallery";
 import { ServiceHeroMediaControls } from "./hero/ServiceHeroMediaControls";
 import { ServiceHeroSummaryPanel } from "./hero/ServiceHeroSummaryPanel";

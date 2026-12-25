@@ -8,7 +8,7 @@ import {
   GLASS_TINTS,
   type AluminumFinishId,
   type GlassTintId,
-} from "@/entities/system";
+} from "@/entities/system/ui/svgPresets";
 
 export interface ServiceHeroSvgSwatchesProps {
   supportsAluminum: boolean;

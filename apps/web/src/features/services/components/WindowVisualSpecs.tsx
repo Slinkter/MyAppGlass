@@ -6,7 +6,7 @@
 import React from "react";
 import { Box, Flex, Heading, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import type { ServiceSpec } from "@/entities/service/model";
-import { ALUMINUM_FINISHES } from "@/entities/system";
+import { ALUMINUM_FINISHES } from "@/entities/system/ui/svgPresets";
 import {
   FeltIcon,
   FrostedGlassIcon,
