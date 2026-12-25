@@ -28,7 +28,7 @@
     "@types/pdfkit": "^0.17.7",
     "esbuild": "^0.28.2",
     "firebase-functions-test": "^3.4.1",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.99.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
