@@ -19,6 +19,19 @@ import { logger } from "@/shared/utils/logger";
 import { createLookupMap } from "@/shared/utils/algorithmUtils";
 
 const PRODUCTS_COLL = "productos";
+const LEGACY_MISSING_PRODUCT_IMAGES_PREFIX = "/images/products/";
+
+/**
+ * Limpia rutas locales heredadas de semillas antiguas (`/images/products/...`) que no existen
+ * en `public/` para evitar 404 en `/admin/inventario` y `/tienda` hasta subir una foto real.
+ */
+function parseProductDoc(id: string, raw: Record<string, unknown>): Product {
+  const parsed = productSchema.parse({ id, ...raw });
+  if (parsed.imageUrl?.startsWith(LEGACY_MISSING_PRODUCT_IMAGES_PREFIX)) {
+    return { ...parsed, imageUrl: "" };
+  }
+  return parsed;
+}
 
 // Mapa indexado O(1) para fallback y consultas instantáneas
 const INITIAL_PRODUCTS_MAP = createLookupMap(INITIAL_PRODUCTS, (p) => p.id ?? "");
@@ -63,10 +76,9 @@ export const productService = {
       const q = query(collection(db, PRODUCTS_COLL));
       const snapshot = await getDocs(q);
       if (!snapshot.empty) {
-        return snapshot.docs.map((docSnap) => {
-          const data = { id: docSnap.id, ...docSnap.data() };
-          return productSchema.parse(data);
-        });
+        return snapshot.docs.map((docSnap) =>
+          parseProductDoc(docSnap.id, docSnap.data() as Record<string, unknown>),
+        );
       }
     } catch (_err) {
       logger.warn("Error al obtener productos de Firestore, usando catálogo base");
@@ -84,10 +96,9 @@ export const productService = {
         q,
         (snapshot) => {
           if (!snapshot.empty) {
-            const products = snapshot.docs.map((docSnap) => {
-              const data = { id: docSnap.id, ...docSnap.data() };
-              return productSchema.parse(data);
-            });
+            const products = snapshot.docs.map((docSnap) =>
+              parseProductDoc(docSnap.id, docSnap.data() as Record<string, unknown>),
+            );
             onData(products);
           } else {
             onData(INITIAL_PRODUCTS);
@@ -112,7 +123,7 @@ export const productService = {
       const docRef = doc(db, PRODUCTS_COLL, id);
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
-        return productSchema.parse({ id: docSnap.id, ...docSnap.data() });
+        return parseProductDoc(docSnap.id, docSnap.data() as Record<string, unknown>);
       }
     } catch (_err) {
       logger.warn("Error al buscar producto por ID en Firestore");

@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-25] - Rendimiento web, mantenimiento y correcciones en Inventario `/admin`
+
+### Fixed
+
+- **Inventario `/admin` — fotos 404 en `/images/products/`:** limpiadas las 6 rutas locales inexistentes en `initialProducts.ts`, añadido saneamiento en lectura (`parseProductDoc` en `productService.ts`) para ignorar rutas heredadas `/images/products/...` ya sembradas en Firestore, y fallback con `onError` en `ImageUploadPreview.tsx`.
+- **Modal «Editar producto» desbordado a `1568×737`:** `AdminDialog.tsx` ahora usa `scrollBehavior="inside"`, `maxH="calc(100dvh - var(--chakra-spacing-8))"`, `overflow="hidden"` y scroll interno en `DialogBody` (incluido el wrapper `<form>`), y `CreateProductModal.tsx` acota `ImageUploadZone` con `maxH="56"`.
+
+### Changed
+
+- **Aislamiento de providers y diferimiento (`1e64ebee`, `2631f1d2`, `b0195a50`):**
+  - `OrderDraftProvider` movido a `admin/layout.tsx`, `ErrorLogPanel` cargado dinámicamente y `AuthProvider` sacado de `Providers.tsx` hacia `admin/layout.tsx`, `auth/page.tsx` y `mi-cuenta/page.tsx`.
+  - Repositorios Firestore (`blogService.ts`, `usePublishedSystems.ts`) cargados vía `import()` dinámico e imports directos de `@/entities/system` en vistas de servicios (**−673 KB** en `/servicios/[slug]` y **−629 KB** en `/blog/[slug]`).
+  - Mapa y lightbox de proyecto diferidos en `ProjectDetailView.tsx` y `fetchPriority="high"` + `decoding="async"` en `ProjectGalleryStage.tsx`.
+- **Calidad y dependencias (`b651852c`, `e3512b27`):** refactorización de complejidad y duplicación según `react-doctor` (`ServiceHeroStage`, `BudgetDetailScreen`, `BlogPostFormModal`, `ImageUploadZone`, `ProjectDetailView`) y actualización de paquetes seguros + Vitest 5.
+
+### Verified
+
+- **Core Web Vitals móvil (360×800, CPU 4x) sobre `apps/web/out`:** `/`, `/servicios/ventana`, `/proyectos/14`, `/blog/vidrieria-en-la-molina-guia` y `/vidrieria/la-molina` con **CLS = 0**, **LCP entre 604 ms y 2388 ms** (`< 2.5 s`), **0 llamadas de red a Firebase**, **0 errores 404** y **0 errores de consola**.
+- **`react-doctor --scope changed`:** **93 / 100** (0 errores, 0 avisos de rendimiento); tests de productos/inventario (14/14), `typecheck`, `lint` y `build` (86/86 páginas) en verde.
+
 ## [2026-12-22] - Functions y reglas de Firestore en producción
 
 ### Deployed

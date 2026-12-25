@@ -189,6 +189,7 @@ export const CreateProductModal: React.FC<CreateProductModalProps> = ({
             entityId={formData.id || formData.sku || ""}
             value={formData.imageUrl}
             aspectRatio="4/3"
+            maxH="56"
             disabled={actionLoading}
             onChange={(url) => onChange({ ...formData, imageUrl: url })}
           />

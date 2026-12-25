@@ -22,6 +22,7 @@ export interface ImageUploadZoneProps {
   label?: string;
   helperText?: string;
   aspectRatio?: string | number;
+  maxH?: string;
   maxSizeMB?: number;
   disabled?: boolean;
 }
@@ -53,6 +54,7 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
   label = "Imagen de portada",
   helperText = "Arrastra un archivo aquí o haz clic para seleccionar (PNG, JPG, WebP hasta 5MB)",
   aspectRatio = "16/9",
+  maxH,
   maxSizeMB = 5,
   disabled = false,
 }) => {
@@ -183,10 +185,11 @@ export const ImageUploadZone: React.FC<ImageUploadZoneProps> = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         overflow="hidden"
+        maxH={maxH}
         style={{ aspectRatio }}
       >
         {value ? (
-          <ImageUploadPreview src={value} onRemove={handleRemove} />
+          <ImageUploadPreview key={value} src={value} onRemove={handleRemove} />
         ) : (
           <VStack
             w="full"

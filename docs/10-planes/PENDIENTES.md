@@ -3,14 +3,13 @@
 > **Única lista de trabajo abierto.** Cuando se abre un trabajo, se anota aquí; cuando se termina, se borra de aquí y se registra en `11-changelog/CHANGELOG.md`.
 > Preguntas detalladas al dueño (con ayuda y ejemplos): `PREGUNTAS-PENDIENTES.md`.
 >
-> Última revisión: 2026-12-22, rama `main`.
+> Última revisión: 2026-12-25, rama `main`.
 
 ---
 
 ## 1. Urgente
 
 - **Probar `/admin` en producción:** guardar un producto ya funciona (2026-12-22); falta crear un presupuesto y generar su PDF.
-- **Inventario en producción:** las fotos de producto apuntan a `/images/products/`, que no existe (404), y el modal «Editar producto» se desborda a 1568×737: la foto y los botones salen fuera del recuadro.
 
 - **Revisar en local la página de servicio** (`feat/ux-servicio-ventana` ya en `main`, pulida en `feat/dark-titanium-ux-polish`): escritorio y celular, las demás páginas de servicio, qué significa "arenado limaino", si se muestran también los colores Blanco y Champagne y si Serie 25 y 62 corresponden a ventanas.
 
@@ -31,7 +30,6 @@
 ## 3. Trabajo técnico (Claude), sin decisiones previas
 
 - **Auditorías UX/UI** (`docs/12-auditorias/2026-12-19-*`): UX-13 (`Serie 3831`, requiere confirmar si debe mostrarse). *(Cerrados en `feat/dark-titanium-ux-polish`: UX-12, UX-14, UX-16, UX-17 en `/blog`, UI-07 adorno `S/.` y dropzone, UI-09, UI-10, UI-11).*
-- **Home en móvil (360 px, CPU 4x):** (secciones diferidas y `Lora` 700 ya hechos) falta medir de nuevo en Lighthouse/Playwright móvil (la animación del H1 requiere decisión del dueño).
 - **Descarga del PDF** de presupuestos contra Storage real: sin verificar (requiere acceso a producción).
 - **Nota interna** separada de "Notas para el cliente" (baja prioridad; toca schema/callable en functions).
 - **404 de precarga:** comparar con `main` tras desplegar o en build local.

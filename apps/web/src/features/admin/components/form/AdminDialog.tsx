@@ -48,7 +48,14 @@ export const AdminDialog: React.FC<AdminDialogProps> = ({
   children,
 }) => {
   const body = (
-    <DialogBody p={hideHeader ? "0" : { base: "4", md: "6" }}>{children}</DialogBody>
+    <DialogBody
+      p={hideHeader ? "0" : { base: "4", md: "6" }}
+      flex="1"
+      minH="0"
+      overflowY="auto"
+    >
+      {children}
+    </DialogBody>
   );
 
   return (
@@ -56,12 +63,16 @@ export const AdminDialog: React.FC<AdminDialogProps> = ({
       open
       onOpenChange={(details) => !details.open && onClose()}
       placement="center"
-      scrollBehavior="outside"
+      scrollBehavior="inside"
       lazyMount
     >
       <DialogContent
         id={contentId}
         maxW={{ base: "calc(100% - var(--chakra-spacing-4))", md: maxW }}
+        maxH="calc(100dvh - var(--chakra-spacing-8))"
+        display="flex"
+        flexDirection="column"
+        overflow="hidden"
         borderRadius="modal"
         {...glassSurface}
         boxShadow="cardLift"
@@ -72,7 +83,15 @@ export const AdminDialog: React.FC<AdminDialogProps> = ({
             <DialogTitle>{title}</DialogTitle>
           </VisuallyHidden>
         ) : (
-          <DialogHeader p={{ base: "4", md: "6" }} pb="0" display="flex" flexDirection="column" alignItems="flex-start" gap="1">
+          <DialogHeader
+            p={{ base: "4", md: "6" }}
+            pb="3"
+            flexShrink={0}
+            display="flex"
+            flexDirection="column"
+            alignItems="flex-start"
+            gap="1"
+          >
             {eyebrow && (
               <Text fontSize="xs" fontWeight="700" letterSpacing="0.12em" textTransform="uppercase" color="text.muted">
                 {eyebrow}
@@ -85,7 +104,15 @@ export const AdminDialog: React.FC<AdminDialogProps> = ({
         )}
         <DialogCloseTrigger />
         {onSubmit ? (
-          <Box as="form" onSubmit={onSubmit}>
+          <Box
+            as="form"
+            onSubmit={onSubmit}
+            display="flex"
+            flexDirection="column"
+            flex="1"
+            minH="0"
+            overflow="hidden"
+          >
             {body}
           </Box>
         ) : (
